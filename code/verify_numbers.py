@@ -108,4 +108,34 @@ with open(R + 'data/derived/monthly_panel.csv') as f:
 FB = N['floor_beyond_harvest']
 chk('5.3 share below support, Jul-Mar', sum(x < 1 for x in late) / len(late), FB['share_below_late'])
 chk('5.3 share below support, Apr-Jun', sum(x < 1 for x in harv) / len(harv), FB['share_below_harvest'])
+# ---- support price as insurance (Section 7.9, exploratory): realized gains from the price panel, and summaries of the row file
+SPV = N['support_value']; MAINV = SPV['main_model']
+spa = {}
+with open(R + 'data/compiled/support_prices.csv') as f:
+    for r in csv.DictReader(f):
+        if r['support_price_rs40']:
+            spa[int(r['harvest_year'])] = float(r['support_price_rs40'])
+may = {}
+with open(R + 'data/derived/colab_panel.csv') as f:
+    for r in csv.DictReader(f):
+        if r['unique_id'] in ('wfp_wheat_Lahore', 'wfp_wheat_Multan') and r['ds'][5:7] == '05':
+            may[(r['unique_id'], int(r['ds'][:4]))] = float(r['y'])
+real = lambda s: sum(100 * max(spa[s] - may[(u, s)], 0) / may[(u, s)] for u in ('wfp_wheat_Lahore', 'wfp_wheat_Multan')) / 2
+for s in (2018, 2024):
+    chk(f'7.9 realized gain {s}', real(s), SPV[f'{MAINV}|aug']['by_season'][str(s)]['realized'], tol=1e-3)
+rows = defaultdict(list)
+with open(B + 'support_price_value_rows.csv') as f:
+    for r in csv.DictReader(f):
+        if r['model'] == MAINV and r['city'] in ('Lahore', 'Multan'):
+            rows[(r['lead'], int(r['season']))].append(r)
+mean_ = lambda lead, s, c: sum(float(r[c]) for r in rows[(lead, s)]) / len(rows[(lead, s)])
+chk('7.9 expected payment 2027 (Aug)', mean_('aug', 2027, 'payment'), SPV[f'{MAINV}|aug']['by_season']['2027']['payment'])
+chk('7.9 value at gamma 2, 2027 (Aug)', mean_('aug', 2027, 'ce2'), SPV[f'{MAINV}|aug']['by_season']['2027']['ce2'])
+past = [s for s in range(2013, 2027) if ('aug', s) in rows]
+nz = sum(mean_('aug', s, 'point') <= 1e-9 for s in past); nzp = sum(mean_('aug', s, 'point') <= 1e-9 and mean_('aug', s, 'payment') > 0.05 for s in past)
+chk('7.9 harvests, single-number value zero (Aug)', nz, SPV[f'{MAINV}|aug']['n_point_zero'], tol=0.5)
+chk('7.9 ... of which full forecast positive (Aug)', nzp, SPV[f'{MAINV}|aug']['n_point_zero_payment_pos'], tol=0.5)
+for lead in ('aug', 'apr'):
+    pr = [(float(r['p_below']) / 100, float(r['below'])) for s in past for r in rows[(lead, s)] if r['below'] != '']
+    chk(f'7.9 Brier score ({lead})', sum((p - y) ** 2 for p, y in pr) / len(pr), SPV[f'{MAINV}|{lead}']['check_punjab']['brier'], tol=1e-3)
 print('\nALL MATCH' if all(ok_all) else '\nSOME MISMATCH', f'({sum(ok_all)}/{len(ok_all)})')

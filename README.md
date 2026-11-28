@@ -17,7 +17,7 @@ bash run_all.sh                     # full rerun, about 35 minutes on 2 CPU core
 SKIP_FORECASTS=1 bash run_all.sh    # keep the stored local forecasts, about 27 minutes
 ```
 
-The run starts with unit tests of the support-price floor mixture (`code/test_mix_floor.py`) and a leakage test of the local models (`code/leakage_test.py`), and ends with `results/paper_numbers.json` (every number in the paper), the four figures in `figures/`, and an independent check (`code/verify_numbers.py`) that recomputes key numbers from the row-level files with plain Python.
+The run starts with unit tests of the support-price floor mixture (`code/test_mix_floor.py`) and a leakage test of the local models (`code/leakage_test.py`), and ends with `results/paper_numbers.json` (every number in the paper), the five figures in `figures/`, and an independent check (`code/verify_numbers.py`) that recomputes key numbers from the row-level files with plain Python.
 
 Tested with Python 3.13 on Linux. `run_all.sh` needs a Unix shell; on Windows, use Git Bash or WSL, or run the scripts in `code/` one by one in the order listed in `run_all.sh`.
 
@@ -35,7 +35,7 @@ Tested with Python 3.13 on Linux. `run_all.sh` needs a Unix shell; on Windows, u
 | `results/archive_v1.0/` | Outputs of draft v1.0, kept only for the correction reported in the paper (see below) |
 | `results/archive_v1.1/` | Outputs of drafts v1.1–v1.3, kept only for the second correction reported in the paper (see below) |
 | `results/archive_v1.5/` | Outputs of drafts v1.4–v1.5, kept only for the third correction reported in the paper (see below) |
-| `figures/` | Figures 1 to 4 of the paper |
+| `figures/` | Figures 1 to 5 of the paper |
 | `exploratory/` | The earlier exploratory analysis disclosed in the paper (not part of the registered pipeline) |
 
 See `data/README.md` for every data source, its license, and how to download the files that are not included.
@@ -63,7 +63,8 @@ See `data/README.md` for every data source, its license, and how to download the
 | Direct test (exploratory) | `gap_predictive_test.py` | does the price gap predict price changes? 16 series pooled and one by one, horizons 1–12 | 15 s |
 | Risk aversion (exploratory) | `risk_sensitivity.py` | H1 and H6 with γ = 8 and with utility over net value (production costs half of the May value), with season-level detail | 15 s |
 | Diagnostics | `diagnostics.py` | M5 world-price coefficient by refit, recalibration factor path, decisions changed by the floor, repeated prices by regime | 15 s |
-| Figures | `make_figure1.py`, `make_figures_v3.py` | `figures/fig1`–`fig4` | 20 s |
+| Support-price value (exploratory) | `support_price_value.py` | the support price valued as insurance with the forecasts of M5 without its floor (and SARIMA and the error-correction regression), recalibrated: expected payment, transfer and insurance parts, value to a risk-averse farmer, single-number value, checks; `support_price_value*.csv`, `support_price_value.json` | 15 s |
+| Figures | `make_figure1.py`, `make_figures_v3.py` | `figures/fig1`–`fig5` | 20 s |
 | Paper numbers | `make_paper_numbers.py`, `verify_numbers.py` | `results/paper_numbers.json` | 10 s |
 
 \*On 2 CPU cores. `benchmark_local.py` uses two worker processes.
