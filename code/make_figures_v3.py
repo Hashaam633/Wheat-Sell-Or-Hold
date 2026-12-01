@@ -126,3 +126,104 @@ ax.set_xticks(xs); ax.set_xticklabels([str(s) for s in sc.index], fontsize=7.5)
 ax.set_ylabel('CE gain minus SARIMA (% points)'); ax.legend(fontsize=7, loc='upper left')
 fig.tight_layout(); fig.savefig(FIG + 'fig4_m5_ablation_by_season.png'); plt.close(fig)
 print('fig8 written')
+
+# ---------------------------------------------------------------- Paper Figure 5 (v1.10, exploratory): what the support price is worth, by harvest
+SV = pd.read_csv(B + 'support_price_value.csv')
+SV = SV[SV.model == 'm5_nofloor+R']
+years = list(range(2013, 2028))
+fig, axes = plt.subplots(2, 1, figsize=(W, 5.2), sharex=True, sharey=True)
+panels = [('aug', '(a) Seen from August, nine months before harvest'), ('apr', '(b) Seen from April, one month before harvest')]
+for ax, (lead, title) in zip(axes, panels):
+    d = SV[SV.lead == lead].set_index('season')
+    xs = np.array([years.index(s) for s in d.index])
+    ax.bar(xs, d.transfer, width=0.66, color=C['blue'], edgecolor='white', linewidth=0.6, zorder=3,
+           label='Transfer (support price above the expected price)')
+    ax.bar(xs, d.insurance, bottom=d.transfer, width=0.66, color=C['aqua'], edgecolor='white', linewidth=0.6, zorder=3,
+           label='Insurance (pays only because the price is uncertain)')
+    ax.scatter(xs, d.point, marker='_', s=110, linewidths=1.6, color=C['ink'], zorder=5, label='Value with a single-number (median) forecast')
+    rz = d.realized.dropna()
+    ax.scatter([years.index(s) for s in rz.index], rz, s=24, color=C['orange'], edgecolors='white', linewidths=0.7, zorder=6,
+               label='Realized gain from selling at the support price in May')
+    ax.text(years.index(2025), 0.6, 'no support price', ha='center', va='bottom', rotation=90, fontsize=6.5, color=C['ink2'])
+    if lead == 'apr':
+        ax.text(years.index(2027), 0.6, 'not yet known', ha='center', va='bottom', rotation=90, fontsize=6.5, color=C['ink2'])
+    else:
+        v = d.loc[2027]
+        ax.text(years.index(2027), v.payment + 0.5, f'{v.payment:.1f}', ha='center', va='bottom', fontsize=7, color=C['ink'])
+    v24 = d.loc[2024]
+    ax.text(years.index(2024) + 0.3, v24.realized, f'{v24.realized:.1f}', ha='left', va='center', fontsize=7, color=C['ink'])
+    ax.set_title(title, fontsize=8.5, color=C['ink'], loc='left')
+    ax.set_ylabel('Percent of the May price')
+    ax.set_ylim(0, 26)
+h, l = axes[0].get_legend_handles_labels()
+order = [2, 3, 0, 1]
+fig.legend([h[i] for i in order], [l[i] for i in order], fontsize=6.8, loc='upper center', ncol=2, handletextpad=0.4, columnspacing=1.2,
+           bbox_to_anchor=(0.5, 1.0))
+axes[1].set_xticks(range(len(years))); axes[1].set_xticklabels([str(s) for s in years], fontsize=7.5)
+axes[1].set_xlabel('Harvest year')
+fig.tight_layout(rect=(0, 0, 1, 0.92)); fig.savefig(FIG + 'fig5_support_price_value.png'); plt.close(fig)
+print('fig5 written')
+
+# ---------------------------------------------------------------- Paper Figure 6 (v1.11, exploratory): choosing the level of a price guarantee
+import json as _json
+SD = _json.load(open(B + 'support_price_design.json'))
+MV = SD['main_model']
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(W, 2.9))
+lv = SD['levels2027'][MV]
+Ls = sorted(int(k) for k in lv)
+cost = [lv[str(L)]['payment_rs'] for L in Ls]
+val = [lv[str(L)]['value_rs'] for L in Ls]                                       # value to a farmer with gamma 2, Rs per 40 kg
+a1.plot(Ls, val, color=C['aqua'], lw=2, marker='o', ms=3.5, label='Value to a risk-averse farmer (γ = 2)')
+a1.plot(Ls, cost, color=C['blue'], lw=2, marker='o', ms=3.5, label='Expected cost to the government')
+a1.axvline(4500, color=C['grey'], lw=0.9, ls='--')
+a1.text(4520, 60, 'Rs4,500 set for 2027', fontsize=7, color=C['ink2'], va='bottom', ha='left')
+a1.set_xlabel('Support price for 2027 (Rs per 40 kg)'); a1.set_ylabel('Rs per 40 kg')
+a1.set_title('(a) The 2027 price, seen from August 2026', fontsize=8.5, color=C['ink'], loc='left')
+a1.legend(fontsize=6.8, loc='upper left')
+a1.set_xticks([3500, 4000, 4500, 5000, 5500]); a1.set_xticklabels(['3,500', '4,000', '4,500', '5,000', '5,500'])
+cov = SD['guarantee']
+cs = [0.70, 0.80, 0.85, 0.90, 1.00, 1.10]
+for key, lab, col in [(f'{MV}|nov', 'M5 without floor+R', C['blue']), ('sarima+R|nov', 'SARIMA+R', C['orange']), ('ecm+R|nov', 'ECM+R', C['violet'])]:
+    a2.plot([100 * c for c in cs], [cov[key][f'{c:.2f}']['value_per_rupee'] for c in cs], color=col, lw=2, marker='o', ms=3.5, label=lab)
+a2.set_xlabel('Guarantee (% of expected May price)'); a2.set_ylabel('Value per rupee of expected cost')
+a2.set_title('(b) Guarantees set at sowing, 2013–2026', fontsize=8.5, color=C['ink'], loc='left')
+a2.legend(fontsize=6.8, loc='upper right'); a2.set_ylim(1, None)
+fig.tight_layout(); fig.savefig(FIG + 'fig6_guarantee_level.png'); plt.close(fig)
+print('fig6 written')
+
+# ---------------------------------------------------------------- Paper Figure 7 (v1.11, exploratory): a guarantee set from the forecast, premiums and payouts by harvest
+GR = pd.read_csv(B + 'support_price_design_rows.csv')
+g = GR[(GR.model == MV) & (np.isclose(GR.c, 0.85)) & (GR.lead == 'nov') & (GR.season <= 2026)].groupby('season').agg(EP=('EP', 'mean'), prem=('prem', 'mean'), payout=('payout', 'mean'))
+yrs = list(g.index)
+fig, ax = plt.subplots(figsize=(W, 2.7))
+xs = np.arange(len(yrs))
+ax.bar(xs - 0.19, 100 * g.prem / g.EP, width=0.36, color=C['blue'], edgecolor='white', linewidth=0.6, zorder=3, label='Premium priced by the forecast')
+ax.bar(xs + 0.19, 100 * g.payout / g.EP, width=0.36, color=C['orange'], edgecolor='white', linewidth=0.6, zorder=3, label='Payout at the May price')
+for x, v in zip(xs + 0.19, 100 * g.payout / g.EP):
+    if v > 0.5:
+        ax.text(x, v + 0.3, f'{v:.1f}', ha='center', va='bottom', fontsize=7, color=C['ink'])
+ax.set_xticks(xs); ax.set_xticklabels([str(y) for y in yrs], fontsize=7.5)
+ax.set_xlabel('Harvest year'); ax.set_ylabel('Percent of the expected May price')
+ax.legend(fontsize=7, loc='upper left')
+fig.tight_layout(); fig.savefig(FIG + 'fig7_guarantee_payouts.png'); plt.close(fig)
+print('fig7 written')
+
+# ---------------------------------------------------------------- Paper Figure 8 (v1.11, exploratory): the support price and the full forecast as substitutes
+FA = _json.load(open(B + 'floor_access.json'))
+fig, axes = plt.subplots(1, 2, figsize=(W, 2.8), sharey=True)
+for ax, (m, title) in zip(axes, [('ens+R', '(a) Ensemble, recalibrated'), ('m5+R', '(b) M5, recalibrated')]):
+    a0 = FA['gap'][f'{m}|none']['by_season']; a1_ = FA['gap'][f'{m}|access_mayjun']['by_season']
+    ss = sorted(int(s) for s in a0)
+    xs = np.arange(len(ss))
+    ax.bar(xs - 0.19, [a0[str(s)] for s in ss], width=0.36, color=C['grey'], edgecolor='white', linewidth=0.6, zorder=3, label='No access (as in the paper)')
+    ax.bar(xs + 0.19, [a1_[str(s)] for s in ss], width=0.36, color=C['blue'], edgecolor='white', linewidth=0.6, zorder=3, label='Can sell at the support price in May–June')
+    ax.axhline(0, color=C['ink2'], lw=0.6)
+    ax.set_xticks(xs); ax.set_xticklabels([str(s)[2:] for s in ss], fontsize=7)
+    ax.set_title(title, fontsize=8.5, color=C['ink'], loc='left'); ax.set_xlabel('Season (20xx)')
+axes[0].set_ylabel('Full range minus single number (points)')
+axes[0].set_ylim(-31, 13)
+axes[1].text(len(ss) - 1.5, -28.7, '−28.7', ha='right', va='center', fontsize=6.5, color=C['ink2'])
+h, l = axes[0].get_legend_handles_labels()
+fig.legend(h, l, fontsize=7, loc='upper center', ncol=2, bbox_to_anchor=(0.5, 1.0))
+fig.tight_layout(rect=(0, 0, 1, 0.9)); fig.savefig(FIG + 'fig8_floor_access.png'); plt.close(fig)
+print('fig8 written')
