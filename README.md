@@ -67,12 +67,17 @@ See `data/README.md` for every data source, its license, and how to download the
 | Price-guarantee design (exploratory) | `support_price_design.py`, `floor_forecasts.py` | value and cost of the 2027 support price at different levels; a guarantee set at 70-110% of the forecast's expected price, priced with the forecast, with loss ratios 2013-2026; `support_price_design*.csv`, `support_price_design.json` | 15 s |
 | Support price and forecast as substitutes (exploratory) | `floor_access.py` | sell-or-hold rerun for a farmer who can sell at the support price in May and June; `floor_access_decisions.csv`, `floor_access.json` | 10 s |
 | Cash needs, credit and farm-gate prices (exploratory) | `cash_credit_farmgate.py` | cash needs met with or without credit; farm-gate margins that change through the season; WFP against wholesale prices; `cash_credit_farmgate*.csv`, `cash_credit_farmgate.json` | 20 s |
+| Prospective test (registered) | `prospective_2026.py` | `evaluate` scores the forecasts recorded in `results/prospective_2026_registration.json` once the later prices are in the panel; `results/prospective_2026_evaluation.json` (items without data are marked pending) | 15 s |
 | Figures | `make_figure1.py`, `make_figures_v3.py` | `figures/fig1`–`fig8` | 20 s |
 | Paper numbers | `make_paper_numbers.py`, `verify_numbers.py` | `results/paper_numbers.json` | 10 s |
 
 \*On 2 CPU cores. `benchmark_local.py` uses two worker processes.
 
 Large row-level files (`scored_rows.csv.gz`, `decision_quantiles.csv.gz`, `colab_forecasts.csv.gz`) are not included in the release; `run_all.sh` rebuilds them.
+
+## Prospective test of the 2026 season and the 2027 support price
+
+`results/prospective_2026_registration.json` was written once, by `python code/prospective_2026.py register`, from the data used in the paper (WFP prices retrieved November 20, 2026: to August 2026 for Lahore and Multan, to September 2026 for the other three markets), before any later price was downloaded. It records the data snapshot (SHA-256 of the input files and of the code), the status of every 2026-season sell-or-hold decision at the last observed month (sold or still open), the forecasts of the January 2027 and May 2027 prices made at that month, the valuation of the 2027 support price from the August 2026 forecast, and the gap to the world price. The script refuses to overwrite this file. The file is meant to be attached to an OSF registration that adds this test to the analysis plan. When the January 2027 and May 2027 prices are published, update the data, rerun `run_all.sh` (the Colab notebook must first be rerun for the new origins, because the ensemble includes DeepAR and TFT), and read `results/prospective_2026_evaluation.json`.
 
 ## Notes on reproducibility
 
