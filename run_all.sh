@@ -38,7 +38,10 @@ step gap_predictive_test.py        # does the price gap predict price changes? a
 step risk_sensitivity.py           # more risk aversion and utility over net value (exploratory, v1.9)
 step diagnostics.py                # M5 world-price coefficient, recalibration path, floor decisions, repeated prices (v1.9)
 step support_price_value.py        # what the support price is worth, valued with the forecasts (exploratory, v1.10)
+step support_price_design.py       # choosing the level; a guarantee set from the forecast (exploratory, v1.11)
+step floor_access.py               # sell-or-hold with access to the support price at harvest (exploratory, v1.11)
+step cash_credit_farmgate.py       # cash needs with or without credit; farm-gate margins (exploratory, v1.11)
 step make_figure1.py               # figures/fig1_prices.png
-step make_figures_v3.py            # figures/fig2-fig5
+step make_figures_v3.py            # figures/fig2-fig8
 step make_paper_numbers.py         # results/paper_numbers.json (every number in the paper)
 step verify_numbers.py             # independent recomputation of key numbers
