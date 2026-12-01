@@ -17,7 +17,7 @@ bash run_all.sh                     # full rerun, about 35 minutes on 2 CPU core
 SKIP_FORECASTS=1 bash run_all.sh    # keep the stored local forecasts, about 27 minutes
 ```
 
-The run starts with unit tests of the support-price floor mixture (`code/test_mix_floor.py`) and a leakage test of the local models (`code/leakage_test.py`), and ends with `results/paper_numbers.json` (every number in the paper), the four figures in `figures/`, and an independent check (`code/verify_numbers.py`) that recomputes key numbers from the row-level files with plain Python.
+The run starts with unit tests of the support-price floor mixture (`code/test_mix_floor.py`) and a leakage test of the local models (`code/leakage_test.py`), and ends with `results/paper_numbers.json` (every number in the paper), the eight figures in `figures/`, and an independent check (`code/verify_numbers.py`) that recomputes key numbers from the row-level files with plain Python.
 
 Tested with Python 3.13 on Linux. `run_all.sh` needs a Unix shell; on Windows, use Git Bash or WSL, or run the scripts in `code/` one by one in the order listed in `run_all.sh`.
 
@@ -35,7 +35,7 @@ Tested with Python 3.13 on Linux. `run_all.sh` needs a Unix shell; on Windows, u
 | `results/archive_v1.0/` | Outputs of draft v1.0, kept only for the correction reported in the paper (see below) |
 | `results/archive_v1.1/` | Outputs of drafts v1.1–v1.3, kept only for the second correction reported in the paper (see below) |
 | `results/archive_v1.5/` | Outputs of drafts v1.4–v1.5, kept only for the third correction reported in the paper (see below) |
-| `figures/` | Figures 1 to 4 of the paper |
+| `figures/` | Figures 1 to 8 of the paper |
 | `exploratory/` | The earlier exploratory analysis disclosed in the paper (not part of the registered pipeline) |
 
 See `data/README.md` for every data source, its license, and how to download the files that are not included.
@@ -61,19 +61,28 @@ See `data/README.md` for every data source, its license, and how to download the
 | Ablation | `ablation_m5_v3.py` | regime-aware model without each component | 1 min |
 | Placebo (exploratory) | `placebo_world_price.py` | M5 rebuilt with 404 world-price series whose timing is scrambled | 20 min |
 | Direct test (exploratory) | `gap_predictive_test.py` | does the price gap predict price changes? 16 series pooled and one by one, horizons 1–12 | 15 s |
-| Risk aversion (exploratory) | `risk_sensitivity.py` | H1 and H6 with γ = 8 and with utility over net value (production costs half of the May value) | 15 s |
+| Risk aversion (exploratory) | `risk_sensitivity.py` | H1 and H6 with γ = 8 and with utility over net value (production costs half of the May value), with season-level detail | 15 s |
 | Diagnostics | `diagnostics.py` | M5 world-price coefficient by refit, recalibration factor path, decisions changed by the floor, repeated prices by regime | 15 s |
-| Figures | `make_figure1.py`, `make_figures_v3.py` | `figures/fig1`–`fig4` | 20 s |
+| Support-price value (exploratory) | `support_price_value.py`, `floor_forecasts.py` | the support price valued as insurance with the forecasts of M5 without its floor (and SARIMA and the error-correction regression), recalibrated: expected payment, transfer and insurance parts, value to a risk-averse farmer, single-number value, checks; `support_price_value*.csv`, `support_price_value.json` | 15 s |
+| Price-guarantee design (exploratory) | `support_price_design.py`, `floor_forecasts.py` | value and cost of the 2027 support price at different levels; a guarantee set at 70-110% of the forecast's expected price, priced with the forecast, with loss ratios 2013-2026; `support_price_design*.csv`, `support_price_design.json` | 15 s |
+| Support price and forecast as substitutes (exploratory) | `floor_access.py` | sell-or-hold rerun for a farmer who can sell at the support price in May and June; `floor_access_decisions.csv`, `floor_access.json` | 10 s |
+| Cash needs, credit and farm-gate prices (exploratory) | `cash_credit_farmgate.py` | cash needs met with or without credit; farm-gate margins that change through the season; WFP against wholesale prices; `cash_credit_farmgate*.csv`, `cash_credit_farmgate.json` | 20 s |
+| Prospective test (registered) | `prospective_2026.py` | `evaluate` scores the forecasts recorded in `results/prospective_2026_registration.json` once the later prices are in the panel; `results/prospective_2026_evaluation.json` (items without data are marked pending) | 15 s |
+| Figures | `make_figure1.py`, `make_figures_v3.py` | `figures/fig1`–`fig8` | 20 s |
 | Paper numbers | `make_paper_numbers.py`, `verify_numbers.py` | `results/paper_numbers.json` | 10 s |
 
 \*On 2 CPU cores. `benchmark_local.py` uses two worker processes.
 
 Large row-level files (`scored_rows.csv.gz`, `decision_quantiles.csv.gz`, `colab_forecasts.csv.gz`) are not included in the release; `run_all.sh` rebuilds them.
 
+## Prospective test of the 2026 season and the 2027 support price
+
+`results/prospective_2026_registration.json` was written once, by `python code/prospective_2026.py register`, from the data used in the paper (WFP prices retrieved November 20, 2026: to August 2026 for Lahore and Multan, to September 2026 for the other three markets), before any later price was downloaded. It records the data snapshot (SHA-256 of the input files and of the code), the status of every 2026-season sell-or-hold decision at the last observed month (sold or still open), the forecasts of the January 2027 and May 2027 prices made at that month, the valuation of the 2027 support price from the August 2026 forecast, and the gap to the world price. The script refuses to overwrite this file. The file is meant to be attached to an OSF registration that adds this test to the analysis plan. When the January 2027 and May 2027 prices are published, update the data, rerun `run_all.sh` (the Colab notebook must first be rerun for the new origins, because the ensemble includes DeepAR and TFT), and read `results/prospective_2026_evaluation.json`.
+
 ## Notes on reproducibility
 
 - **No look-ahead.** Every model is refit each April on data up to the forecast origin; the world price and the consumer price index enter with a one-month lag; policy inputs (the support price and how far procurement could reach) use only what had been announced by each origin. `code/leakage_test.py` checks the local models by deleting all data after an origin.
-- **Exact reproduction.** A fresh copy of this repository, run with `bash run_all.sh` (Python 3.13, the package versions in `requirements.txt`, 2 CPU cores), reproduced every file in `results/`, every figure and every number in `results/paper_numbers.json` exactly (last checked for draft v1.9: 50 result files, 4 figures, 20,600 numbers). Other package versions or platforms may change results in the last digits. Results files are written with full precision, so the paper rounds each number only once.
+- **Exact reproduction.** A fresh copy of this repository, run with `bash run_all.sh` (Python 3.13, the package versions in `requirements.txt`, 2 CPU cores), reproduced every file in `results/`, every figure and every number in `results/paper_numbers.json` exactly (last checked for draft v1.9.1: 52 result files, 4 figures, 20,914 numbers). Other package versions or platforms may change results in the last digits. Results files are written with full precision, so the paper rounds each number only once.
 - **GPU forecasts.** To rerun them, open `colab/wheat_benchmark_colab.ipynb` in Google Colab, choose a T4 GPU runtime and run all cells. The notebook installs its own packages (Chronos, TimesFM, NeuralForecast) and saves each result to the Google Drive folder `wheat_benchmark_outputs`; copy those files to `results/colab_raw/` and run `code/ingest_colab.py`. `code/make_colab_notebook.py` regenerates the notebook from the panel.
 - **Correction in draft v1.6.** Up to draft v1.5 the support-price floor of the regime-aware model (M5) was mixed into the forecast by interpolating between point masses, which pulled the quantiles above the median toward the median even when the floor did not bind, so the code did not match Equation 1 of the paper; and the December 2025 and January 2026 forecast origins kept a floor although the government had just said it would set no support price. `benchmark_local.py` now computes the exact mixture (tested by `test_mix_floor.py`) and codes those two origins without a floor. `results/archive_v1.5/` keeps the earlier outputs for the comparison in Table 6 of the paper.
 - **Correction in draft v1.4.** Up to draft v1.3 the random search for starting values of the Markov-switching model was not seeded (statsmodels ignores NumPy's global seed) and fits that failed with a numerical error were not retried, so reruns gave slightly different results. `benchmark_local.py` now passes the seed to statsmodels and retries failed fits. `results/archive_v1.1/` keeps the earlier outputs for the comparison in Table 6 of the paper.
