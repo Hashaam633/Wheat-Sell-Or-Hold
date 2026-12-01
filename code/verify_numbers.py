@@ -140,12 +140,14 @@ for lead in ('aug', 'apr'):
     chk(f'8.1 Brier score ({lead})', sum((p - y) ** 2 for p, y in pr) / len(pr), SPV[f'{MAINV}|{lead}']['check_punjab']['brier'], tol=1e-3)
 # ---- v1.11: price-guarantee design, access to the support price, cash needs (exploratory)
 SD = N['support_design']; MAIND = SD['main_model']
-lv = defaultdict(list)
+lv = defaultdict(list); vr = defaultdict(list)
 with open(B + 'support_price_design_levels.csv') as f:
     for r in csv.DictReader(f):
         if r['model'] == MAIND:
             lv[int(float(r['L']))].append(float(r['payment']))
+            vr[int(float(r['L']))].append((float(r['ce2']) * float(r['EP']) / 100, float(r['payment_rs'])))
 chk('8.2 expected payment at Rs4,500 (design script)', sum(lv[4500]) / len(lv[4500]), SD['levels2027'][MAIND]['4500']['payment'])
+chk('8.2 value per rupee at Rs4,500 (rupee means)', sum(v for v, _ in vr[4500]) / sum(c for _, c in vr[4500]), SD['levels2027'][MAIND]['4500']['value_per_rupee'], tol=1e-4)
 chk('8.2 = 8.1: same 2027 payment in both scripts', SD['levels2027'][MAIND]['4500']['payment'], SPV[f'{MAINV}|aug']['by_season']['2027']['payment'], tol=1e-4)
 mayp = {}
 with open(R + 'data/derived/colab_panel.csv') as f:

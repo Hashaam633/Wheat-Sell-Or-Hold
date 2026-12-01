@@ -172,7 +172,7 @@ fig, (a1, a2) = plt.subplots(1, 2, figsize=(W, 2.9))
 lv = SD['levels2027'][MV]
 Ls = sorted(int(k) for k in lv)
 cost = [lv[str(L)]['payment_rs'] for L in Ls]
-val = [lv[str(L)]['ce2'] * lv[str(L)]['EP'] / 100 for L in Ls]                   # value to a farmer with gamma 2, Rs per 40 kg
+val = [lv[str(L)]['value_rs'] for L in Ls]                                       # value to a farmer with gamma 2, Rs per 40 kg
 a1.plot(Ls, val, color=C['aqua'], lw=2, marker='o', ms=3.5, label='Value to a risk-averse farmer (γ = 2)')
 a1.plot(Ls, cost, color=C['blue'], lw=2, marker='o', ms=3.5, label='Expected cost to the government')
 a1.axvline(4500, color=C['grey'], lw=0.9, ls='--')

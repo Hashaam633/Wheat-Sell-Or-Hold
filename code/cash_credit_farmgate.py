@@ -175,5 +175,11 @@ for c in ('Lahore', 'Multan', 'Peshawar'):
 may25 = {c: float(pan[(pan.unique_id == f'wfp_wheat_{c}') & (pan.ym == pd.Period('2025-05', 'M'))].y.iloc[0]) for c in ('Lahore', 'Multan')}
 FARMGATE = [2100, 2300]          # reported farm-gate prices at the 2025 harvest, Rs per 40 kg (Wattoo & Ahmad, Dawn 2025; Profit 2025)
 below = {c: [100 * (1 - FARMGATE[0] / may25[c]), 100 * (1 - FARMGATE[1] / may25[c])] for c in may25}
-J = dict(base_check={k: list(v) for k, v in chk.items()}, wfp_vs_pbs=wvp, may25=may25, farmgate=FARMGATE, below=below, cash=cash, margin=margin, summary=summary)
+# M5 with the full range by season, and its mean sale month (months after May), without a cash need and for a July need of 25 percent
+# met with credit: costly credit moves sales earlier, which helps in seasons when holding did not pay
+SB_ = ['base', 'cash25_Jul_nocredit', 'cash25_Jul_credit+10', 'cash25_Jul_credit+25', 'cash25_Jul_credit+50']
+m5_by_season = {name: {int(s): float(v) for s, v in sce.loc[(name, 'm5', 'prob')].items()} for name in SB_}
+m5_mean_k = {name: float(TT.loc[name, 'm5_prob_mean_k']) for name in SB_}
+J = dict(base_check={k: list(v) for k, v in chk.items()}, wfp_vs_pbs=wvp, may25=may25, farmgate=FARMGATE, below=below, cash=cash, margin=margin, summary=summary,
+         m5_by_season=m5_by_season, m5_mean_k=m5_mean_k)
 json.dump(J, open(RESULTS + 'cash_credit_farmgate.json', 'w'), indent=1, default=float)
