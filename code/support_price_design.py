@@ -7,8 +7,10 @@ and the main model before recalibration). Lahore and Multan (Punjab). All money 
 (1) Choosing the level of the 2027 support price. From the August 2026 forecast of the May 2027 price (h = 9), for support
     prices L from Rs3,500 to Rs5,750: chance the price falls below L, expected payment E[max(L - P, 0)] (the price support the
     government expects to pay per unit it buys; also per tonne), its transfer and insurance parts (as in support_price_value.py),
-    the value to a farmer with CRRA risk aversion 1, 2, 4 (rise in the certainty equivalent of the May sale), and the value per
-    rupee: value to the farmer (gamma 2) divided by the expected payment.
+    the value to a farmer with CRRA risk aversion 1, 2, 4 (rise in the certainty equivalent of the May sale, in percent of the
+    expected price; for gamma 2 also in rupees), and the value per rupee: value to the farmer (gamma 2) in rupees divided by the
+    expected payment in rupees. Percentages are means of the two markets' percentages; rupee amounts are means of the two
+    markets' rupee amounts, so the value per rupee is the ratio of the two rupee means.
 (2) A guarantee set from the forecast, like the projected price of US revenue insurance but without futures: for each harvest
     2013-2026 (2025 included: the guarantee does not need a support price) and two origins, August (9 months ahead) and November
     (6 months ahead, at sowing), the guarantee is G = c x E[P], c = 0.70 ... 1.10, where E[P] is the forecast's expected May price.
@@ -72,11 +74,12 @@ for m in [MAIN] + CHECKS:
             rec['insurance'] = rec['payment'] - rec['transfer']
             for g in (1, 2, 4):
                 rec[f'ce{g}'] = 100 * (ce(np.maximum(P, L) / EP, g) - ce(P / EP, g))
+            rec['value_rs'] = rec['ce2'] * EP / 100                       # value to a farmer with gamma 2, Rs per 40 kg
             lev.append(rec)
 LV = pd.DataFrame(lev)
 LV.to_csv(B + 'support_price_design_levels.csv', index=False, float_format='%.6g')
 LA = LV.groupby(['model', 'L']).mean(numeric_only=True).reset_index()
-LA['value_per_rupee'] = LA.ce2 / LA.payment
+LA['value_per_rupee'] = LA.value_rs / LA.payment_rs
 LA['rs_per_tonne'] = 25 * LA.payment_rs                        # 1 tonne = 25 x 40 kg
 
 # ---------------------------------------------------------------- (2) a guarantee set from the forecast
@@ -103,7 +106,7 @@ X.to_csv(B + 'support_price_design_rows.csv', index=False, float_format='%.6g')
 
 K = {'main_model': MAIN, 'levels': LEVELS, 'coverage': list(COVER), 'L2027': L2027, 'rebuild_max_abs_log_diff': FF['rebuild_err']}
 K['levels2027'] = {m: {int(L): {k: r_(LA[(LA.model == m) & (LA.L == L)][k].iloc[0])
-                                for k in ['EP', 'p_below', 'point', 'payment', 'payment_rs', 'rs_per_tonne', 'transfer', 'insurance', 'ce1', 'ce2', 'ce4', 'value_per_rupee']}
+                                for k in ['EP', 'p_below', 'point', 'payment', 'payment_rs', 'rs_per_tonne', 'transfer', 'insurance', 'ce1', 'ce2', 'ce4', 'value_rs', 'value_per_rupee']}
                        for L in LEVELS} for m in [MAIN] + CHECKS}
 E = X[(X.season <= 2026)].dropna(subset=['payout'])
 cov = {}
@@ -130,7 +133,7 @@ json.dump(K, open(B + 'support_price_design.json', 'w'), indent=1)
 
 pd.set_option('display.width', 220)
 print('rebuild check:', FF['rebuild_err'])
-print(LA[LA.model == MAIN][['L', 'p_below', 'payment', 'payment_rs', 'rs_per_tonne', 'insurance', 'ce2', 'value_per_rupee']].round(2).to_string(index=False))
+print(LA[LA.model == MAIN][['L', 'p_below', 'payment', 'payment_rs', 'rs_per_tonne', 'insurance', 'ce2', 'value_rs', 'value_per_rupee']].round(2).to_string(index=False))
 for key in [f'{MAIN}|aug', f'{MAIN}|nov', 'sarima+R|aug', 'ecm+R|aug', 'm5_nofloor|aug']:
     print('\n', key); print(pd.DataFrame(cov[key]).T[['n_pay', 'loss_ratio', 'loss_ratio_r1', 'loss_ratio_2024_26', 'value_per_rupee', 'prem_pct', 'payout_pct']].to_string())
 print(K['support_cover_range'])
