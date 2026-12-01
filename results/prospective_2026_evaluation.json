@@ -1,0 +1,14 @@
+{
+ "registration_file_sha256": "73bc9d1fcee47d09672455b8cc716344e576b43b02a36f9f5fc93eaae9f31ea4",
+ "season_2026": "pending: no complete 2026 season in decisions_v3_rows.csv.gz",
+ "forecasts": "pending: no registered target month observed yet",
+ "valuation_2027": {
+  "m5_nofloor+R|wfp_wheat_Lahore": "pending: May 2027 price not observed",
+  "m5_nofloor+R|wfp_wheat_Multan": "pending: May 2027 price not observed",
+  "sarima+R|wfp_wheat_Lahore": "pending: May 2027 price not observed",
+  "sarima+R|wfp_wheat_Multan": "pending: May 2027 price not observed",
+  "ecm+R|wfp_wheat_Lahore": "pending: May 2027 price not observed",
+  "ecm+R|wfp_wheat_Multan": "pending: May 2027 price not observed"
+ },
+ "guarantee_2027": "pending: no November 2026 forecast yet"
+}
