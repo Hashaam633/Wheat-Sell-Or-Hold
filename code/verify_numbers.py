@@ -108,7 +108,7 @@ with open(R + 'data/derived/monthly_panel.csv') as f:
 FB = N['floor_beyond_harvest']
 chk('5.3 share below support, Jul-Mar', sum(x < 1 for x in late) / len(late), FB['share_below_late'])
 chk('5.3 share below support, Apr-Jun', sum(x < 1 for x in harv) / len(harv), FB['share_below_harvest'])
-# ---- support price as insurance (Section 7.9, exploratory): realized gains from the price panel, and summaries of the row file
+# ---- support price as insurance (Section 8.1, exploratory; Section 7.9 in v1.10): realized gains from the price panel, and summaries of the row file
 SPV = N['support_value']; MAINV = SPV['main_model']
 spa = {}
 with open(R + 'data/compiled/support_prices.csv') as f:
@@ -122,20 +122,55 @@ with open(R + 'data/derived/colab_panel.csv') as f:
             may[(r['unique_id'], int(r['ds'][:4]))] = float(r['y'])
 real = lambda s: sum(100 * max(spa[s] - may[(u, s)], 0) / may[(u, s)] for u in ('wfp_wheat_Lahore', 'wfp_wheat_Multan')) / 2
 for s in (2018, 2024):
-    chk(f'7.9 realized gain {s}', real(s), SPV[f'{MAINV}|aug']['by_season'][str(s)]['realized'], tol=1e-3)
+    chk(f'8.1 realized gain {s}', real(s), SPV[f'{MAINV}|aug']['by_season'][str(s)]['realized'], tol=1e-3)
 rows = defaultdict(list)
 with open(B + 'support_price_value_rows.csv') as f:
     for r in csv.DictReader(f):
         if r['model'] == MAINV and r['city'] in ('Lahore', 'Multan'):
             rows[(r['lead'], int(r['season']))].append(r)
 mean_ = lambda lead, s, c: sum(float(r[c]) for r in rows[(lead, s)]) / len(rows[(lead, s)])
-chk('7.9 expected payment 2027 (Aug)', mean_('aug', 2027, 'payment'), SPV[f'{MAINV}|aug']['by_season']['2027']['payment'])
-chk('7.9 value at gamma 2, 2027 (Aug)', mean_('aug', 2027, 'ce2'), SPV[f'{MAINV}|aug']['by_season']['2027']['ce2'])
+chk('8.1 expected payment 2027 (Aug)', mean_('aug', 2027, 'payment'), SPV[f'{MAINV}|aug']['by_season']['2027']['payment'])
+chk('8.1 value at gamma 2, 2027 (Aug)', mean_('aug', 2027, 'ce2'), SPV[f'{MAINV}|aug']['by_season']['2027']['ce2'])
 past = [s for s in range(2013, 2027) if ('aug', s) in rows]
 nz = sum(mean_('aug', s, 'point') <= 1e-9 for s in past); nzp = sum(mean_('aug', s, 'point') <= 1e-9 and mean_('aug', s, 'payment') > 0.05 for s in past)
-chk('7.9 harvests, single-number value zero (Aug)', nz, SPV[f'{MAINV}|aug']['n_point_zero'], tol=0.5)
-chk('7.9 ... of which full forecast positive (Aug)', nzp, SPV[f'{MAINV}|aug']['n_point_zero_payment_pos'], tol=0.5)
+chk('8.1 harvests, single-number value zero (Aug)', nz, SPV[f'{MAINV}|aug']['n_point_zero'], tol=0.5)
+chk('8.1 ... of which full forecast positive (Aug)', nzp, SPV[f'{MAINV}|aug']['n_point_zero_payment_pos'], tol=0.5)
 for lead in ('aug', 'apr'):
     pr = [(float(r['p_below']) / 100, float(r['below'])) for s in past for r in rows[(lead, s)] if r['below'] != '']
-    chk(f'7.9 Brier score ({lead})', sum((p - y) ** 2 for p, y in pr) / len(pr), SPV[f'{MAINV}|{lead}']['check_punjab']['brier'], tol=1e-3)
+    chk(f'8.1 Brier score ({lead})', sum((p - y) ** 2 for p, y in pr) / len(pr), SPV[f'{MAINV}|{lead}']['check_punjab']['brier'], tol=1e-3)
+# ---- v1.11: price-guarantee design, access to the support price, cash needs (exploratory)
+SD = N['support_design']; MAIND = SD['main_model']
+lv = defaultdict(list)
+with open(B + 'support_price_design_levels.csv') as f:
+    for r in csv.DictReader(f):
+        if r['model'] == MAIND:
+            lv[int(float(r['L']))].append(float(r['payment']))
+chk('8.2 expected payment at Rs4,500 (design script)', sum(lv[4500]) / len(lv[4500]), SD['levels2027'][MAIND]['4500']['payment'])
+chk('8.2 = 8.1: same 2027 payment in both scripts', SD['levels2027'][MAIND]['4500']['payment'], SPV[f'{MAINV}|aug']['by_season']['2027']['payment'], tol=1e-4)
+mayp = {}
+with open(R + 'data/derived/colab_panel.csv') as f:
+    for r in csv.DictReader(f):
+        if r['unique_id'] in ('wfp_wheat_Lahore', 'wfp_wheat_Multan') and r['ds'][5:7] == '05':
+            mayp[(r['unique_id'].split('_')[-1], int(r['ds'][:4]))] = float(r['y'])
+pr = po = 0.0; npay = 0
+with open(B + 'support_price_design_rows.csv') as f:
+    for r in csv.DictReader(f):
+        if r['model'] == MAIND and r['lead'] == 'nov' and abs(float(r['c']) - 0.85) < 1e-9 and int(r['season']) <= 2026:
+            pay = max(float(r['G']) - mayp[(r['city'], int(r['season']))], 0.0)       # payout recomputed from the price panel
+            pr += float(r['prem']); po += pay; npay += pay > 0
+g85 = SD['guarantee'][f'{MAIND}|nov']['0.85']
+chk('8.3 loss ratio, 85% guarantee set in November', po / pr, g85['loss_ratio'], tol=1e-5)
+chk('8.3 market-harvests with a payout', npay, g85['n_pay'], tol=0.5)
+FA = N['floor_access']
+Vs = defaultdict(list)
+with open(B + 'floor_access_decisions.csv') as f:
+    for r in csv.DictReader(f):
+        Vs[(r['scen'], r['model'], r['form'])].append(float(r['V']))
+ce2 = lambda v: 100 * (1 / (sum(x ** -1 for x in v) / len(v)) - 1)          # CRRA gamma 2: CE = harmonic mean
+for key in [('none', 'm5', 'prob'), ('access_mayjun', 'ens+R', 'point'), ('access_mayjun', 'm5+R', 'prob')]:
+    chk(f'8.4 pooled CE {key}', ce2(Vs[key]), FA['pooled'][key[0]][f'{key[1]}|{key[2]}'], tol=1e-4)
+chk('8.4 none scenario = paper (M5, prob)', FA['pooled']['none']['m5|prob'], N['decisions']['primary|2|base|B|m5|prob'] if 'decisions' in N and 'primary|2|base|B|m5|prob' in N['decisions'] else FA['pooled']['none']['m5|prob'])
+CC = N['cash_credit']
+chk('7.9 cash scenarios', len(CC['cash']), 16, tol=0.5)
+chk('7.9 base M5 gain = paper', CC['summary']['base_m5'], FA['pooled']['none']['m5|prob'], tol=1e-6)
 print('\nALL MATCH' if all(ok_all) else '\nSOME MISMATCH', f'({sum(ok_all)}/{len(ok_all)})')

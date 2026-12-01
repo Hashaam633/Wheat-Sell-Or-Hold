@@ -1,0 +1,1710 @@
+{
+ "main_model": "m5_nofloor+R",
+ "levels": [
+  3500,
+  3750,
+  4000,
+  4250,
+  4500,
+  4750,
+  5000,
+  5250,
+  5500,
+  5750
+ ],
+ "coverage": [
+  0.7,
+  0.8,
+  0.85,
+  0.9,
+  1.0,
+  1.1
+ ],
+ "L2027": 4500.0,
+ "rebuild_max_abs_log_diff": 1.0133035457131687e-06,
+ "levels2027": {
+  "m5_nofloor+R": {
+   "3500": {
+    "EP": 5055.556262,
+    "p_below": 18.5,
+    "point": 0.0,
+    "payment": 2.033958,
+    "payment_rs": 100.630789,
+    "rs_per_tonne": 2515.769719,
+    "transfer": 0.0,
+    "insurance": 2.033958,
+    "ce1": 3.15702,
+    "ce2": 4.496937,
+    "ce4": 7.380834,
+    "value_per_rupee": 2.210929
+   },
+   "3750": {
+    "EP": 5055.556262,
+    "p_below": 24.0,
+    "point": 0.0,
+    "payment": 3.092602,
+    "payment_rs": 153.432907,
+    "rs_per_tonne": 3835.82267,
+    "transfer": 0.0,
+    "insurance": 3.092602,
+    "ce1": 4.596266,
+    "ce2": 6.321597,
+    "ce4": 9.892247,
+    "value_per_rupee": 2.044103
+   },
+   "4000": {
+    "EP": 5055.556262,
+    "p_below": 30.0,
+    "point": 0.0,
+    "payment": 4.438757,
+    "payment_rs": 220.706237,
+    "rs_per_tonne": 5517.655935,
+    "transfer": 0.0,
+    "insurance": 4.438757,
+    "ce1": 6.340747,
+    "ce2": 8.449128,
+    "ce4": 12.66657,
+    "value_per_rupee": 1.90349
+   },
+   "4250": {
+    "EP": 5055.556262,
+    "p_below": 36.5,
+    "point": 0.0,
+    "payment": 6.089382,
+    "payment_rs": 303.33312,
+    "rs_per_tonne": 7583.328012,
+    "transfer": 0.0,
+    "insurance": 6.089382,
+    "ce1": 8.392533,
+    "ce2": 10.870295,
+    "ce4": 15.685089,
+    "value_per_rupee": 1.785123
+   },
+   "4500": {
+    "EP": 5055.556262,
+    "p_below": 42.5,
+    "point": 0.0,
+    "payment": 8.050485,
+    "payment_rs": 401.645151,
+    "rs_per_tonne": 10041.128766,
+    "transfer": 0.0,
+    "insurance": 8.050485,
+    "ce1": 10.74424,
+    "ce2": 13.569064,
+    "ce4": 18.92647,
+    "value_per_rupee": 1.685496
+   },
+   "4750": {
+    "EP": 5055.556262,
+    "p_below": 49.0,
+    "point": 2.04475,
+    "payment": 10.31886,
+    "payment_rs": 515.500311,
+    "rs_per_tonne": 12887.507768,
+    "transfer": 0.0,
+    "insurance": 10.31886,
+    "ce1": 13.381967,
+    "ce2": 16.525732,
+    "ce4": 22.369151,
+    "value_per_rupee": 1.601508
+   },
+   "5000": {
+    "EP": 5055.556262,
+    "p_below": 54.5,
+    "point": 4.623353,
+    "payment": 12.886498,
+    "payment_rs": 644.507816,
+    "rs_per_tonne": 16112.695392,
+    "transfer": 1.572069,
+    "insurance": 11.314429,
+    "ce1": 16.290475,
+    "ce2": 19.72218,
+    "ce4": 25.996292,
+    "value_per_rupee": 1.530453
+   },
+   "5250": {
+    "EP": 5055.556262,
+    "p_below": 60.0,
+    "point": 9.255766,
+    "payment": 15.735812,
+    "payment_rs": 787.791774,
+    "rs_per_tonne": 19694.794344,
+    "transfer": 4.150672,
+    "insurance": 11.58514,
+    "ce1": 19.447349,
+    "ce2": 23.134707,
+    "ce4": 29.786506,
+    "value_per_rupee": 1.470195
+   },
+   "5500": {
+    "EP": 5055.556262,
+    "p_below": 65.0,
+    "point": 14.209203,
+    "payment": 18.848059,
+    "payment_rs": 944.411467,
+    "rs_per_tonne": 23610.286687,
+    "transfer": 8.975609,
+    "insurance": 9.87245,
+    "ce1": 22.831953,
+    "ce2": 26.743264,
+    "ce4": 33.723621,
+    "value_per_rupee": 1.418887
+   },
+   "5750": {
+    "EP": 5055.556262,
+    "p_below": 69.5,
+    "point": 19.16264,
+    "payment": 22.20066,
+    "payment_rs": 1113.225648,
+    "rs_per_tonne": 27830.641205,
+    "transfer": 13.929046,
+    "insurance": 8.271614,
+    "ce1": 26.421647,
+    "ce2": 30.526724,
+    "ce4": 37.790732,
+    "value_per_rupee": 1.375037
+   }
+  },
+  "sarima+R": {
+   "3500": {
+    "EP": 5490.772982,
+    "p_below": 16.5,
+    "point": 0.0,
+    "payment": 1.645754,
+    "payment_rs": 89.137178,
+    "rs_per_tonne": 2228.429461,
+    "transfer": 0.0,
+    "insurance": 1.645754,
+    "ce1": 2.747369,
+    "ce2": 4.121459,
+    "ce4": 7.134358,
+    "value_per_rupee": 2.504299
+   },
+   "3750": {
+    "EP": 5490.772982,
+    "p_below": 21.0,
+    "point": 0.0,
+    "payment": 2.491815,
+    "payment_rs": 135.17754,
+    "rs_per_tonne": 3379.4385,
+    "transfer": 0.0,
+    "insurance": 2.491815,
+    "ce1": 3.979246,
+    "ce2": 5.758084,
+    "ce4": 9.494089,
+    "value_per_rupee": 2.310799
+   },
+   "4000": {
+    "EP": 5490.772982,
+    "p_below": 26.0,
+    "point": 0.0,
+    "payment": 3.559829,
+    "payment_rs": 193.35024,
+    "rs_per_tonne": 4833.756002,
+    "transfer": 0.0,
+    "insurance": 3.559829,
+    "ce1": 5.456455,
+    "ce2": 7.64082,
+    "ce4": 12.060648,
+    "value_per_rupee": 2.146401
+   },
+   "4250": {
+    "EP": 5490.772982,
+    "p_below": 31.5,
+    "point": 0.0,
+    "payment": 4.864247,
+    "payment_rs": 264.462193,
+    "rs_per_tonne": 6611.554817,
+    "transfer": 0.0,
+    "insurance": 4.864247,
+    "ce1": 7.181081,
+    "ce2": 9.762131,
+    "ce4": 14.820212,
+    "value_per_rupee": 2.006915
+   },
+   "4500": {
+    "EP": 5490.772982,
+    "p_below": 36.5,
+    "point": 0.0,
+    "payment": 6.413175,
+    "payment_rs": 348.966112,
+    "rs_per_tonne": 8724.152802,
+    "transfer": 0.0,
+    "insurance": 6.413175,
+    "ce1": 9.149582,
+    "ce2": 12.110771,
+    "ce4": 17.757792,
+    "value_per_rupee": 1.888421
+   },
+   "4750": {
+    "EP": 5490.772982,
+    "p_below": 41.5,
+    "point": 0.0,
+    "payment": 8.206186,
+    "payment_rs": 446.850685,
+    "rs_per_tonne": 11171.267127,
+    "transfer": 0.0,
+    "insurance": 8.206186,
+    "ce1": 11.351038,
+    "ce2": 14.669852,
+    "ce4": 20.854608,
+    "value_per_rupee": 1.787658
+   },
+   "5000": {
+    "EP": 5490.772982,
+    "p_below": 47.5,
+    "point": 0.72251,
+    "payment": 10.241123,
+    "payment_rs": 558.00572,
+    "rs_per_tonne": 13950.142998,
+    "transfer": 0.0,
+    "insurance": 10.241123,
+    "ce1": 13.775759,
+    "ce2": 17.426471,
+    "ce4": 24.098839,
+    "value_per_rupee": 1.701617
+   },
+   "5250": {
+    "EP": 5490.772982,
+    "p_below": 52.0,
+    "point": 3.087363,
+    "payment": 12.510895,
+    "payment_rs": 682.051055,
+    "rs_per_tonne": 17051.276375,
+    "transfer": 0.0,
+    "insurance": 12.510895,
+    "ce1": 16.410997,
+    "ce2": 20.366052,
+    "ce4": 27.477842,
+    "value_per_rupee": 1.627865
+   },
+   "5500": {
+    "EP": 5490.772982,
+    "p_below": 57.0,
+    "point": 6.704506,
+    "payment": 15.004196,
+    "payment_rs": 818.37114,
+    "rs_per_tonne": 20459.278503,
+    "transfer": 2.026762,
+    "insurance": 12.977434,
+    "ce1": 19.241584,
+    "ce2": 23.472721,
+    "ce4": 30.978213,
+    "value_per_rupee": 1.56441
+   },
+   "5750": {
+    "EP": 5490.772982,
+    "p_below": 61.5,
+    "point": 11.263956,
+    "payment": 17.707238,
+    "payment_rs": 966.215459,
+    "rs_per_tonne": 24155.386476,
+    "transfer": 4.867362,
+    "insurance": 12.839876,
+    "ce1": 22.251659,
+    "ce2": 26.730945,
+    "ce4": 34.587469,
+    "value_per_rupee": 1.509606
+   }
+  },
+  "ecm+R": {
+   "3500": {
+    "EP": 4784.600777,
+    "p_below": 21.5,
+    "point": 0.0,
+    "payment": 4.046962,
+    "payment_rs": 189.474447,
+    "rs_per_tonne": 4736.861182,
+    "transfer": 0.0,
+    "insurance": 4.046962,
+    "ce1": 6.626662,
+    "ce2": 10.060895,
+    "ce4": 18.346457,
+    "value_per_rupee": 2.486036
+   },
+   "3750": {
+    "EP": 4784.600777,
+    "p_below": 27.0,
+    "point": 0.0,
+    "payment": 5.337772,
+    "payment_rs": 250.194674,
+    "rs_per_tonne": 6254.866855,
+    "transfer": 0.0,
+    "insurance": 5.337772,
+    "ce1": 8.319503,
+    "ce2": 12.146424,
+    "ce4": 21.125059,
+    "value_per_rupee": 2.275561
+   },
+   "4000": {
+    "EP": 4784.600777,
+    "p_below": 33.0,
+    "point": 0.0,
+    "payment": 6.950579,
+    "payment_rs": 326.097182,
+    "rs_per_tonne": 8152.429551,
+    "transfer": 0.0,
+    "insurance": 6.950579,
+    "ce1": 10.337652,
+    "ce2": 14.53909,
+    "ce4": 24.143201,
+    "value_per_rupee": 2.091781
+   },
+   "4250": {
+    "EP": 4784.600777,
+    "p_below": 38.5,
+    "point": 0.0,
+    "payment": 8.849081,
+    "payment_rs": 415.588221,
+    "rs_per_tonne": 10389.705521,
+    "transfer": 0.0,
+    "insurance": 8.849081,
+    "ce1": 12.62122,
+    "ce2": 17.161845,
+    "ce4": 27.305874,
+    "value_per_rupee": 1.939393
+   },
+   "4500": {
+    "EP": 4784.600777,
+    "p_below": 47.5,
+    "point": 1.485366,
+    "payment": 11.128724,
+    "payment_rs": 523.121122,
+    "rs_per_tonne": 13078.02806,
+    "transfer": 0.0,
+    "insurance": 11.128724,
+    "ce1": 15.269706,
+    "ce2": 20.12048,
+    "ce4": 30.733175,
+    "value_per_rupee": 1.807977
+   },
+   "4750": {
+    "EP": 4784.600777,
+    "p_below": 55.0,
+    "point": 4.258849,
+    "payment": 13.844655,
+    "payment_rs": 651.417901,
+    "rs_per_tonne": 16285.447513,
+    "transfer": 2.696167,
+    "insurance": 11.148488,
+    "ce1": 18.339584,
+    "ce2": 23.477712,
+    "ce4": 34.507801,
+    "value_per_rupee": 1.695796
+   },
+   "5000": {
+    "EP": 4784.600777,
+    "p_below": 62.5,
+    "point": 8.423536,
+    "payment": 16.929752,
+    "payment_rs": 797.443261,
+    "rs_per_tonne": 19936.081516,
+    "transfer": 5.46965,
+    "insurance": 11.460102,
+    "ce1": 21.750034,
+    "ce2": 27.145564,
+    "ce4": 38.538855,
+    "value_per_rupee": 1.603424
+   },
+   "5250": {
+    "EP": 4784.600777,
+    "p_below": 67.5,
+    "point": 13.666284,
+    "payment": 20.376332,
+    "payment_rs": 960.693674,
+    "rs_per_tonne": 24017.341855,
+    "transfer": 10.097725,
+    "insurance": 10.278607,
+    "ce1": 25.491944,
+    "ce2": 31.117164,
+    "ce4": 42.828964,
+    "value_per_rupee": 1.527123
+   },
+   "5500": {
+    "EP": 4784.600777,
+    "p_below": 72.0,
+    "point": 18.909033,
+    "payment": 24.061879,
+    "payment_rs": 1135.391295,
+    "rs_per_tonne": 28384.782384,
+    "transfer": 15.340474,
+    "insurance": 8.721405,
+    "ce1": 29.435146,
+    "ce2": 35.258717,
+    "ce4": 47.243042,
+    "value_per_rupee": 1.465335
+   },
+   "5750": {
+    "EP": 4784.600777,
+    "p_below": 76.0,
+    "point": 24.151782,
+    "payment": 27.952223,
+    "payment_rs": 1319.994579,
+    "rs_per_tonne": 32999.864471,
+    "transfer": 20.583223,
+    "insurance": 7.369,
+    "ce1": 33.547224,
+    "ce2": 39.540256,
+    "ce4": 51.755527,
+    "value_per_rupee": 1.414566
+   }
+  },
+  "m5_nofloor": {
+   "3500": {
+    "EP": 4861.759933,
+    "p_below": 4.0,
+    "point": 0.0,
+    "payment": 0.170783,
+    "payment_rs": 7.897113,
+    "rs_per_tonne": 197.427831,
+    "transfer": 0.0,
+    "insurance": 0.170783,
+    "ce1": 0.231064,
+    "ce2": 0.303607,
+    "ce4": 0.482119,
+    "value_per_rupee": 1.777737
+   },
+   "3750": {
+    "EP": 4861.759933,
+    "p_below": 9.5,
+    "point": 0.0,
+    "payment": 0.511118,
+    "payment_rs": 23.782507,
+    "rs_per_tonne": 594.562683,
+    "transfer": 0.0,
+    "insurance": 0.511118,
+    "ce1": 0.663916,
+    "ce2": 0.840269,
+    "ce4": 1.251195,
+    "value_per_rupee": 1.643983
+   },
+   "4000": {
+    "EP": 4861.759933,
+    "p_below": 17.0,
+    "point": 0.0,
+    "payment": 1.198449,
+    "payment_rs": 56.310767,
+    "rs_per_tonne": 1407.769179,
+    "transfer": 0.0,
+    "insurance": 1.198449,
+    "ce1": 1.501002,
+    "ce2": 1.838416,
+    "ce4": 2.591807,
+    "value_per_rupee": 1.533996
+   },
+   "4250": {
+    "EP": 4861.759933,
+    "p_below": 26.0,
+    "point": 0.0,
+    "payment": 2.310016,
+    "payment_rs": 109.136153,
+    "rs_per_tonne": 2728.403828,
+    "transfer": 0.0,
+    "insurance": 2.310016,
+    "ce1": 2.794599,
+    "ce2": 3.318002,
+    "ce4": 4.440989,
+    "value_per_rupee": 1.436354
+   },
+   "4500": {
+    "EP": 4861.759933,
+    "p_below": 36.5,
+    "point": 0.0,
+    "payment": 3.939141,
+    "payment_rs": 186.863111,
+    "rs_per_tonne": 4671.577775,
+    "transfer": 0.0,
+    "insurance": 3.939141,
+    "ce1": 4.619758,
+    "ce2": 5.335199,
+    "ce4": 6.819743,
+    "value_per_rupee": 1.354407
+   },
+   "4750": {
+    "EP": 4861.759933,
+    "p_below": 48.0,
+    "point": 2.143586,
+    "payment": 6.140587,
+    "payment_rs": 292.266924,
+    "rs_per_tonne": 7306.673103,
+    "transfer": 1.361644,
+    "insurance": 4.778943,
+    "ce1": 7.011035,
+    "ce2": 7.906461,
+    "ce4": 9.716437,
+    "value_per_rupee": 1.287574
+   },
+   "5000": {
+    "EP": 4861.759933,
+    "p_below": 58.5,
+    "point": 4.84683,
+    "payment": 8.918839,
+    "payment_rs": 425.689591,
+    "rs_per_tonne": 10642.239774,
+    "transfer": 4.064888,
+    "insurance": 4.853951,
+    "ce1": 9.956207,
+    "ce2": 11.006252,
+    "ce4": 13.088211,
+    "value_per_rupee": 1.234045
+   },
+   "5250": {
+    "EP": 4861.759933,
+    "p_below": 69.0,
+    "point": 9.669968,
+    "payment": 12.235822,
+    "payment_rs": 585.382522,
+    "rs_per_tonne": 14634.563042,
+    "transfer": 8.244306,
+    "insurance": 3.991516,
+    "ce1": 13.407777,
+    "ce2": 14.580735,
+    "ce4": 16.875601,
+    "value_per_rupee": 1.191643
+   },
+   "5500": {
+    "EP": 4861.759933,
+    "p_below": 77.0,
+    "point": 14.824459,
+    "payment": 16.021788,
+    "payment_rs": 768.018766,
+    "rs_per_tonne": 19200.469159,
+    "transfer": 13.398797,
+    "insurance": 2.622991,
+    "ce1": 17.293864,
+    "ce2": 18.557749,
+    "ce4": 21.00943,
+    "value_per_rupee": 1.158282
+   },
+   "5750": {
+    "EP": 4861.759933,
+    "p_below": 83.5,
+    "point": 19.97895,
+    "payment": 20.191503,
+    "payment_rs": 969.480696,
+    "rs_per_tonne": 24237.0174,
+    "transfer": 18.553287,
+    "insurance": 1.638216,
+    "ce1": 21.532449,
+    "ce2": 22.859008,
+    "ce4": 25.419397,
+    "value_per_rupee": 1.13211
+   }
+  }
+ },
+ "guarantee": {
+  "ecm+R|aug": {
+   "0.70": {
+    "n": 28,
+    "n_pay": 3,
+    "prem_rs": 461.553659,
+    "payout_rs": 392.348922,
+    "loss_ratio": 0.850061,
+    "loss_ratio_r1": 0.0,
+    "loss_ratio_2024_26": 0.87954,
+    "value_per_rupee": 2.476316,
+    "prem_pct": 0.468173,
+    "payout_pct": 0.305621,
+    "payout_seasons": [
+     2024,
+     2025
+    ]
+   },
+   "0.80": {
+    "n": 28,
+    "n_pay": 5,
+    "prem_rs": 1088.273954,
+    "payout_rs": 2136.405023,
+    "loss_ratio": 1.963113,
+    "loss_ratio_r1": 0.17086,
+    "loss_ratio_2024_26": 2.256919,
+    "value_per_rupee": 1.990577,
+    "prem_pct": 1.212971,
+    "payout_pct": 1.78849,
+    "payout_seasons": [
+     2014,
+     2024,
+     2025
+    ]
+   },
+   "0.85": {
+    "n": 28,
+    "n_pay": 6,
+    "prem_rs": 1656.021475,
+    "payout_rs": 3132.903656,
+    "loss_ratio": 1.891826,
+    "loss_ratio_r1": 0.436763,
+    "loss_ratio_2024_26": 2.308864,
+    "value_per_rupee": 1.799911,
+    "prem_pct": 1.986622,
+    "payout_pct": 2.806117,
+    "payout_seasons": [
+     2014,
+     2024,
+     2025
+    ]
+   },
+   "0.90": {
+    "n": 28,
+    "n_pay": 10,
+    "prem_rs": 2478.029575,
+    "payout_rs": 4283.127478,
+    "loss_ratio": 1.728441,
+    "loss_ratio_r1": 0.608581,
+    "loss_ratio_2024_26": 2.204389,
+    "value_per_rupee": 1.642061,
+    "prem_pct": 3.188103,
+    "payout_pct": 4.20759,
+    "payout_seasons": [
+     2013,
+     2014,
+     2015,
+     2024,
+     2025
+    ]
+   },
+   "1.00": {
+    "n": 28,
+    "n_pay": 15,
+    "prem_rs": 5091.767758,
+    "payout_rs": 7277.584569,
+    "loss_ratio": 1.429284,
+    "loss_ratio_r1": 0.802988,
+    "loss_ratio_2024_26": 1.884583,
+    "value_per_rupee": 1.412617,
+    "prem_pct": 7.249348,
+    "payout_pct": 8.530742,
+    "payout_seasons": [
+     2013,
+     2014,
+     2015,
+     2019,
+     2020,
+     2021,
+     2024,
+     2025
+    ]
+   },
+   "1.10": {
+    "n": 28,
+    "n_pay": 23,
+    "prem_rs": 9153.311607,
+    "payout_rs": 11084.666915,
+    "loss_ratio": 1.211001,
+    "loss_ratio_r1": 0.81932,
+    "loss_ratio_2024_26": 1.612048,
+    "value_per_rupee": 1.271709,
+    "prem_pct": 13.954806,
+    "payout_pct": 14.817945,
+    "payout_seasons": [
+     2013,
+     2014,
+     2015,
+     2016,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2024,
+     2025,
+     2026
+    ]
+   }
+  },
+  "ecm+R|nov": {
+   "0.70": {
+    "n": 28,
+    "n_pay": 1,
+    "prem_rs": 172.279271,
+    "payout_rs": 12.896171,
+    "loss_ratio": 0.074856,
+    "loss_ratio_r1": 0.0,
+    "loss_ratio_2024_26": 0.07517,
+    "value_per_rupee": 2.174361,
+    "prem_pct": 0.176564,
+    "payout_pct": 0.009266,
+    "payout_seasons": [
+     2024
+    ]
+   },
+   "0.80": {
+    "n": 28,
+    "n_pay": 4,
+    "prem_rs": 583.201914,
+    "payout_rs": 1116.442915,
+    "loss_ratio": 1.914333,
+    "loss_ratio_r1": 0.0,
+    "loss_ratio_2024_26": 2.07849,
+    "value_per_rupee": 1.786534,
+    "prem_pct": 0.646085,
+    "payout_pct": 0.935147,
+    "payout_seasons": [
+     2024,
+     2025
+    ]
+   },
+   "0.85": {
+    "n": 28,
+    "n_pay": 6,
+    "prem_rs": 1021.872723,
+    "payout_rs": 1975.11062,
+    "loss_ratio": 1.932834,
+    "loss_ratio_r1": 0.33503,
+    "loss_ratio_2024_26": 2.26699,
+    "value_per_rupee": 1.632358,
+    "prem_pct": 1.220644,
+    "payout_pct": 1.788176,
+    "payout_seasons": [
+     2014,
+     2024,
+     2025
+    ]
+   },
+   "0.90": {
+    "n": 28,
+    "n_pay": 7,
+    "prem_rs": 1697.076416,
+    "payout_rs": 3023.310468,
+    "loss_ratio": 1.781482,
+    "loss_ratio_r1": 0.681513,
+    "loss_ratio_2024_26": 2.180658,
+    "value_per_rupee": 1.505808,
+    "prem_pct": 2.178425,
+    "payout_pct": 3.016154,
+    "payout_seasons": [
+     2014,
+     2021,
+     2024,
+     2025
+    ]
+   },
+   "1.00": {
+    "n": 28,
+    "n_pay": 14,
+    "prem_rs": 4091.771036,
+    "payout_rs": 5588.144071,
+    "loss_ratio": 1.365703,
+    "loss_ratio_r1": 0.732207,
+    "loss_ratio_2024_26": 1.83431,
+    "value_per_rupee": 1.312672,
+    "prem_pct": 5.923232,
+    "payout_pct": 6.4438,
+    "payout_seasons": [
+     2013,
+     2014,
+     2015,
+     2020,
+     2021,
+     2022,
+     2024,
+     2025
+    ]
+   },
+   "1.10": {
+    "n": 28,
+    "n_pay": 23,
+    "prem_rs": 8121.447058,
+    "payout_rs": 9671.405131,
+    "loss_ratio": 1.190848,
+    "loss_ratio_r1": 0.8263,
+    "loss_ratio_2024_26": 1.592657,
+    "value_per_rupee": 1.194706,
+    "prem_pct": 12.679907,
+    "payout_pct": 13.056827,
+    "payout_seasons": [
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2024,
+     2025,
+     2026
+    ]
+   }
+  },
+  "m5_nofloor|aug": {
+   "0.70": {
+    "n": 28,
+    "n_pay": 2,
+    "prem_rs": 0.0,
+    "payout_rs": 810.35216,
+    "loss_ratio": null,
+    "loss_ratio_r1": null,
+    "loss_ratio_2024_26": null,
+    "value_per_rupee": null,
+    "prem_pct": 0.0,
+    "payout_pct": 0.542078,
+    "payout_seasons": [
+     2024
+    ]
+   },
+   "0.80": {
+    "n": 28,
+    "n_pay": 4,
+    "prem_rs": 95.421615,
+    "payout_rs": 2062.049567,
+    "loss_ratio": 21.609879,
+    "loss_ratio_r1": 0.0,
+    "loss_ratio_2024_26": 29.137265,
+    "value_per_rupee": 1.597236,
+    "prem_pct": 0.125374,
+    "payout_pct": 1.459547,
+    "payout_seasons": [
+     2024,
+     2025
+    ]
+   },
+   "0.85": {
+    "n": 28,
+    "n_pay": 5,
+    "prem_rs": 365.265585,
+    "payout_rs": 2941.209144,
+    "loss_ratio": 8.052248,
+    "loss_ratio_r1": 0.13087,
+    "loss_ratio_2024_26": 14.054316,
+    "value_per_rupee": 1.471237,
+    "prem_pct": 0.547298,
+    "payout_pct": 2.223646,
+    "payout_seasons": [
+     2014,
+     2024,
+     2025
+    ]
+   },
+   "0.90": {
+    "n": 28,
+    "n_pay": 7,
+    "prem_rs": 897.042038,
+    "payout_rs": 3917.579705,
+    "loss_ratio": 4.36722,
+    "loss_ratio_r1": 0.310742,
+    "loss_ratio_2024_26": 8.368753,
+    "value_per_rupee": 1.367007,
+    "prem_pct": 1.408566,
+    "payout_pct": 3.22291,
+    "payout_seasons": [
+     2014,
+     2015,
+     2024,
+     2025
+    ]
+   },
+   "1.00": {
+    "n": 28,
+    "n_pay": 15,
+    "prem_rs": 3123.097832,
+    "payout_rs": 6710.036569,
+    "loss_ratio": 2.148519,
+    "loss_ratio_r1": 0.69189,
+    "loss_ratio_2024_26": 4.015362,
+    "value_per_rupee": 1.214466,
+    "prem_pct": 5.131456,
+    "payout_pct": 7.100856,
+    "payout_seasons": [
+     2013,
+     2014,
+     2015,
+     2019,
+     2020,
+     2021,
+     2024,
+     2025
+    ]
+   },
+   "1.10": {
+    "n": 28,
+    "n_pay": 19,
+    "prem_rs": 7018.059421,
+    "payout_rs": 10231.31965,
+    "loss_ratio": 1.457856,
+    "loss_ratio_r1": 0.72892,
+    "loss_ratio_2024_26": 2.506597,
+    "value_per_rupee": 1.127122,
+    "prem_pct": 11.755898,
+    "payout_pct": 12.847615,
+    "payout_seasons": [
+     2013,
+     2014,
+     2015,
+     2016,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2024,
+     2025
+    ]
+   }
+  },
+  "m5_nofloor|nov": {
+   "0.70": {
+    "n": 28,
+    "n_pay": 1,
+    "prem_rs": 0.0,
+    "payout_rs": 55.991655,
+    "loss_ratio": null,
+    "loss_ratio_r1": null,
+    "loss_ratio_2024_26": null,
+    "value_per_rupee": null,
+    "prem_pct": 0.0,
+    "payout_pct": 0.03974,
+    "payout_seasons": [
+     2024
+    ]
+   },
+   "0.80": {
+    "n": 28,
+    "n_pay": 2,
+    "prem_rs": 13.255624,
+    "payout_rs": 862.398223,
+    "loss_ratio": 65.059044,
+    "loss_ratio_r1": 0.0,
+    "loss_ratio_2024_26": 66.541884,
+    "value_per_rupee": 1.565436,
+    "prem_pct": 0.014287,
+    "payout_pct": 0.644201,
+    "payout_seasons": [
+     2024
+    ]
+   },
+   "0.85": {
+    "n": 28,
+    "n_pay": 4,
+    "prem_rs": 140.335784,
+    "payout_rs": 1503.194619,
+    "loss_ratio": 10.711414,
+    "loss_ratio_r1": 0.0,
+    "loss_ratio_2024_26": 16.456692,
+    "value_per_rupee": 1.432709,
+    "prem_pct": 0.199007,
+    "payout_pct": 1.188442,
+    "payout_seasons": [
+     2024,
+     2025
+    ]
+   },
+   "0.90": {
+    "n": 28,
+    "n_pay": 7,
+    "prem_rs": 511.520917,
+    "payout_rs": 2446.818922,
+    "loss_ratio": 4.783419,
+    "loss_ratio_r1": 0.686372,
+    "loss_ratio_2024_26": 8.561995,
+    "value_per_rupee": 1.327818,
+    "prem_pct": 0.797557,
+    "payout_pct": 2.277094,
+    "payout_seasons": [
+     2014,
+     2021,
+     2024,
+     2025
+    ]
+   },
+   "1.00": {
+    "n": 28,
+    "n_pay": 11,
+    "prem_rs": 2514.860217,
+    "payout_rs": 4750.016952,
+    "loss_ratio": 1.88878,
+    "loss_ratio_r1": 0.640896,
+    "loss_ratio_2024_26": 3.55383,
+    "value_per_rupee": 1.174674,
+    "prem_pct": 4.17421,
+    "payout_pct": 5.230486,
+    "payout_seasons": [
+     2014,
+     2015,
+     2020,
+     2021,
+     2024,
+     2025
+    ]
+   },
+   "1.10": {
+    "n": 28,
+    "n_pay": 20,
+    "prem_rs": 6506.642503,
+    "payout_rs": 8259.463167,
+    "loss_ratio": 1.269389,
+    "loss_ratio_r1": 0.732195,
+    "loss_ratio_2024_26": 2.090799,
+    "value_per_rupee": 1.093157,
+    "prem_pct": 11.038059,
+    "payout_pct": 11.093511,
+    "payout_seasons": [
+     2013,
+     2014,
+     2015,
+     2016,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2024,
+     2025
+    ]
+   }
+  },
+  "m5_nofloor+R|aug": {
+   "0.70": {
+    "n": 28,
+    "n_pay": 2,
+    "prem_rs": 323.694852,
+    "payout_rs": 938.887298,
+    "loss_ratio": 2.900532,
+    "loss_ratio_r1": 0.0,
+    "loss_ratio_2024_26": 2.901161,
+    "value_per_rupee": 2.218362,
+    "prem_pct": 0.33327,
+    "payout_pct": 0.616863,
+    "payout_seasons": [
+     2024
+    ]
+   },
+   "0.80": {
+    "n": 28,
+    "n_pay": 4,
+    "prem_rs": 846.760758,
+    "payout_rs": 2364.94176,
+    "loss_ratio": 2.792928,
+    "loss_ratio_r1": 0.0,
+    "loss_ratio_2024_26": 2.942058,
+    "value_per_rupee": 1.861177,
+    "prem_pct": 0.857987,
+    "payout_pct": 1.695413,
+    "payout_seasons": [
+     2024,
+     2025
+    ]
+   },
+   "0.85": {
+    "n": 28,
+    "n_pay": 5,
+    "prem_rs": 1304.571183,
+    "payout_rs": 3257.818796,
+    "loss_ratio": 2.497233,
+    "loss_ratio_r1": 0.107875,
+    "loss_ratio_2024_26": 2.790681,
+    "value_per_rupee": 1.715217,
+    "prem_pct": 1.365492,
+    "payout_pct": 2.447065,
+    "payout_seasons": [
+     2014,
+     2024,
+     2025
+    ]
+   },
+   "0.90": {
+    "n": 28,
+    "n_pay": 7,
+    "prem_rs": 1989.483054,
+    "payout_rs": 4241.644777,
+    "loss_ratio": 2.132034,
+    "loss_ratio_r1": 0.318377,
+    "loss_ratio_2024_26": 2.563535,
+    "value_per_rupee": 1.583183,
+    "prem_pct": 2.248156,
+    "payout_pct": 3.419346,
+    "payout_seasons": [
+     2014,
+     2015,
+     2024,
+     2025
+    ]
+   },
+   "1.00": {
+    "n": 28,
+    "n_pay": 15,
+    "prem_rs": 4376.324554,
+    "payout_rs": 7046.655788,
+    "loss_ratio": 1.610177,
+    "loss_ratio_r1": 0.726378,
+    "loss_ratio_2024_26": 2.126156,
+    "value_per_rupee": 1.368526,
+    "prem_pct": 5.926834,
+    "payout_pct": 7.232965,
+    "payout_seasons": [
+     2013,
+     2014,
+     2015,
+     2019,
+     2020,
+     2021,
+     2024,
+     2025
+    ]
+   },
+   "1.10": {
+    "n": 28,
+    "n_pay": 19,
+    "prem_rs": 8305.786941,
+    "payout_rs": 10603.989037,
+    "loss_ratio": 1.276699,
+    "loss_ratio_r1": 0.732807,
+    "loss_ratio_2024_26": 1.796432,
+    "value_per_rupee": 1.23337,
+    "prem_pct": 12.669627,
+    "payout_pct": 12.973398,
+    "payout_seasons": [
+     2013,
+     2014,
+     2015,
+     2016,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2024,
+     2025
+    ]
+   }
+  },
+  "m5_nofloor+R|nov": {
+   "0.70": {
+    "n": 28,
+    "n_pay": 1,
+    "prem_rs": 167.631047,
+    "payout_rs": 95.048797,
+    "loss_ratio": 0.567012,
+    "loss_ratio_r1": null,
+    "loss_ratio_2024_26": 0.567012,
+    "value_per_rupee": 2.15374,
+    "prem_pct": 0.178472,
+    "payout_pct": 0.066721,
+    "payout_seasons": [
+     2024
+    ]
+   },
+   "0.80": {
+    "n": 28,
+    "n_pay": 3,
+    "prem_rs": 530.204444,
+    "payout_rs": 1006.341639,
+    "loss_ratio": 1.898026,
+    "loss_ratio_r1": 0.0,
+    "loss_ratio_2024_26": 1.937265,
+    "value_per_rupee": 1.804115,
+    "prem_pct": 0.544698,
+    "payout_pct": 0.76636,
+    "payout_seasons": [
+     2024,
+     2025
+    ]
+   },
+   "0.85": {
+    "n": 28,
+    "n_pay": 4,
+    "prem_rs": 876.012544,
+    "payout_rs": 1741.794024,
+    "loss_ratio": 1.988321,
+    "loss_ratio_r1": 0.0,
+    "loss_ratio_2024_26": 2.153823,
+    "value_per_rupee": 1.660519,
+    "prem_pct": 0.91043,
+    "payout_pct": 1.414753,
+    "payout_seasons": [
+     2024,
+     2025
+    ]
+   },
+   "0.90": {
+    "n": 28,
+    "n_pay": 7,
+    "prem_rs": 1422.095605,
+    "payout_rs": 2693.326078,
+    "loss_ratio": 1.893914,
+    "loss_ratio_r1": 0.697452,
+    "loss_ratio_2024_26": 2.128036,
+    "value_per_rupee": 1.530769,
+    "prem_pct": 1.572413,
+    "payout_pct": 2.487575,
+    "payout_seasons": [
+     2014,
+     2021,
+     2024,
+     2025
+    ]
+   },
+   "1.00": {
+    "n": 28,
+    "n_pay": 11,
+    "prem_rs": 3601.258993,
+    "payout_rs": 5025.681286,
+    "loss_ratio": 1.395535,
+    "loss_ratio_r1": 0.67501,
+    "loss_ratio_2024_26": 1.831405,
+    "value_per_rupee": 1.313727,
+    "prem_pct": 4.920841,
+    "payout_pct": 5.435854,
+    "payout_seasons": [
+     2014,
+     2015,
+     2020,
+     2021,
+     2024,
+     2025
+    ]
+   },
+   "1.10": {
+    "n": 28,
+    "n_pay": 21,
+    "prem_rs": 7580.828924,
+    "payout_rs": 8593.509513,
+    "loss_ratio": 1.133584,
+    "loss_ratio_r1": 0.733996,
+    "loss_ratio_2024_26": 1.559661,
+    "value_per_rupee": 1.183398,
+    "prem_pct": 11.888288,
+    "payout_pct": 11.30258,
+    "payout_seasons": [
+     2013,
+     2014,
+     2015,
+     2016,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2024,
+     2025,
+     2026
+    ]
+   }
+  },
+  "sarima+R|aug": {
+   "0.70": {
+    "n": 28,
+    "n_pay": 2,
+    "prem_rs": 546.60451,
+    "payout_rs": 1197.213873,
+    "loss_ratio": 2.190274,
+    "loss_ratio_r1": 0.0,
+    "loss_ratio_2024_26": 2.190581,
+    "value_per_rupee": 2.264659,
+    "prem_pct": 0.538552,
+    "payout_pct": 0.761604,
+    "payout_seasons": [
+     2024
+    ]
+   },
+   "0.80": {
+    "n": 28,
+    "n_pay": 4,
+    "prem_rs": 1211.752094,
+    "payout_rs": 2523.289443,
+    "loss_ratio": 2.082348,
+    "loss_ratio_r1": 0.0,
+    "loss_ratio_2024_26": 2.177723,
+    "value_per_rupee": 1.92029,
+    "prem_pct": 1.199832,
+    "payout_pct": 1.698588,
+    "payout_seasons": [
+     2024,
+     2025
+    ]
+   },
+   "0.85": {
+    "n": 28,
+    "n_pay": 6,
+    "prem_rs": 1741.840658,
+    "payout_rs": 3503.88151,
+    "loss_ratio": 2.011597,
+    "loss_ratio_r1": 0.56334,
+    "loss_ratio_2024_26": 2.163611,
+    "value_per_rupee": 1.778089,
+    "prem_pct": 1.786705,
+    "payout_pct": 2.631346,
+    "payout_seasons": [
+     2014,
+     2015,
+     2024,
+     2025
+    ]
+   },
+   "0.90": {
+    "n": 28,
+    "n_pay": 10,
+    "prem_rs": 2486.409782,
+    "payout_rs": 4710.722375,
+    "loss_ratio": 1.894588,
+    "loss_ratio_r1": 0.993173,
+    "loss_ratio_2024_26": 2.075449,
+    "value_per_rupee": 1.648168,
+    "prem_pct": 2.726465,
+    "payout_pct": 4.04771,
+    "payout_seasons": [
+     2014,
+     2015,
+     2021,
+     2024,
+     2025
+    ]
+   },
+   "1.00": {
+    "n": 28,
+    "n_pay": 17,
+    "prem_rs": 4957.71341,
+    "payout_rs": 7932.218193,
+    "loss_ratio": 1.599975,
+    "loss_ratio_r1": 1.11149,
+    "loss_ratio_2024_26": 1.848751,
+    "value_per_rupee": 1.426361,
+    "prem_pct": 6.464111,
+    "payout_pct": 8.672995,
+    "payout_seasons": [
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2024,
+     2025
+    ]
+   },
+   "1.10": {
+    "n": 28,
+    "n_pay": 21,
+    "prem_rs": 8931.951328,
+    "payout_rs": 12140.015361,
+    "loss_ratio": 1.359167,
+    "loss_ratio_r1": 1.031837,
+    "loss_ratio_2024_26": 1.644521,
+    "value_per_rupee": 1.278145,
+    "prem_pct": 13.201318,
+    "payout_pct": 16.015004,
+    "payout_seasons": [
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2024,
+     2025
+    ]
+   }
+  },
+  "sarima+R|nov": {
+   "0.70": {
+    "n": 28,
+    "n_pay": 2,
+    "prem_rs": 314.143502,
+    "payout_rs": 345.108396,
+    "loss_ratio": 1.098569,
+    "loss_ratio_r1": null,
+    "loss_ratio_2024_26": 1.098569,
+    "value_per_rupee": 2.191821,
+    "prem_pct": 0.311735,
+    "payout_pct": 0.235221,
+    "payout_seasons": [
+     2024
+    ]
+   },
+   "0.80": {
+    "n": 28,
+    "n_pay": 3,
+    "prem_rs": 817.504155,
+    "payout_rs": 1382.403316,
+    "loss_ratio": 1.691005,
+    "loss_ratio_r1": 0.0,
+    "loss_ratio_2024_26": 1.734136,
+    "value_per_rupee": 1.852038,
+    "prem_pct": 0.794979,
+    "payout_pct": 0.987866,
+    "payout_seasons": [
+     2024,
+     2025
+    ]
+   },
+   "0.85": {
+    "n": 28,
+    "n_pay": 5,
+    "prem_rs": 1252.938792,
+    "payout_rs": 2077.036725,
+    "loss_ratio": 1.657732,
+    "loss_ratio_r1": 0.054171,
+    "loss_ratio_2024_26": 1.792767,
+    "value_per_rupee": 1.710964,
+    "prem_pct": 1.248887,
+    "payout_pct": 1.56465,
+    "payout_seasons": [
+     2014,
+     2024,
+     2025
+    ]
+   },
+   "0.90": {
+    "n": 28,
+    "n_pay": 7,
+    "prem_rs": 1886.251043,
+    "payout_rs": 3101.642255,
+    "loss_ratio": 1.644342,
+    "loss_ratio_r1": 0.772192,
+    "loss_ratio_2024_26": 1.800555,
+    "value_per_rupee": 1.58435,
+    "prem_pct": 1.993202,
+    "payout_pct": 2.740776,
+    "payout_seasons": [
+     2014,
+     2021,
+     2024,
+     2025
+    ]
+   },
+   "1.00": {
+    "n": 28,
+    "n_pay": 16,
+    "prem_rs": 4199.016004,
+    "payout_rs": 5915.843477,
+    "loss_ratio": 1.408864,
+    "loss_ratio_r1": 0.976853,
+    "loss_ratio_2024_26": 1.63717,
+    "value_per_rupee": 1.365213,
+    "prem_pct": 5.429635,
+    "payout_pct": 6.848506,
+    "payout_seasons": [
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2020,
+     2021,
+     2024,
+     2025
+    ]
+   },
+   "1.10": {
+    "n": 28,
+    "n_pay": 25,
+    "prem_rs": 8243.173902,
+    "payout_rs": 10255.196842,
+    "loss_ratio": 1.244084,
+    "loss_ratio_r1": 0.932768,
+    "loss_ratio_2024_26": 1.541711,
+    "value_per_rupee": 1.223561,
+    "prem_pct": 12.36146,
+    "payout_pct": 14.204111,
+    "payout_seasons": [
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2024,
+     2025,
+     2026
+    ]
+   }
+  }
+ },
+ "by_season_085": {
+  "aug|2013": {
+   "EP": 1272.436639,
+   "prem_pct": 0.094345,
+   "payout_pct": 0.0,
+   "support_cover": 94.30725
+  },
+  "aug|2014": {
+   "EP": 1478.905522,
+   "prem_pct": 0.007012,
+   "payout_pct": 0.520425,
+   "support_cover": 81.141086
+  },
+  "aug|2015": {
+   "EP": 1400.678963,
+   "prem_pct": 0.052865,
+   "payout_pct": 0.0,
+   "support_cover": 92.812131
+  },
+  "aug|2016": {
+   "EP": 1150.385777,
+   "prem_pct": 0.513951,
+   "payout_pct": 0.0,
+   "support_cover": 113.00557
+  },
+  "aug|2017": {
+   "EP": 1102.140151,
+   "prem_pct": 0.152427,
+   "payout_pct": 0.0,
+   "support_cover": 117.952331
+  },
+  "aug|2018": {
+   "EP": 1178.747706,
+   "prem_pct": 0.087361,
+   "payout_pct": 0.0,
+   "support_cover": 110.286535
+  },
+  "aug|2019": {
+   "EP": 1351.491362,
+   "prem_pct": 0.058244,
+   "payout_pct": 0.0,
+   "support_cover": 96.190034
+  },
+  "aug|2020": {
+   "EP": 1462.319596,
+   "prem_pct": 0.0,
+   "payout_pct": 0.0,
+   "support_cover": 95.738305
+  },
+  "aug|2021": {
+   "EP": 2130.909189,
+   "prem_pct": 0.47463,
+   "payout_pct": 0.0,
+   "support_cover": 84.470986
+  },
+  "aug|2022": {
+   "EP": 2159.954346,
+   "prem_pct": 1.352186,
+   "payout_pct": 0.0,
+   "support_cover": 101.854005
+  },
+  "aug|2023": {
+   "EP": 3197.210398,
+   "prem_pct": 0.643469,
+   "payout_pct": 0.0,
+   "support_cover": 121.981337
+  },
+  "aug|2024": {
+   "EP": 5432.062356,
+   "prem_pct": 3.181828,
+   "payout_pct": 23.642089,
+   "support_cover": 71.795936
+  },
+  "aug|2025": {
+   "EP": 3342.776244,
+   "prem_pct": 4.707702,
+   "payout_pct": 10.080238,
+   "support_cover": null
+  },
+  "aug|2026": {
+   "EP": 3225.468768,
+   "prem_pct": 7.773483,
+   "payout_pct": 0.0,
+   "support_cover": 108.511359
+  },
+  "aug|2027": {
+   "EP": 5055.556262,
+   "prem_pct": 6.192622,
+   "payout_pct": null,
+   "support_cover": 89.010977
+  },
+  "nov|2013": {
+   "EP": 1191.640441,
+   "prem_pct": 0.0,
+   "payout_pct": 0.0,
+   "support_cover": 100.701517
+  },
+  "nov|2014": {
+   "EP": 1477.611052,
+   "prem_pct": 0.0,
+   "payout_pct": 0.0,
+   "support_cover": 81.21217
+  },
+  "nov|2015": {
+   "EP": 1275.980215,
+   "prem_pct": 0.019001,
+   "payout_pct": 0.0,
+   "support_cover": 101.882458
+  },
+  "nov|2016": {
+   "EP": 1145.538953,
+   "prem_pct": 0.126757,
+   "payout_pct": 0.0,
+   "support_cover": 113.483701
+  },
+  "nov|2017": {
+   "EP": 1118.070773,
+   "prem_pct": 0.004803,
+   "payout_pct": 0.0,
+   "support_cover": 116.271709
+  },
+  "nov|2018": {
+   "EP": 1167.585413,
+   "prem_pct": 0.002442,
+   "payout_pct": 0.0,
+   "support_cover": 111.340891
+  },
+  "nov|2019": {
+   "EP": 1291.447843,
+   "prem_pct": 0.0,
+   "payout_pct": 0.0,
+   "support_cover": 100.662215
+  },
+  "nov|2020": {
+   "EP": 1457.005,
+   "prem_pct": 0.0,
+   "payout_pct": 0.0,
+   "support_cover": 96.087522
+  },
+  "nov|2021": {
+   "EP": 2184.867058,
+   "prem_pct": 0.405918,
+   "payout_pct": 0.0,
+   "support_cover": 82.384875
+  },
+  "nov|2022": {
+   "EP": 2335.006772,
+   "prem_pct": 0.533994,
+   "payout_pct": 0.0,
+   "support_cover": 94.218142
+  },
+  "nov|2023": {
+   "EP": 3398.644937,
+   "prem_pct": 0.310201,
+   "payout_pct": 0.0,
+   "support_cover": 114.751616
+  },
+  "nov|2024": {
+   "EP": 4752.945529,
+   "prem_pct": 1.789019,
+   "payout_pct": 14.875064,
+   "support_cover": 82.05438
+  },
+  "nov|2025": {
+   "EP": 3139.168602,
+   "prem_pct": 4.362532,
+   "payout_pct": 5.220915,
+   "support_cover": null
+  },
+  "nov|2026": {
+   "EP": 3554.214228,
+   "prem_pct": 5.131121,
+   "payout_pct": 0.0,
+   "support_cover": 98.474649
+  }
+ },
+ "support_cover_range": {
+  "aug": [
+   71.795936,
+   121.981337
+  ],
+  "nov": [
+   81.21217,
+   116.271709
+  ]
+ }
+}

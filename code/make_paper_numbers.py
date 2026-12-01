@@ -382,8 +382,13 @@ _sec = pd.read_csv(B + 'secondary_tests.csv')
 N['secondary_basic_ci'] = {row.hypothesis: dict(lo=r(2 * row.estimate - row.ci90_hi), hi=r(2 * row.estimate - row.ci90_lo))
                            for row in _sec.itertuples() if pd.notna(row.ci90_lo)}   # basic bootstrap interval: inverts the recentered test
 
-# ---------------------------------------------------------------- v1.10: what the support price is worth (exploratory, Section 7.9)
+# ---------------------------------------------------------------- v1.10: what the support price is worth (exploratory, Section 8.1; Section 7.9 in v1.10)
 N['support_value'] = json.load(open(B + 'support_price_value.json'))
+
+# ---------------------------------------------------------------- v1.11: exploratory analyses after outside comments (Sections 7.9 and 8.2-8.4)
+N['cash_credit'] = json.load(open(B + 'cash_credit_farmgate.json'))
+N['support_design'] = json.load(open(B + 'support_price_design.json'))
+N['floor_access'] = json.load(open(B + 'floor_access.json'))
 
 # ---------------------------------------------------------------- write strict JSON (NaN -> null)
 txt = json.dumps(N, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o))
