@@ -7,8 +7,9 @@ options markets. Pakistan has no liquid wheat futures or options market, so here
 distribution.
 
 For each harvest s (May of year s) with a support price, we take the forecast of the May price made
-  (a) in August of s-1, nine months ahead (before sowing; the latest origin available for the 2027 harvest), and
-  (b) in April of s, one month ahead (when procurement starts),
+  (a) in August of s-1, nine months ahead (before sowing; the latest origin available for the 2027 harvest),
+  (b) in April of s, one month ahead (when procurement starts), and
+  (c) in November of s-1, six months ahead, at sowing (added in v1.12 after an outside review; not available for 2027 yet),
 from models that do not build in the floor:
   main   M5 without its floor (SARIMA plus the world-price pull; the 'm5_nofloor' variant of the ablation), recalibrated (+R)
   checks SARIMA+R and ECM+R; the raw (not recalibrated) main model
@@ -27,7 +28,7 @@ decisions_v3.to100, as in the decision analysis):
   ce{g}      CE_g(max(P, L)) - CE_g(P)       value to a farmer with constant relative risk aversion g = 1, 2 (main), 4
   p_below    P(P < L), percent
 Realized (ex post): max(L - P_May, 0) / P_May, the gain from selling at the support price instead of the market in May.
-Checks of the forecast distribution at these two origins: share of realized May prices below the forecast 10th and above the
+Checks of the forecast distribution at these origins: share of realized May prices below the forecast 10th and above the
 90th percentile, and the Brier score of p_below against whether the May price was below L.
 
 Output: results/support_price_value_rows.csv (one row per model x origin x market x harvest),
@@ -47,7 +48,8 @@ B = RESULTS
 GAMMAS = (1, 2, 4)
 L2027 = 4500.0                                  # "illustrative" price for 2027, set on October 23, 2026 (The Nation)
 LEADS = {'aug': ('August, 9 months ahead', lambda s: pd.Period(f'{s - 1}-08', 'M')),
-         'apr': ('April, 1 month ahead', lambda s: pd.Period(f'{s}-04', 'M'))}
+         'apr': ('April, 1 month ahead', lambda s: pd.Period(f'{s}-04', 'M')),
+         'nov': ('November, 6 months ahead (at sowing; added in v1.12)', lambda s: pd.Period(f'{s - 1}-11', 'M'))}
 
 # ---------------------------------------------------------------- forecasts without the floor (shared with support_price_design.py)
 FF = floor_forecasts.build()
