@@ -117,6 +117,10 @@ for lab, ss in [('2013-2023', range(2013, 2024)), ('2024', [2024]), ('2025', [20
     d = Xp[(Xp.model == 'ens+R') & Xp.season.isin(list(ss))]
     tm[lab] = {f: r(d[d.form == f].k.mean()) for f in ['point', 'prob']}
 N['timing_ensR'] = tm
+# v1.13 (exploratory reading of Table 12): M5's pooled gain with and without 2022 and 2025, primary and validation panels
+Xm5 = X[X.season.between(2013, 2025) & (X.gamma == 2) & (X.rule == 'B') & (X.costs == 'base') & (X.kbar == 8) & (X.model == 'm5') & (X.form == 'prob')]
+N['m5_without_2022_2025'] = {t: dict(all=r(ce(d.V)), without=r(ce(d[~d.season.isin([2022, 2025])].V)), seasons=sorted(int(s_) for s_ in d.season.unique()))
+                             for t, d in Xm5.groupby('tier') if t in ('primary', 'validation')}
 allf = Xp[Xp.model.isin(MAIN + [m + '+R' for m in MAIN])]
 pv = allf.pivot_table(index=['model', 'unique_id', 'season'], columns='form', values='k').dropna()
 pv['period'] = np.where(pv.index.get_level_values('season') <= 2023, 'R1', np.where(pv.index.get_level_values('season') == 2024, '2024', '2025'))
@@ -391,11 +395,13 @@ N['support_design'] = json.load(open(B + 'support_price_design.json'))
 N['floor_access'] = json.load(open(B + 'floor_access.json'))
 # v1.12 (exploratory, after an outside review): recalibration variants
 N['recal_variants'] = json.load(open(B + 'recalibration_variants.json'))
+# v1.13 (exploratory, after an outside review): the guarantee of Section 8.3 at constant exposure
+N['guarantee_exposure'] = json.load(open(B + 'guarantee_exposure.json'))
 
 # ---------------------------------------------------------------- write strict JSON (NaN -> null)
 txt = json.dumps(N, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o))
 txt = txt.replace(': NaN', ': null').replace(': Infinity', ': null').replace(': -Infinity', ': null')
 open(RESULTS + 'paper_numbers.json', 'w').write(txt)
 print('results/paper_numbers.json written')
-for k in ['dec_n_market_seasons', 'market_seasons', 'oracle_mean_gain', 'pooled_gap_ensR', 'tail', 'v10', 'correction', 'timing_ensR', 'm5_vs_sarima_other11']:
+for k in ['dec_n_market_seasons', 'market_seasons', 'oracle_mean_gain', 'pooled_gap_ensR', 'tail', 'v10', 'correction', 'timing_ensR', 'm5_vs_sarima_other11', 'm5_without_2022_2025']:
     print(k, N[k])

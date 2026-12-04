@@ -192,4 +192,36 @@ with open(B + 'support_price_value_rows.csv') as f:
         if r['model'] == MAINV and r['lead'] == 'nov' and r['city'] in ('Lahore', 'Multan') and int(r['season']) <= 2026 and r['below'] not in ('', 'nan'):
             nb['bs'].append((float(r['p_below']) / 100 - float(r['below'])) ** 2)
 chk('8.1 Brier score at sowing (November)', sum(nb['bs']) / len(nb['bs']), SPV[f'{MAINV}|nov']['check_punjab']['brier'], tol=1e-5)
+# ---- v1.13: the guarantee at constant exposure (each market-harvest in percent of its own expected price)
+GE = N['guarantee_exposure']['guarantee']
+for mdl, cc in [(MAIND, 0.85), (MAIND, 0.70), (MAIND, 1.10), ('m5_nofloor', 0.85)]:
+    pe = qe = ve = 0.0
+    with open(B + 'support_price_design_rows.csv') as f:
+        for r in csv.DictReader(f):
+            if r['model'] == mdl and r['lead'] == 'nov' and abs(float(r['c']) - cc) < 1e-9 and int(r['season']) <= 2026:
+                ep = float(r['EP'])
+                pay = max(float(r['G']) - mayp[(r['city'], int(r['season']))], 0.0)   # payout recomputed from the price panel
+                pe += float(r['prem']) / ep; qe += pay / ep; ve += float(r['value']) / ep
+    g_ = GE[f'{mdl}|nov'][f'{cc:.2f}']
+    if pe > 0:
+        chk(f'8.3 loss ratio at constant exposure, {mdl} {cc:.2f}', qe / pe, g_['loss_ratio'], tol=1e-4)
+        chk(f'8.2 value per rupee at constant exposure, {mdl} {cc:.2f}', ve / pe, g_['value_per_rupee'], tol=1e-4)
+chk('8.3 rupee-basis loss ratio kept (85%)', GE[f'{MAIND}|nov']['0.85']['loss_ratio_rs'], SD['guarantee'][f'{MAIND}|nov']['0.85']['loss_ratio'], tol=1e-9)
+qsv = defaultdict(list)
+with open(B + 'recalibration_variants_scores.csv') as f:
+    for r in csv.DictReader(f):
+        qsv[r['variant']].append(float(r['qs']))
+chk('9.3 forecasters per rule (11 trained models and the ensemble)', len(qsv['R0']), 12, tol=0.5)
+chk('9.3 mean quantile score over them, paper rule', sum(qsv['R0']) / len(qsv['R0']), RV['scores']['R0']['qs_mean_12'], tol=1e-6)
+# ---- v1.13: M5's pooled gain without 2022 and 2025 (Table 12 reading)
+MW = N['m5_without_2022_2025']
+chk('7.6 M5 pooled gain without 2022 and 2025 (primary)', pooled('m5', 'prob', excl=(2022, 2025)), MW['primary']['without'], tol=1e-4)
+va = defaultdict(list)
+with gzip.open(B + 'decisions_v3_rows.csv.gz', 'rt') as f:
+    for r in csv.DictReader(f):
+        if r['tier'] == 'validation' and r['gamma'] == '2' and r['rule'] == 'B' and r['costs'] == 'base' and r['kbar'] == '8' and r['model'] == 'm5' and r['form'] == 'prob':
+            va[int(r['season'])].append(float(r['V']))
+chk('7.6 M5 pooled gain (validation)', ce([x for s in va if 2013 <= s <= 2025 for x in va[s]]), MW['validation']['all'], tol=1e-4)
+chk('7.6 M5 pooled gain without 2022 and 2025 (validation)', ce([x for s in va if 2013 <= s <= 2025 and s not in (2022, 2025) for x in va[s]]), MW['validation']['without'], tol=1e-4)
+chk('7.6 validation panel has no 2025 season', 2025 in MW['validation']['seasons'], False, tol=0.5)
 print('\nALL MATCH' if all(ok_all) else '\nSOME MISMATCH', f'({sum(ok_all)}/{len(ok_all)})')
