@@ -181,7 +181,7 @@ a1.set_xlabel('Support price for 2027 (Rs per 40 kg)'); a1.set_ylabel('Rs per 40
 a1.set_title('(a) The 2027 price, seen from August 2026', fontsize=8.5, color=C['ink'], loc='left')
 a1.legend(fontsize=6.8, loc='upper left')
 a1.set_xticks([3500, 4000, 4500, 5000, 5500]); a1.set_xticklabels(['3,500', '4,000', '4,500', '5,000', '5,500'])
-cov = SD['guarantee']
+cov = _json.load(open(B + 'guarantee_exposure.json'))['guarantee']          # v1.13: value per rupee at constant exposure (each harvest in % of its expected price)
 cs = [0.70, 0.80, 0.85, 0.90, 1.00, 1.10]
 for key, lab, col in [(f'{MV}|nov', 'M5 without floor+R', C['blue']), ('sarima+R|nov', 'SARIMA+R', C['orange']), ('ecm+R|nov', 'ECM+R', C['violet'])]:
     a2.plot([100 * c for c in cs], [cov[key][f'{c:.2f}']['value_per_rupee'] for c in cs], color=col, lw=2, marker='o', ms=3.5, label=lab)

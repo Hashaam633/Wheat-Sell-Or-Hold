@@ -40,6 +40,7 @@ step diagnostics.py                # M5 world-price coefficient, recalibration p
 step recalibration_variants.py     # recalibration per horizon, faster, with forgetting, symmetric (exploratory, v1.12)
 step support_price_value.py        # what the support price is worth, valued with the forecasts (exploratory, v1.10)
 step support_price_design.py       # choosing the level; a guarantee set from the forecast (exploratory, v1.11)
+step guarantee_exposure.py         # the guarantee's loss ratios and value per rupee at constant exposure (exploratory, v1.13)
 step floor_access.py               # sell-or-hold with access to the support price at harvest (exploratory, v1.11)
 step cash_credit_farmgate.py       # cash needs with or without credit; farm-gate margins (exploratory, v1.11)
 step prospective_2026.py evaluate  # scores the registered 2026/2027 forecasts once new prices are in the panel (pending until then)
