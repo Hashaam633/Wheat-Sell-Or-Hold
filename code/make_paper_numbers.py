@@ -389,6 +389,8 @@ N['support_value'] = json.load(open(B + 'support_price_value.json'))
 N['cash_credit'] = json.load(open(B + 'cash_credit_farmgate.json'))
 N['support_design'] = json.load(open(B + 'support_price_design.json'))
 N['floor_access'] = json.load(open(B + 'floor_access.json'))
+# v1.12 (exploratory, after an outside review): recalibration variants
+N['recal_variants'] = json.load(open(B + 'recalibration_variants.json'))
 
 # ---------------------------------------------------------------- write strict JSON (NaN -> null)
 txt = json.dumps(N, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o))

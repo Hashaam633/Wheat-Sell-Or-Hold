@@ -175,4 +175,21 @@ chk('8.4 none scenario = paper (M5, prob)', FA['pooled']['none']['m5|prob'], N['
 CC = N['cash_credit']
 chk('7.9 cash scenarios', len(CC['cash']), 16, tol=0.5)
 chk('7.9 base M5 gain = paper', CC['summary']['base_m5'], FA['pooled']['none']['m5|prob'], tol=1e-6)
+# ---- v1.12: recalibration variants (M5 2025 season and the ensemble's gap) and the sowing-time valuation
+RV = N['recal_variants']
+rv = defaultdict(list)
+with gzip.open(B + 'recalibration_variants_decisions.csv.gz', 'rt') as f:
+    for r in csv.DictReader(f):
+        rv[(r['variant'], r['model'], r['form'], int(r['season']))].append(float(r['V']))
+for var in ['R0', 'Rh', 'Rd']:
+    chk(f'9.3 M5 2025 CE, variant {var}', ce(rv[(var, 'm5', 'prob', 2025)]), RV['decisions'][var]['m5']['prob_2025'], tol=1e-4)
+    g_ = sum(ce(rv[(var, 'ens', 'prob', s)]) - ce(rv[(var, 'ens', 'point', s)]) for s in S) / 13
+    chk(f'9.3 ensemble prob - point, variant {var}', g_, RV['decisions'][var]['ens']['gap_mean'], tol=1e-4)
+chk('9.3 R0 = paper (ens+R gap)', RV['decisions']['R0']['ens']['gap_mean'], gap(('ens+R', 'prob'), ('ens+R', 'point')), tol=1e-6)
+nb = defaultdict(list)
+with open(B + 'support_price_value_rows.csv') as f:
+    for r in csv.DictReader(f):
+        if r['model'] == MAINV and r['lead'] == 'nov' and r['city'] in ('Lahore', 'Multan') and int(r['season']) <= 2026 and r['below'] not in ('', 'nan'):
+            nb['bs'].append((float(r['p_below']) / 100 - float(r['below'])) ** 2)
+chk('8.1 Brier score at sowing (November)', sum(nb['bs']) / len(nb['bs']), SPV[f'{MAINV}|nov']['check_punjab']['brier'], tol=1e-5)
 print('\nALL MATCH' if all(ok_all) else '\nSOME MISMATCH', f'({sum(ok_all)}/{len(ok_all)})')
