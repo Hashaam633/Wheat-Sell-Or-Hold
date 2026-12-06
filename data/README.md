@@ -27,6 +27,7 @@ The terms for redistributing these files could not be confirmed, so they are not
 
 | File | Contents |
 |---|---|
+| `wdi_official_fx_pak.csv` | Official annual average exchange rate, rupees per US dollar, 2006–2015: World Bank, World Development Indicators, indicator PA.NUS.FCRF (from the IMF's International Financial Statistics), CC BY 4.0; values copied from the WDI file (datahub.io copy) on December 6, 2026. Used only by `code/fx_check.py` to check the Kaggle series |
 | `support_prices.csv` | Wheat support price (rupees per 40 kg) in force at each harvest, 2006–2026, and whether Punjab procured. Compiled from the sources named in the `source` column (Agricultural Statistics of Pakistan, published studies and news reports; see Appendix Table E1 of the paper) |
 
 ## `derived/`: built by the scripts in `code/`

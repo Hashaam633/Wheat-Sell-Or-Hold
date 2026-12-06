@@ -10,6 +10,8 @@ market-harvest is measured in percent of its own expected May price (constant ex
   value per rupee = sum of values to a farmer with gamma 2 / sum of premiums, both in percent of the expected price
 The nominal-rupee versions from support_price_design.json are kept as *_rs, and recomputed here as a check. Every other field
 (payouts, mean premium and payout in percent, payout seasons) is copied unchanged.
+From v1.14 each ratio also has a 90% season-bootstrap range: 9,999 draws of 14 harvests (2013-2026) with replacement, the two
+markets of a harvest drawn together; draws whose premiums sum to zero are left out (boot_defined_share says how many remain).
 Also, for Table 19: the expected May 2027 price of each market seen from August 2026, and the price growth over the period.
 
 Reads results/support_price_design_rows.csv, support_price_design_levels.csv and support_price_design.json.
@@ -36,6 +38,8 @@ def ratio(num, den):
     return num.sum() / den.sum() if den.sum() > 0 else np.nan
 
 
+SEAS = np.arange(2013, 2027)                                 # v1.14: harvests resampled for the bootstrap ranges
+IDX = np.random.default_rng(2026).integers(0, len(SEAS), (9999, len(SEAS)))
 K = {'basis': 'sums of premiums, payouts and values in percent of each market-harvest\'s expected May price', 'guarantee': {}}
 for (m, lead), d in E.groupby(['model', 'lead']):
     key = f'{m}|{lead}'
@@ -54,6 +58,16 @@ for (m, lead), d in E.groupby(['model', 'lead']):
                    value_per_rupee=r_(ratio(dc.value_e, dc.prem_e)),
                    loss_ratio_rs=old['loss_ratio'], loss_ratio_rs_r1=old['loss_ratio_r1'], loss_ratio_rs_2024_26=old['loss_ratio_2024_26'],
                    value_per_rupee_rs=old['value_per_rupee'])
+        # v1.14: 90% season-bootstrap range, both markets of a harvest drawn together (B draws of 14 harvests, 2013-2026)
+        S_ = dc.groupby('season')[['prem_e', 'payout_e', 'value_e']].sum().reindex(SEAS, fill_value=0.0)
+        Pb, Qb, Vb = (S_[col].to_numpy()[IDX].sum(1) for col in ['prem_e', 'payout_e', 'value_e'])
+        ok = Pb > 0
+        lr_b, vp_b = Qb[ok] / Pb[ok], Vb[ok] / Pb[ok]
+        pc = lambda x, q: np.percentile(x, q) if len(x) else None
+        new.update(loss_ratio_p05=r_(pc(lr_b, 5)), loss_ratio_p95=r_(pc(lr_b, 95)),
+                   loss_ratio_share_above1=r_((lr_b > 1).mean() if len(lr_b) else None), loss_ratio_share_zero=r_((lr_b == 0).mean() if len(lr_b) else None),
+                   value_per_rupee_p05=r_(pc(vp_b, 5)), value_per_rupee_p95=r_(pc(vp_b, 95)),
+                   boot_defined_share=r_(ok.mean()))
         K['guarantee'][key][ck] = new
 
 # price growth over the period: mean expected May price (main model, November) in 2024-2026 against 2013-2015
