@@ -224,4 +224,35 @@ with gzip.open(B + 'decisions_v3_rows.csv.gz', 'rt') as f:
 chk('7.6 M5 pooled gain (validation)', ce([x for s in va if 2013 <= s <= 2025 for x in va[s]]), MW['validation']['all'], tol=1e-4)
 chk('7.6 M5 pooled gain without 2022 and 2025 (validation)', ce([x for s in va if 2013 <= s <= 2025 and s not in (2022, 2025) for x in va[s]]), MW['validation']['without'], tol=1e-4)
 chk('7.6 validation panel has no 2025 season', 2025 in MW['validation']['seasons'], False, tol=0.5)
+# ---- v1.14: decisions one month before the sale; bootstrap ranges of the guarantee
+EL = N['execution_lag']
+lagV = defaultdict(lambda: defaultdict(list)); baseV = defaultdict(lambda: defaultdict(list))
+with gzip.open(B + 'execution_lag_rows.csv.gz', 'rt') as f:
+    for r in csv.DictReader(f):
+        if r['gamma'] == '2' and r['tier'] == 'primary':
+            lagV[(r['model'], r['form'])][int(r['season'])].append(float(r['V']))
+            baseV[(r['model'], r['form'])][int(r['season'])].append(float(r['V_base']))
+def gap_mean(D, a, b):
+    return sum(ce(D[a][s]) - ce(D[b][s]) for s in D[a]) / len(D[a])
+chk('7.7 lag: H1 (ens+R prob - point, CE)', gap_mean(lagV, ('ens+R', 'prob'), ('ens+R', 'point')), EL['tests']['H1|primary']['lag']['mean_diff_pp'], tol=1e-4)
+chk('7.7 lag: H6 (M5 - SARIMA, prob)', gap_mean(lagV, ('m5', 'prob'), ('sarima', 'prob')), EL['tests']['H6|primary']['lag']['mean_diff_pp'], tol=1e-4)
+chk('7.7 lag: base column reproduces H6 of the main analysis', gap_mean(baseV, ('m5', 'prob'), ('sarima', 'prob')), [t for t in N['primary_test_rows'] if t['test'] == 'H6: M5 vs SARIMA (prob), gamma 2, rule B'][0]['mean_diff_pp'], tol=1e-4)
+chk('7.7 lag: 60 primary market-seasons', EL['n_cases']['primary'], 60, tol=0.5)
+g85 = N['guarantee_exposure']['guarantee'][f'{MAIND}|nov']['0.85']
+chk('8.3 bootstrap: share of draws with neither 2024 nor 2025 = (12/14)^14', g85['loss_ratio_share_zero'], (12 / 14) ** 14, tol=0.01)
+chk('8.3 bootstrap: 5th percentile of the 85% loss ratio is zero', g85['loss_ratio_p05'], 0.0, tol=1e-9)
+# ---- v1.14: exchange-rate check (Kaggle monthly means against the State Bank monthly means in the panel)
+kgm = defaultdict(list)
+with open(R + 'data/raw/USD_To_PKR_1992_kaggle.csv', encoding='utf-8-sig') as f:
+    for r in csv.DictReader(f):
+        r = {k.strip(): v for k, v in r.items()}
+        dd, mm, yy = r['Date'].strip().split('/')
+        kgm[f'{yy}-{mm}'].append(float(r['Rate']))
+diffs = []
+with open(R + 'data/derived/monthly_panel.csv') as f:
+    for r in csv.DictReader(f):
+        if r['fx_source'] == 'SBP' and r['fx_avg'] and r['month'] in kgm:
+            diffs.append(abs(100 * (sum(kgm[r['month']]) / len(kgm[r['month']]) / float(r['fx_avg']) - 1)))
+chk('4.1 exchange rates: months compared with the State Bank series', len(diffs), N['fx_check']['overlap_sbp']['months'], tol=0.5)
+chk('4.1 exchange rates: mean absolute difference, %', sum(diffs) / len(diffs), N['fx_check']['overlap_sbp']['mean_abs_diff_pct'], tol=1e-3)
 print('\nALL MATCH' if all(ok_all) else '\nSOME MISMATCH', f'({sum(ok_all)}/{len(ok_all)})')

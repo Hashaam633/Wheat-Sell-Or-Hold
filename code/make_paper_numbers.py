@@ -397,6 +397,10 @@ N['floor_access'] = json.load(open(B + 'floor_access.json'))
 N['recal_variants'] = json.load(open(B + 'recalibration_variants.json'))
 # v1.13 (exploratory, after an outside review): the guarantee of Section 8.3 at constant exposure
 N['guarantee_exposure'] = json.load(open(B + 'guarantee_exposure.json'))
+# v1.14 (exploratory): rule B with each decision one month before the sale
+N['execution_lag'] = json.load(open(B + 'execution_lag.json'))
+# v1.14 data check: Kaggle exchange rates against the State Bank (2015-2023) and World Bank (2006-2015) series
+N['fx_check'] = json.load(open(B + 'fx_check.json'))
 
 # ---------------------------------------------------------------- write strict JSON (NaN -> null)
 txt = json.dumps(N, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o))

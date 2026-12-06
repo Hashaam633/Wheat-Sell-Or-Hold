@@ -25,12 +25,14 @@ fi
 step leakage_test.py               # deleting the data after an origin leaves every local forecast unchanged
 step ingest_colab.py               # results/colab_forecasts.csv.gz (DeepAR, TFT, foundation models)
 step score_benchmark.py            # forecast scores, recalibration, model confidence set, Romano-Wolf
+step fx_check.py                   # Kaggle exchange rates against the State Bank and World Bank series (data check, v1.14)
 step decisions_v3.py               # sell-or-hold decisions and the primary test (H1)
 step secondary_v3.py               # H2-H6, cost grid, cash deadlines, other panels, leave-one-season-out, every forecaster
 step mean_point_check.py           # the mean instead of the median as the point forecast (exploratory)
 step partial_sales_v3.py           # exploratory partial-sales rule
 step rule_d_v3.py                  # rule D: copula paths and least-squares Monte Carlo
 step sensitivity_v3.py             # repeated WFP values, real terms, without Quetta
+step execution_lag.py              # each decision one month before the sale (exploratory, v1.14)
 step power_v3.py                   # minimum detectable effects (two designs)
 step ablation_m5_v3.py             # M5 without the world-price term / without the floor
 step placebo_world_price.py        # placebo world prices with scrambled timing (exploratory; about 20 minutes)
@@ -40,7 +42,7 @@ step diagnostics.py                # M5 world-price coefficient, recalibration p
 step recalibration_variants.py     # recalibration per horizon, faster, with forgetting, symmetric (exploratory, v1.12)
 step support_price_value.py        # what the support price is worth, valued with the forecasts (exploratory, v1.10)
 step support_price_design.py       # choosing the level; a guarantee set from the forecast (exploratory, v1.11)
-step guarantee_exposure.py         # the guarantee's loss ratios and value per rupee at constant exposure (exploratory, v1.13)
+step guarantee_exposure.py         # the guarantee's loss ratios and value per rupee at constant exposure, with season-bootstrap ranges (exploratory, v1.13-v1.14)
 step floor_access.py               # sell-or-hold with access to the support price at harvest (exploratory, v1.11)
 step cash_credit_farmgate.py       # cash needs with or without credit; farm-gate margins (exploratory, v1.11)
 step prospective_2026.py evaluate  # scores the registered 2026/2027 forecasts once new prices are in the panel (pending until then)
