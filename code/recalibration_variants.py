@@ -145,7 +145,8 @@ if __name__ == '__main__':
     K = {'variants': LABEL, 'r0_check': {'rows': int(len(chk)), 'max_abs_diff': r0_err}, 'scores': {}, 'decisions': {}}
     for var in VARIANTS:
         t = T[T.variant == var].set_index('model')
-        K['scores'][var] = {'qs_mean_13': r_(t.qs.mean()), 'cov80_mean_13': r_(t.cov80.mean()), 'qs_ens': r_(t.qs['ens']), 'qs_m5': r_(t.qs['m5']),
+        # means over MODELS: the 11 trained models and the ensemble (named *_13 before v1.13, wrongly)
+        K['scores'][var] = {'qs_mean_12': r_(t.qs.mean()), 'cov80_mean_12': r_(t.cov80.mean()), 'qs_ens': r_(t.qs['ens']), 'qs_m5': r_(t.qs['m5']),
                             'cov80_ens': r_(t.cov80['ens']), 'cov80_m5': r_(t.cov80['m5'])}
         dec = {}
         for m in DEC_MODELS:
