@@ -33,6 +33,8 @@ step partial_sales_v3.py           # exploratory partial-sales rule
 step rule_d_v3.py                  # rule D: copula paths and least-squares Monte Carlo
 step sensitivity_v3.py             # repeated WFP values, real terms, without Quetta
 step execution_lag.py              # each decision one month before the sale (exploratory, v1.14)
+step decision_boundary.py          # when point and probabilistic advice can differ: the wedge and the break-even band (exploratory, v1.15)
+step swap_test.py                  # center-versus-shape swap test between forecasters (exploratory, v1.15)
 step power_v3.py                   # minimum detectable effects (two designs)
 step ablation_m5_v3.py             # M5 without the world-price term / without the floor
 step placebo_world_price.py        # placebo world prices with scrambled timing (exploratory; about 20 minutes)

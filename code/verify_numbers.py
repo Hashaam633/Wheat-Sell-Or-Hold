@@ -255,4 +255,34 @@ with open(R + 'data/derived/monthly_panel.csv') as f:
             diffs.append(abs(100 * (sum(kgm[r['month']]) / len(kgm[r['month']]) / float(r['fx_avg']) - 1)))
 chk('4.1 exchange rates: months compared with the State Bank series', len(diffs), N['fx_check']['overlap_sbp']['months'], tol=0.5)
 chk('4.1 exchange rates: mean absolute difference, %', sum(diffs) / len(diffs), N['fx_check']['overlap_sbp']['mean_abs_diff_pct'], tol=1e-3)
+# ---- v1.15: when point and probabilistic advice differ (decision_boundary.py) and the swap test (swap_test.py), from other files
+F24v = ['snaive', 'm0', 'sarima', 'ets', 'ecm', 'msar', 'lgbm', 'qrf', 'deepar', 'tft', 'm5', 'ens']; F24v += [m + '+R' for m in F24v]
+kk15 = defaultdict(dict); vv15 = defaultdict(dict)
+with gzip.open(B + 'decisions_v3_rows.csv.gz', 'rt') as f:
+    for r in csv.DictReader(f):
+        if (r['tier'] == 'primary' and r['rule'] == 'B' and r['costs'] == 'base' and r['kbar'] == '8' and r['model'] in F24v
+                and 2013 <= int(r['season']) <= 2025):
+            key = (r['model'], r['unique_id'], int(r['season']), int(r['gamma']))
+            kk15[key][r['form']] = int(r['k']); vv15[key][r['form']] = float(r['V'])
+def same_share(sel):
+    ks = [k for k in kk15 if sel(k)]
+    return 100 * sum(kk15[k]['point'] == kk15[k]['prob'] for k in ks) / len(ks)
+DB = N['decision_boundary']
+chk('v1.15 boundary: same month, 24 forecasters, gamma 2, 2013-2023', same_share(lambda k: k[3] == 2 and k[2] <= 2023), DB['by_gamma_regime']['2|R1']['same_month_pct'], tol=1e-6)
+chk('v1.15 boundary: same as the earlier same-decision share (R1)', DB['by_gamma_regime']['2|R1']['same_month_pct'], 100 * N['same_decision_share_all24']['R1'], tol=1e-3)
+chk('v1.15 boundary: symmetric forecasters agree at gamma 1', same_share(lambda k: k[3] == 1 and k[0] in ('sarima', 'sarima+R', 'ets', 'ets+R')), 100.0, tol=1e-9)
+ensk = [k for k in vv15 if k[0] == 'ens+R' and k[3] == 2]
+chk('v1.15 boundary: realized prob - point, ens+R, gamma 2', 100 * sum(vv15[k]['prob'] - vv15[k]['point'] for k in ensk) / len(ensk), DB['by_model_gamma']['ens+R|2']['realized_pp'], tol=1e-6)
+SW = N['swap_test']
+h6v = [t for t in N['primary_test_rows'] if t['test'].startswith('H6: ')][0]['mean_diff_pp']
+h6bv = [t for t in N['primary_test_rows'] if t['test'].startswith('H6b: ')][0]['mean_diff_pp']
+chk('v1.15 swap: M5 - SARIMA reproduces H6', SW['m5 vs sarima']['full_prob']['mean_pp'], h6v, tol=1e-4)
+chk('v1.15 swap: M5+R - SARIMA+R reproduces H6b', SW['m5+R vs sarima+R']['full_prob']['mean_pp'], h6bv, tol=1e-4)
+sw = defaultdict(lambda: defaultdict(list))
+with gzip.open(B + 'swap_test_rows.csv.gz', 'rt') as f:
+    for r in csv.DictReader(f):
+        if r['pair'] == 'm5 vs sarima' and r['form'] == 'prob':
+            sw[r['arm']][int(r['season'])].append(float(r['V']))
+cen = sum(0.5 * ((ce(sw['A'][s]) - ce(sw['Bcenter_Ashape'][s])) + (ce(sw['Acenter_Bshape'][s]) - ce(sw['B'][s]))) for s in sw['A']) / len(sw['A'])
+chk('v1.15 swap: center effect, M5 vs SARIMA', cen, SW['m5 vs sarima']['center_effect']['mean_pp'], tol=1e-4)
 print('\nALL MATCH' if all(ok_all) else '\nSOME MISMATCH', f'({sum(ok_all)}/{len(ok_all)})')
