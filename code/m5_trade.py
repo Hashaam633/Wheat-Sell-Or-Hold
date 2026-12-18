@@ -219,7 +219,9 @@ if __name__ == '__main__':
                     wins=int((x > 0).sum()), losses=int((x < 0).sum()))
     t2 = T[(T.gamma == 2)].set_index(['tier', 'contrast'])
     Dp = D[D.unique_id.isin(SBM.PRIMARY)]
-    J = {'rebuild_check': {'max_abs_vs_m_m5': exact, 'max_log_diff_vs_stored_m5': rebuild_err, 'rows': int(len(chk))},
+    TL = TS.timeline()
+    J = {'timeline_rows': int(len(TL)), 'timeline_first_year': int(TL.pm.min().year), 'timeline_last_year': int(TL.pm.max().year),
+         'rebuild_check': {'max_abs_vs_m_m5': exact, 'max_log_diff_vs_stored_m5': rebuild_err, 'rows': int(len(chk))},
          'qs_tier': {f'{a}|{b}': float(v) for a, b, v in zip(S.tier, S.model, S.qs)},
          'qs_regime_primary': {f'{a}|{b}': float(v) for a, b, v in zip(SR.model, SR.regime, SR.qs)},
          'qs_season_test_primary': {'m5_trade vs m5': qsd('m5_trade', 'm5'), 'm5_trade+R vs m5+R': qsd('m5_trade+R', 'm5+R'),

@@ -407,6 +407,7 @@ N['decision_boundary'] = json.load(open(B + 'decision_boundary.json'))
 N['swap_test'] = json.load(open(B + 'swap_test.json'))
 # v1.15 (exploratory): the trade-aware M5 (world-price pull only while the import or export channel is open)
 N['m5_trade'] = json.load(open(B + 'm5_trade.json'))
+N['fig9_axes'] = json.load(open(B + 'fig9_axes.json'))     # v1.15: decision months beyond the axes of Figure 9b
 
 # ---------------------------------------------------------------- write strict JSON (NaN -> null)
 txt = json.dumps(N, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o))
