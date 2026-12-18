@@ -13,7 +13,7 @@
   "results/m5_trade_forecasts.csv.gz": "f5d7fb21e7b02ea7025054c5d4c872445ba05be40e37f6d24616009331892b54",
   "results/m5_trade_gate.csv": "9cab734917a3cc13b10efbf6043406be93f66b8db84b5115ec5455520547dee7",
   "results/m5_trade_slopes.csv": "37e39472219c1abd68523f9ae4b52922c6117931687c9c48edc203183d2189cf",
-  "data/compiled/support_price_events_2027.csv": "9735c2a5af02dc2f1acd7b74ab752cfdfcb64bbefd237c2d0fc0321a87494ad5",
+  "data/compiled/support_price_events_2027.csv": "3bd275db47b176860d279bfb6f347c34e2abf661288b2b8adf6bc7d1eb2d696a",
   "results/prospective_2026_registration.json": "73bc9d1fcee47d09672455b8cc716344e576b43b02a36f9f5fc93eaae9f31ea4"
  },
  "code_sha256": {
@@ -22,7 +22,7 @@
   "code/decisions_v3.py": "58dcb1a2f020005ad360a383fee662f75b7e3955f595279a09dd894b1b2e1137",
   "code/trade_state.py": "e88c5d3cd8ee3642c48d68e27837f3ab3c95a25a7243594902a6478606937d47",
   "code/m5_trade.py": "d8a7e24aaaf6a96dcdc7fcadeb877755ce20aa75e9e4592e634486bc54c66f2c",
-  "code/floor_2027.py": "0f634c543e1c0fb85b0a4d9a569aa39600ae84d350b4fde19abb9890effc56aa",
+  "code/floor_2027.py": "778af1e4e06e427c94e914dffd9b021511c21754e8fc7669f2d1e5de638d3aca",
   "code/prospective_2027.py": "4f0b9686fec1e88be7c2e56a72d49131de578a719a858fcc1c6b3458f88847a6"
  },
  "first_addendum_record_sha256": "73bc9d1fcee47d09672455b8cc716344e576b43b02a36f9f5fc93eaae9f31ea4",
@@ -783,7 +783,7 @@
   "data_update": "once, after the January 2028 price is published for all five markets or on June 30, 2028, whichever comes first; the paper's processing rules apply"
  },
  "floor_2027": {
-  "events_sha256": "9735c2a5af02dc2f1acd7b74ab752cfdfcb64bbefd237c2d0fc0321a87494ad5",
+  "events_sha256": "3bd275db47b176860d279bfb6f347c34e2abf661288b2b8adf6bc7d1eb2d696a",
   "frozen_code": {
    "2026-08": {
     "F": null,
