@@ -262,7 +262,9 @@ for ax_, lt, dx in [(a1, 'a', -0.22), (a2, 'b', -0.18)]:
     ax_.text(dx, 1.02, lt, transform=ax_.transAxes, fontweight='bold', fontsize=10, va='bottom', ha='left')
 fig.tight_layout(); fig.savefig(FIG + 'fig9_decision_boundary.png'); plt.close(fig)
 out9 = (100 * P9.wedge < XL9[0]) | (100 * P9.wedge > XL9[1]) | (100 * P9.delta < YL9[0]) | (100 * P9.delta > YL9[1])
+band9 = ((P9.delta >= 0) & (P9.delta <= P9.wedge)) | ((P9.delta <= 0) & (P9.delta >= P9.wedge))   # between 0 and the wedge
 json.dump({'n_months': int(len(P9)), 'n_outside': int(out9.sum()), 'n_differ': int(P9.disagree.sum()),
-           'n_differ_outside': int((out9 & P9.disagree).sum()), 'xlim_pct': list(XL9), 'ylim_pct': list(YL9)},
+           'n_differ_outside': int((out9 & P9.disagree).sum()), 'xlim_pct': list(XL9), 'ylim_pct': list(YL9),
+           'n_differ_in_band': int((band9 & P9.disagree).sum()), 'n_agree_in_band': int((band9 & ~P9.disagree).sum())},
           open(B + 'fig9_axes.json', 'w'), indent=1)      # decision months beyond the axes of panel (b), for the caption
 print('fig9 written')
