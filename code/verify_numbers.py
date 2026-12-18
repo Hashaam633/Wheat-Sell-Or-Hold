@@ -348,4 +348,19 @@ def fewer(m):
         d.append(sum(sf[k]['point'] for k in ks) / len(ks) - sum(sf[k]['prob'] for k in ks) / len(ks))
     return sum(d) / len(d)
 chk('v1.15 safety-first: forecasters with fewer shortfalls (of 24)', sum(fewer(m) > 1e-9 for m in {k[0] for k in sf}), SF['by_setting']['main']['n_fewer'], tol=0.5)
+# ---- v1.16: every month in which the two kinds of advice differ lies in Figure 4b's band (from the points file)
+nd = nb = na = 0
+with gzip.open(B + 'decision_boundary_points.csv.gz', 'rt') as f:
+    for r in csv.DictReader(f):
+        if r['gamma'] != '2':
+            continue
+        dlt, wdg = float(r['delta']), float(r['wedge'])
+        inb = (0 <= dlt <= wdg) or (wdg <= dlt <= 0)
+        if r['disagree'] == 'True':
+            nd += 1; nb += inb
+        else:
+            na += inb
+chk('v1.16 Figure 4b: differing months in the band', nb, N['fig9_axes']['n_differ_in_band'], tol=0.5)
+chk('v1.16 Figure 4b: all differing months in the band', nb, nd, tol=0.5)
+chk('v1.16 Figure 4b: agreeing months in the band', na, N['fig9_axes']['n_agree_in_band'], tol=0.5)
 print('\nALL MATCH' if all(ok_all) else '\nSOME MISMATCH', f'({sum(ok_all)}/{len(ok_all)})')
