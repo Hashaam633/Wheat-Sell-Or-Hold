@@ -1,4 +1,7 @@
 {
+ "timeline_rows": 51,
+ "timeline_first_year": 2007,
+ "timeline_last_year": 2026,
  "rebuild_check": {
   "max_abs_vs_m_m5": 0.0,
   "max_log_diff_vs_stored_m5": 1.8381236131288068e-06,

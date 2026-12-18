@@ -45041,6 +45041,9 @@
   }
  },
  "m5_trade": {
+  "timeline_rows": 51,
+  "timeline_first_year": 2007,
+  "timeline_last_year": 2026,
   "rebuild_check": {
    "max_abs_vs_m_m5": 0.0,
    "max_log_diff_vs_stored_m5": 1.8381236131288068e-06,
@@ -45516,5 +45519,19 @@
     "beta_closed": -0.0430618529832092
    }
   }
+ },
+ "fig9_axes": {
+  "n_months": 5386,
+  "n_outside": 157,
+  "n_differ": 290,
+  "n_differ_outside": 29,
+  "xlim_pct": [
+   -6,
+   12
+  ],
+  "ylim_pct": [
+   -10,
+   24
+  ]
  }
 }
