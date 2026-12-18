@@ -285,4 +285,39 @@ with gzip.open(B + 'swap_test_rows.csv.gz', 'rt') as f:
             sw[r['arm']][int(r['season'])].append(float(r['V']))
 cen = sum(0.5 * ((ce(sw['A'][s]) - ce(sw['Bcenter_Ashape'][s])) + (ce(sw['Acenter_Bshape'][s]) - ce(sw['B'][s]))) for s in sw['A']) / len(sw['A'])
 chk('v1.15 swap: center effect, M5 vs SARIMA', cen, SW['m5 vs sarima']['center_effect']['mean_pp'], tol=1e-4)
+# ---- v1.15: trade-aware M5 (m5_trade.py), from other files
+MT = N['m5_trade']
+dt = defaultdict(lambda: defaultdict(list)); vt = {}
+with open(B + 'm5_trade_decisions.csv') as f:
+    for r in csv.DictReader(f):
+        if r['tier'] == 'primary':
+            if r['gamma'] == '2' and r['form'] == 'prob':
+                dt[r['model']][int(r['season'])].append(float(r['V']))
+            if r['model'] == 'm5_trade' and int(r['season']) >= 2024:
+                vt[(r['unique_id'], r['season'], r['gamma'], r['form'])] = float(r['V'])
+dm = [ce(dt['m5_trade'][s]) - ce(dt['m5'][s]) for s in sorted(dt['m5'])]
+chk('v1.15 trade-aware: m5_trade - m5, gamma 2, primary', sum(dm) / len(dm), MT['decisions_gamma2']['primary|m5_trade - m5']['mean'], tol=1e-4)
+dh = [ce(dt['m5'][s]) - ce(dt['sarima'][s]) for s in sorted(dt['m5'])]
+chk('v1.15 trade-aware: M5 - SARIMA in the same run reproduces H6', sum(dh) / len(dh), h6v, tol=1e-4)
+vn = {}
+with open(B + 'ablation_decisions.csv') as f:
+    for r in csv.DictReader(f):
+        if r['model'] == 'm5_nogap' and r['tier'] == 'primary' and int(r['season']) >= 2024:
+            vn[(r['unique_id'], r['season'], r['gamma'], r['form'])] = float(r['V'])
+chk('v1.15 trade-aware: 2024-2025 decisions equal M5 without the pull (both channels closed)',
+    max(abs(vt[k] - vn[k]) for k in vn) if len(vn) == len(vt) else 99, 0.0, tol=1e-7)
+sb = {}
+with open(B + 'scores_by_tier_regime.csv') as f:
+    for r in csv.DictReader(f):
+        if r['tier'] == 'primary' and r['model'] in ('m5', 'sarima') and r['regime'] != 'All':
+            sb[(r['model'], r['regime'])] = float(r['qs'])
+st = {}
+with open(B + 'm5_trade_scores_regime.csv') as f:
+    for r in csv.DictReader(f):
+        if r['model'] in ('m5', 'sarima'):
+            st[(r['model'], r['regime'])] = float(r['qs'])
+chk('v1.15 trade-aware: M5 and SARIMA scored on the main benchmark rows', max(abs(st[k] - sb[k]) for k in sb), 0.0, tol=1e-9)
+ts = list(csv.DictReader(open(R + 'results/trade_state_monthly.csv')))
+chk('v1.15 trade state: import channel closed 2014-10 to 2019-12 and 2024-03 to 2026-06 (months)',
+    sum(r['import_open'] == '0' for r in ts), (2019 - 2014) * 12 + 3 + (2026 - 2024) * 12 + 4, tol=0.5)
 print('\nALL MATCH' if all(ok_all) else '\nSOME MISMATCH', f'({sum(ok_all)}/{len(ok_all)})')
