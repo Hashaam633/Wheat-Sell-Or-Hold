@@ -405,6 +405,8 @@ N['fx_check'] = json.load(open(B + 'fx_check.json'))
 N['decision_boundary'] = json.load(open(B + 'decision_boundary.json'))
 # v1.15 (exploratory): center-versus-shape swap test (medians and shapes exchanged between two forecasters)
 N['swap_test'] = json.load(open(B + 'swap_test.json'))
+# v1.15 (exploratory): the trade-aware M5 (world-price pull only while the import or export channel is open)
+N['m5_trade'] = json.load(open(B + 'm5_trade.json'))
 
 # ---------------------------------------------------------------- write strict JSON (NaN -> null)
 txt = json.dumps(N, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o))
