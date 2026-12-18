@@ -33,8 +33,13 @@ step partial_sales_v3.py           # exploratory partial-sales rule
 step rule_d_v3.py                  # rule D: copula paths and least-squares Monte Carlo
 step sensitivity_v3.py             # repeated WFP values, real terms, without Quetta
 step execution_lag.py              # each decision one month before the sale (exploratory, v1.14)
+step decision_boundary.py          # when point and probabilistic advice can differ: the wedge and the break-even band (exploratory, v1.15)
+step swap_test.py                  # center-versus-shape swap test between forecasters (exploratory, v1.15)
 step power_v3.py                   # minimum detectable effects (two designs)
 step ablation_m5_v3.py             # M5 without the world-price term / without the floor
+step trade_state.py                # monthly state of the wheat import and export channels from the checked timeline (v1.15)
+step m5_trade.py                   # trade-aware M5: world-price pull only while the relevant channel is open (exploratory, v1.15)
+step safety_first.py               # safety-first farmer with the cost of production as reference point (exploratory, v1.15)
 step placebo_world_price.py        # placebo world prices with scrambled timing (exploratory; about 20 minutes)
 step gap_predictive_test.py        # does the price gap predict price changes? all 16 series (exploratory)
 step risk_sensitivity.py           # more risk aversion and utility over net value (exploratory, v1.9)
@@ -46,7 +51,8 @@ step guarantee_exposure.py         # the guarantee's loss ratios and value per r
 step floor_access.py               # sell-or-hold with access to the support price at harvest (exploratory, v1.11)
 step cash_credit_farmgate.py       # cash needs with or without credit; farm-gate margins (exploratory, v1.11)
 step prospective_2026.py evaluate  # scores the registered 2026/2027 forecasts once new prices are in the panel (pending until then)
+step prospective_2027.py evaluate  # second addendum: the trade-aware M5's 2027 forecasts and the 2027 season (pending until then)
 step make_figure1.py               # figures/fig1_prices.png
-step make_figures_v3.py            # figures/fig2-fig8
+step make_figures_v3.py            # figures/fig2-fig9
 step make_paper_numbers.py         # results/paper_numbers.json (every number in the paper)
 step verify_numbers.py             # independent recomputation of key numbers

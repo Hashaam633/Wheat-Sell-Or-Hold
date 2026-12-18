@@ -1,0 +1,89 @@
+# Changelog of the paper drafts
+
+"When Does Probabilistic Forecasting Pay? Evidence From Wheat Sell-or-Hold Decisions in Pakistan Across Policy Regimes"
+
+Each entry gives the date printed on the draft. Section, table and figure numbers refer to the draft named in the entry. Corrections that changed results are also reported in Table 6 of the paper, with their effect on the numbers.
+
+## v1.15 (December 18, 2026)
+
+- Adds a short theory of when the full forecast distribution can change a sell-or-hold decision (Section 6.7, Equations 6 and 7) and tests its three predictions (Section 7.4, new Figure 4): `code/decision_boundary.py`.
+- Adds a swap test of the center and the shape of the forecasts: M5's median with SARIMA's spread and the reverse (Section 7.5): `code/swap_test.py`.
+- Adds a trade-aware version of the regime-aware model M5, whose world-price pull acts only while the import or export channel that would close the gap is open (Section 7.8 and a row in Table 10). It is built on a dated timeline of 51 trade decisions, 2007-2026, checked against their sources by the co-authors: `data/compiled/trade_policy_timeline.csv`, `code/trade_state.py`, `code/m5_trade.py`. It did worse than M5.
+- New abstract and introduction sentences on these results; the target journal is the International Journal of Forecasting. The history of the drafts moves from the draft note to this file.
+- Numbering: the subsection on the timing of the plan is now 6.8; Figures 4-8 of v1.14.2 are now Figures 5-9.
+- Adds a check with a farmer who puts safety first (Roy, 1952; Telser, 1955): his first aim is to keep the chance of selling below the cost of production under 10 percent. The cost is the Agriculture Policy Institute's estimate for the Punjab, 2013-2024 harvests, carried forward for 2025 (`data/compiled/wheat_cost_of_production.csv`, `code/safety_first.py`). Probabilistic advice from the recalibrated ensemble sold below the cost in 3.3 percent of market-seasons against 15 percent for point advice, with fewer such sales for all 24 forecasters, but the evidence rests on three seasons, mostly 2025. One paragraph in the robustness section of the main text, and Section S13 with Table S7 in the online supplement; suggested by an agricultural economist outside the team.
+- All five analyses are exploratory and listed in Table 6. No earlier number changed.
+- First step toward a shorter paper: material moves to an online supplement (a separate Word file, with sections, tables and figures numbered S1, S2, ...), and the introduction, related work, discussion, limitations and conclusion are shortened. From the introduction to the declarations the main text has about 17,300 words (including tables and captions), against about 28,700 in v1.14.2, with 8 tables and 6 figures; further shortening is still to come.
+
+## v1.14.2 (December 7, 2026)
+
+- Two clarity fixes, numbers unchanged: the caption of Table 18 explains why the single-number value of the support price can sit slightly above its expected payment (2017 and 2023); Table 19 and Section 8.2 say "in parentheses", as the table prints.
+
+## v1.14.1 (December 7, 2026)
+
+- Four small inconsistencies found by a reader: the exchange-rate statistics in Section 4.3 and Appendix E; the count of forecasters in Section 7.7; "seven ... six of those seven" harvests in Section 9.1; the coverage dates in Table 3.
+
+## v1.14 (December 6, 2026)
+
+- Three checks suggested in comments on v1.13: decisions taken a month before the sale (Section 7.7); season-bootstrap ranges for the guarantee's loss ratios and value per rupee (Section 8.3); a check of the early exchange rates against the State Bank and World Bank series (Section 4.3).
+
+## v1.13 (December 4, 2026)
+
+- Answers a fourth outside review: the premiums and payouts of the price guarantee are added up in percent of each harvest's expected price (Section 8.3); a shorter abstract; clarifications in Sections 7.6, 7.9, 8.4, 9.4 and 9.5.
+
+## v1.12 (December 4, 2026)
+
+- Answers a third outside review: the abstract and introduction are reframed around the two decisions; other rules for recalibrating the forecasts are tested (Section 9.3); support-price values from forecasts made at sowing and ranges across forecasts are added to Section 8; the support-price values are stated to be actuarial, not option prices.
+
+## v1.11.1 (December 4, 2026)
+
+- Cites the OSF registration of the prospective test of the 2026 season (Section 7.10).
+
+## v1.11 (December 2, 2026)
+
+- Restructures the paper around two decisions, the farmer's sale timing (Section 7) and the state's price guarantee (Section 8), with exploratory analyses of cash needs, credit and farm-gate prices (Section 7.9) and of the design of a price guarantee (Sections 8.2-8.4).
+
+## v1.10 (November 28, 2026)
+
+- An exploratory valuation of the support price as insurance.
+
+## v1.9.1 (November 21, 2026)
+
+- Three follow-up points to the second outside review, including season-level detail for the risk-aversion check.
+
+## v1.9 (November 21, 2026)
+
+- Answers a second outside review.
+
+## v1.8 (November 21, 2026)
+
+- Names the AI models used.
+
+## v1.7 (November 21, 2026)
+
+- Adds the link to the code repository and a statement on the use of AI tools.
+
+## v1.6 (November 21, 2026)
+
+- Answers an independent review.
+- Correction: the support-price floor of M5 is mixed into the forecast exactly as Equation 1 states, and the floor for the December 2025 and January 2026 origins is coded with the information public then.
+
+## v1.5 (November 21, 2026)
+
+- Two exploratory checks of the world-price result (Section 7.8).
+
+## v1.4 (November 21, 2026)
+
+- Correction: the Markov-switching model is seeded and failed fits are retried, so every number can be reproduced exactly.
+
+## v1.2 and v1.3 (November 21, 2026)
+
+- The draft notes did not describe these versions.
+
+## v1.1 (November 21, 2026)
+
+- Correction: information that was not yet public is removed from the support-price floor of M5.
+
+## v1.0 (November 21, 2026)
+
+- First full draft.

@@ -1,0 +1,14 @@
+{
+ "n_months": 5386,
+ "n_outside": 157,
+ "n_differ": 290,
+ "n_differ_outside": 29,
+ "xlim_pct": [
+  -6,
+  12
+ ],
+ "ylim_pct": [
+  -10,
+  24
+ ]
+}
