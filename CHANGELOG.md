@@ -4,6 +4,16 @@
 
 Each entry gives the date printed on the draft. Section, table and figure numbers refer to the draft named in the entry. Corrections that changed results are also reported in Table 6 of the paper, with their effect on the numbers.
 
+## v1.16 (December 19, 2026)
+
+- Answers a review of v1.15 by the authors' advisor. No result changed; every new number in the text comes from the existing result files.
+- Fixes: the list of exploratory sections at the start of Section 7 (a range ran from the main text into the supplement); the abstract gives the two readings of H1 as two numbers, not as a range; Section 7.4 says that the realized difference is averaged over market-seasons; Section 8.1 says that no support price was set in 2025; the reference to the analysis plan no longer asks to confirm the contributor list (on OSF only the first author is listed).
+- Section 6.7: for a lognormal forecast the median is what a farmer with log utility would act on, so it is a demanding benchmark; Section 7.4 now gives the results against point advice at the mean.
+- Section 5.2 summarizes the 12 approaches and the information each uses; Section 7.1 gives the foundation models' scores; the introduction's point on the price guarantee is lighter.
+- Referee questions answered in the text: why M5 did better than the error-correction regression (7.5), what the other recalibration rules are (9.3), why the 2026-2027 support-price values rest on recalibration (8.1), and why the test of M5's distribution is weak (7.2).
+- Figure 4: every one of the 290 months in which the advice differed lies in the band, including those outside the axes (`make_figures_v3.py` writes the count to `results/fig9_axes.json`; checked in `verify_numbers.py`, 110/110).
+- Cites the second OSF addendum (Hashaam, 2026c; https://osf.io/qfkcj).
+
 ## v1.15 (December 18, 2026)
 
 - Adds a short theory of when the full forecast distribution can change a sell-or-hold decision (Section 6.7, Equations 6 and 7) and tests its three predictions (Section 7.4, new Figure 4): `code/decision_boundary.py`.

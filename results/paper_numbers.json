@@ -45532,7 +45532,9 @@
   "ylim_pct": [
    -10,
    24
-  ]
+  ],
+  "n_differ_in_band": 290,
+  "n_agree_in_band": 0
  },
  "safety_first": {
   "check_rule_b_risk_neutral_max_abs": 0.0,
