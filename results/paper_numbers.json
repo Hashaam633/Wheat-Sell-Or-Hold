@@ -45925,6 +45925,8 @@
     "n_forecasters": 24,
     "n_fewer": 24,
     "n_more": 0,
+    "n_fewer_pooled": 24,
+    "n_more_pooled": 0,
     "mean_fewer_pp": 9.134615384615385,
     "n_p_fewer_lt_05": 3,
     "n_value_higher": 20,
@@ -46219,6 +46221,8 @@
     "n_forecasters": 24,
     "n_fewer": 24,
     "n_more": 0,
+    "n_fewer_pooled": 24,
+    "n_more_pooled": 0,
     "mean_fewer_pp": 9.407051282051283,
     "n_p_fewer_lt_05": 4,
     "n_value_higher": 20,
@@ -46513,6 +46517,8 @@
     "n_forecasters": 24,
     "n_fewer": 24,
     "n_more": 0,
+    "n_fewer_pooled": 23,
+    "n_more_pooled": 0,
     "mean_fewer_pp": 7.676282051282051,
     "n_p_fewer_lt_05": 1,
     "n_value_higher": 17,
@@ -46807,6 +46813,8 @@
     "n_forecasters": 24,
     "n_fewer": 24,
     "n_more": 0,
+    "n_fewer_pooled": 24,
+    "n_more_pooled": 0,
     "mean_fewer_pp": 11.330128205128204,
     "n_p_fewer_lt_05": 4,
     "n_value_higher": 16,
@@ -47101,6 +47109,8 @@
     "n_forecasters": 24,
     "n_fewer": 0,
     "n_more": 0,
+    "n_fewer_pooled": 0,
+    "n_more_pooled": 0,
     "mean_fewer_pp": 0.0,
     "n_p_fewer_lt_05": 0,
     "n_value_higher": 5,
@@ -47395,6 +47405,8 @@
     "n_forecasters": 24,
     "n_fewer": 24,
     "n_more": 0,
+    "n_fewer_pooled": 24,
+    "n_more_pooled": 0,
     "mean_fewer_pp": 6.2980769230769225,
     "n_p_fewer_lt_05": 1,
     "n_value_higher": 18,
@@ -47689,6 +47701,8 @@
     "n_forecasters": 24,
     "n_fewer": 24,
     "n_more": 0,
+    "n_fewer_pooled": 24,
+    "n_more_pooled": 0,
     "mean_fewer_pp": 9.455128205128206,
     "n_p_fewer_lt_05": 3,
     "n_value_higher": 22,
@@ -47983,11 +47997,196 @@
     "n_forecasters": 24,
     "n_fewer": 24,
     "n_more": 0,
+    "n_fewer_pooled": 24,
+    "n_more_pooled": 0,
     "mean_fewer_pp": 9.647435897435898,
     "n_p_fewer_lt_05": 2,
     "n_value_higher": 19,
     "mean_value_diff_pp": 1.8286123540433596,
     "mean_same_month_pct": 66.52777777777777
+   }
+  },
+  "summary_main": {
+   "ens|point": {
+    "shortfall_pct": 15.0,
+    "depth_pct": 2.6903739905315955,
+    "mean_gain_pct": 3.3530787617009006,
+    "mean_month": 2.7666666666666666,
+    "shortfall_may_pct": 15.0,
+    "shortfall_crra2_pct": 15.0,
+    "n": 60.0
+   },
+   "ens|prob": {
+    "shortfall_pct": 5.0,
+    "depth_pct": 1.0639466790295111,
+    "mean_gain_pct": 5.718814714608178,
+    "mean_month": 3.2666666666666666,
+    "shortfall_may_pct": 15.0,
+    "shortfall_crra2_pct": 15.0,
+    "n": 60.0
+   },
+   "ens+R|point": {
+    "shortfall_pct": 15.0,
+    "depth_pct": 2.6903739905315955,
+    "mean_gain_pct": 3.3530787617009006,
+    "mean_month": 2.7666666666666666,
+    "shortfall_may_pct": 15.0,
+    "shortfall_crra2_pct": 15.0,
+    "n": 60.0
+   },
+   "ens+R|prob": {
+    "shortfall_pct": 3.3333333333333335,
+    "depth_pct": 0.5613951772158807,
+    "mean_gain_pct": 5.589620383387328,
+    "mean_month": 3.35,
+    "shortfall_may_pct": 15.0,
+    "shortfall_crra2_pct": 13.333333333333334,
+    "n": 60.0
+   },
+   "m5|point": {
+    "shortfall_pct": 10.0,
+    "depth_pct": 0.9612727585233034,
+    "mean_gain_pct": 10.33631807138451,
+    "mean_month": 4.883333333333334,
+    "shortfall_may_pct": 15.0,
+    "shortfall_crra2_pct": 10.0,
+    "n": 60.0
+   },
+   "m5|prob": {
+    "shortfall_pct": 5.0,
+    "depth_pct": 0.6095075075033999,
+    "mean_gain_pct": 9.899391695273717,
+    "mean_month": 4.283333333333333,
+    "shortfall_may_pct": 15.0,
+    "shortfall_crra2_pct": 8.333333333333332,
+    "n": 60.0
+   },
+   "m5+R|point": {
+    "shortfall_pct": 10.0,
+    "depth_pct": 0.9612727585233034,
+    "mean_gain_pct": 10.33631807138451,
+    "mean_month": 4.883333333333334,
+    "shortfall_may_pct": 15.0,
+    "shortfall_crra2_pct": 10.0,
+    "n": 60.0
+   },
+   "m5+R|prob": {
+    "shortfall_pct": 5.0,
+    "depth_pct": 0.6095075075033999,
+    "mean_gain_pct": 9.264129462611903,
+    "mean_month": 4.2,
+    "shortfall_may_pct": 15.0,
+    "shortfall_crra2_pct": 10.0,
+    "n": 60.0
+   },
+   "sarima|point": {
+    "shortfall_pct": 15.0,
+    "depth_pct": 2.285899775483017,
+    "mean_gain_pct": 4.391837738936366,
+    "mean_month": 5.0,
+    "shortfall_may_pct": 15.0,
+    "shortfall_crra2_pct": 15.0,
+    "n": 60.0
+   },
+   "sarima|prob": {
+    "shortfall_pct": 5.0,
+    "depth_pct": 1.0639466790295111,
+    "mean_gain_pct": 5.975392770975452,
+    "mean_month": 4.266666666666667,
+    "shortfall_may_pct": 15.0,
+    "shortfall_crra2_pct": 13.333333333333334,
+    "n": 60.0
+   },
+   "sarima+R|point": {
+    "shortfall_pct": 15.0,
+    "depth_pct": 2.285899775483017,
+    "mean_gain_pct": 4.391837738936366,
+    "mean_month": 5.0,
+    "shortfall_may_pct": 15.0,
+    "shortfall_crra2_pct": 15.0,
+    "n": 60.0
+   },
+   "sarima+R|prob": {
+    "shortfall_pct": 3.3333333333333335,
+    "depth_pct": 0.5613951772158807,
+    "mean_gain_pct": 5.916897748165106,
+    "mean_month": 4.466666666666667,
+    "shortfall_may_pct": 15.0,
+    "shortfall_crra2_pct": 16.666666666666664,
+    "n": 60.0
+   }
+  },
+  "ens_R_main_counts": {
+   "point_short": 9,
+   "prob_short": 2,
+   "avoided": 7,
+   "avoided_2025": 5,
+   "seasons_fewer": [
+    2016,
+    2024,
+    2025
+   ]
+  },
+  "detail_2025_ens_R": {
+   "Karachi": {
+    "b": 1.2804341085271318,
+    "may_price": 2580.0,
+    "oct_price": 3960.0,
+    "change_may_oct_pct": 53.48837209302326,
+    "k_point": 0,
+    "k_prob": 4,
+    "V_point": 1.0,
+    "V_prob": 1.3020230768649932,
+    "min_chance_short_waiting_may_point": 1.0,
+    "min_chance_short_waiting_may_prob": 0.77
+   },
+   "Lahore": {
+    "b": 1.2589634146341464,
+    "may_price": 2624.0,
+    "oct_price": 3796.4,
+    "change_may_oct_pct": 44.67987804878049,
+    "k_point": 0,
+    "k_prob": 4,
+    "V_point": 1.0,
+    "V_prob": 1.2966272018945526,
+    "min_chance_short_waiting_may_point": 1.0,
+    "min_chance_short_waiting_may_prob": 0.73
+   },
+   "Multan": {
+    "b": 1.3852398523985239,
+    "may_price": 2384.8,
+    "oct_price": 3624.8,
+    "change_may_oct_pct": 51.99597450519959,
+    "k_point": 6,
+    "k_prob": 4,
+    "V_point": 1.3751340291619414,
+    "V_prob": 1.4622111328119494,
+    "min_chance_short_waiting_may_point": 1.0,
+    "min_chance_short_waiting_may_prob": 0.75
+   },
+   "Peshawar": {
+    "b": 1.2115006601144198,
+    "may_price": 2726.8,
+    "oct_price": 4416.8,
+    "change_may_oct_pct": 61.97740941763239,
+    "k_point": 0,
+    "k_prob": 5,
+    "V_point": 1.0,
+    "V_prob": 1.4858355799010228,
+    "min_chance_short_waiting_may_point": 1.0,
+    "min_chance_short_waiting_may_prob": 0.73
+   },
+   "Quetta": {
+    "b": 1.2804341085271318,
+    "may_price": 2580.0,
+    "oct_price": 3880.0,
+    "change_may_oct_pct": 50.3875968992248,
+    "k_point": 0,
+    "k_prob": 4,
+    "V_point": 1.0,
+    "V_prob": 1.366171738320078,
+    "min_chance_short_waiting_may_point": 1.0,
+    "min_chance_short_waiting_may_prob": 0.75
    }
   }
  }

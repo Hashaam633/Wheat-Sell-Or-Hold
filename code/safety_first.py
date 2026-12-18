@@ -163,9 +163,36 @@ if __name__ == '__main__':
                        for m in SHOW},
             'n_forecasters': int(len(Tn)),
             'n_fewer': int((Tn.fewer_shortfalls_pp > 1e-9).sum()), 'n_more': int((Tn.fewer_shortfalls_pp < -1e-9).sum()),
+            'n_fewer_pooled': int((Tn.shortfall_prob_pct < Tn.shortfall_point_pct - 1e-9).sum()),
+            'n_more_pooled': int((Tn.shortfall_prob_pct > Tn.shortfall_point_pct + 1e-9).sum()),
             'mean_fewer_pp': float(Tn.fewer_shortfalls_pp.mean()), 'n_p_fewer_lt_05': int((Tn.p_fewer < 0.05).sum()),
             'n_value_higher': int((Tn.mean_value_diff_pp > 1e-9).sum()), 'mean_value_diff_pp': float(Tn.mean_value_diff_pp.mean()),
             'mean_same_month_pct': float(Tn.same_month_pct.mean())}
+    J['summary_main'] = {f"{r.model}|{r.form}": {k: float(getattr(r, k)) for k in ['shortfall_pct', 'depth_pct', 'mean_gain_pct', 'mean_month',
+                                                                                  'shortfall_may_pct', 'shortfall_crra2_pct', 'n']}
+                         for r in S[(S.setting == 'main') & S.model.isin(SHOW)].itertuples()}
+    e = X[(X.setting == 'main') & (X.model == 'ens+R')]
+    ep, eq = e[e.form == 'prob'].set_index(['unique_id', 'season']), e[e.form == 'point'].set_index(['unique_id', 'season'])
+    J['ens_R_main_counts'] = {'point_short': int(eq.short.sum()), 'prob_short': int(ep.short.sum()),
+                              'avoided': int(eq.short.sum() - ep.short.sum()),
+                              'avoided_2025': int(eq.xs(2025, level='season').short.sum() - ep.xs(2025, level='season').short.sum()),
+                              'seasons_fewer': [int(y) for y in range(2013, 2026) if pick('main', 'ens+R')[f'fewer_{y}'] > 1e-12]}
+    # 2025 in detail (recalibrated ensemble): sale months, prices, and the chances of a shortfall seen in May
+    det = {}
+    for (m, uid, s), (R, F) in cases.items():
+        if m != 'ens+R' or s != 2025 or tier(uid) != 'primary':
+            continue
+        r = pol.get(pd.Period(f'{s}-05', 'M')) + spread
+        p_may = price[(uid, pd.Period(f'{s}-05', 'M'))]
+        b = cost['with_rent'][s] / p_may
+        DIST = {'point': {0: np.exp(F[0][:, 9:10])}, 'prob': {0: np.exp(to100(F[0]))}}
+        pw = {f: min(float((np.maximum(value(R[0] * DIST[f][0][h - 1], h, r, lam), 1e-6) < b).mean()) for h in range(1, 9)) for f in DIST}
+        det[uid.replace('wfp_wheat_', '')] = {'b': float(b), 'may_price': float(p_may), 'oct_price': float(price[(uid, pd.Period(f'{s}-10', 'M'))]),
+                                              'change_may_oct_pct': float(100 * (price[(uid, pd.Period(f'{s}-10', 'M'))] / p_may - 1)),
+                                              'k_point': int(eq.loc[(uid, s), 'k']), 'k_prob': int(ep.loc[(uid, s), 'k']),
+                                              'V_point': float(eq.loc[(uid, s), 'V']), 'V_prob': float(ep.loc[(uid, s), 'V']),
+                                              'min_chance_short_waiting_may_point': pw['point'], 'min_chance_short_waiting_may_prob': pw['prob']}
+    J['detail_2025_ens_R'] = det
     with open(B + 'safety_first.json', 'w') as fh:
         json.dump(J, fh, indent=1, default=float)
 
@@ -185,3 +212,6 @@ if __name__ == '__main__':
     t = pick('main', 'ens+R')
     print('ens+R main by season, fewer shortfalls (pp):', {y: round(100 * t[f'fewer_{y}'], 1) for y in range(2013, 2026)})
     print('ens+R main by season, value gain (pp):', {y: round(t[f'gain_{y}'], 2) for y in range(2013, 2026)})
+    print('ens+R main counts:', J['ens_R_main_counts'])
+    for u, v in J['detail_2025_ens_R'].items():
+        print(u, {k: round(x, 3) for k, x in v.items()})
