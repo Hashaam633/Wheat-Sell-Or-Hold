@@ -9,7 +9,9 @@ events in data/compiled/support_price_events_2027.csv, using only events public 
                          -> F = its level, q = benchmark_local.UNCERTAIN_REACH (0.5), as for the 2026 season;
   type 'no_procurement'  the federal government or Punjab says it will not buy wheat from the 2027 crop, or that no
                          support price will be set -> no floor (as coded for December 2025 - January 2026);
-the latest event before the origin decides. Events are added with the source and the date on which they became public,
+the latest event before the origin decides. A statement that the government will buy wheat at the announced price does
+not change the reach: procurement fell short of what was announced in 2024 and in 2026 (by July 2026 Punjab had bought
+about 16 percent of its target for the 2026 crop). Events are added with the source and the date on which they became public,
 by co-authors who read the source for the policy only, and are committed before the 2027-season prices are downloaded.
 
 benchmark_local.floor_for gets one new branch, after the first addendum's 2026 evaluation has been run with the frozen
