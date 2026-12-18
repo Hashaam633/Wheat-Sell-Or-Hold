@@ -51,6 +51,7 @@ step guarantee_exposure.py         # the guarantee's loss ratios and value per r
 step floor_access.py               # sell-or-hold with access to the support price at harvest (exploratory, v1.11)
 step cash_credit_farmgate.py       # cash needs with or without credit; farm-gate margins (exploratory, v1.11)
 step prospective_2026.py evaluate  # scores the registered 2026/2027 forecasts once new prices are in the panel (pending until then)
+step prospective_2027.py evaluate  # second addendum: the trade-aware M5's 2027 forecasts and the 2027 season (pending until then)
 step make_figure1.py               # figures/fig1_prices.png
 step make_figures_v3.py            # figures/fig2-fig9
 step make_paper_numbers.py         # results/paper_numbers.json (every number in the paper)
