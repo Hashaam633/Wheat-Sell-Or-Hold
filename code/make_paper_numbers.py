@@ -401,6 +401,10 @@ N['guarantee_exposure'] = json.load(open(B + 'guarantee_exposure.json'))
 N['execution_lag'] = json.load(open(B + 'execution_lag.json'))
 # v1.14 data check: Kaggle exchange rates against the State Bank (2015-2023) and World Bank (2006-2015) series
 N['fx_check'] = json.load(open(B + 'fx_check.json'))
+# v1.15 (exploratory): when the full distribution can change a decision (the wedge and the break-even band)
+N['decision_boundary'] = json.load(open(B + 'decision_boundary.json'))
+# v1.15 (exploratory): center-versus-shape swap test (medians and shapes exchanged between two forecasters)
+N['swap_test'] = json.load(open(B + 'swap_test.json'))
 
 # ---------------------------------------------------------------- write strict JSON (NaN -> null)
 txt = json.dumps(N, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o))
