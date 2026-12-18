@@ -320,4 +320,32 @@ chk('v1.15 trade-aware: M5 and SARIMA scored on the main benchmark rows', max(ab
 ts = list(csv.DictReader(open(R + 'results/trade_state_monthly.csv')))
 chk('v1.15 trade state: import channel closed 2014-10 to 2019-12 and 2024-03 to 2026-06 (months)',
     sum(r['import_open'] == '0' for r in ts), (2019 - 2014) * 12 + 3 + (2026 - 2024) * 12 + 4, tol=0.5)
+# ---- v1.15: safety-first farmer (safety_first.py), from other files
+SF = N['safety_first']
+cop = {int(r['season']): float(r['cost_market_with_rent_rs40kg']) for r in csv.DictReader(open(R + 'data/compiled/wheat_cost_of_production.csv'))}
+may = {(r['unique_id'], int(r['ds'][:4])): float(r['y']) for r in csv.DictReader(open(R + 'data/derived/colab_panel.csv')) if r['ds'][5:7] == '05'}
+sf = defaultdict(dict); sfb = {}; sfg = {}
+with gzip.open(B + 'safety_first_rows.csv.gz', 'rt') as f:
+    for r in csv.DictReader(f):
+        if r['setting'] == 'main':
+            key = (r['model'], r['unique_id'], int(r['season']))
+            sf[key][r['form']] = float(r['V']) < float(r['b']) - 1e-12
+            sfb[key] = abs(float(r['b']) - cop[key[2]] / may[(key[1], key[2])])
+            sfg[key + (r['form'],)] = float(r['V_crra2'])
+chk('v1.15 safety-first: reference point = cost / May price', max(sfb.values()), 0.0, tol=1e-7)
+dv = {(r['model'], r['unique_id'], int(r['season']), r['form']): float(r['V']) for r in csv.DictReader(gzip.open(B + 'decisions_v3_rows.csv.gz', 'rt'))
+      if r['tier'] == 'primary' and r['gamma'] == '2' and r['rule'] == 'B' and r['costs'] == 'base' and r['kbar'] == '8'}
+chk('v1.15 safety-first: CRRA farmer rows equal decisions_v3', max(abs(sfg[k] - dv[k]) for k in sfg), 0.0, tol=1e-7)
+ek = [k for k in sf if k[0] == 'ens+R']
+mainE = SF['by_setting']['main']['models']['ens+R']
+chk('v1.15 safety-first: ens+R point, share below cost (%)', 100 * sum(sf[k]['point'] for k in ek) / len(ek), mainE['shortfall_point_pct'], tol=1e-6)
+chk('v1.15 safety-first: ens+R prob, share below cost (%)', 100 * sum(sf[k]['prob'] for k in ek) / len(ek), mainE['shortfall_prob_pct'], tol=1e-6)
+chk('v1.15 safety-first: May price below cost (market-seasons)', sum(may[(k[1], k[2])] < cop[k[2]] for k in ek), sum(SF['may_below_cost_by_season'].values()), tol=0.5)
+def fewer(m):
+    ss = sorted({k[2] for k in sf if k[0] == m}); d = []
+    for s in ss:
+        ks = [k for k in sf if k[0] == m and k[2] == s]
+        d.append(sum(sf[k]['point'] for k in ks) / len(ks) - sum(sf[k]['prob'] for k in ks) / len(ks))
+    return sum(d) / len(d)
+chk('v1.15 safety-first: forecasters with fewer shortfalls (of 24)', sum(fewer(m) > 1e-9 for m in {k[0] for k in sf}), SF['by_setting']['main']['n_fewer'], tol=0.5)
 print('\nALL MATCH' if all(ok_all) else '\nSOME MISMATCH', f'({sum(ok_all)}/{len(ok_all)})')

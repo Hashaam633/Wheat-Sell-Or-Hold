@@ -39,6 +39,7 @@ step power_v3.py                   # minimum detectable effects (two designs)
 step ablation_m5_v3.py             # M5 without the world-price term / without the floor
 step trade_state.py                # monthly state of the wheat import and export channels from the checked timeline (v1.15)
 step m5_trade.py                   # trade-aware M5: world-price pull only while the relevant channel is open (exploratory, v1.15)
+step safety_first.py               # safety-first farmer with the cost of production as reference point (exploratory, v1.15)
 step placebo_world_price.py        # placebo world prices with scrambled timing (exploratory; about 20 minutes)
 step gap_predictive_test.py        # does the price gap predict price changes? all 16 series (exploratory)
 step risk_sensitivity.py           # more risk aversion and utility over net value (exploratory, v1.9)
