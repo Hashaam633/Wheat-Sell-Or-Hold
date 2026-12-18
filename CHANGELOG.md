@@ -12,7 +12,7 @@ Each entry gives the date printed on the draft. Section, table and figure number
 - New abstract and introduction sentences on these results; the target journal is the International Journal of Forecasting. The history of the drafts moves from the draft note to this file.
 - Numbering: the subsection on the timing of the plan is now 6.8; Figures 4-8 of v1.14.2 are now Figures 5-9.
 - All four analyses are exploratory and listed in Table 6. No earlier number changed.
-- First step toward a shorter paper with an online supplement.
+- First step toward a shorter paper: material moves to an online supplement (a separate Word file, with sections, tables and figures numbered S1, S2, ...), and the introduction, related work, discussion, limitations and conclusion are shortened. From the introduction to the declarations the main text has about 17,300 words (including tables and captions), against about 28,700 in v1.14.2, with 8 tables and 6 figures; further shortening is still to come.
 
 ## v1.14.2 (December 7, 2026)
 
