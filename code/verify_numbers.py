@@ -255,4 +255,97 @@ with open(R + 'data/derived/monthly_panel.csv') as f:
             diffs.append(abs(100 * (sum(kgm[r['month']]) / len(kgm[r['month']]) / float(r['fx_avg']) - 1)))
 chk('4.1 exchange rates: months compared with the State Bank series', len(diffs), N['fx_check']['overlap_sbp']['months'], tol=0.5)
 chk('4.1 exchange rates: mean absolute difference, %', sum(diffs) / len(diffs), N['fx_check']['overlap_sbp']['mean_abs_diff_pct'], tol=1e-3)
+# ---- v1.15: when point and probabilistic advice differ (decision_boundary.py) and the swap test (swap_test.py), from other files
+F24v = ['snaive', 'm0', 'sarima', 'ets', 'ecm', 'msar', 'lgbm', 'qrf', 'deepar', 'tft', 'm5', 'ens']; F24v += [m + '+R' for m in F24v]
+kk15 = defaultdict(dict); vv15 = defaultdict(dict)
+with gzip.open(B + 'decisions_v3_rows.csv.gz', 'rt') as f:
+    for r in csv.DictReader(f):
+        if (r['tier'] == 'primary' and r['rule'] == 'B' and r['costs'] == 'base' and r['kbar'] == '8' and r['model'] in F24v
+                and 2013 <= int(r['season']) <= 2025):
+            key = (r['model'], r['unique_id'], int(r['season']), int(r['gamma']))
+            kk15[key][r['form']] = int(r['k']); vv15[key][r['form']] = float(r['V'])
+def same_share(sel):
+    ks = [k for k in kk15 if sel(k)]
+    return 100 * sum(kk15[k]['point'] == kk15[k]['prob'] for k in ks) / len(ks)
+DB = N['decision_boundary']
+chk('v1.15 boundary: same month, 24 forecasters, gamma 2, 2013-2023', same_share(lambda k: k[3] == 2 and k[2] <= 2023), DB['by_gamma_regime']['2|R1']['same_month_pct'], tol=1e-6)
+chk('v1.15 boundary: same as the earlier same-decision share (R1)', DB['by_gamma_regime']['2|R1']['same_month_pct'], 100 * N['same_decision_share_all24']['R1'], tol=1e-3)
+chk('v1.15 boundary: symmetric forecasters agree at gamma 1', same_share(lambda k: k[3] == 1 and k[0] in ('sarima', 'sarima+R', 'ets', 'ets+R')), 100.0, tol=1e-9)
+ensk = [k for k in vv15 if k[0] == 'ens+R' and k[3] == 2]
+chk('v1.15 boundary: realized prob - point, ens+R, gamma 2', 100 * sum(vv15[k]['prob'] - vv15[k]['point'] for k in ensk) / len(ensk), DB['by_model_gamma']['ens+R|2']['realized_pp'], tol=1e-6)
+SW = N['swap_test']
+h6v = [t for t in N['primary_test_rows'] if t['test'].startswith('H6: ')][0]['mean_diff_pp']
+h6bv = [t for t in N['primary_test_rows'] if t['test'].startswith('H6b: ')][0]['mean_diff_pp']
+chk('v1.15 swap: M5 - SARIMA reproduces H6', SW['m5 vs sarima']['full_prob']['mean_pp'], h6v, tol=1e-4)
+chk('v1.15 swap: M5+R - SARIMA+R reproduces H6b', SW['m5+R vs sarima+R']['full_prob']['mean_pp'], h6bv, tol=1e-4)
+sw = defaultdict(lambda: defaultdict(list))
+with gzip.open(B + 'swap_test_rows.csv.gz', 'rt') as f:
+    for r in csv.DictReader(f):
+        if r['pair'] == 'm5 vs sarima' and r['form'] == 'prob':
+            sw[r['arm']][int(r['season'])].append(float(r['V']))
+cen = sum(0.5 * ((ce(sw['A'][s]) - ce(sw['Bcenter_Ashape'][s])) + (ce(sw['Acenter_Bshape'][s]) - ce(sw['B'][s]))) for s in sw['A']) / len(sw['A'])
+chk('v1.15 swap: center effect, M5 vs SARIMA', cen, SW['m5 vs sarima']['center_effect']['mean_pp'], tol=1e-4)
+# ---- v1.15: trade-aware M5 (m5_trade.py), from other files
+MT = N['m5_trade']
+dt = defaultdict(lambda: defaultdict(list)); vt = {}
+with open(B + 'm5_trade_decisions.csv') as f:
+    for r in csv.DictReader(f):
+        if r['tier'] == 'primary':
+            if r['gamma'] == '2' and r['form'] == 'prob':
+                dt[r['model']][int(r['season'])].append(float(r['V']))
+            if r['model'] == 'm5_trade' and int(r['season']) >= 2024:
+                vt[(r['unique_id'], r['season'], r['gamma'], r['form'])] = float(r['V'])
+dm = [ce(dt['m5_trade'][s]) - ce(dt['m5'][s]) for s in sorted(dt['m5'])]
+chk('v1.15 trade-aware: m5_trade - m5, gamma 2, primary', sum(dm) / len(dm), MT['decisions_gamma2']['primary|m5_trade - m5']['mean'], tol=1e-4)
+dh = [ce(dt['m5'][s]) - ce(dt['sarima'][s]) for s in sorted(dt['m5'])]
+chk('v1.15 trade-aware: M5 - SARIMA in the same run reproduces H6', sum(dh) / len(dh), h6v, tol=1e-4)
+vn = {}
+with open(B + 'ablation_decisions.csv') as f:
+    for r in csv.DictReader(f):
+        if r['model'] == 'm5_nogap' and r['tier'] == 'primary' and int(r['season']) >= 2024:
+            vn[(r['unique_id'], r['season'], r['gamma'], r['form'])] = float(r['V'])
+chk('v1.15 trade-aware: 2024-2025 decisions equal M5 without the pull (both channels closed)',
+    max(abs(vt[k] - vn[k]) for k in vn) if len(vn) == len(vt) else 99, 0.0, tol=1e-7)
+sb = {}
+with open(B + 'scores_by_tier_regime.csv') as f:
+    for r in csv.DictReader(f):
+        if r['tier'] == 'primary' and r['model'] in ('m5', 'sarima') and r['regime'] != 'All':
+            sb[(r['model'], r['regime'])] = float(r['qs'])
+st = {}
+with open(B + 'm5_trade_scores_regime.csv') as f:
+    for r in csv.DictReader(f):
+        if r['model'] in ('m5', 'sarima'):
+            st[(r['model'], r['regime'])] = float(r['qs'])
+chk('v1.15 trade-aware: M5 and SARIMA scored on the main benchmark rows', max(abs(st[k] - sb[k]) for k in sb), 0.0, tol=1e-9)
+ts = list(csv.DictReader(open(R + 'results/trade_state_monthly.csv')))
+chk('v1.15 trade state: import channel closed 2014-10 to 2019-12 and 2024-03 to 2026-06 (months)',
+    sum(r['import_open'] == '0' for r in ts), (2019 - 2014) * 12 + 3 + (2026 - 2024) * 12 + 4, tol=0.5)
+# ---- v1.15: safety-first farmer (safety_first.py), from other files
+SF = N['safety_first']
+cop = {int(r['season']): float(r['cost_market_with_rent_rs40kg']) for r in csv.DictReader(open(R + 'data/compiled/wheat_cost_of_production.csv'))}
+may = {(r['unique_id'], int(r['ds'][:4])): float(r['y']) for r in csv.DictReader(open(R + 'data/derived/colab_panel.csv')) if r['ds'][5:7] == '05'}
+sf = defaultdict(dict); sfb = {}; sfg = {}
+with gzip.open(B + 'safety_first_rows.csv.gz', 'rt') as f:
+    for r in csv.DictReader(f):
+        if r['setting'] == 'main':
+            key = (r['model'], r['unique_id'], int(r['season']))
+            sf[key][r['form']] = float(r['V']) < float(r['b']) - 1e-12
+            sfb[key] = abs(float(r['b']) - cop[key[2]] / may[(key[1], key[2])])
+            sfg[key + (r['form'],)] = float(r['V_crra2'])
+chk('v1.15 safety-first: reference point = cost / May price', max(sfb.values()), 0.0, tol=1e-7)
+dv = {(r['model'], r['unique_id'], int(r['season']), r['form']): float(r['V']) for r in csv.DictReader(gzip.open(B + 'decisions_v3_rows.csv.gz', 'rt'))
+      if r['tier'] == 'primary' and r['gamma'] == '2' and r['rule'] == 'B' and r['costs'] == 'base' and r['kbar'] == '8'}
+chk('v1.15 safety-first: CRRA farmer rows equal decisions_v3', max(abs(sfg[k] - dv[k]) for k in sfg), 0.0, tol=1e-7)
+ek = [k for k in sf if k[0] == 'ens+R']
+mainE = SF['by_setting']['main']['models']['ens+R']
+chk('v1.15 safety-first: ens+R point, share below cost (%)', 100 * sum(sf[k]['point'] for k in ek) / len(ek), mainE['shortfall_point_pct'], tol=1e-6)
+chk('v1.15 safety-first: ens+R prob, share below cost (%)', 100 * sum(sf[k]['prob'] for k in ek) / len(ek), mainE['shortfall_prob_pct'], tol=1e-6)
+chk('v1.15 safety-first: May price below cost (market-seasons)', sum(may[(k[1], k[2])] < cop[k[2]] for k in ek), sum(SF['may_below_cost_by_season'].values()), tol=0.5)
+def fewer(m):
+    ss = sorted({k[2] for k in sf if k[0] == m}); d = []
+    for s in ss:
+        ks = [k for k in sf if k[0] == m and k[2] == s]
+        d.append(sum(sf[k]['point'] for k in ks) / len(ks) - sum(sf[k]['prob'] for k in ks) / len(ks))
+    return sum(d) / len(d)
+chk('v1.15 safety-first: forecasters with fewer shortfalls (of 24)', sum(fewer(m) > 1e-9 for m in {k[0] for k in sf}), SF['by_setting']['main']['n_fewer'], tol=0.5)
 print('\nALL MATCH' if all(ok_all) else '\nSOME MISMATCH', f'({sum(ok_all)}/{len(ok_all)})')

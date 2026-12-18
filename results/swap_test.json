@@ -1,0 +1,263 @@
+{
+ "m5 vs sarima": {
+  "full_prob": {
+   "mean_pp": 5.7460321491542485,
+   "p_one_sided": 0.07568359375,
+   "ci90_lo": -0.22559214133281066,
+   "ci90_hi": 12.360119859851087,
+   "wins": 9,
+   "losses": 2,
+   "seasons": 13
+  },
+  "center_effect": {
+   "mean_pp": 5.847454129238291,
+   "p_one_sided": 0.0634765625,
+   "ci90_lo": -0.13179169314104455,
+   "ci90_hi": 12.470917062995902,
+   "wins": 9,
+   "losses": 2,
+   "seasons": 13
+  },
+  "shape_effect": {
+   "mean_pp": -0.10142198008404281,
+   "p_one_sided": 1.0,
+   "ci90_lo": -0.2197476235154261,
+   "ci90_hi": 0.0,
+   "wins": 0,
+   "losses": 3,
+   "seasons": 13
+  },
+  "interaction_pp": 0.4821747361729458,
+  "center_with_B_shape": {
+   "mean_pp": 5.606366761151818,
+   "p_one_sided": 0.09521484375,
+   "ci90_lo": -0.37773466702131586,
+   "ci90_hi": 12.254844404103276,
+   "wins": 9,
+   "losses": 2,
+   "seasons": 13
+  },
+  "center_with_A_shape": {
+   "mean_pp": 6.088541497324765,
+   "p_one_sided": 0.04296875,
+   "ci90_lo": 0.06382769649533326,
+   "ci90_hi": 12.646193643096678,
+   "wins": 9,
+   "losses": 2,
+   "seasons": 13
+  },
+  "shape_with_A_center": {
+   "mean_pp": 0.1396653880024301,
+   "p_one_sided": 0.125,
+   "ci90_lo": 0.0,
+   "ci90_hi": 0.2851470853375515,
+   "wins": 3,
+   "losses": 0,
+   "seasons": 13
+  },
+  "shape_with_B_center": {
+   "mean_pp": -0.3425093481705157,
+   "p_one_sided": 1.0,
+   "ci90_lo": -0.6481785403986451,
+   "ci90_hi": 0.0,
+   "wins": 0,
+   "losses": 3,
+   "seasons": 13
+  },
+  "center_point_form": {
+   "mean_pp": 6.119479061284213,
+   "p_one_sided": 0.0078125,
+   "ci90_lo": 0.509668741664145,
+   "ci90_hi": 12.412144888979187,
+   "wins": 7,
+   "losses": 1,
+   "seasons": 13
+  },
+  "pooled_ce_pct": {
+   "A|point": 6.122308110471808,
+   "A|prob": 6.077378060530236,
+   "Acenter_Bshape|point": 6.122308110471808,
+   "Acenter_Bshape|prob": 5.938542222049259,
+   "B|point": 2.065566561494081,
+   "B|prob": 2.631357410081181,
+   "Bcenter_Ashape|point": 2.065566561494081,
+   "Bcenter_Ashape|prob": 2.297801326685067
+  },
+  "same_month_hybrids_vs_A_pct": 93.33333333333333,
+  "n_market_seasons": 60
+ },
+ "m5+R vs ens+R": {
+  "full_prob": {
+   "mean_pp": 5.16213872585907,
+   "p_one_sided": 0.111328125,
+   "ci90_lo": -1.1587952866157825,
+   "ci90_hi": 11.629482907961819,
+   "wins": 7,
+   "losses": 5,
+   "seasons": 13
+  },
+  "center_effect": {
+   "mean_pp": 4.8223864773671705,
+   "p_one_sided": 0.0911865234375,
+   "ci90_lo": -0.6996289287373315,
+   "ci90_hi": 10.360626532921827,
+   "wins": 7,
+   "losses": 6,
+   "seasons": 13
+  },
+  "shape_effect": {
+   "mean_pp": 0.3397522484918993,
+   "p_one_sided": 0.37548828125,
+   "ci90_lo": -0.7175818945971849,
+   "ci90_hi": 1.544215189604382,
+   "wins": 7,
+   "losses": 6,
+   "seasons": 13
+  },
+  "interaction_pp": 1.507162536855926,
+  "center_with_B_shape": {
+   "mean_pp": 4.068805208939208,
+   "p_one_sided": 0.12060546875,
+   "ci90_lo": -1.5262479007396053,
+   "ci90_hi": 9.543157642730014,
+   "wins": 5,
+   "losses": 7,
+   "seasons": 13
+  },
+  "center_with_A_shape": {
+   "mean_pp": 5.5759677457951335,
+   "p_one_sided": 0.052734375,
+   "ci90_lo": -0.055920428467796934,
+   "ci90_hi": 11.313663737014057,
+   "wins": 9,
+   "losses": 3,
+   "seasons": 13
+  },
+  "shape_with_A_center": {
+   "mean_pp": 1.0933335169198624,
+   "p_one_sided": 0.09765625,
+   "ci90_lo": -0.2034212987470807,
+   "ci90_hi": 2.5294993466575555,
+   "wins": 8,
+   "losses": 2,
+   "seasons": 13
+  },
+  "shape_with_B_center": {
+   "mean_pp": -0.4138290199360637,
+   "p_one_sided": 0.73046875,
+   "ci90_lo": -1.637304721610905,
+   "ci90_hi": 0.8234102628884835,
+   "wins": 3,
+   "losses": 6,
+   "seasons": 13
+  },
+  "center_point_form": {
+   "mean_pp": 6.596238491163494,
+   "p_one_sided": 0.099609375,
+   "ci90_lo": -0.7346501578480047,
+   "ci90_hi": 14.567229696265283,
+   "wins": 5,
+   "losses": 6,
+   "seasons": 13
+  },
+  "pooled_ce_pct": {
+   "A|point": 6.122308110471808,
+   "A|prob": 5.790054278662504,
+   "Acenter_Bshape|point": 6.122308110471808,
+   "Acenter_Bshape|prob": 5.136438766210216,
+   "B|point": 1.7457077061887594,
+   "B|prob": 2.2389318557531013,
+   "Bcenter_Ashape|point": 1.7457077061887594,
+   "Bcenter_Ashape|prob": 1.6112391697328032
+  },
+  "same_month_hybrids_vs_A_pct": 78.33333333333333,
+  "n_market_seasons": 60
+ },
+ "m5+R vs sarima+R": {
+  "full_prob": {
+   "mean_pp": 4.875367197610787,
+   "p_one_sided": 0.07666015625,
+   "ci90_lo": -0.29854962715560873,
+   "ci90_hi": 10.40608932948492,
+   "wins": 9,
+   "losses": 2,
+   "seasons": 13
+  },
+  "center_effect": {
+   "mean_pp": 5.0892381142901035,
+   "p_one_sided": 0.041015625,
+   "ci90_lo": 0.12559771539005227,
+   "ci90_hi": 10.457340207288441,
+   "wins": 9,
+   "losses": 2,
+   "seasons": 13
+  },
+  "shape_effect": {
+   "mean_pp": -0.21387091667931854,
+   "p_one_sided": 0.8046875,
+   "ci90_lo": -0.6426596585169031,
+   "ci90_hi": 0.21191184358726467,
+   "wins": 2,
+   "losses": 5,
+   "seasons": 13
+  },
+  "interaction_pp": 0.9482695259428379,
+  "center_with_B_shape": {
+   "mean_pp": 4.6151033513186865,
+   "p_one_sided": 0.07421875,
+   "ci90_lo": -0.246959566072242,
+   "ci90_hi": 9.952031361242303,
+   "wins": 8,
+   "losses": 2,
+   "seasons": 13
+  },
+  "center_with_A_shape": {
+   "mean_pp": 5.563372877261523,
+   "p_one_sided": 0.0234375,
+   "ci90_lo": 0.46519710250222235,
+   "ci90_hi": 11.002908803142414,
+   "wins": 9,
+   "losses": 2,
+   "seasons": 13
+  },
+  "shape_with_A_center": {
+   "mean_pp": 0.2602638462921004,
+   "p_one_sided": 0.25,
+   "ci90_lo": -0.269993423471776,
+   "ci90_hi": 0.8002259574134519,
+   "wins": 5,
+   "losses": 1,
+   "seasons": 13
+  },
+  "shape_with_B_center": {
+   "mean_pp": -0.6880056796507374,
+   "p_one_sided": 1.0,
+   "ci90_lo": -1.2135700419719475,
+   "ci90_hi": -0.2083125234314404,
+   "wins": 0,
+   "losses": 5,
+   "seasons": 13
+  },
+  "center_point_form": {
+   "mean_pp": 6.119479061284213,
+   "p_one_sided": 0.0078125,
+   "ci90_lo": 0.509668741664145,
+   "ci90_hi": 12.412144888979187,
+   "wins": 7,
+   "losses": 1,
+   "seasons": 13
+  },
+  "pooled_ce_pct": {
+   "A|point": 6.122308110471808,
+   "A|prob": 5.790054278662504,
+   "Acenter_Bshape|point": 6.122308110471808,
+   "Acenter_Bshape|prob": 5.6593817371972,
+   "B|point": 2.065566561494081,
+   "B|prob": 2.353352455296731,
+   "Bcenter_Ashape|point": 2.065566561494081,
+   "Bcenter_Ashape|prob": 1.6429783130050613
+  },
+  "same_month_hybrids_vs_A_pct": 86.66666666666667,
+  "n_market_seasons": 60
+ }
+}

@@ -28,6 +28,7 @@ The terms for redistributing these files could not be confirmed, so they are not
 | File | Contents |
 |---|---|
 | `wdi_official_fx_pak.csv` | Official annual average exchange rate, rupees per US dollar, 2006–2015: World Bank, World Development Indicators, indicator PA.NUS.FCRF (from the IMF's International Financial Statistics), CC BY 4.0; values copied from the WDI file (datahub.io copy) on December 6, 2026. Used only by `code/fx_check.py` to check the Kaggle series |
+| `trade_policy_timeline.csv` | Dated government decisions on wheat imports and exports, 2007-2026 (export bans and permissions, export subsidies, import duties, private and government imports), each with the date it became public, the date it took effect, a source link and how far the date has been checked; compiled in December 2026 from news reports, State Bank circulars, USDA FAS GAIN reports, Global Trade Alert and the FAO policy archive (v2: checked by the co-authors in December 2026, with 11 decisions added; 2 rows lack only the exact day) | Facts compiled by the authors; each row cites its source | Input to the trade-aware M5 (exploratory, v1.15) |
 | `support_prices.csv` | Wheat support price (rupees per 40 kg) in force at each harvest, 2006–2026, and whether Punjab procured. Compiled from the sources named in the `source` column (Agricultural Statistics of Pakistan, published studies and news reports; see Appendix Table E1 of the paper) |
 
 ## `derived/`: built by the scripts in `code/`

@@ -1,4 +1,5 @@
 """Figures from the v3 benchmark and decision analysis. Reads benchmark/*.csv; writes figures/fig6_*.png onwards."""
+import json
 import os
 
 import matplotlib
@@ -227,3 +228,41 @@ h, l = axes[0].get_legend_handles_labels()
 fig.legend(h, l, fontsize=7, loc='upper center', ncol=2, bbox_to_anchor=(0.5, 1.0))
 fig.tight_layout(rect=(0, 0, 1, 0.9)); fig.savefig(FIG + 'fig8_floor_access.png'); plt.close(fig)
 print('fig8 written')
+
+
+# ---------------------------------------------------------------- Paper Figure 9 (v1.15, exploratory): when point and probabilistic advice differ
+J9 = json.load(open(B + 'decision_boundary.json'))
+P9 = pd.read_csv(B + 'decision_boundary_points.csv.gz'); P9 = P9[P9.gamma == 2]
+G9 = [0, 1, 2, 4]
+sym9 = [J9['symmetric_same_month_by_gamma'][str(g)] for g in G9]
+all9 = [J9['by_gamma_all'][str(g)]['same_month_pct'] for g in G9]
+XL9, YL9 = (-6, 12), (-10, 24)
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(W, 3.4), gridspec_kw={'width_ratios': [1, 1.35]})
+a1.plot(G9, sym9, '-o', color=C['violet'], lw=1.4, ms=5)
+a1.plot(G9, all9, '--s', color=C['ink2'], lw=1.2, ms=4.5)
+a1.text(4.2, sym9[-1], 'SARIMA and ETS\n(symmetric)', color=C['violet'], va='center', fontsize=8)
+a1.text(4.2, all9[-1] - 1.5, 'All 24\nforecasters', color=C['ink2'], va='center', fontsize=8)
+a1.set_xticks(G9); a1.set_xlim(-0.3, 6.4); a1.set_ylim(68, 102)
+a1.set_xlabel('Risk aversion γ'); a1.set_ylabel('Same sale month (%)')
+a1.set_title('Symmetric forecasts agree at γ = 1', loc='left', fontsize=9)
+a2.fill_between([0, XL9[1]], [0, 0], [0, XL9[1]], color='#d9d8d3', alpha=0.6, lw=0)
+a2.fill_between([XL9[0], 0], [XL9[0], 0], [0, 0], color='#d9d8d3', alpha=0.6, lw=0)
+a2.axhline(0, color=C['grey'], lw=0.8); a2.plot(XL9, XL9, color=C['grey'], lw=0.8, ls='--')
+ag9 = P9[~P9.disagree]
+a2.scatter(100 * ag9.wedge, 100 * ag9.delta, s=3, color='#9c9b96', alpha=0.35, lw=0, label='Advice agrees', rasterized=True)
+for rg, col, mk, lab in [('R1', C['blue'], 'o', 'Differs, 2013–2023'), ('2024', C['orange'], '^', 'Differs, 2024'), ('2025', C['aqua'], 's', 'Differs, 2025')]:
+    d = P9[P9.disagree & (P9.regime.astype(str) == rg)]
+    a2.scatter(100 * d.wedge, 100 * d.delta, s=11, color=col, marker=mk, lw=0.3, edgecolors='white', label=lab, zorder=3)
+a2.set_xlim(*XL9); a2.set_ylim(*YL9)
+a2.set_xlabel('Wedge: effect of the shape on waiting (%)'); a2.set_ylabel('Median gain from waiting (%)')
+a2.set_title('Advice differs only near break-even', loc='left', fontsize=9)
+a2.legend(loc='upper center', bbox_to_anchor=(0.45, -0.2), ncol=2, fontsize=7, handletextpad=0.3, markerscale=1.3, columnspacing=1.2)
+for ax_, lt, dx in [(a1, 'a', -0.22), (a2, 'b', -0.18)]:
+    ax_.tick_params(labelsize=7)
+    ax_.text(dx, 1.02, lt, transform=ax_.transAxes, fontweight='bold', fontsize=10, va='bottom', ha='left')
+fig.tight_layout(); fig.savefig(FIG + 'fig9_decision_boundary.png'); plt.close(fig)
+out9 = (100 * P9.wedge < XL9[0]) | (100 * P9.wedge > XL9[1]) | (100 * P9.delta < YL9[0]) | (100 * P9.delta > YL9[1])
+json.dump({'n_months': int(len(P9)), 'n_outside': int(out9.sum()), 'n_differ': int(P9.disagree.sum()),
+           'n_differ_outside': int((out9 & P9.disagree).sum()), 'xlim_pct': list(XL9), 'ylim_pct': list(YL9)},
+          open(B + 'fig9_axes.json', 'w'), indent=1)      # decision months beyond the axes of panel (b), for the caption
+print('fig9 written')
