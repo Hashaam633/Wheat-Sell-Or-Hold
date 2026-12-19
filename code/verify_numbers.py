@@ -348,6 +348,40 @@ def fewer(m):
         d.append(sum(sf[k]['point'] for k in ks) / len(ks) - sum(sf[k]['prob'] for k in ks) / len(ks))
     return sum(d) / len(d)
 chk('v1.15 safety-first: forecasters with fewer shortfalls (of 24)', sum(fewer(m) > 1e-9 for m in {k[0] for k in sf}), SF['by_setting']['main']['n_fewer'], tol=0.5)
+# ---- v1.17: safety-first reference points for a family that keeps part of its crop, and the support price's margin
+cwo = {int(r['season']): float(r['cost_market_without_rent_rs40kg']) for r in csv.DictReader(open(R + 'data/compiled/wheat_cost_of_production.csv'))}
+SOLD17 = {'ms67': 2 / 3, 'ms56': 0.56, 'ms41': 0.41}
+hu = defaultdict(dict); hub = 0.0
+with gzip.open(B + 'safety_first_rows.csv.gz', 'rt') as f:
+    for r in csv.DictReader(f):
+        nm = r['setting']; base = nm.split('_')[0]
+        if base not in SOLD17:
+            continue
+        s13 = 0.9 if nm.endswith('_13lo') else 1.1 if nm.endswith('_13hi') else 1.0
+        sea = int(r['season'])
+        ref = cwo[sea] / SOLD17[base] * (s13 if sea == 2013 else 1.0)
+        hub = max(hub, abs(float(r['b']) - ref / may[(r['unique_id'], sea)]))
+        if nm == base:
+            hu[(nm, r['model'], r['unique_id'], sea)][r['form']] = float(r['V']) < float(r['b']) - 1e-12
+chk('v1.17 safety-first: home-use reference = cost without land rent / share sold / May price', hub, 0.0, tol=1e-7)
+for nm in SOLD17:
+    kk = [k for k in hu if k[0] == nm and k[1] == 'ens+R']
+    for form in ['point', 'prob']:
+        chk(f'v1.17 safety-first: {nm} ens+R {form}, share below the reference (%)', 100 * sum(hu[k][form] for k in kk) / len(kk),
+            SF['by_setting'][nm]['models']['ens+R'][f'shortfall_{form}_pct'], tol=1e-6)
+    def fewer17(m, nm=nm):
+        d = []
+        for sea in sorted({k[3] for k in hu if k[0] == nm and k[1] == m}):
+            ks = [k for k in hu if k[0] == nm and k[1] == m and k[3] == sea]
+            d.append(sum(hu[k]['point'] for k in ks) / len(ks) - sum(hu[k]['prob'] for k in ks) / len(ks))
+        return sum(d) / len(d)
+    chk(f'v1.17 safety-first: {nm}, forecasters with fewer shortfalls (of 24)', sum(fewer17(m) > 1e-9 for m in {k[1] for k in hu if k[0] == nm}),
+        SF['by_setting'][nm]['n_fewer'], tol=0.5)
+chk('v1.17 safety-first: ms41 reference above the May price (market-seasons)', sum(cwo[k[3]] / 0.41 > may[(k[2], k[3])] for k in hu if k[0] == 'ms41' and k[1] == 'ens+R'),
+    SF['ref_above_may']['ms41'][0], tol=0.5)
+spc = {int(r['harvest_year']): r['support_price_rs40'] for r in csv.DictReader(open(R + 'data/compiled/support_prices.csv'))}
+mg = sorted(100 * (float(spc[y]) / cop[y] - 1) for y in range(2013, 2025))
+chk('v1.17 support price above the cost with land rent, median 2013-2024 (%)', (mg[5] + mg[6]) / 2, SF['support_margin_median_pct'], tol=1e-9)
 # ---- v1.16: every month in which the two kinds of advice differ lies in Figure 4b's band (from the points file)
 nd = nb = na = 0
 with gzip.open(B + 'decision_boundary_points.csv.gz', 'rt') as f:
