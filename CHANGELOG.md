@@ -4,6 +4,15 @@
 
 Each entry gives the date printed on the draft. Section, table and figure numbers refer to the draft named in the entry. Corrections that changed results are also reported in Table 6 of the paper, with their effect on the numbers.
 
+## v1.17 (December 19, 2026)
+
+- Answers a second email from the agricultural economist who suggested the safety-first check: how far above breakeven the reference point should be, and whether breakeven fits farmers who eat part of their grain. Every result of v1.16 is unchanged; `code/safety_first.py` reproduces each earlier setting exactly.
+- The margin: in 2013-2024 the support price stood a median of 12 percent above the Agriculture Policy Institute's cost estimate for the same crop (1 percent in 2019 to 76 percent in 2023), so the check with a 10 percent margin is close to the margin that the support price usually gave (Section S13).
+- Home use: estimates of the share of wheat that farm families keep range from almost one third (Competition Commission of Pakistan, 2020) through 44 percent in the Punjab (Davies et al., 2026) to 59 percent (Davies & Ejaz, 2025). New reference points for an owner who pays the cost of the whole crop, without land rent, out of the grain he sells: that cost divided by the share sold (settings `ms67`, `ms56` and `ms41`). Probabilistic advice from the recalibrated ensemble sold below them in 10.0, 35.0 and 75.0 percent of market-seasons, against 20.0, 43.3 and 81.7 percent for point advice; the distribution gave fewer such sales for 24, 24 and 23 of the 24 forecasters, and more for none. The unconfirmed 2013 cost without land rent is checked at 10 percent lower and higher, with the same counts.
+- Cites Eronmwon (2025), a dissertation in which information on expected production cost and prices raised pre-harvest hedging, in Section S13.
+- One sentence added to the safety-first paragraph of the main text (Section 7.6), a paragraph to Section S13, three rows to Table S7, and the Table S4 row updated. New references: Davies and Ejaz (2025), Davies et al. (2026), Eronmwon (2025).
+- `verify_numbers.py`: 12 new checks, recomputed from the row file and the data files: the home-use reference points, the shares of sales below them, the counts of forecasters, and the support price's margin (122/122).
+
 ## v1.16 (December 19, 2026)
 
 - Answers a review of v1.15 by the authors' advisor. No result changed; every new number in the text comes from the existing result files.
