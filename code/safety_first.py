@@ -26,6 +26,18 @@ Settings (all at base costs: credit spread 5 points, loss 0.3 percent a month, s
   norent    cost without land rent
   fbmean    fallback: highest expected value
   c25lo/hi  the 2025 cost 10 percent lower / higher
+  ms67, ms56, ms41  (v1.17; Walters, December 19, 2026, asked whether breakeven fits farmers who eat part of their grain)
+            an owner who keeps part of the crop for home use and seed and must pay the cost of the whole crop, without land
+            rent, out of the part he sells: reference = cost without land rent / share sold. ms67: keeps one third, sells two
+            thirds (Competition Commission of Pakistan, 2020, policy note on the wheat sector: 'almost 1/3rd of the total wheat
+            is kept by the farmers for their domestic consumption'). ms56: keeps 44 percent (Punjab: 40 percent retained for
+            consumption, 4 percent as seed; Davies, Ejaz, Akram and Ali, 2026, IFPRI presentation, chart credited to IFC,
+            https://hdl.handle.net/10568/181059). ms41: sells 41 percent ('Of the total 24.4 mmt produced, only 41% (9.9 mmt)
+            was sold'; Davies and Ejaz, 2025, IFPRI report, https://hdl.handle.net/10568/179396).
+  ms67_13lo/hi, ms56_13lo/hi, ms41_13lo/hi  the same with the 2013 cost without land rent 10 percent lower / higher (that
+            value, 774, is not confirmed; see data/compiled/wheat_cost_of_production.csv)
+Also written: the support price's margin over the cost with land rent, 2013-2024 (data/compiled/support_prices.csv), the
+guide for the margin of m110.
 Forecasters: the paper's 24 (12 approaches, raw and recalibrated); primary panel; seasons 2013-2025. Main contrast: the
 recalibrated ensemble (the forecaster of the plan's H1).
 Outcomes per market-season: realized V, whether it fell short of the reference (V < b), by how much (b - V, if positive), sale
@@ -46,11 +58,16 @@ from paths import COMPILED, RESULTS
 B = RESULTS
 BASE_MODELS = ['snaive', 'm0', 'sarima', 'ets', 'ecm', 'msar', 'lgbm', 'qrf', 'deepar', 'tft', 'm5', 'ens']
 FORECASTERS = BASE_MODELS + [m + '+R' for m in BASE_MODELS]
-# name: (cost basis, multiple of cost, alpha, fallback, scale of the 2025 cost)
+# name: (cost basis, multiple of cost, alpha, fallback, scale of the 2025 cost[, scale of the 2013 cost])
 SETTINGS = {'main': ('with_rent', 1.0, 0.10, 'roy', 1.0), 'a05': ('with_rent', 1.0, 0.05, 'roy', 1.0),
             'a20': ('with_rent', 1.0, 0.20, 'roy', 1.0), 'm110': ('with_rent', 1.1, 0.10, 'roy', 1.0),
             'norent': ('without_rent', 1.0, 0.10, 'roy', 1.0), 'fbmean': ('with_rent', 1.0, 0.10, 'mean', 1.0),
             'c25lo': ('with_rent', 1.0, 0.10, 'roy', 0.9), 'c25hi': ('with_rent', 1.0, 0.10, 'roy', 1.1)}
+SOLD = {'ms67': 2 / 3, 'ms56': 0.56, 'ms41': 0.41}                     # v1.17: share of the crop sold (the rest kept for home use and seed)
+for _n, _s in SOLD.items():
+    SETTINGS[_n] = ('without_rent', 1 / _s, 0.10, 'roy', 1.0)
+    SETTINGS[_n + '_13lo'] = ('without_rent', 1 / _s, 0.10, 'roy', 1.0, 0.9)
+    SETTINGS[_n + '_13hi'] = ('without_rent', 1 / _s, 0.10, 'roy', 1.0, 1.1)
 SHOW = ['ens+R', 'm5+R', 'sarima+R', 'ens', 'm5', 'sarima']
 
 
@@ -87,6 +104,8 @@ if __name__ == '__main__':
     C = pd.read_csv(COMPILED + 'wheat_cost_of_production.csv')
     cost = {'with_rent': dict(zip(C.season, C.cost_market_with_rent_rs40kg)),
             'without_rent': dict(zip(C.season, C.cost_market_without_rent_rs40kg))}
+    SP = pd.read_csv(COMPILED + 'support_prices.csv').set_index('harvest_year').support_price_rs40
+    support_margin = {int(y): float(100 * (SP[y] / cost['with_rent'][y] - 1)) for y in range(2013, 2025)}   # 2025: no support price
     D, price, pol = load()
     D = D[D.model.isin(FORECASTERS)]
     cases = build_cases(D, price)
@@ -104,8 +123,8 @@ if __name__ == '__main__':
             Vb, kb = decide(R, DIST, 0, r, lam, form, 'B', 8)
             worst = max(worst, abs(Vc - Vb) + abs(kc - kb))
             Vg, kg = decide(R, DIST, 2, r, lam, form, 'B', 8)          # the paper's CRRA farmer, for reference
-            for name, (basis, mult, alpha, fb, sc25) in SETTINGS.items():
-                b = mult * (sc25 if s == 2025 else 1.0) * cost[basis][s] / p_may
+            for name, (basis, mult, alpha, fb, sc25, *sc13) in SETTINGS.items():
+                b = mult * (sc25 if s == 2025 else sc13[0] if (s == 2013 and sc13) else 1.0) * cost[basis][s] / p_may
                 V, k = decide_sf(R, DIST, r, lam, form, b, alpha, fb)
                 rows.append((m, form, uid, s, name, b, V, k, Vg, kg))
     assert worst < 1e-12, worst
@@ -151,10 +170,16 @@ if __name__ == '__main__':
     main = X[(X.setting == 'main') & (X.model == 'ens+R') & (X.form == 'prob')]
     J = {'check_rule_b_risk_neutral_max_abs': worst,
          'cost_with_rent_rs40kg': {int(k): float(v) for k, v in cost['with_rent'].items()},
+         'cost_without_rent_rs40kg': {int(k): float(v) for k, v in cost['without_rent'].items()},
+         'share_sold': SOLD,
+         'support_margin_pct': support_margin,
+         'support_margin_median_pct': float(np.median(list(support_margin.values()))),
          'market_seasons': int(len(main)),
          'may_below_cost_by_season': {int(k): int(v) for k, v in main.groupby('season').short_may.sum().items()},
          'markets_by_season': {int(k): int(v) for k, v in main.groupby('season').size().items()},
          'b_range_by_season': {int(k): [float(v.min()), float(v.max())] for k, v in main.groupby('season').b},
+         'ref_above_may': {nm: [int((X[(X.setting == nm) & (X.model == 'ens+R') & (X.form == 'prob')].b > 1 + 1e-12).sum()), int(len(main))]
+                           for nm in ['main', 'm110'] + list(SOLD)},          # market-seasons whose reference is above the May price
          'by_setting': {}}
     for name in SETTINGS:
         Tn = T[T.setting == name]
