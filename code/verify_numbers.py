@@ -477,4 +477,107 @@ chk('v1.18 deciles: rows match', sum(abs(r['n'] - fd19[(r['model'], r['window'])
 mt = [float(r['max_abs_diff']) for r in csv.DictReader(open(B + 'mutation_test.csv'))]
 chk('v1.18 look-ahead: largest change with random later data', max(mt), N['lookahead_audit']['A_local']['max_abs_diff'], tol=1e-12)
 chk('v1.18 look-ahead: forecasts compared', sum(int(r['origins_checked']) for r in csv.DictReader(open(B + 'mutation_test.csv'))), N['lookahead_audit']['A_local']['forecasts_compared'], tol=0.5)
+# ---- v1.20: checks added after an outside review of v1.19 (all exploratory results)
+# (a) M5's world-price pull split into the exchange rate and the dollar wheat price (m5_fx_decomposition.py)
+FX = N['m5_fx']
+mp = {r['month']: r for r in csv.DictReader(open(R + 'data/derived/monthly_panel.csv'))}
+months = sorted(mp)
+idm = max(abs(math.log(float(r['wb_wheat_us_hrw_usd_mt'])) + math.log(float(r['fx_avg'])) + math.log(0.04) - math.log(float(r['world_hrw_rs40'])))
+          for r in mp.values() if r['fx_avg'] and r['wb_wheat_us_hrw_usd_mt'] and r['world_hrw_rs40'])
+chk('v1.20 world price in rupees = HRW $ x fx x 0.04', idm, 0.0, tol=1e-9)
+prev = {m: months[i - 1] for i, m in enumerate(months) if i > 0}            # last month, known at the origin
+lfx1 = {m: math.log(float(mp[p]['fx_avg'])) for m, p in prev.items() if mp[p]['fx_avg']}
+lhrw1 = {m: math.log(float(mp[p]['wb_wheat_us_hrw_usd_mt'])) for m, p in prev.items() if mp[p]['wb_wheat_us_hrw_usd_mt']}
+lw1 = {m: math.log(float(mp[p]['world_hrw_rs40'])) for m, p in prev.items() if mp[p]['world_hrw_rs40']}
+logp = defaultdict(dict)
+for r in csv.DictReader(open(R + 'data/derived/colab_panel.csv')):
+    if r['y'] not in ('', 'nan'):
+        logp[r['unique_id']][r['ds'][:7]] = math.log(float(r['y']))
+PRIM5 = ['wfp_wheat_Karachi', 'wfp_wheat_Lahore', 'wfp_wheat_Multan', 'wfp_wheat_Peshawar', 'wfp_wheat_Quetta']
+mg = defaultdict(lambda: defaultdict(list))
+for uid in PRIM5:
+    s_ = logp[uid]
+    gm = sorted(m for m in s_ if m in lw1)                                    # months where M5's gap exists
+    for y_ in range(2013, 2026):
+        o, cut, o12 = f'{y_}-05', f'{y_}-04', f'{y_ - 1}-05'
+        tr = [m for m in gm if m <= cut]
+        if o not in gm or len(tr) < 36:
+            continue
+        gapv = lambda m: s_[m] - lw1[m]
+        Dv = lambda m: s_[m] - lfx1[m]
+        mg[y_]['gap_dev'].append(gapv(o) - mv([gapv(m) for m in tr]))
+        mg[y_]['x_dom'].append(Dv(o) - mv([Dv(m) for m in tr]))
+        mg[y_]['x_world'].append(-(lhrw1[o] - mv([lhrw1[m] for m in tr])))
+        if o12 in s_:
+            mg[y_]['d_dom_rs'].append(s_[o] - s_[o12]); mg[y_]['d_fx'].append(lfx1[o] - lfx1[o12]); mg[y_]['d_world_usd'].append(lhrw1[o] - lhrw1[o12])
+MGp = FX['may_gap_primary_mean']
+dev = max(abs(mv(mg[y_][k]) - MGp[str(y_)][k]) for y_ in mg for k in mg[y_])
+chk('v1.20 May gap split, all seasons and parts', dev, 0.0, tol=1e-6)
+for y_, k in [(2022, 'd_world_usd'), (2022, 'd_fx'), (2022, 'x_dom'), (2023, 'd_fx'), (2025, 'd_fx')]:
+    chk(f'v1.20 May {y_} {k}, percent', 100 * (math.exp(mv(mg[y_][k])) - 1), 100 * (math.exp(MGp[str(y_)][k]) - 1), tol=1e-4)
+chk('v1.20 2023 is the largest rise of the rupee', max(mg, key=lambda y_: mv(mg[y_]['d_fx'])), 2023, tol=0.5)
+
+fxr = defaultdict(list)
+for r in csv.DictReader(open(B + 'm5_fx_decisions.csv')):
+    if r['gamma'] == '2' and r['form'] == 'prob' and int(r['season']) <= 2025:
+        fxr[(r['tier'], r['model'], int(r['season']))].append(float(r['V']))
+FD = FX['decisions_gamma2']
+for tier_ in ['primary', 'validation', 'robustness']:
+    ss = sorted({s_ for (t_, m_, s_) in fxr if t_ == tier_ and m_ == 'sarima'})
+    for a_ in ['m5', 'm5_dom', 'm5_world', 'm5_two']:
+        x = [ce(fxr[(tier_, a_, s_)]) - ce(fxr[(tier_, 'sarima', s_)]) for s_ in ss]
+        chk(f'v1.20 {tier_}: {a_} - SARIMA, mean', mv(x), FD[f'{tier_}|{a_} - sarima']['mean'])
+        chk(f'v1.20 {tier_}: {a_} - SARIMA, p', signflip1(x), FD[f'{tier_}|{a_} - sarima']['p'], tol=1e-9)
+        if tier_ == 'primary':
+            chk(f'v1.20 primary: {a_} - SARIMA, 2022', x[ss.index(2022)], FD[f'primary|{a_} - sarima']['d2022'])
+            chk(f'v1.20 primary: {a_} - SARIMA, 2025', x[ss.index(2025)], FD[f'primary|{a_} - sarima']['d2025'])
+            chk(f'v1.20 primary: pooled CE {a_}', ce([v for s_ in ss for v in fxr[(tier_, a_, s_)]]), FX['ce_gamma2_primary'][f'{a_}|prob'])
+chk('v1.20 the rebuilt M5 - SARIMA = H6 of the main analysis', mv([ce(fxr[('primary', 'm5', s_)]) - ce(fxr[('primary', 'sarima', s_)]) for s_ in S]), gap(('m5', 'prob'), ('sarima', 'prob')), tol=1e-6)
+chk('v1.20 M5 lost to SARIMA in 2023', ce(fxr[('primary', 'm5', 2023)]) - ce(fxr[('primary', 'sarima', 2023)]), N['season_table']['primary']['H6']['by_season']['2023'], tol=1e-4)
+
+keys = {}; kq = defaultdict(dict)
+with gzip.open(B + 'scored_rows.csv.gz', 'rt') as f:
+    for r in csv.DictReader(f):
+        if r['model'] in ('m5', 'sarima') and r['tier'] == 'primary' and r['masked'] == 'False' and int(r['season']) <= 2025:
+            kq[r['model']][(r['unique_id'], r['o'], int(r['h']))] = float(r['qs'])
+            if r['model'] == 'm5':
+                keys[(r['unique_id'], r['o'], int(r['h']))] = float(r['y'])
+QL = [0.05 * i for i in range(1, 20)]
+qsum = defaultdict(float); qn = defaultdict(int)
+with gzip.open(B + 'm5_fx_forecasts.csv.gz', 'rt') as f:
+    for r in csv.DictReader(f):
+        k_ = (r['unique_id'], r['origin'], int(r['h']))
+        if k_ not in keys:
+            continue
+        p0 = logp[r['unique_id']][r['origin']]
+        q = sorted(math.log(float(r[c])) - p0 for c in r if c.startswith('q0'))
+        y_ = keys[k_]
+        qsum[r['model']] += 2 * mv([max(t * (y_ - v), (t - 1) * (y_ - v)) for t, v in zip(QL, q)]); qn[r['model']] += 1
+for a_ in ['m5_dom', 'm5_world', 'm5_two']:
+    chk(f'v1.20 quantile score {a_} (as issued)', qsum[a_] / qn[a_], FX['qs_tier'][f'primary|{a_}'], tol=2e-5)
+    chk(f'v1.20 quantile score {a_}: rows', qn[a_], len(keys), tol=0.5)
+chk('v1.20 quantile score M5 on the same rows', mv(list(kq['m5'].values())), FX['qs_tier']['primary|m5'], tol=1e-6)
+chk('v1.20 quantile score SARIMA on the same rows', mv([kq['sarima'][k_] for k_ in keys]), FX['qs_tier']['primary|sarima'], tol=1e-6)
+
+# (b) farm-gate margins that change through the season (cash_credit_farmgate.py)
+cm = defaultdict(list)
+for r in csv.DictReader(open(B + 'cash_credit_farmgate_decisions.csv')):
+    if r['scenario'] == 'base' or r['scenario'].startswith('margin_'):
+        cm[(r['scenario'], r['model'], r['form'], int(r['season']))].append(float(r['V']))
+scs = sorted({k[0] for k in cm})
+m5g = {sc: ce([v for s_ in S for v in cm[(sc, 'm5', 'prob', s_)]]) for sc in scs}
+chk('v1.20 farm-gate scenarios', len(scs), len(N['cash_credit']['margin']), tol=0.5)
+chk('v1.20 farm-gate: lowest M5 gain', min(m5g.values()), min(r['m5'] for r in N['cash_credit']['margin']))
+chk('v1.20 farm-gate: highest M5 gain', max(m5g.values()), max(r['m5'] for r in N['cash_credit']['margin']))
+chk('v1.20 farm-gate: M5 ahead of SARIMA in every scenario', sum(mv([ce(cm[(sc, 'm5', 'prob', s_)]) - ce(cm[(sc, 'sarima', 'prob', s_)]) for s_ in S]) > 0 for sc in scs), len(scs), tol=0.5)
+chk('v1.20 farm-gate: smallest p of the ensemble gap', min(signflip1([ce(cm[(sc, 'ens+R', 'prob', s_)]) - ce(cm[(sc, 'ens+R', 'point', s_)]) for s_ in S]) for sc in scs), min(r['p_gap_ens'] for r in N['cash_credit']['margin']), tol=1e-9)
+
+# (c) one recalibration factor for each horizon (recalibration_variants.py): the mean score of the 12 approaches
+rvs = defaultdict(list)
+for r in csv.DictReader(open(B + 'recalibration_variants_scores.csv')):
+    rvs[r['variant']].append(float(r['qs']))
+for var in ['R0', 'Rh']:
+    chk(f'v1.20 mean quantile score of the 12 approaches, {var}', mv(rvs[var]), RV['scores'][var]['qs_mean_12'], tol=1e-6)
+    chk(f'v1.20 approaches scored, {var}', len(rvs[var]), 12, tol=0.5)
+
 print('\nALL MATCH' if all(ok_all) else '\nSOME MISMATCH', f'({sum(ok_all)}/{len(ok_all)})')
