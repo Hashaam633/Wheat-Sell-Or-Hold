@@ -1,0 +1,76 @@
+tier,contrast,season,diff_pp
+primary,H1 (CE),2013,0.00000000
+primary,H1 (CE),2014,0.00000000
+primary,H1 (CE),2015,0.00000000
+primary,H1 (CE),2016,0.00000000
+primary,H1 (CE),2017,0.00000000
+primary,H1 (CE),2018,0.00000000
+primary,H1 (CE),2019,0.00000000
+primary,H1 (CE),2020,-2.40018060
+primary,H1 (CE),2021,0.00000000
+primary,H1 (CE),2022,-5.56520035
+primary,H1 (CE),2023,4.38551882
+primary,H1 (CE),2024,10.52216957
+primary,H1 (CE),2025,-5.77081679
+primary,H1 (plan),2013,0.00000000
+primary,H1 (plan),2014,0.00000000
+primary,H1 (plan),2015,0.00000000
+primary,H1 (plan),2016,0.00000000
+primary,H1 (plan),2017,0.00000000
+primary,H1 (plan),2018,0.00000000
+primary,H1 (plan),2019,0.00000000
+primary,H1 (plan),2020,-2.13310360
+primary,H1 (plan),2021,0.00000000
+primary,H1 (plan),2022,-7.70480240
+primary,H1 (plan),2023,3.83103620
+primary,H1 (plan),2024,8.79087500
+primary,H1 (plan),2025,-7.50268060
+primary,H6,2013,0.56409200
+primary,H6,2014,1.41286412
+primary,H6,2015,0.84456466
+primary,H6,2016,2.40278721
+primary,H6,2017,2.28509609
+primary,H6,2018,0.00000000
+primary,H6,2019,0.00000000
+primary,H6,2020,3.08504602
+primary,H6,2021,1.58850789
+primary,H6,2022,33.68347348
+primary,H6,2023,-2.04343520
+primary,H6,2024,-5.55884055
+primary,H6,2025,36.43426345
+validation,H1 (CE),2013,0.00000000
+validation,H1 (CE),2014,-1.05835024
+validation,H1 (CE),2015,0.00000000
+validation,H1 (CE),2016,-0.50397672
+validation,H1 (CE),2017,0.00000000
+validation,H1 (CE),2018,-0.26976428
+validation,H1 (CE),2019,0.00000000
+validation,H1 (CE),2020,-3.86596592
+validation,H1 (CE),2021,-1.78514349
+validation,H1 (CE),2022,-4.54123600
+validation,H1 (CE),2023,6.39368939
+validation,H1 (CE),2024,13.93904536
+validation,H1 (plan),2013,0.00000000
+validation,H1 (plan),2014,-1.02815267
+validation,H1 (plan),2015,0.00000000
+validation,H1 (plan),2016,-0.58568333
+validation,H1 (plan),2017,0.00000000
+validation,H1 (plan),2018,-0.27345267
+validation,H1 (plan),2019,0.00000000
+validation,H1 (plan),2020,-3.50299633
+validation,H1 (plan),2021,-1.72180833
+validation,H1 (plan),2022,-4.54123600
+validation,H1 (plan),2023,6.17458500
+validation,H1 (plan),2024,12.89342400
+validation,H6,2013,0.00000000
+validation,H6,2014,8.35820909
+validation,H6,2015,1.68930962
+validation,H6,2016,4.04299352
+validation,H6,2017,1.01973767
+validation,H6,2018,-0.06528594
+validation,H6,2019,0.35116315
+validation,H6,2020,6.47506801
+validation,H6,2021,0.00000000
+validation,H6,2022,29.67319900
+validation,H6,2023,1.02040954
+validation,H6,2024,-4.90350388
