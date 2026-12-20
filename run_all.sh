@@ -39,6 +39,7 @@ step power_v3.py                   # minimum detectable effects (two designs)
 step ablation_m5_v3.py             # M5 without the world-price term / without the floor
 step trade_state.py                # monthly state of the wheat import and export channels from the checked timeline (v1.15)
 step m5_trade.py                   # trade-aware M5: world-price pull only while the relevant channel is open (exploratory, v1.15)
+step m5_fx_decomposition.py        # M5's world-price pull split into the exchange-rate and dollar-wheat-price parts (exploratory, v1.20)
 step safety_first.py               # safety-first farmer with the cost of production as reference point (exploratory, v1.15)
 step season_table.py               # every season-level difference behind H1 and H6; validation panel without 2024 (v1.18)
 step point_risk.py                 # the median with a spread from its own past errors (exploratory, v1.18)

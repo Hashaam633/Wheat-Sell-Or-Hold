@@ -427,6 +427,10 @@ _dr = pd.read_csv(B + 'decisions_v3_rows.csv.gz', usecols=['model', 'form', 'gam
 N['decisions_total'] = dict(n=int(len(_dr)), forecasters=int(_dr.model.nunique()), forms=int(_dr.form.nunique()),
                             settings=int(_dr[['gamma', 'costs', 'rule', 'kbar']].drop_duplicates().shape[0]), series=int(_dr.unique_id.nunique()))
 
+# ---- v1.20: after an outside review of v1.19 (exploratory): M5's world-price pull split into the domestic price in
+# dollars (which moves with the exchange rate) and the world price in dollars
+N['m5_fx'] = json.load(open(B + 'm5_fx.json'))
+
 # ---------------------------------------------------------------- write strict JSON (NaN -> null)
 txt = json.dumps(N, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o))
 txt = txt.replace(': NaN', ': null').replace(': Infinity', ': null').replace(': -Infinity', ': null')
