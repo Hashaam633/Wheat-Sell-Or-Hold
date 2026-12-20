@@ -4,6 +4,19 @@
 
 Each entry gives the date printed on the draft. Section, table and figure numbers refer to the draft named in the entry. Corrections that changed results are also reported in Table 6 of the paper, with their effect on the numbers.
 
+## v1.19 (December 20, 2026)
+
+- Shortens the main text for submission. No analysis, test or number changed: every number still comes from `results/paper_numbers.json`, which is unchanged, and every decimal number in the v1.19 text also appears in v1.18.
+- Body text of Sections 1-10, without the declarations: about 11,600 words instead of 15,100; still 8 tables and 6 figures; 38 pages instead of 44. The abstract has 248 words.
+- Condensed: the introduction (policy timeline, findings, contributions and outline), the forecasting setup, models and recalibration, the decision framework, every results section, Section 8, the discussion, the limitations and the conclusion.
+- Moved to the online supplement, with a short pointer in the main text:
+  - new Section S10, M5 and the error-correction regression (from Section 7.5);
+  - new Section S17, the value of the support price in detail (from Section 8.1: the break years, the forecasts made months ahead, who can sell to the government);
+  - into existing sections: the training series and N-HiTS notes (S3), the gap as a proxy, the linear pull and the floor mixture (S4), the earlier analysis of the Lahore-Multan average (S6), rule D and the data checks (S13), the full account of the trade-aware model (S15), and the full account of the median with a spread from its own past errors (S23).
+- Dropped from the main text, as detail: the 2026 price rise by market (now a range across the five markets), the shares of earlier and later sales in 2013-2023, and the normal-theory detectable difference for H6.
+- No longer cited: Karandaaz (2017) and State Bank of Pakistan (2022), on warehouse receipts. Mahmood (2022) and Dawn (2023) are now cited in the supplement only.
+- Supplement sections from S10 on are renumbered (old S10-S22 are now S11-S16 and S18-S24); table numbers are unchanged.
+
 ## v1.18 (December 20, 2026)
 
 - Answers an outside review of v1.17. Every earlier result is unchanged; the new analyses are exploratory and listed in Table S4.
