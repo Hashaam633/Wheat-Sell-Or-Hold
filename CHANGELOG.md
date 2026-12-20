@@ -4,6 +4,17 @@
 
 Each entry gives the date printed on the draft. Section, table and figure numbers refer to the draft named in the entry. Corrections that changed results are also reported in Table 6 of the paper, with their effect on the numbers.
 
+## v1.18 (December 20, 2026)
+
+- Answers an outside review of v1.17. Every earlier result is unchanged; the new analyses are exploratory and listed in Table S4.
+- Wording: three sentences that said no study existed now say what the cited studies do and what this paper adds; "did not pay" and "added little" became "no detectable (average) gain"; gains are what the decisions would have realized at the prices that occurred; Section 6.6 says that the 479,808 simulated decisions all come from 13 seasons; Section 5.3 calls the backtest pseudo-real-time (past vintages of the series are not available).
+- `code/season_table.py`: all 13 season-level differences behind H1 and H6, with median and leave-one-out and leave-two-out ranges (Table S23; H1 is zero in 8 seasons, H6's median is +1.41 against a mean of +5.75). The validation panel without the 2024 season, the only decision season that uses the corrected official row: H1 -0.50 (plan's reading) and -0.51 (CE), H6 +4.78 (p = 0.004) (Table 7).
+- `code/point_risk.py`: each model's median with a spread from its own matured past errors (all errors since 2010, or the last 36 months). Rule B, gamma 2: the spread helped 3 of 12 models with all errors and 11 of 12 with 36 months (ensemble +1.67, p = 0.092); the models' own recalibrated distributions beat it for 6 and 3 of 12. Rule SF: the ensemble sold below the cost in 15.0% of market-seasons with its median, 6.7% and 3.3% with the past-error spreads, and 3.3% with its own recalibrated distribution (Section 7.4, Table S24).
+- `code/fixed_storage.py`: a storage cost of 0.3% of the season's cost of production per month, which does not move with the wheat price: H1 +0.23 (plan) and +0.59 (CE), H6 +5.76 (p = 0.078) (Table 7).
+- `code/decile_scores.py`: the foundation-model comparison scored on the nine deciles 0.1-0.9 that every model issues, instead of filling the 0.05 and 0.95 quantiles of Chronos-Bolt and TimesFM 2.5; after release every foundation model still did worse than SARIMA (Table S17, Section 7.1).
+- `code/mutation_test.py`: look-ahead audit with random data after each origin (8 local models in 8 cases including the policy-change origins of 2024-2026; training rows and inputs of the global models; recalibration; the M5 floor at 432 origin-target pairs against an independent coding of dated announcements; 5,760 decisions). `tests/test_core.py`: 12 unit tests of the decision and scoring core. Both run in `run_all.sh` (Section 5.3, Section S19).
+- `verify_numbers.py`: 37 new checks (159/159).
+
 ## v1.17 (December 19, 2026)
 
 - Answers a second email from the agricultural economist who suggested the safety-first check: how far above breakeven the reference point should be, and whether breakeven fits farmers who eat part of their grain. Every result of v1.16 is unchanged; `code/safety_first.py` reproduces each earlier setting exactly.

@@ -397,4 +397,84 @@ with gzip.open(B + 'decision_boundary_points.csv.gz', 'rt') as f:
 chk('v1.16 Figure 4b: differing months in the band', nb, N['fig9_axes']['n_differ_in_band'], tol=0.5)
 chk('v1.16 Figure 4b: all differing months in the band', nb, nd, tol=0.5)
 chk('v1.16 Figure 4b: agreeing months in the band', na, N['fig9_axes']['n_agree_in_band'], tol=0.5)
+# ---- v1.18: checks added after an outside review of v1.17
+import itertools
+
+
+def signflip1(x):                # exact one-sided sign-flip p-value for a positive mean
+    m = sum(x) / len(x)
+    pats = list(itertools.product([-1, 1], repeat=len(x)))
+    return sum(1 for sg in pats if sum(a * b for a, b in zip(sg, x)) / len(x) >= m - 1e-12) / len(pats)
+
+
+def mv(lst):
+    return sum(lst) / len(lst)
+
+
+ST = N['season_table']
+d_ce = [sce('ens+R', 'prob', s) - sce('ens+R', 'point', s) for s in S]
+d_pl = [100 * (mv(acc[('ens+R', 'prob', s)]) - mv(acc[('ens+R', 'point', s)])) for s in S]
+d_h6 = [sce('m5', 'prob', s) - sce('sarima', 'prob', s) for s in S]
+for name, x in [('H1 (CE)', d_ce), ('H1 (plan)', d_pl), ('H6', d_h6)]:
+    t = ST['primary'][name]
+    l2o = [mv([v for i, v in enumerate(x) if i not in (a, b)]) for a, b in itertools.combinations(range(13), 2)]
+    chk(f'v1.18 season table {name}: median', sorted(x)[6], t['median'])
+    chk(f'v1.18 season table {name}: leave-two-out min', min(l2o), t['l2o_min'])
+    chk(f'v1.18 season table {name}: leave-two-out max', max(l2o), t['l2o_max'])
+    chk(f'v1.18 season table {name}: zero seasons', sum(abs(v) <= 1e-9 for v in x), t['ties'], tol=0.5)
+accV = defaultdict(list); n_rows = 0
+with gzip.open(B + 'decisions_v3_rows.csv.gz', 'rt') as f:
+    for r in csv.DictReader(f):
+        n_rows += 1
+        if r['tier'] == 'validation' and r['gamma'] == '2' and r['rule'] == 'B' and r['costs'] == 'base' and r['kbar'] == '8':
+            accV[(r['model'], r['form'], int(r['season']))].append(float(r['V']))
+chk('v1.18 simulated decisions in the backtest', n_rows, N['decisions_total']['n'], tol=0.5)
+SV = sorted({k[2] for k in accV if k[0] == 'ens+R' and 2013 <= k[2] <= 2023})          # validation seasons without 2024
+vce = lambda m, f, s: ce(accV[(m, f, s)])
+v1 = [vce('ens+R', 'prob', s) - vce('ens+R', 'point', s) for s in SV]
+v6 = [vce('m5', 'prob', s) - vce('sarima', 'prob', s) for s in SV]
+vV = ST['validation']
+chk('v1.18 validation without 2024: seasons', len(SV), vV['H1 (CE) without 2024']['seasons'], tol=0.5)
+chk('v1.18 validation without 2024: H1 (CE)', mv(v1), vV['H1 (CE) without 2024']['mean'])
+chk('v1.18 validation without 2024: H1 (CE) p', signflip1(v1), vV['H1 (CE) without 2024']['p_one_sided'], tol=1e-9)
+chk('v1.18 validation without 2024: H6', mv(v6), vV['H6 without 2024']['mean'])
+chk('v1.18 validation without 2024: H6 p', signflip1(v6), vV['H6 without 2024']['p_one_sided'], tol=1e-9)
+
+PRr = defaultdict(list); SFr = defaultdict(list)
+with gzip.open(B + 'point_risk_rows.csv.gz', 'rt') as f:
+    for r in csv.DictReader(f):
+        if r['rule'] == 'B' and r['gamma'] and float(r['gamma']) == 2:
+            PRr[(r['model'], r['form'], int(r['season']))].append(float(r['V']))
+        elif r['rule'] == 'SF':
+            SFr[(r['model'], r['form'])].append(float(r['V']) < float(r['b']) - 1e-12)
+PR = N['point_risk']
+BASE18 = ['snaive', 'm0', 'sarima', 'ets', 'ecm', 'msar', 'lgbm', 'qrf', 'deepar', 'tft', 'm5', 'ens']
+for w in ['pr', 'pr36']:
+    gaps = {m: [ce(PRr[(f'{m}~{w}', 'prob', s)]) - ce(PRr[(m, 'point', s)]) for s in S] for m in BASE18}
+    chk(f'v1.18 point-risk {w}: ensemble, spread - median', mv(gaps['ens']), PR['rule_B'][f'{w} gamma 2']['ens']['pr_minus_point'])
+    chk(f'v1.18 point-risk {w}: ensemble p', signflip1(gaps['ens']), PR['rule_B'][f'{w} gamma 2']['ens']['p_pr_minus_point'], tol=1e-9)
+    chk(f'v1.18 point-risk {w}: models helped', sum(mv(g) > 1e-9 for g in gaps.values()), PR[f'summary_{w}']['B_pr_better_than_point'], tol=0.5)
+    natR = {m: mv([ce(PRr[(m + '+R', 'prob', s)]) - ce(PRr[(f'{m}~{w}', 'prob', s)]) for s in S]) for m in BASE18}
+    chk(f'v1.18 point-risk {w}: own +R better than spread', sum(v > 1e-9 for v in natR.values()), PR[f'summary_{w}']['B_nativeR_better_than_pr'], tol=0.5)
+    chk(f'v1.18 point-risk {w}: ensemble below cost with spread (%)', 100 * mv(SFr[(f'ens~{w}', 'prob')]), PR['rule_SF'][w]['ens']['short_pr_pct'])
+chk('v1.18 point-risk: ensemble below cost, median alone (%)', 100 * mv(SFr[('ens', 'point')]), PR['rule_SF']['pr']['ens']['short_point_pct'])
+chk('v1.18 point-risk: ensemble below cost, own +R (%)', 100 * mv(SFr[('ens+R', 'prob')]), PR['rule_SF']['pr']['ens']['short_nativeR_pct'])
+
+FSr = defaultdict(list); cdev = 0.0
+with gzip.open(B + 'fixed_storage_rows.csv.gz', 'rt') as f:
+    for r in csv.DictReader(f):
+        s_ = int(r['season'])
+        cdev = max(cdev, abs(float(r['c_store']) - 0.003 * cop.get(s_, cop[2024]) / may[(r['unique_id'], s_)]))
+        FSr[(r['model'], r['form'], s_)].append(float(r['V']))
+chk('v1.18 fixed storage cost = 0.3% of cost / May price', cdev, 0.0, tol=1e-8)          # rows file keeps 8 decimals
+FS = N['fixed_storage']['fixed']
+chk('v1.18 fixed storage: H1 (CE)', mv([ce(FSr[('ens+R', 'prob', s)]) - ce(FSr[('ens+R', 'point', s)]) for s in S]), FS['H1_ce']['mean'])
+chk('v1.18 fixed storage: H6', mv([ce(FSr[('m5', 'prob', s)]) - ce(FSr[('sarima', 'prob', s)]) for s in S]), FS['H6']['mean'])
+
+fd19 = {(r['model'], r['window']): r for r in N['foundation']}
+chk('v1.18 deciles: 19-level scores match Table C1 of v1.17', max(abs(r['qs19'] - fd19[(r['model'], r['window'])]['qs']) for r in N['foundation_deciles']), 0.0, tol=1e-6)   # Table C1 of v1.17 keeps 6 decimals
+chk('v1.18 deciles: rows match', sum(abs(r['n'] - fd19[(r['model'], r['window'])]['n']) for r in N['foundation_deciles']), 0, tol=0.5)
+mt = [float(r['max_abs_diff']) for r in csv.DictReader(open(B + 'mutation_test.csv'))]
+chk('v1.18 look-ahead: largest change with random later data', max(mt), N['lookahead_audit']['A_local']['max_abs_diff'], tol=1e-12)
+chk('v1.18 look-ahead: forecasts compared', sum(int(r['origins_checked']) for r in csv.DictReader(open(B + 'mutation_test.csv'))), N['lookahead_audit']['A_local']['forecasts_compared'], tol=0.5)
 print('\nALL MATCH' if all(ok_all) else '\nSOME MISMATCH', f'({sum(ok_all)}/{len(ok_all)})')
