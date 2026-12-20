@@ -14,6 +14,8 @@ Each entry gives the date printed on the draft. Section, table and figure number
 - `code/decile_scores.py`: the foundation-model comparison scored on the nine deciles 0.1-0.9 that every model issues, instead of filling the 0.05 and 0.95 quantiles of Chronos-Bolt and TimesFM 2.5; after release every foundation model still did worse than SARIMA (Table S17, Section 7.1).
 - `code/mutation_test.py`: look-ahead audit with random data after each origin (8 local models in 8 cases including the policy-change origins of 2024-2026; training rows and inputs of the global models; recalibration; the M5 floor at 432 origin-target pairs against an independent coding of dated announcements; 5,760 decisions). `tests/test_core.py`: 12 unit tests of the decision and scoring core. Both run in `run_all.sh` (Section 5.3, Section S19).
 - `verify_numbers.py`: 37 new checks (159/159).
+- References: 40 were checked at Crossref (DOIs resolved and compared with title, first author and year; none retracted). Two DOIs pointed to other papers and are corrected: Burke, Bergquist and Miguel (2019), now 10.1093/qje/qjy034, and Deaton and Laroque (1992), now 10.2307/2297923. DOIs were added for Granger and Pesaran (2000) and Antonovitz and Roe (1986). The other references are still to be checked.
+- `code/hand_check_rows.py`: rows for a co-author to recompute by hand (the value of one sale, one season-level difference, one quantile score, one sign-flip p-value).
 
 ## v1.17 (December 19, 2026)
 
