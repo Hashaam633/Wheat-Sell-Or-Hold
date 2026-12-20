@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Rerun the analysis from the panels in data/derived to the numbers in results/paper_numbers.json.
 #
-#   bash run_all.sh                    full run (about 35 minutes on 2 CPU cores)
+#   bash run_all.sh                    full run (about 40 minutes on 2 CPU cores)
 #   SKIP_FORECASTS=1 bash run_all.sh   keep the stored local forecasts (saves about 8 minutes)
 #   REBUILD_PANELS=1 bash run_all.sh   first rebuild the panels from the raw files (download them first, see data/README.md)
 #
@@ -40,6 +40,11 @@ step ablation_m5_v3.py             # M5 without the world-price term / without t
 step trade_state.py                # monthly state of the wheat import and export channels from the checked timeline (v1.15)
 step m5_trade.py                   # trade-aware M5: world-price pull only while the relevant channel is open (exploratory, v1.15)
 step safety_first.py               # safety-first farmer with the cost of production as reference point (exploratory, v1.15)
+step season_table.py               # every season-level difference behind H1 and H6; validation panel without 2024 (v1.18)
+step point_risk.py                 # the median with a spread from its own past errors (exploratory, v1.18)
+step fixed_storage.py              # a storage cost that does not move with the wheat price (exploratory, v1.18)
+step decile_scores.py              # foundation models scored on the deciles that every model issues (v1.18)
+step mutation_test.py              # look-ahead audit: random data after each origin change no forecast or decision (v1.18)
 step placebo_world_price.py        # placebo world prices with scrambled timing (exploratory; about 20 minutes)
 step gap_predictive_test.py        # does the price gap predict price changes? all 16 series (exploratory)
 step risk_sensitivity.py           # more risk aversion and utility over net value (exploratory, v1.9)
@@ -56,3 +61,4 @@ step make_figure1.py               # figures/fig1_prices.png
 step make_figures_v3.py            # figures/fig2-fig9
 step make_paper_numbers.py         # results/paper_numbers.json (every number in the paper)
 step verify_numbers.py             # independent recomputation of key numbers
+echo; echo "==> unit tests"; (cd .. && python -m pytest -q tests)   # tests/test_core.py (v1.18)

@@ -411,6 +411,22 @@ N['fig9_axes'] = json.load(open(B + 'fig9_axes.json'))     # v1.15: decision mon
 # v1.15 (exploratory, suggested by Cory Walters): a safety-first farmer with the cost of production as reference point
 N['safety_first'] = json.load(open(B + 'safety_first.json'))
 
+# ---- v1.18: checks after an outside review of v1.17
+N['season_table'] = json.load(open(B + 'season_table.json'))
+N['point_risk'] = json.load(open(B + 'point_risk.json'))
+N['fixed_storage'] = json.load(open(B + 'fixed_storage.json'))
+N['lookahead_audit'] = json.load(open(B + 'lookahead_audit.json'))
+_ds = pd.read_csv(B + 'decile_scores.csv')
+N['foundation_deciles'] = []
+for (_fm, _w), _g in _ds.groupby(['model', 'window'], sort=False):
+    _q = _g.set_index('scored')
+    N['foundation_deciles'].append(dict(model=_fm, window=_w, n=int(_q.n[_fm]), qs=float(_q.qs9[_fm]), qs19=float(_q.qs19[_fm]),
+                                        **{f'qs_{m}': float(_q.qs9[m]) for m in ['sarima', 'ens', 'm5', 'm0']},
+                                        **{f'qs19_{m}': float(_q.qs19[m]) for m in ['sarima', 'ens', 'm5', 'm0']}))
+_dr = pd.read_csv(B + 'decisions_v3_rows.csv.gz', usecols=['model', 'form', 'gamma', 'costs', 'rule', 'kbar', 'unique_id', 'season'])
+N['decisions_total'] = dict(n=int(len(_dr)), forecasters=int(_dr.model.nunique()), forms=int(_dr.form.nunique()),
+                            settings=int(_dr[['gamma', 'costs', 'rule', 'kbar']].drop_duplicates().shape[0]), series=int(_dr.unique_id.nunique()))
+
 # ---------------------------------------------------------------- write strict JSON (NaN -> null)
 txt = json.dumps(N, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o))
 txt = txt.replace(': NaN', ': null').replace(': Infinity', ': null').replace(': -Infinity', ': null')
