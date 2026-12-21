@@ -431,6 +431,16 @@ N['decisions_total'] = dict(n=int(len(_dr)), forecasters=int(_dr.model.nunique()
 # dollars (which moves with the exchange rate) and the world price in dollars
 N['m5_fx'] = json.load(open(B + 'm5_fx.json'))
 
+# ---- v1.21: after an outside review of v1.20 (exploratory): how much risk information the sell-or-hold decision needs, and how
+# well the forecasts predicted what a support-price guarantee would have paid
+N['risk_information'] = json.load(open(B + 'risk_information.json'))
+N['guarantee_errors'] = json.load(open(B + 'guarantee_payment_errors.json'))
+# status of the registered 2026 decisions at the registration cutoff, by forecaster and form (sold before the cutoff or still open)
+_st = json.load(open(B + 'prospective_2026_registration.json'))['status']
+N['prospective_2026_status'] = {f"{m}|{f}": {k: sum(1 for x in _st if x['model'] == m and x['form'] == f and x['status'] == k) for k in ['sold', 'open']}
+                                for m, f in sorted({(x['model'], x['form']) for x in _st})}
+N['prospective_2026_status_n'] = len(_st)
+
 # ---------------------------------------------------------------- write strict JSON (NaN -> null)
 txt = json.dumps(N, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o))
 txt = txt.replace(': NaN', ': null').replace(': Infinity', ': null').replace(': -Infinity', ': null')

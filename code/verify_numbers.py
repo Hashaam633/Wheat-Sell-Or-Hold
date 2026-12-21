@@ -580,4 +580,183 @@ for var in ['R0', 'Rh']:
     chk(f'v1.20 mean quantile score of the 12 approaches, {var}', mv(rvs[var]), RV['scores'][var]['qs_mean_12'], tol=1e-6)
     chk(f'v1.20 approaches scored, {var}', len(rvs[var]), 12, tol=0.5)
 
+# ---- v1.21: checks added after an outside review of v1.20 (all exploratory results)
+# (a) six ways of turning the recalibrated ensemble's forecasts into advice (risk_information.py), from its rows file
+RI = N['risk_information']
+rw = defaultdict(dict)
+with gzip.open(B + 'risk_information_rows.csv.gz', 'rt') as f:
+    for r in csv.DictReader(f):
+        rw[r['way']][(r['unique_id'], int(r['season']))] = {k: float(r[k]) for k in ('V_B', 'k_B', 'V_SF', 'k_SF', 'b', 'p_may')}
+W21 = ['mean', 'pr', 'pr36', 'raw', 'recal']
+k21 = sorted(rw['median'])
+chk('v1.21 risk information: market-seasons in every way', min(len(rw[w]) for w in ['median'] + W21), 60, tol=0.5)
+chk('v1.21 risk information: the same market-seasons', sum(sorted(rw[w]) != k21 for w in W21), 0, tol=0.5)
+
+
+def sdiff(a_, b_, rule, kind):                # 13 season-level differences of way a_ minus way b_
+    out = []
+    for s_ in S:
+        ks = [k for k in k21 if k[1] == s_]
+        va, vb = [rw[a_][k][f'V_{rule}'] for k in ks], [rw[b_][k][f'V_{rule}'] for k in ks]
+        out.append(ce(va) - ce(vb) if kind == 'ce' else 100 * (mv(va) - mv(vb)))
+    return out
+
+
+def sf_ci90(x):                               # invert the two one-sided exact sign-flip tests at 5 percent, by bisection
+    pats = list(itertools.product([-1, 1], repeat=len(x)))
+    SX = [sum(a * b for a, b in zip(sg, x)) for sg in pats]; SG = [sum(sg) for sg in pats]; n_ = len(x); tot = sum(x)
+    p_hi = lambda d: sum(1 for sx, sg in zip(SX, SG) if sx - d * sg >= tot - n_ * d - 1e-9) / len(pats)       # mean above d
+    p_lo = lambda d: sum(1 for sx, sg in zip(SX, SG) if -(sx - d * sg) >= -(tot - n_ * d) - 1e-9) / len(pats)  # mean below d
+    lo, hi = min(x) - 1.0, mv(x)
+    for _ in range(70):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if p_hi(mid) <= 0.05 else (lo, mid)
+    L_ = hi
+    lo, hi = mv(x), max(x) + 1.0
+    for _ in range(70):
+        mid = (lo + hi) / 2
+        lo, hi = (lo, mid) if p_lo(mid) <= 0.05 else (mid, hi)
+    return L_, lo
+
+
+below = {w: {k for k in k21 if rw[w][k]['V_SF'] < rw[w][k]['b'] - 1e-12} for w in ['median'] + W21}
+for w in W21:
+    t = RI['rules']['B'][w]
+    kd = [rw[w][k]['k_B'] - rw['median'][k]['k_B'] for k in k21]
+    chk(f'v1.21 rule B {w}: same month', sum(d == 0 for d in kd), t['same_month'], tol=0.5)
+    chk(f'v1.21 rule B {w}: earlier', sum(d < 0 for d in kd), t['earlier'], tol=0.5)
+    chk(f'v1.21 rule B {w}: later', sum(d > 0 for d in kd), t['later'], tol=0.5)
+    ar, cd = sdiff(w, 'median', 'B', 'ar'), sdiff(w, 'median', 'B', 'ce')
+    chk(f'v1.21 rule B {w}: mean value vs median', mv(ar), t['ar_mean_pp'], tol=1e-6)
+    chk(f'v1.21 rule B {w}: CE vs median', mv(cd), t['ce_mean_pp'], tol=1e-6)
+    chk(f'v1.21 rule B {w}: p (mean value)', signflip1(ar), t['ar_p'], tol=1e-9)
+    chk(f'v1.21 rule B {w}: p (CE)', signflip1(cd), t['ce_p'], tol=1e-9)
+    lo_, hi_ = sf_ci90(ar)
+    chk(f'v1.21 rule B {w}: 90% interval, low', lo_, t['ar_ci90'][0], tol=1e-6)
+    chk(f'v1.21 rule B {w}: 90% interval, high', hi_, t['ar_ci90'][1], tol=1e-6)
+    chk(f'v1.21 rule B {w}: CE by season (Table S6)', max(abs(a - RI['rules']['B'][w]['ce_by_season'][str(s_)]) for a, s_ in zip(cd, S)), 0.0, tol=1e-6)
+    tf = RI['rules']['SF'][w]
+    chk(f'v1.21 safety first {w}: below cost', len(below[w]), tf['below_cost'], tol=0.5)
+    chk(f'v1.21 safety first {w}: Rs per 40 kg vs median', mv([(rw[w][k]['V_SF'] - rw['median'][k]['V_SF']) * rw[w][k]['p_may'] for k in k21]), tf['gain_rs'], tol=1e-4)
+    chk(f'v1.21 safety first {w}: mean value vs median', mv(sdiff(w, 'median', 'SF', 'ar')), tf['ar_mean_pp'], tol=1e-6)
+chk('v1.21 safety first: median below cost', len(below['median']), RI['rules']['SF']['median']['below_cost'], tol=0.5)
+chk('v1.21 safety first: median below cost in 2025', sum(k[1] == 2025 for k in below['median']), RI['rules']['SF']['median']['below_cost_by_season']['2025'], tol=0.5)
+chk('v1.21 safety first: recal and pr36 below cost in the same market-seasons', len(below['recal'] ^ below['pr36']), 0, tol=0.5)
+chk('v1.21 safety first: recal below cost only where the median was', len(below['recal'] - below['median']), 0, tol=0.5)
+chk('v1.21 safety first: sales below cost avoided by recal', len(below['median'] - below['recal']), 7, tol=0.5)
+chk('v1.21 safety first: of them in 2025', sum(k[1] == 2025 for k in below['median'] - below['recal']), 5, tol=0.5)
+m25 = [rw['median'][k] for k in k21 if k[1] == 2025]
+chk('v1.21 2025: cost above the May price, lowest (%)', 100 * (min(r['b'] for r in m25) - 1), RI['sf_2025']['cost_over_may_pct_min'], tol=1e-6)
+chk('v1.21 2025: cost above the May price, highest (%)', 100 * (max(r['b'] for r in m25) - 1), RI['sf_2025']['cost_over_may_pct_max'], tol=1e-6)
+chk('v1.21 2025: point advice sold in May (markets)', sum(r['k_SF'] == 0 for r in m25), RI['sf_2025']['median_sold_in_may'], tol=0.5)
+chk('v1.21 recal minus median = H1, plan reading (by season)', max(abs(a - b) for a, b in zip(sdiff('recal', 'median', 'B', 'ar'), d_pl)), 0.0, tol=1e-5)
+chk('v1.21 recal minus median = H1, CE reading (by season)', max(abs(a - b) for a, b in zip(sdiff('recal', 'median', 'B', 'ce'), d_ce)), 0.0, tol=1e-5)
+for a_, b_ in [('recal', 'pr36'), ('recal', 'pr'), ('pr36', 'pr')]:
+    x = sdiff(a_, b_, 'B', 'ce')
+    chk(f'v1.21 rule B {a_} - {b_}: CE', mv(x), RI['contrasts'][f'B|{a_} - {b_}']['ce_mean_pp'], tol=1e-6)
+    chk(f'v1.21 rule B {a_} - {b_}: p', signflip1(x), RI['contrasts'][f'B|{a_} - {b_}']['ce_p'], tol=1e-9)
+
+# (b) the direction of every difference between point and probabilistic advice (decision_boundary.py), from the points file
+dirs = defaultdict(lambda: [0, 0, 0]); nneg = nmon = 0
+with gzip.open(B + 'decision_boundary_points.csv.gz', 'rt') as f:
+    for r in csv.DictReader(f):
+        if r['gamma'] != '2':
+            continue
+        nmon += 1; dl, wd = float(r['delta']), float(r['wedge']); nneg += wd < 0
+        if r['disagree'] != 'True':
+            continue
+        earlier = r['point_sells'] == 'False' and r['prob_sells'] == 'True'
+        assert earlier == (0 < dl <= wd + 1e-12) or (not earlier and wd < dl <= 0 + 1e-12)
+        for g_ in ['all', r['model'], 'reg|' + r['regime']]:
+            dirs[g_][0] += 1; dirs[g_][1] += earlier; dirs[g_][2] += not earlier
+DG = N['decision_boundary']['direction_gamma2']
+for g_, key in [('all', DG['all']), ('ens+R', DG['ens+R'])] + [(f'reg|{k}', v) for k, v in DG['all_by_regime'].items()]:
+    chk(f'v1.21 directions {g_}: differing months', dirs[g_][0], key['n'], tol=0.5)
+    chk(f'v1.21 directions {g_}: probabilistic sold earlier', dirs[g_][1], key['earlier'], tol=0.5)
+    chk(f'v1.21 directions {g_}: probabilistic waited', dirs[g_][2], key['later'], tol=0.5)
+chk('v1.21 decision months at gamma 2', nmon, DG['n_months'], tol=0.5)
+chk('v1.21 months with a negative wedge', nneg, DG['n_negative_wedge'], tol=0.5)
+
+# (c) how well the forecasts predicted the support price's payment (guarantee_payment_errors.py): at the floor finally set,
+# rebuilt from Section 8's rows, the support prices and the May prices; at the floor known, from the script's rows
+GE = N['guarantee_errors']; MAIN21 = GE['main_model']; PJ = ['wfp_wheat_Lahore', 'wfp_wheat_Multan']
+Lsp = {int(r['harvest_year']): float(r['support_price_rs40']) for r in csv.DictReader(open(R + 'data/compiled/support_prices.csv')) if r['support_price_rs40'] not in ('', 'nan')}
+mayp = {}
+for r in csv.DictReader(open(R + 'data/derived/colab_panel.csv')):
+    if r['unique_id'] in PJ and r['ds'][5:7] == '05' and r['y'] not in ('', 'nan'):
+        mayp[(r['unique_id'], int(r['ds'][:4]))] = float(r['y'])
+HV = [s_ for s_ in range(2013, 2027) if s_ in Lsp]
+chk('v1.21 payments: harvests with a support price', len(HV), 13, tol=0.5)
+
+
+def past_share(s_):                           # earlier harvests from 2007 on, both cities: average share paid and frequency
+    xs = [(max(Lsp[s2] - mayp[(a, s2)], 0) / Lsp[s2], float(mayp[(a, s2)] < Lsp[s2])) for s2 in range(2007, s_) if s2 in Lsp for a in PJ if (a, s2) in mayp]
+    return mv([x[0] for x in xs]), mv([x[1] for x in xs])
+
+
+def summ(rows):                               # rows: dicts with y, below, dist, median, mean, zero, past, p, p_past, season
+    o = {'n': len(rows), 'n_paid': sum(r['y'] > 0 for r in rows), 'mean_paid': mv([r['y'] for r in rows])}
+    for m_ in ['dist', 'median', 'mean', 'zero', 'past']:
+        o[m_] = math.sqrt(mv([(r[m_] - r['y']) ** 2 for r in rows]))
+    o['brier'] = mv([(r['p'] - r['below']) ** 2 for r in rows]); o['brier_past'] = mv([(r['p_past'] - r['below']) ** 2 for r in rows])
+    fr = mv([r['below'] for r in rows]); o['brier_in'] = mv([(fr - r['below']) ** 2 for r in rows])
+    full = o['dist'] < o['median']; o['flips'] = []
+    for s_ in sorted({r['season'] for r in rows}):
+        k = [r for r in rows if r['season'] != s_]
+        if (math.sqrt(mv([(r['dist'] - r['y']) ** 2 for r in k])) < math.sqrt(mv([(r['median'] - r['y']) ** 2 for r in k]))) != full:
+            o['flips'].append(s_)
+    return o
+
+
+sv = defaultdict(list); pdev = 0.0
+for r in csv.DictReader(open(B + 'support_price_value_rows.csv')):
+    s_ = int(r['season'])
+    if r['unique_id'] not in PJ or s_ not in HV:
+        continue
+    K, pm = float(r['L']), mayp[(r['unique_id'], s_)]
+    pdev = max(pdev, abs(K - Lsp[s_]) + abs(pm - float(r['may_price'])))
+    sh, fq = past_share(s_)
+    sv[(r['model'], r['lead'])].append(dict(season=s_, y=max(K - pm, 0), below=float(pm < K), dist=float(r['payment_rs']), median=max(K - float(r['median']), 0),
+                                         mean=max(K - float(r['EP']), 0), zero=0.0, past=K * sh, p=float(r['p_below']) / 100, p_past=fq))
+chk('v1.21 payments: support and May prices match Section 8', pdev, 0.0, tol=1e-6)
+for lead, flips in [('aug', [2026]), ('nov', [2026]), ('apr', [2024])]:
+    o, t = summ(sv[(MAIN21, lead)]), GE['tables'][f'final|{MAIN21}|punjab|{lead}']
+    chk(f'v1.21 payments {lead}, floor set: city-harvests', o['n'], t['n'], tol=0.5)
+    chk(f'v1.21 payments {lead}, floor set: paid', o['n_paid'], t['n_paid'], tol=0.5)
+    chk(f'v1.21 payments {lead}, floor set: mean paid', o['mean_paid'], t['mean_paid'], tol=1e-6)
+    for m_ in ['dist', 'median', 'mean', 'zero', 'past']:
+        chk(f'v1.21 payments {lead}, floor set: RMSE {m_}', o[m_], t[m_]['rmse'], tol=0.05)       # Section 8 rows keep 6 significant digits
+    chk(f'v1.21 payments {lead}, floor set: Brier', o['brier'], t['brier']['model'], tol=1e-4)
+    chk(f'v1.21 payments {lead}, floor set: Brier, earlier harvests', o['brier_past'], t['brier']['constant_past'], tol=1e-6)
+    chk(f'v1.21 payments {lead}, floor set: Brier, in sample', o['brier_in'], t['brier']['constant_in_sample'], tol=1e-9)
+    chk(f'v1.21 payments {lead}, floor set: leave-one-out reversal', int(o['flips'] == flips), 1, tol=0.5)
+chk('v1.21 payments aug, floor set, without recalibration: RMSE dist', summ(sv[('m5_nofloor', 'aug')])['dist'], GE['tables']['final|m5_nofloor|punjab|aug']['dist']['rmse'], tol=0.05)
+gk = defaultdict(list); kdev = 0
+for r in csv.DictReader(open(B + 'guarantee_payment_errors_rows.csv')):
+    if r['strike'] != 'known' or r['model'] != MAIN21 or r['unique_id'] not in PJ:
+        continue
+    s_, lead, K = int(r['season']), r['lead'], float(r['K'])
+    if s_ < 2024:
+        kdev += abs(K - (Lsp[s_ - 1] if lead in ('aug', 'nov') else Lsp[s_]))
+    pm = mayp[(r['unique_id'], s_)]
+    gk[lead].append(dict(season=s_, y=max(K - pm, 0), below=float(pm < K), **{m_: float(r[m_]) for m_ in ['dist', 'median', 'mean', 'zero', 'past', 'p', 'p_past']}))
+chk('v1.21 payments, floor known before 2024: last harvest in Aug and Nov, own in April', kdev, 0.0, tol=1e-9)
+for lead in ['aug', 'nov', 'apr']:
+    o, t = summ(gk[lead]), GE['tables'][f'known|{MAIN21}|punjab|{lead}']
+    chk(f'v1.21 payments {lead}, floor known: city-harvests', o['n'], t['n'], tol=0.5)
+    for m_ in ['dist', 'median', 'past']:
+        chk(f'v1.21 payments {lead}, floor known: RMSE {m_}', o[m_], t[m_]['rmse'], tol=0.05)
+    chk(f'v1.21 payments {lead}, floor known: Brier', o['brier'], t['brier']['model'], tol=1e-4)
+    chk(f'v1.21 payments {lead}, floor known: Brier, earlier harvests', o['brier_past'], t['brier']['constant_past'], tol=1e-4)
+
+# (d) the 2026 decisions at the registration cutoff (results/prospective_2026_registration.json)
+reg = json.load(open(B + 'prospective_2026_registration.json'))
+st = defaultdict(lambda: [0, 0])
+for r in reg['status']:
+    st[f"{r['model']}|{r['form']}"][r['status'] != 'sold'] += 1
+for key in ['ens+R|prob', 'ens+R|point', 'm5|prob', 'sarima|prob']:
+    chk(f'v1.21 2026 status {key}: sold', st[key][0], N['prospective_2026_status'][key]['sold'], tol=0.5)
+    chk(f'v1.21 2026 status {key}: open', st[key][1], N['prospective_2026_status'][key]['open'], tol=0.5)
+chk('v1.21 2026 status: decisions recorded', len(reg['status']), N['prospective_2026_status_n'], tol=0.5)
+
 print('\nALL MATCH' if all(ok_all) else '\nSOME MISMATCH', f'({sum(ok_all)}/{len(ok_all)})')

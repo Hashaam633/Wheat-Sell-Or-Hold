@@ -102,3 +102,59 @@ def test_recalibration_uses_only_outcomes_known_at_the_origin():
 def test_point_form_uses_the_median():
     q = np.sort(rng.normal(0, 0.1, (3, 19)), axis=1)
     assert np.array_equal(np.exp(q[:, 9:10]), np.exp(q[:, [DV.QC.index('q0.50')]]))
+
+
+# ---- v1.21: the exact condition under which point and probabilistic advice differ (Section 6.7), after an outside review
+def _one_option(prob_draws, median, g=2, kbar=1):
+    """One later sale month (kbar = 1), no storage cost, interest or loss: selling now pays 1, waiting pays the draws."""
+    R = np.array([1.0, 1.0])
+    DIST = {'point': {0: np.array([[median]])}, 'prob': {0: np.array([prob_draws])}}
+    kp = DV.decide(R, DIST, g, 0.0, 0.0, 'point', 'B', kbar)[1]
+    kq = DV.decide(R, DIST, g, 0.0, 0.0, 'prob', 'B', kbar)[1]
+    return kp, kq
+
+
+def test_right_skew_makes_the_distribution_wait_while_the_median_sells(monkeypatch):
+    # the review's counterexample: 0.98 with probability 0.6 and 1.12 with probability 0.4; at gamma 2 the median (0.98) is
+    # below 1 but the certainty equivalent 1 / (0.6 / 0.98 + 0.4 / 1.12) = 1.0316 is above it
+    monkeypatch.setattr(DV, 'C_STORE', 0.0)
+    draws = np.array([0.98] * 60 + [1.12] * 40)
+    ce = DV.u_inv(DV.u(draws, 2).mean(), 2)
+    assert abs(ce - 1 / (0.6 / 0.98 + 0.4 / 1.12)) < 1e-12 and ce > 1
+    assert _one_option(draws, 0.98) == (0, 1)          # point advice sells now, probabilistic advice waits
+
+
+def test_left_skew_makes_the_distribution_sell_while_the_median_waits(monkeypatch):
+    monkeypatch.setattr(DV, 'C_STORE', 0.0)
+    draws = np.array([1.02] * 60 + [0.80] * 40)          # median 1.02 > 1, certainty equivalent 0.919 < 1
+    assert _one_option(draws, 1.02) == (1, 0)
+
+
+def test_both_kinds_of_advice_sell_on_a_tie(monkeypatch):
+    monkeypatch.setattr(DV, 'C_STORE', 0.0)
+    assert _one_option(np.ones(100), 1.0) == (0, 0)
+
+
+def test_advice_differs_exactly_when_selling_now_lies_between_the_two_valuations():
+    """For random cases, point and probabilistic advice take different actions in the first month exactly when
+    min(M, C) <= V < max(M, C), with M and C the best later options valued at the median and at the certainty equivalent
+    (the condition the review proves; it needs no symmetry). The best later months may differ between the two."""
+    r_ = np.random.default_rng(21)
+    n_diff = n_dir = 0
+    for _ in range(400):
+        g = float(r_.choice([0, 1, 2, 4])); kbar = int(r_.integers(1, 5))
+        R = np.exp(r_.normal(0, 0.1, kbar + 1))
+        rows = np.exp(r_.normal(r_.normal(0, 0.05), 0.1, (kbar, 100)) + r_.normal(0, 0.08) * r_.exponential(1, (kbar, 100)))
+        med = np.median(rows, axis=1, keepdims=True)
+        DIST = {'point': {0: med}, 'prob': {0: rows}}
+        r, lam = 0.2, 0.003
+        V = DV.value(R[0], 0, r, lam)
+        UM = max(DV.u(np.array([DV.value(R[0] * med[h, 0], h + 1, r, lam)]), g).mean() for h in range(kbar))
+        UC = max(DV.u(DV.value(R[0] * rows[h], h + 1, r, lam), g).mean() for h in range(kbar))
+        uv = DV.u(np.array([V]), g).mean()
+        DIST1 = {f: {km: DIST[f][0] for km in range(kbar)} for f in DIST}       # only the first month's comparison matters
+        p_now = DV.decide(R, DIST1, g, r, lam, 'point', 'B', kbar)[1] == 0
+        q_now = DV.decide(R, DIST1, g, r, lam, 'prob', 'B', kbar)[1] == 0
+        assert (p_now != q_now) == (min(UM, UC) <= uv < max(UM, UC))
+        n_diff += p_now != q_now; n_dir += (p_now and not q_now)
+    assert n_diff > 10 and n_dir > 0                   # the random cases include differences in both directions

@@ -6,7 +6,8 @@ number the option is worth M_j = V_j(median); with the full distribution it is w
 waits if max M_j > V_now, probabilistic advice if max C_j > V_now. So, with
     delta = ln(max M / V_now)          the median gain from waiting, net of costs
     wedge = ln(max M) - ln(max C)      what the shape of the forecast does to the best option,
-the two kinds of advice differ in month km exactly when delta lies between 0 and wedge. For a forecast log price Y,
+the two kinds of advice differ in month km exactly when delta lies between 0 and wedge: 0 < delta <= wedge (point advice
+waits, probabilistic advice sells) or wedge < delta <= 0 (point advice sells, probabilistic advice waits); both sell on a tie. For a forecast log price Y,
     ln M_j - ln C_j  ~  (median(Y) - mean(Y)) + (gamma - 1) var(Y) / 2,
 a skew part and a spread part (exact for a lognormal with no storage cost). Two consequences checked here: for log-symmetric
 forecasts (SARIMA, ETS) the two kinds of advice agree at gamma = 1; and in a month where they differ, the forecast itself values
@@ -143,6 +144,14 @@ if __name__ == '__main__':
                                      median_abs_delta_pp=100 * float(d.delta.abs().median()))
                             for rg, d in P2.groupby('regime')}
     out['n_cases'] = int(S.groupby('gamma').size().iloc[0])
+    # v1.21: the direction of each difference at gamma 2 (an outside review of v1.20 showed that the text named only one).
+    # 'earlier': point advice waits and probabilistic advice sells now; 'later': point advice sells and probabilistic advice waits
+    def dirs(d):
+        d = d[d.disagree]
+        return dict(n=int(len(d)), earlier=int((~d.point_sells & d.prob_sells).sum()), later=int((d.point_sells & ~d.prob_sells).sum()))
+    out['direction_gamma2'] = {'all': dirs(P2), 'ens+R': dirs(P2[P2.model == 'ens+R']),
+                               'all_by_regime': {rg: dirs(d) for rg, d in P2.groupby('regime')},
+                               'n_negative_wedge': int((P2.wedge < 0).sum()), 'n_months': int(len(P2))}
     json.dump(out, open(B + 'decision_boundary.json', 'w'), indent=1)
     e = out['by_model_gamma']['ens+R|2']; a = out['by_gamma_all']['2']
     print('market-seasons per gamma:', out['n_cases'], '| symmetric models, same month at gamma 1:', out['symmetric_same_month_by_gamma']['1'])
