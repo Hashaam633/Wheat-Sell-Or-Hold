@@ -7,7 +7,17 @@
 #
 # The deep-learning and foundation-model forecasts come from colab/wheat_benchmark_colab.ipynb (GPU);
 # their outputs are stored in results/colab_raw/ and are not rerun here.
+#
+# Exact reproduction: the stored results match OpenBLAS's AVX-512 kernels (SkylakeX) exactly. OpenBLAS picks its
+# kernels by CPU, and with other kernels (for example Haswell/AVX2) the SARIMA, ETS and MS-AR fits of statsmodels differ
+# in about the fourth significant digit, which changes some decisions close to break-even and so some reported numbers.
+# On a CPU with AVX-512 this script therefore asks for the SkylakeX kernels unless OPENBLAS_CORETYPE is already set
+# (OPENBLAS_CORETYPE=Haswell bash run_all.sh shows the difference). Some environments preset OPENBLAS_CORETYPE (for
+# example to Haswell); there, run OPENBLAS_CORETYPE=SkylakeX bash run_all.sh. Without AVX-512 the run completes, but
+# not bit for bit.
 set -euo pipefail
+if [ -z "${OPENBLAS_CORETYPE:-}" ] && grep -qw avx512f /proc/cpuinfo 2>/dev/null; then export OPENBLAS_CORETYPE=SkylakeX; fi
+echo "OpenBLAS kernels: ${OPENBLAS_CORETYPE:-chosen by OpenBLAS for this CPU}"
 cd "$(dirname "$0")/code"
 
 step() { echo; echo "==> $*"; python "$@"; }
