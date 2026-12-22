@@ -2,7 +2,7 @@
 
 Third addendum to the registered analysis plan for *When Does Probabilistic Forecasting Pay? Evidence From Wheat Sell-or-Hold Decisions in Pakistan*
 
-Muhammad Hashaam, Hamza Chaudhary, Haroon Bilal, Daniyal Adeeb, Jawad Hassan. Department of Artificial Intelligence, University of Management and Technology, Lahore, Pakistan. December 22, 2026.
+Muhammad Hashaam, Hamza Chaudhary, Haroon Bilal, Daniyal Adeeb, Jawad Hassan. Department of Artificial Intelligence, University of Management and Technology, Lahore, Pakistan. December 23, 2026.
 
 ## 1. Summary
 
@@ -51,7 +51,7 @@ With the safety-first rule, sales below the cost of production fell from 9 of 60
 
 Each crop is one panel. The format is that of the paper: 19 quantiles (5 to 95 percent) of the log price change over 1 to 12 months, issued every month from prices up to that month. Models are refitted once a year, in the month before the first states of the crop finish their harvest. The first forecasts are made in January 1981. The harvests of 1981 to 1983 are used only to start the recalibration and the error histories.
 
-**Models.** The seven models of the paper that need prices only: seasonal naive, seasonal climatology, SARIMA, ETS, Markov-switching autoregression, LightGBM quantile regression and a quantile regression forest, with the paper’s settings. The two machine-learning models use the calendar month, the price changes over 1, 3, 6 and 12 months, and the lead. The error-correction model and M5 are left out because they need the world price and Pakistan’s support price; DeepAR and the Temporal Fusion Transformer because they need a graphics processor. The forecaster is the equal-weight average of the seven models’ quantiles.
+**Models.** The seven models of the paper that need prices only: seasonal naive, seasonal climatology, SARIMA, ETS, Markov-switching autoregression, LightGBM quantile regression and a quantile regression forest, with the paper’s settings. The two machine-learning models use the calendar month, the price changes over 1, 3, 6 and 12 months, and the lead. The error-correction model and M5 are left out because they need the world price and Pakistan’s support price; DeepAR and the Temporal Fusion Transformer because they need a graphics processor. The forecaster is the equal-weight average of the seven models’ quantiles. If a model cannot be fitted for a state in some year, that state’s forecasts and sales of the year are left out and listed.
 
 **Ways of describing risk around the same median**, as in Table 4 of the paper: the median alone; the distribution as issued; the recalibrated distribution (“model distribution”); the median plus all past errors; the median plus the errors of forecasts made in the previous 36 months (“recent errors”), pooled over the states of the crop and centered by their median. Only errors whose outcome was already known are used.
 
