@@ -443,6 +443,9 @@ for k_, f_ in (('risk_pair', 'risk_pair'), ('sf_audit', 'safety_first_audit'), (
 for k_, f_ in (('coverage_by_side', 'coverage_by_side_and_lead'), ('pretrained_windows', 'pretrained_windows'), ('eq7_errors', 'eq7_errors'), ('switch_followup', 'switch_followup'), ('switch_margins', 'switch_margins'),
                ('data_corrections', 'data_corrections')):
     N[k_] = recs(pd.read_csv(B + f_ + '.csv'))
+_ms = pd.read_csv(B + 'data_audit_seasons.csv')
+N['data_audit']['matrix'] = {str(y_): {r_.market.replace('wfp_wheat_', ''): [int(r_.repeated_sale_months), bool(r_.h1_switch), bool(r_.sold_in_a_repeated_month and r_.h1_switch)] for r_ in g_.itertuples()} for y_, g_ in _ms.groupby('season')}
+assert sum(v_[0] > 0 for d_ in N['data_audit']['matrix'].values() for v_ in d_.values()) == N['data_audit']['market_seasons']['with_repeats'] and _ms.imputed_sale_months.sum() == 0
 # every way of describing risk against the recalibrated distribution: mean realized value by season (rule B, gamma 2)
 _W = pd.read_csv(B + 'risk_information_rows.csv.gz'); _S = 100 * _W.groupby(['way', 'season']).V_B.mean().unstack('way')
 _diff = lambda a_, b_: (lambda x: PT.describe(x.where(x.abs() > 1e-6, 0.0).to_numpy(), list(x.index), 1.0))(_S[a_] - _S[b_])
