@@ -906,4 +906,16 @@ chk('v1.22 1 percent threshold: same month, median and distribution', sum(tr['me
 chk('v1.22 1 percent threshold: H1', mv(sd('recal', 'median')), NT['recal - median']['mean'], tol=1e-4)
 chk('v1.22 1 percent threshold: recent errors minus distribution', mv(sd('pr36', 'recal')), NT['pr36 - recal']['mean'], tol=1e-4)
 
+# (k) convergence of the maximum-likelihood fits under the two processor settings, counted again from the rows
+cf = {}
+with open(B + 'convergence_fits.csv') as f_:
+    for r in csv.DictReader(f_):
+        cf.setdefault(r['model'], {}).setdefault(r['setting'], {})[(r['series'], r['refit'])] = r
+for m_, d in sorted(cf.items()):
+    a_, b_, C = d['paper'], d['other'], N['convergence'][m_]
+    chk(f'v1.22 convergence, {m_}: fits', len(a_), C['fits'], tol=0.5)
+    chk(f'v1.22 convergence, {m_}: converged, paper setting', sum(r['converged'] == 'True' for r in a_.values()), C['converged_paper'], tol=0.5)
+    chk(f'v1.22 convergence, {m_}: converged, other setting', sum(r['converged'] == 'True' for r in b_.values()), C['converged_other'], tol=0.5)
+    chk(f'v1.22 convergence, {m_}: largest gap in log-likelihood', max(abs(float(a_[k_]['llf']) - float(b_[k_]['llf'])) for k_ in a_), C['llf_gap_max'], tol=1e-4)
+
 print('\nALL MATCH' if all(ok_all) else '\nSOME MISMATCH', f'({sum(ok_all)}/{len(ok_all)})')

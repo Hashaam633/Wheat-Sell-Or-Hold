@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Rerun the analysis from the panels in data/derived to the numbers in results/paper_numbers.json.
 #
-#   bash run_all.sh                    full run (about 50 minutes on 2 CPU cores)
+#   bash run_all.sh                    full run (about 66 minutes on 2 CPU cores)
 #   SKIP_FORECASTS=1 bash run_all.sh   keep the stored local forecasts (saves about 8 minutes)
 #   REBUILD_PANELS=1 bash run_all.sh   first rebuild the panels from the raw files (download them first, see data/README.md)
 #
@@ -65,6 +65,8 @@ step data_audit.py                 # repeated, filled and corrected prices; the 
 step forecast_audit.py             # misses by side and lead, cut tails, payoffs of zero or less, foundation models on a common window (exploratory, v1.22)
 if [ "${OPENBLAS_CORETYPE:-}" = "SkylakeX" ]; then
   echo; echo "==> kernel_check.py (Haswell kernels)"; OPENBLAS_CORETYPE=Haswell python kernel_check.py   # results/other_kernel_forecasts.csv.gz (v1.22)
+  step convergence_check.py          # did the maximum-likelihood fits converge, with these kernels and with Haswell's (v1.22)
+  OPENBLAS_CORETYPE=Haswell python convergence_check.py other   # results/convergence.json
 fi
 step theory_checks.py              # errors of Equation 7, what followed the switches, near ties, the other kernels (exploratory, v1.22)
 step worked_decisions.py           # two decisions written out in rupees (v1.22)

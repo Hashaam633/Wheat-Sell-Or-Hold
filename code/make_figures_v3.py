@@ -171,7 +171,7 @@ for ax, (m, title) in zip(axes, [('ens+R', '(a) Ensemble, recalibrated'), ('m5+R
     ax.axhline(0, color=C['ink2'], lw=0.6)
     ax.set_xticks(xs); ax.set_xticklabels([str(s)[2:] for s in ss], fontsize=7)
     ax.set_title(title, fontsize=8.5, color=C['ink'], loc='left'); ax.set_xlabel('Season (20xx)')
-axes[0].set_ylabel('Full range minus single number (points)')
+axes[0].set_ylabel('Probabilistic minus point (points)')
 axes[0].set_ylim(-31, 13)
 axes[1].text(len(ss) - 1.5, -28.7, '−28.7', ha='right', va='center', fontsize=6.5, color=C['ink2'])
 h, l = axes[0].get_legend_handles_labels()
