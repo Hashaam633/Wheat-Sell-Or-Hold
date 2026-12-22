@@ -1,0 +1,558 @@
+{
+ "panel": {
+  "fao_flour_Karachi": {
+   "months": 250,
+   "imputed": 0,
+   "repeated": 22,
+   "corrected": 0
+  },
+  "fao_flour_Lahore": {
+   "months": 250,
+   "imputed": 0,
+   "repeated": 87,
+   "corrected": 0
+  },
+  "fao_flour_Multan": {
+   "months": 250,
+   "imputed": 0,
+   "repeated": 41,
+   "corrected": 0
+  },
+  "fao_flour_Peshawar": {
+   "months": 250,
+   "imputed": 0,
+   "repeated": 18,
+   "corrected": 0
+  },
+  "fao_flour_Quetta": {
+   "months": 250,
+   "imputed": 0,
+   "repeated": 85,
+   "corrected": 0
+  },
+  "pbs_whsl_Hyderabad": {
+   "months": 156,
+   "imputed": 2,
+   "repeated": 15,
+   "corrected": 12
+  },
+  "pbs_whsl_Lahore": {
+   "months": 227,
+   "imputed": 2,
+   "repeated": 58,
+   "corrected": 11
+  },
+  "pbs_whsl_Multan": {
+   "months": 195,
+   "imputed": 2,
+   "repeated": 38,
+   "corrected": 12
+  },
+  "pbs_whsl_Peshawar": {
+   "months": 156,
+   "imputed": 0,
+   "repeated": 30,
+   "corrected": 12
+  },
+  "pbs_whsl_Rawalpindi": {
+   "months": 227,
+   "imputed": 2,
+   "repeated": 57,
+   "corrected": 11
+  },
+  "pbs_whsl_Sukkur": {
+   "months": 156,
+   "imputed": 2,
+   "repeated": 76,
+   "corrected": 12
+  },
+  "wfp_wheat_Karachi": {
+   "months": 249,
+   "imputed": 0,
+   "repeated": 52,
+   "corrected": 0
+  },
+  "wfp_wheat_Lahore": {
+   "months": 248,
+   "imputed": 0,
+   "repeated": 39,
+   "corrected": 0
+  },
+  "wfp_wheat_Multan": {
+   "months": 248,
+   "imputed": 0,
+   "repeated": 23,
+   "corrected": 0
+  },
+  "wfp_wheat_Peshawar": {
+   "months": 249,
+   "imputed": 0,
+   "repeated": 41,
+   "corrected": 0
+  },
+  "wfp_wheat_Punjab": {
+   "months": 248,
+   "imputed": 0,
+   "repeated": 6,
+   "corrected": 0
+  },
+  "wfp_wheat_Quetta": {
+   "months": 142,
+   "imputed": 0,
+   "repeated": 54,
+   "corrected": 0
+  }
+ },
+ "market_seasons": {
+  "n": 60,
+  "with_repeats": 35,
+  "with_imputed": 0,
+  "h1_switches": 8,
+  "h1_switches_with_repeats": 5,
+  "h1_switches_sold_in_repeated_month": 3,
+  "recent_vs_recal": 18,
+  "recent_vs_recal_with_repeats": 7
+ },
+ "subsets": {
+  "all": {
+   "market_seasons": 60,
+   "recal - median": {
+    "same_month": 52,
+    "mean": {
+     "mean": -0.3629750307692326,
+     "ci90": [
+      -2.4772266571428605,
+      1.758175
+     ],
+     "p_greater": 0.625,
+     "positive": 2,
+     "negative": 3,
+     "zero": 8
+    },
+    "ce": {
+     "mean": 0.09011466533846474,
+     "ci90": [
+      -1.889336190850185,
+      2.104433914851808
+     ],
+     "p_greater": 0.5,
+     "positive": 2,
+     "negative": 3,
+     "zero": 8
+    }
+   },
+   "pr36 - median": {
+    "same_month": 46,
+    "mean": {
+     "mean": 1.8723746230769212,
+     "ci90": [
+      -0.32898004166666794,
+      4.205271237500003
+     ],
+     "p_greater": 0.11328125,
+     "positive": 6,
+     "negative": 3,
+     "zero": 4
+    },
+    "ce": {
+     "mean": 1.670105733530537,
+     "ci90": [
+      -0.20734555292228762,
+      3.632365977619841
+     ],
+     "p_greater": 0.091796875,
+     "positive": 6,
+     "negative": 3,
+     "zero": 4
+    }
+   },
+   "pr36 - recal": {
+    "same_month": 42,
+    "mean": {
+     "mean": 2.235349653846154,
+     "ci90": [
+      -1.3837611875000029,
+      6.0026479642857185
+     ],
+     "p_greater": 0.16796875,
+     "positive": 6,
+     "negative": 3,
+     "zero": 4
+    },
+    "ce": {
+     "mean": 1.5799910681920721,
+     "ci90": [
+      -1.6308556745005973,
+      4.8869600456408575
+     ],
+     "p_greater": 0.208984375,
+     "positive": 6,
+     "negative": 3,
+     "zero": 4
+    }
+   },
+   "below cost|median": 9,
+   "below cost|mean": 6,
+   "below cost|pr": 4,
+   "below cost|pr36": 2,
+   "below cost|raw": 3,
+   "below cost|recal": 2
+  },
+  "four markets, 2013-2025 (without Quetta)": {
+   "market_seasons": 52,
+   "recal - median": {
+    "same_month": 45,
+    "mean": {
+     "mean": -0.849542942307695,
+     "ci90": [
+      -3.168225625000005,
+      1.771945833333336
+     ],
+     "p_greater": 0.75,
+     "positive": 1,
+     "negative": 4,
+     "zero": 8
+    },
+    "ce": {
+     "mean": -0.45366426665025894,
+     "ci90": [
+      -2.6608887376827846,
+      2.0550356105580243
+     ],
+     "p_greater": 0.625,
+     "positive": 1,
+     "negative": 4,
+     "zero": 8
+    }
+   },
+   "pr36 - median": {
+    "same_month": 38,
+    "mean": {
+     "mean": 2.2830029423076903,
+     "ci90": [
+      -0.43592637499999753,
+      5.213916874999995
+     ],
+     "p_greater": 0.12109375,
+     "positive": 6,
+     "negative": 3,
+     "zero": 4
+    },
+    "ce": {
+     "mean": 2.101444787842296,
+     "ci90": [
+      -0.3990292422857209,
+      4.67479019947448
+     ],
+     "p_greater": 0.107421875,
+     "positive": 6,
+     "negative": 3,
+     "zero": 4
+    }
+   },
+   "pr36 - recal": {
+    "same_month": 35,
+    "mean": {
+     "mean": 3.1325458846153853,
+     "ci90": [
+      -1.2489972500000022,
+      7.606453666666671
+     ],
+     "p_greater": 0.1328125,
+     "positive": 6,
+     "negative": 3,
+     "zero": 4
+    },
+    "ce": {
+     "mean": 2.5551090544925548,
+     "ci90": [
+      -1.425642382821073,
+      6.478457213495969
+     ],
+     "p_greater": 0.15234375,
+     "positive": 6,
+     "negative": 3,
+     "zero": 4
+    }
+   },
+   "below cost|median": 8,
+   "below cost|mean": 6,
+   "below cost|pr": 4,
+   "below cost|pr36": 2,
+   "below cost|raw": 3,
+   "below cost|recal": 2
+  },
+  "five markets, 2018-2025": {
+   "market_seasons": 40,
+   "recal - median": {
+    "same_month": 32,
+    "mean": {
+     "mean": -0.5898344250000029,
+     "ci90": [
+      -4.335146650000006,
+      3.1554778
+     ],
+     "p_greater": 0.625,
+     "positive": 2,
+     "negative": 3,
+     "zero": 3
+    },
+    "ce": {
+     "mean": 0.1464363311750052,
+     "ci90": [
+      -3.434049436219439,
+      3.7269220985694496
+     ],
+     "p_greater": 0.5,
+     "positive": 2,
+     "negative": 3,
+     "zero": 3
+    }
+   },
+   "pr36 - median": {
+    "same_month": 28,
+    "mean": {
+     "mean": 2.669084074999999,
+     "ci90": [
+      -1.083563500000004,
+      7.495092399999997
+     ],
+     "p_greater": 0.1796875,
+     "positive": 4,
+     "negative": 3,
+     "zero": 1
+    },
+    "ce": {
+     "mean": 2.3228673746422377,
+     "ci90": [
+      -1.0557199314646049,
+      5.700514185860143
+     ],
+     "p_greater": 0.1796875,
+     "positive": 4,
+     "negative": 3,
+     "zero": 1
+    }
+   },
+   "pr36 - recal": {
+    "same_month": 24,
+    "mean": {
+     "mean": 3.258918500000002,
+     "ci90": [
+      -3.4467028999999982,
+      10.089924750000009
+     ],
+     "p_greater": 0.203125,
+     "positive": 4,
+     "negative": 3,
+     "zero": 1
+    },
+    "ce": {
+     "mean": 2.1764310434672325,
+     "ci90": [
+      -3.8299671648983917,
+      8.27230084993532
+     ],
+     "p_greater": 0.2421875,
+     "positive": 4,
+     "negative": 3,
+     "zero": 1
+    }
+   },
+   "below cost|median": 7,
+   "below cost|mean": 4,
+   "below cost|pr": 3,
+   "below cost|pr36": 1,
+   "below cost|raw": 2,
+   "below cost|recal": 1
+  },
+  "without repeated sale months": {
+   "market_seasons": 25,
+   "recal - median": {
+    "same_month": 22,
+    "mean": {
+     "mean": -0.9753015583333322,
+     "ci90": [
+      -4.013186708333333,
+      1.574932812500002
+     ],
+     "p_greater": 0.75,
+     "positive": 1,
+     "negative": 2,
+     "zero": 7
+    },
+    "ce": {
+     "mean": -0.5630988939326869,
+     "ci90": [
+      -3.3496919396046145,
+      1.9419447047728973
+     ],
+     "p_greater": 0.75,
+     "positive": 1,
+     "negative": 2,
+     "zero": 7
+    }
+   },
+   "pr36 - median": {
+    "same_month": 17,
+    "mean": {
+     "mean": 3.0725303333333303,
+     "ci90": [
+      -0.35925481250000146,
+      6.711219895833327
+     ],
+     "p_greater": 0.1015625,
+     "positive": 4,
+     "negative": 3,
+     "zero": 3
+    },
+    "ce": {
+     "mean": 2.5765861611489838,
+     "ci90": [
+      -0.35160180095628135,
+      5.499832405413546
+     ],
+     "p_greater": 0.1015625,
+     "positive": 4,
+     "negative": 3,
+     "zero": 3
+    }
+   },
+   "pr36 - recal": {
+    "same_month": 14,
+    "mean": {
+     "mean": 4.047831891666663,
+     "ci90": [
+      -0.5747920000000022,
+      8.721005499999983
+     ],
+     "p_greater": 0.078125,
+     "positive": 5,
+     "negative": 2,
+     "zero": 3
+    },
+    "ce": {
+     "mean": 3.139685055081671,
+     "ci90": [
+      -0.7436069484481713,
+      7.105228644271605
+     ],
+     "p_greater": 0.0859375,
+     "positive": 5,
+     "negative": 2,
+     "zero": 3
+    }
+   },
+   "below cost|median": 5,
+   "below cost|mean": 4,
+   "below cost|pr": 3,
+   "below cost|pr36": 1,
+   "below cost|raw": 2,
+   "below cost|recal": 1
+  }
+ },
+ "without the Lahore-Multan average": {
+  "market_seasons": 60,
+  "recal - median": {
+   "same_month": 50,
+   "mean": {
+    "mean": -0.5867070615384631,
+    "ci90": [
+     -2.866029366666666,
+     1.758175
+    ],
+    "p_greater": 0.6875,
+    "positive": 2,
+    "negative": 3,
+    "zero": 8
+   },
+   "ce": {
+    "mean": -0.09396146752145175,
+    "ci90": [
+     -2.2028146375500435,
+     2.104433914851808
+    ],
+    "p_greater": 0.53125,
+    "positive": 2,
+    "negative": 3,
+    "zero": 8
+   }
+  },
+  "pr36 - median": {
+   "same_month": 46,
+   "mean": {
+    "mean": 1.4235560692307667,
+    "ci90": [
+     -0.5938232083333332,
+     3.583492249999997
+    ],
+    "p_greater": 0.17578125,
+    "positive": 5,
+    "negative": 4,
+    "zero": 4
+   },
+   "ce": {
+    "mean": 1.2425821571492521,
+    "ci90": [
+     -0.5365157298747789,
+     3.07173058064496
+    ],
+    "p_greater": 0.166015625,
+    "positive": 5,
+    "negative": 4,
+    "zero": 4
+   }
+  },
+  "pr36 - recal": {
+   "same_month": 41,
+   "mean": {
+    "mean": 2.01026313076923,
+    "ci90": [
+     -1.8244102100000048,
+     5.955707239999998
+    ],
+    "p_greater": 0.169921875,
+    "positive": 6,
+    "negative": 3,
+    "zero": 4
+   },
+   "ce": {
+    "mean": 1.3365436246707039,
+    "ci90": [
+     -2.1440263223325253,
+     4.83434125816315
+    ],
+    "p_greater": 0.25,
+    "positive": 6,
+    "negative": 3,
+    "zero": 4
+   }
+  },
+  "below cost|raw": 3,
+  "below cost|recal": 2,
+  "below cost|pr": 4,
+  "below cost|pr36": 2,
+  "below cost|median": 9,
+  "changed_sale_months": {
+   "raw": 2,
+   "recal": 3,
+   "pr": 2,
+   "pr36": 2,
+   "median": 0
+  }
+ },
+ "quantile_score": {
+  "lgbm": {
+   "stored": 0.11282137683991292,
+   "without": 0.11258723512940026
+  },
+  "qrf": {
+   "stored": 0.10641432425472354,
+   "without": 0.1065980275869977
+  },
+  "ens": {
+   "stored": 0.0967354023407126,
+   "without": 0.09670524008238023
+  }
+ }
+}
