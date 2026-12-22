@@ -1,0 +1,100 @@
+{
+ "ets": {
+  "fits": 265,
+  "converged_first_paper": 264,
+  "converged_paper": 264,
+  "converged_first_other": 261,
+  "converged_other": 261,
+  "extra_attempts": 0,
+  "llf_gap_median": 1.9999999949504854e-06,
+  "llf_gap_p95": 0.09449700000001253,
+  "llf_gap_max": 1.4146089999999845,
+  "llf_gap_over_01": 9,
+  "not_converged_primary": [
+   "wfp_wheat_Quetta 2020-04"
+  ],
+  "gap_over_01_primary": [
+   "wfp_wheat_Karachi 2021-04",
+   "wfp_wheat_Karachi 2025-04",
+   "wfp_wheat_Lahore 2018-04",
+   "wfp_wheat_Multan 2012-04"
+  ]
+ },
+ "msar": {
+  "fits": 265,
+  "converged_first_paper": 253,
+  "converged_paper": 253,
+  "converged_first_other": 254,
+  "converged_other": 254,
+  "extra_attempts": 14,
+  "llf_gap_median": 0.0,
+  "llf_gap_p95": 0.0,
+  "llf_gap_max": 5.5350329999999985,
+  "llf_gap_over_01": 11,
+  "not_converged_primary": [
+   "wfp_wheat_Multan 2010-04"
+  ],
+  "gap_over_01_primary": []
+ },
+ "sarima": {
+  "fits": 265,
+  "converged_first_paper": 234,
+  "converged_paper": 265,
+  "converged_first_other": 221,
+  "converged_other": 265,
+  "extra_attempts": 0,
+  "llf_gap_median": 6.000000041694875e-06,
+  "llf_gap_p95": 0.000988800000021682,
+  "llf_gap_max": 19.99208999999999,
+  "llf_gap_over_01": 6,
+  "not_converged_primary": [],
+  "gap_over_01_primary": [
+   "wfp_wheat_Multan 2018-04",
+   "wfp_wheat_Multan 2020-04",
+   "wfp_wheat_Multan 2022-04",
+   "wfp_wheat_Multan 2025-04"
+  ]
+ },
+ "best_solution": {
+  "primary_fits_replaced": 64,
+  "forecast_rows_replaced": 14904,
+  "changed_sale_months": {
+   "median": 0,
+   "recal": 1,
+   "pr36": 0,
+   "raw": 0,
+   "pr": 0
+  },
+  "changed_sale_months_SF": {
+   "median": 0,
+   "recal": 0,
+   "pr36": 0,
+   "raw": 0,
+   "pr": 0
+  },
+  "changed": [
+   "recal wfp_wheat_Multan 2022"
+  ],
+  "below_cost": {
+   "median": 9,
+   "recal": 2,
+   "pr36": 2,
+   "raw": 3,
+   "pr": 4
+  },
+  "h1": {
+   "mean": -0.47739744615384766,
+   "ci90": [
+    -2.6897254285714314,
+    1.758175
+   ]
+  },
+  "pr36_recal": {
+   "mean": 2.349772069230769,
+   "ci90": [
+    -1.3738092625000071,
+    6.182280450000001
+   ]
+  }
+ }
+}

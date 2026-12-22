@@ -100,3 +100,15 @@ risk by the decisions they lead to; this part compares them by proper scores.
 - Comparison with the recalibrated distribution: 13 season means (2013-2025), differences, sign-flip intervals as in part 1. The rows of
   one season overlap in time, so seasons are the units. The score of every description is reported, whatever the ranking.
 - Check: the quantile scores of the ensemble with and without recalibration equal the stored ones of Table 2.
+
+## 9. Convergence of the fitted models (written December 23, 2026, before it was run; `code/convergence_check.py`)
+The review asks for the convergence status behind the processor effect (its pages 22 and 26). `code/convergence_check.py` refits SARIMA,
+exponential smoothing and the Markov-switching model for every series and April refit, as `benchmark_local.py` does, under both processor
+settings of part 5. For each model it reports how many fits the first optimizer flags as converged, how many are flagged after the second
+optimizer (SARIMA only), how many Markov-switching fits needed a new start, and the difference in the log-likelihood between the two
+settings (median, 95th percentile, largest, and the number of fits that differ by more than 0.1). It changes no forecast and no result;
+whatever it shows is reported in the supplement (Section S11).
+- Added on December 23 after the first output of this part was seen: 26 of the 795 fits differ by more than 0.1 in log-likelihood between
+  the two settings, so the optimizer sometimes stops at another point. We therefore also take, for every fit, the solution with the higher
+  log-likelihood (M5 follows its SARIMA), repeat the decisions of the ways of Table 4 that share the ensemble's median, and report the
+  number of changed sale months, H1 and the recent errors minus the distribution. The paper's results keep the registered setting.

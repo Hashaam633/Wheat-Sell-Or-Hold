@@ -438,7 +438,7 @@ N['risk_information'] = json.load(open(B + 'risk_information.json'))
 N['guarantee_errors'] = json.load(open(B + 'guarantee_payment_errors.json'))
 # v1.22 (exploratory, after an outside review of v1.21; the analyses were written down first in docs/analysis_spec_v1.22.md)
 for k_, f_ in (('risk_pair', 'risk_pair'), ('sf_audit', 'safety_first_audit'), ('data_audit', 'data_audit'), ('forecast_audit', 'forecast_audit'), ('theory_checks', 'theory_checks'),
-               ('guarantee_diagnostics', 'guarantee_diagnostics'), ('world_price_checks', 'world_price_checks'), ('worked_decisions', 'worked_decisions'), ('second_chain', 'second_chain'), ('risk_scores', 'risk_scores')):
+               ('guarantee_diagnostics', 'guarantee_diagnostics'), ('world_price_checks', 'world_price_checks'), ('worked_decisions', 'worked_decisions'), ('second_chain', 'second_chain'), ('risk_scores', 'risk_scores'), ('convergence', 'convergence')):
     N[k_] = json.load(open(B + f_ + '.json'))
 for k_, f_ in (('coverage_by_side', 'coverage_by_side_and_lead'), ('pretrained_windows', 'pretrained_windows'), ('eq7_errors', 'eq7_errors'), ('switch_followup', 'switch_followup'), ('switch_margins', 'switch_margins'),
                ('data_corrections', 'data_corrections')):
