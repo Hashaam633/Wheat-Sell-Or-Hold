@@ -7,7 +7,9 @@ other scripts. It starts from the stored forecasts of the eleven models and ends
   safety-first rule with its own and with the shared fallback -> value at the prices that followed
 
 for the six ways of giving advice in the 60 market-seasons, 2013-2025. Then the season differences, their means, the sign-flip
-intervals (by bisection on the p-value, not by order statistics) and the sales below cost.
+intervals (by bisection on the p-value, not by order statistics) and the sales below cost. Last, the forecast scores of the
+descriptions of risk (risk_scores.py): quantile scores over all forecasts from April 2013, and the Brier score and the CRPS of the
+shortfall below the cost over all options of the safety-first farmer, the CRPS from its definition with all pairs of points.
 Every sale month and value must equal the stored one (results/risk_information_rows.csv.gz and safety_first_audit_rows.csv);
 the script stops if one does not. Months are whole numbers here (12 x year + month - 1), not pandas periods.
 Output: results/second_chain.json
@@ -170,6 +172,36 @@ def interval(x):
     return [float(lo_b), float(hi_a)]
 
 
+def scores(cells):
+    """Mean scores of the six ways: the median and the mean alone, the past errors, the distribution as issued and recalibrated."""
+    ways = ['median', 'mean', 'pr', 'pr36', 'raw', 'recal']; tau = np.array(LEVELS); total = {w: np.zeros(3) for w in ways}; n = 0; memo = {}
+    for (m, o, h), q in Q.items():
+        y = outcome(m, o, h)
+        if o < month('2013-04') or y is None:
+            continue
+        n += 1; med = q[9]
+        for win in (None, 36):
+            if (o, h, win) not in memo:
+                memo[(o, h, win)] = spread(o, h, win)
+        rec = med + factor[(m, o, h)] * (q - med)
+        for w, f in (('median', np.full(19, med)), ('mean', np.full(19, math.log(np.exp(hundred(rec)).mean()))), ('pr', med + memo[(o, h, None)]), ('pr36', med + memo[(o, h, 36)]), ('raw', q), ('recal', rec)):
+            e = y - f; loss = 2 * np.where(e >= 0, tau * e, (tau - 1) * e)
+            total[w] += [loss.mean(), (loss * (1 - tau) ** 2).mean(), (loss * tau ** 2).mean()]
+    out = {w: dict(forecasts=n, quantile_score=float(t[0] / n), lower_tail=float(t[1] / n), upper_tail=float(t[2] / n)) for w, t in total.items()}
+    for w in ways:
+        brier, crps = [], []
+        for m, s in cells:
+            may = month(f'{s}-05'); r = policy[may] + 0.05; p0 = price[(m, may)]; b = cost[s] / p0
+            for k in range(8):
+                now = price[(m, may + k)] / p0
+                for j in range(k + 1, 9):
+                    v = np.maximum(net(now * ratios(w, m, may + k, j - k), j, r), 1e-6); y = float(net(price[(m, may + j)] / p0, j, r))
+                    brier.append((float(np.mean(v < b)) - (1.0 if y < b else 0.0)) ** 2)
+                    short = np.maximum(b - v, 0); crps.append(float(np.mean(np.abs(short - max(b - y, 0))) - 0.5 * np.mean(np.abs(short[:, None] - short[None, :]))))
+        out[w].update(options=len(brier), brier_below_cost=float(np.mean(brier)), crps_shortfall_pct=float(100 * np.mean(crps)))
+    return out
+
+
 PAT = np.array(list(itertools.product((-1.0, 1.0), repeat=13)))
 
 if __name__ == '__main__':
@@ -199,5 +231,11 @@ if __name__ == '__main__':
         out['contrasts'][f'{a} - {b}'] = dict(mean=float(x.mean()), interval_90=interval(x), p_one_sided=flip_p(x, 0.0), seasons_up=int((x > 0).sum()), seasons_down=int((x < 0).sum()),
                                               by_season={str(2013 + i): round(float(v), 6) for i, v in enumerate(x)})
         print(f"{a} - {b}: {x.mean():+.4f}, 90% {out['contrasts'][f'{a} - {b}']['interval_90']}")
+    out['scores'] = scores(cells); first = json.load(open(os.path.join(RES, 'risk_scores.json')))['scores']
+    for w, t in out['scores'].items():
+        for mine, theirs in (('forecasts', 'forecasts'), ('quantile_score', 'quantile score, all'), ('lower_tail', 'quantile score, lower tail'), ('upper_tail', 'quantile score, upper tail'), ('options', 'options'),
+                             ('brier_below_cost', 'Brier score, sale below cost'), ('crps_shortfall_pct', 'CRPS of the shortfall, percent of the May price')):
+            assert abs(t[mine] - first[w][theirs]) < 2e-4 * max(1.0, abs(t[mine])), (w, mine, t[mine], first[w][theirs])
+        print(w, {k: round(v, 5) for k, v in t.items()})
     json.dump(out, open(os.path.join(RES, 'second_chain.json'), 'w'), indent=1)
     print('below cost (own fallback, shared fallback):', below)

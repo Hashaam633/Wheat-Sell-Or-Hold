@@ -216,3 +216,14 @@ def test_the_second_program_agrees_with_the_first():
     import json
     J = json.load(open(RESULTS + 'second_chain.json'))
     assert J['different'] == 0 and J['sales_compared'] == 1080
+
+
+def test_crps_of_equally_likely_points():
+    import risk_scores as RS
+    assert abs(RS.crps_equal_points(np.array([0.3]), 1.0) - 0.7) < 1e-12           # a single number: the absolute error
+    assert abs(RS.crps_equal_points(np.array([0.0, 1.0]), 0.0) - 0.25) < 1e-12     # 1/2 - 1/2 x 1/2
+    r_ = np.random.default_rng(3)
+    for _ in range(20):                                # against the integral of (F(z) - 1{y <= z})^2
+        x = np.sort(r_.normal(size=30)); y = float(r_.normal()); z = np.sort(np.r_[x, y]); m = (z[:-1] + z[1:]) / 2
+        F = np.searchsorted(x, m, side='right') / len(x)
+        assert abs(RS.crps_equal_points(x, y) - float(((F - (y <= m)) ** 2 * np.diff(z)).sum())) < 1e-10

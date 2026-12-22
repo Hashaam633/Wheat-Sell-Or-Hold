@@ -775,6 +775,16 @@ for w in ['median'] + W21:
     chk(f'v1.22 {w}: below cost, shared fallback', SC['below_cost_own_and_shared_fallback'][w][1], SA['main|median'][w]['below'], tol=0.5)
 for w in ['mean', 'pr', 'pr36', 'raw']:
     chk(f'v1.22 {w} - recal (Table 4)', SC['contrasts'][f'{w} - recal']['mean'], N['risk_vs_recal'][w]['mean'], tol=1e-6)
+for w in ['median'] + W21:
+    for mine, theirs in (('quantile_score', 'quantile score, all'), ('lower_tail', 'quantile score, lower tail'), ('upper_tail', 'quantile score, upper tail'), ('brier_below_cost', 'Brier score, sale below cost')):
+        chk(f'v1.22 {w}: {theirs}', SC['scores'][w][mine], N['risk_scores']['scores'][w][theirs], tol=1e-5)
+    chk(f'v1.22 {w}: CRPS of the shortfall', SC['scores'][w]['crps_shortfall_pct'], N['risk_scores']['scores'][w]['CRPS of the shortfall, percent of the May price'], tol=1e-4)
+sc_ = defaultdict(dict)
+for r in csv.DictReader(open(B + 'risk_scores_by_season.csv')):
+    sc_[(r['score'], r['way'])][int(r['season'])] = float(r['value'])
+for lab_ in sorted({k[0] for k in sc_}):
+    for w in ['median'] + [z for z in W21 if z != 'recal']:
+        chk(f'v1.22 {lab_}: {w} - recal, mean of 13 seasons', sum(sc_[(lab_, w)][s_] - sc_[(lab_, 'recal')][s_] for s_ in range(2013, 2026)) / 13, N['risk_scores']['minus recal'][f'{lab_}|{w}']['mean'], tol=1e-6)
 # (b) other windows, risk aversion and decisions a month before the sale, from the rows of risk_pair.py
 rp = defaultdict(dict)
 for r in csv.DictReader(open(B + 'risk_pair_rows.csv')):
@@ -785,7 +795,8 @@ def pdiff(a_, b_, timing='base', g=2):
 for w in ['pr24', 'pr36', 'pr48', 'pr60', 'pr']:
     chk(f'v1.22 {w} - recal: mean by window', mv(pdiff(w, 'recal')), RP['stress'][f'window {w}|{w} - recal']['mean'], tol=1e-5)
 for g in (0, 1, 4):
-    chk(f'v1.22 pr36 - recal: gamma {g}', mv(pdiff('pr36', 'recal', g=g)), RP['stress'][f'gamma {g}|pr36 - recal']['mean'], tol=1e-5)
+    for w in ['pr24', 'pr36', 'pr48', 'pr60', 'pr']:
+        chk(f'v1.22 {w} - recal: gamma {g}', mv(pdiff(w, 'recal', g=g)), RP['stress'][f'gamma {g}|{w} - recal']['mean'], tol=1e-5)
 chk('v1.22 pr36 - recal: a month earlier', mv(pdiff('pr36', 'recal', 'lag')), RP['stress']['one-month lag|pr36 - recal']['mean'], tol=1e-5)
 chk('v1.22 one number per waiting time: same month as recent errors', sum(rp[('mark36', 'base', 2)][k][1] == rp[('pr36', 'base', 2)][k][1] for k in rp[('pr36', 'base', 2)]), 60, tol=0.5)
 x = [v for v, s_ in zip(pdiff('pr36', 'recal'), S) if s_ != 2025]

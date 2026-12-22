@@ -179,5 +179,61 @@
     "2025": -0.195637
    }
   }
+ },
+ "scores": {
+  "median": {
+   "forecasts": 8586,
+   "quantile_score": 0.12436018703341435,
+   "lower_tail": 0.038861858647518524,
+   "upper_tail": 0.04197226292420119,
+   "options": 2160,
+   "brier_below_cost": 0.0875,
+   "crps_shortfall_pct": 2.3195967824380674
+  },
+  "mean": {
+   "forecasts": 8586,
+   "quantile_score": 0.1271531304253363,
+   "lower_tail": 0.042888309239877825,
+   "upper_tail": 0.039761225536590894,
+   "options": 2160,
+   "brier_below_cost": 0.1050925925925926,
+   "crps_shortfall_pct": 2.2067600433448695
+  },
+  "pr": {
+   "forecasts": 8586,
+   "quantile_score": 0.10298222631031935,
+   "lower_tail": 0.03154208479230526,
+   "upper_tail": 0.03235994738002091,
+   "options": 2160,
+   "brier_below_cost": 0.0770324537037037,
+   "crps_shortfall_pct": 1.813396563730406
+  },
+  "pr36": {
+   "forecasts": 8586,
+   "quantile_score": 0.0966506774461376,
+   "lower_tail": 0.028597280558699596,
+   "upper_tail": 0.030714945638699552,
+   "options": 2160,
+   "brier_below_cost": 0.0697373611111111,
+   "crps_shortfall_pct": 1.4961874548289689
+  },
+  "raw": {
+   "forecasts": 8586,
+   "quantile_score": 0.09999190440640487,
+   "lower_tail": 0.02995482276235541,
+   "upper_tail": 0.0318243409155307,
+   "options": 2160,
+   "brier_below_cost": 0.07666560185185184,
+   "crps_shortfall_pct": 1.732205513872063
+  },
+  "recal": {
+   "forecasts": 8586,
+   "quantile_score": 0.09638524472012834,
+   "lower_tail": 0.02801703170087292,
+   "upper_tail": 0.0310740592143252,
+   "options": 2160,
+   "brier_below_cost": 0.0678424537037037,
+   "crps_shortfall_pct": 1.4527681177790024
+  }
  }
 }

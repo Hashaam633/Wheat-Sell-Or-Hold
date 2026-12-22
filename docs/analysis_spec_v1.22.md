@@ -73,3 +73,30 @@ is made.
 - Share of M5's advantage over SARIMA that comes from 2022 and 2025; mean without them.
 - Placebo ranks of the world-price series for whole-year shifts next to all shifts.
 - The pull coefficient drawn from a block bootstrap of the data known at each refit: sale months and gains in 2022 and 2025.
+
+## 7. Added on December 23, 2026, after the first results had been seen
+These checks are not in the list above. They are reported like the others, and every result is in the files in `results/`.
+- Every error window (24, 36, 48 and 60 months and all errors) also at gamma 0, 1 and 4; part 1 had named the other levels of risk
+  aversion only for the 36-month window and all errors (`code/risk_pair.py`).
+- Repeated months compared with the official wholesale price of the same city and with the retail flour price (`code/data_audit.py`).
+- The two numbers that the safety-first rule needs for each option, compared between the recent errors and the distribution
+  (`code/safety_first_audit.py`).
+- What a farmer who holds until the month first aimed for would have earned (`code/theory_checks.py`).
+- Pretrained models on the common window scored on the nine deciles that all of them issue (`code/forecast_audit.py`).
+- Checks of the calculations, not new analyses: a second program without shared code (`code/second_chain.py`), two decisions written
+  out in rupees (`code/worked_decisions.py`) and a workbook for a co-author's check by hand (`code/make_hand_check.py`).
+
+## 8. Forecast scores of the descriptions of risk (written December 23, 2026, before it was run; `code/risk_scores.py`)
+Review point 36 asks for a score of the tail that matters for the decision, on the full sample. Table 4 compares the descriptions of
+risk by the decisions they lead to; this part compares them by proper scores.
+- Descriptions: the ensemble's median treated as certain, the median plus all past errors, plus recent errors (36 months; also 24, 48 and
+  60), the distribution as issued and the recalibrated distribution. All have the same median. (The mean treated as certain was added
+  after the first run, so that every row of Table 4 has its scores.)
+- Scores over all forecasts (the evaluation rows of Table 2, primary panel, origins from April 2013): the quantile score of Table 2, and the
+  same with the weights (1 - tau)^2 for the lower tail and tau^2 for the upper tail (Gneiting and Ranjan, 2011).
+- Scores at the threshold of the safety-first farmer (origins May to December, sale months up to January, 2,160 options in 60
+  market-seasons): the Brier score of the forecast chance that the net value ends below the cost of production, and the CRPS of the
+  forecast shortfall max(cost - net value, 0), which is the threshold-weighted CRPS with weight one below the cost and zero above it.
+- Comparison with the recalibrated distribution: 13 season means (2013-2025), differences, sign-flip intervals as in part 1. The rows of
+  one season overlap in time, so seasons are the units. The score of every description is reported, whatever the ranking.
+- Check: the quantile scores of the ensemble with and without recalibration equal the stored ones of Table 2.

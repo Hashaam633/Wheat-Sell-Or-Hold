@@ -5,6 +5,7 @@ Main-text figures 1, 3, 4, 5 and 6 of draft v1.22 (figure 2 comes from make_figu
   fig4_sixty_market_seasons.png the same 60 market-seasons: sale month (rule B) and shortfall below cost (rule SF), three ways of advice
   fig5_m5_by_season.png        M5 and its ablations minus SARIMA, with the share of two harvests
   fig6_guarantee_value.png     what a price guarantee was worth in the forecasts, and the hypothetical shortfall
+The values drawn in each of the six main-text figures are also written as tables to results/figure_data/ (csv, one per panel).
 Usage: python code/make_figures_v122.py [output folder]
 """
 import json
@@ -29,6 +30,11 @@ STYLE = {'font.family': 'serif', 'font.serif': ['Times New Roman', 'Liberation S
 W = 6.4
 MONTHS = ['May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan']
 MARKETS = ['Lahore', 'Multan', 'Karachi', 'Peshawar', 'Quetta']
+
+
+def data(name, table):
+    """The values behind a figure, as a table a reader can open."""
+    os.makedirs(B + 'figure_data', exist_ok=True); table.to_csv(B + f'figure_data/{name}.csv', index=False, float_format='%.6g')
 
 
 def title(ax, letter, text):
@@ -61,6 +67,9 @@ def figure1():
     h, l = b.get_legend_handles_labels(); b.legend(h[-2:], l[-2:], fontsize=7.5, loc='lower left', handlelength=1.8)
     b.set_xlim(pd.Timestamp('2023-04-01'), pd.Timestamp('2026-09-30')); b.set_ylim(1200, 5650)
     b.set_title('(b) Policy events by the day they became public', fontsize=8.5, color=C['ink'], loc='left', pad=14)
+    sup = {pd.Period(f'{y_}-{m_:02d}', 'M'): r_.support_price_rs40 for y_, r_ in FL.iterrows() for m_ in range(4, 13)} | {pd.Period(f'{y_ + 1}-{m_:02d}', 'M'): r_.support_price_rs40 for y_, r_ in FL.iterrows() for m_ in range(1, 4)}
+    q = pd.DataFrame({'month': P['month'], 'punjab_wheat_rs40': P['wfp_punjab_rs40'].where(P.index <= pd.Timestamp('2026-08-31')), 'us_hrw_rs40': P['world_hrw_rs40'], 'support_price_rs40': [sup.get(pd.Period(m_, 'M')) for m_ in P['month']]})
+    data('figure1_prices', q); data('figure1b_events', pd.DataFrame(EVENTS, columns=['date', 'event', 'kind']))
     fig.tight_layout(); fig.savefig(OUT + 'fig1_prices.png'); return fig
 
 
@@ -90,6 +99,7 @@ def figure3():
     for s in (2024, 2025):
         b.axhspan(y[S.index(s)] - 0.45, y[S.index(s)] + 0.45, color='#efeee9', lw=0, zorder=0)
     b.set_xlabel('Mean realized value, points of the May price'); b.legend(fontsize=7, loc='upper center', bbox_to_anchor=(0.45, -0.2), handletextpad=0.3); title(b, 'b', 'The 13 season differences')
+    data('figure3a_calibration_value', CV[['model', 'recal', 'regime', 'cov80', 'gap_pp']]); data('figure3b_season_differences', pd.DataFrame({'season': S, 'distribution_minus_median_pp': h1, 'recent_errors_minus_distribution_pp': pr}))
     fig.tight_layout(); fig.savefig(OUT + 'fig3_value_by_season.png'); return fig
 
 
@@ -133,6 +143,8 @@ def figure4():
             if i % 2 == 0:
                 q = [v for (u, t), v in pos.items() if t == s]; ax.axvspan(min(q) - 0.95, max(q) + 0.95, color='#f4f3ef', lw=0, zorder=0)
     b.set_xticks([mid[s] for s in seasons]); b.set_xticklabels([str(s) for s in seasons]); b.tick_params(axis='x', length=0); b.set_xlim(-1, x - 0.4)
+    data('figure4_sixty_market_seasons', pd.DataFrame([dict(market=u_.replace('wfp_wheat_', ''), season=s_, **{f'sale_month_{w}': MONTHS[int(K.loc[(u_, s_), w])] for w in ways},
+                                                            **{f'shortfall_pct_{w}': 100 * max(R[w].loc[(u_, s_)].b - R[w].loc[(u_, s_)].V, 0) for w in ways}, **{f'fallback_{w}': bool(R[w].loc[(u_, s_)].any_fallback) for w in ways}) for u_, s_ in pos]))
     fig.tight_layout(); fig.savefig(OUT + 'fig4_sixty_market_seasons.png'); return fig
 
 
@@ -145,6 +157,7 @@ def figure5():
     assert abs((sc['m5_full'] - sc['sarima']).mean() - H['mean']) < 1e-6
     ax.axhline(0, color=C['light'], lw=0.8); ax.set_xticks(xs); ax.set_xticklabels([str(s) for s in sc.index]); ax.set_ylabel('CE gain minus SARIMA (points)'); ax.grid(False, axis='x'); ax.legend(fontsize=7.5, loc='upper left', frameon=True, facecolor='white', edgecolor='none', framealpha=1)
     ax.text(0.40, 0.60, f"Full M5: mean {H['mean']:+.2f} points.\n2022 and 2025 give {H['two_year_share_pct']:.0f}% of the total;\nwithout them the mean is {H['mean_without']:+.2f}.", transform=ax.transAxes, fontsize=7.5, color=C['ink'], va='center', ha='left', bbox=dict(facecolor='white', edgecolor='none', pad=1.5))
+    data('figure5_m5_by_season', pd.DataFrame({'season': sc.index, 'full_m5_pp': (sc.m5_full - sc.sarima).to_numpy(), 'without_floor_pp': (sc.m5_nofloor - sc.sarima).to_numpy(), 'without_world_price_pp': (sc.m5_nogap - sc.sarima).to_numpy()}))
     fig.tight_layout(); fig.savefig(OUT + 'fig5_m5_by_season.png'); return fig
 
 
@@ -167,6 +180,7 @@ def figure6():
     h, lb = axes[0].get_legend_handles_labels(); o = [lb.index(x) for x in ('Transfer: support price above the expected price', 'Insurance: pays only because the price is uncertain', 'Value with the median forecast alone', 'Hypothetical shortfall at the May price, full access')]
     fig.legend([h[i] for i in o], [lb[i] for i in o], fontsize=7.5, loc='upper center', ncol=2, handletextpad=0.4, columnspacing=1.2, bbox_to_anchor=(0.5, 1.0))
     axes[1].set_xticks([at[y] for y in years + [2027]]); axes[1].set_xticklabels([str(y) for y in years + [2027]]); axes[1].set_xlabel('Harvest year')
+    data('figure6_guarantee_value', SV[SV.lead.isin(['aug', 'apr'])].rename(columns={'season': 'harvest', 'point': 'value_at_median_pct', 'realized': 'hypothetical_shortfall_pct', 'transfer': 'transfer_pct', 'insurance': 'insurance_pct'})[['lead', 'harvest', 'transfer_pct', 'insurance_pct', 'value_at_median_pct', 'hypothetical_shortfall_pct']])
     fig.tight_layout(rect=(0, 0, 1, 0.91)); fig.savefig(OUT + 'fig6_guarantee_value.png'); return fig
 
 
@@ -175,3 +189,5 @@ if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); plt.rcParams.update(STYLE)
     for n, f in FIGURES.items():
         plt.close(f()); print(n, 'written')
+    T = pd.read_csv(B + 'scores_by_tier_regime.csv'); T = T[(T.tier == 'primary') & (T.regime == 'All')].set_index('model'); base = [m for m in T.index if m + '+R' in T.index and m not in ('rw',) and not m.startswith(('chronos', 'timesfm'))]
+    data('figure2_accuracy_calibration', pd.DataFrame([dict(model=m, coverage80_as_issued=T.cov80[m], coverage80_recalibrated=T.cov80[m + '+R'], quantile_score_as_issued=T.qs[m], quantile_score_recalibrated=T.qs[m + '+R']) for m in base]))

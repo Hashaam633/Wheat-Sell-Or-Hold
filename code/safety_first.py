@@ -1,5 +1,5 @@
 """
-Safety-first farmer (exploratory, v1.15; suggested by Cory Walters, University of Nebraska-Lincoln, December 2026).
+Safety-first farmer (exploratory, v1.15; suggested by an agricultural economist outside the team, December 2026).
 
 A safety-first farmer cares first about not selling below a reference point: the cost of producing the grain (breakeven),
 or breakeven plus a set return. Rule SF is Telser's safety-first rule with Roy's rule as fallback, decided each month like
@@ -26,7 +26,7 @@ Settings (all at base costs: credit spread 5 points, loss 0.3 percent a month, s
   norent    cost without land rent
   fbmean    fallback: highest expected value
   c25lo/hi  the 2025 cost 10 percent lower / higher
-  ms67, ms56, ms41  (v1.17; Walters, December 19, 2026, asked whether breakeven fits farmers who eat part of their grain)
+  ms67, ms56, ms41  (v1.17; he asked on December 19, 2026 whether breakeven fits farmers who eat part of their grain)
             an owner who keeps part of the crop for home use and seed and must pay the cost of the whole crop, without land
             rent, out of the part he sells: reference = cost without land rent / share sold. ms67: keeps one third, sells two
             thirds (Competition Commission of Pakistan, 2020, policy note on the wheat sector: 'almost 1/3rd of the total wheat
