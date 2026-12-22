@@ -1,0 +1,9 @@
+model,family,window,first_origin,last_origin,origins,target_months,rows,leads_1_3,leads_4_6,leads_7_12,qs,qs_sarima,qs_ensemble,qs_m5
+chronos_bolt_base,Chronos-Bolt,after its own release,2024-12,2026-08,21,21,906,294,249,363,0.16576,0.14506,0.15494,0.12813
+chronos_bolt_base,Chronos-Bolt,common window,2025-11,2026-08,10,10,255,129,84,42,0.08055,0.06138,0.06245,0.07959
+chronos2,Chronos-2,after its own release,2025-11,2026-08,10,10,255,129,84,42,0.10155,0.06138,0.06245,0.07959
+chronos2,Chronos-2,common window,2025-11,2026-08,10,10,255,129,84,42,0.10155,0.06138,0.06245,0.07959
+chronos2_worldcov,Chronos-2,after its own release,2025-11,2026-08,10,10,255,129,84,42,0.10424,0.06138,0.06245,0.07959
+chronos2_worldcov,Chronos-2,common window,2025-11,2026-08,10,10,255,129,84,42,0.10424,0.06138,0.06245,0.07959
+timesfm25,TimesFM 2.5,after its own release,2025-10,2026-08,11,11,308,144,99,65,0.14407,0.06314,0.06757,0.08273
+timesfm25,TimesFM 2.5,common window,2025-11,2026-08,10,10,255,129,84,42,0.13261,0.06138,0.06245,0.07959
