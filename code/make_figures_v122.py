@@ -143,8 +143,8 @@ def figure5():
     for i, (m, lab, c, ha) in enumerate((('m5_full', 'Full M5', C['blue'], ''), ('m5_nofloor', 'Without the support-price floor', C['aqua'], '////'), ('m5_nogap', 'Without the world-price term', C['grey'], ''))):
         ax.bar(xs + (i - 1) * wd, (sc[m] - sc['sarima']).to_numpy(), width=wd - 0.03, facecolor='white' if ha else c, edgecolor=c, hatch=ha, linewidth=0.8, label=lab, zorder=3)
     assert abs((sc['m5_full'] - sc['sarima']).mean() - H['mean']) < 1e-6
-    ax.axhline(0, color=C['light'], lw=0.8); ax.set_xticks(xs); ax.set_xticklabels([str(s) for s in sc.index]); ax.set_ylabel('CE gain minus SARIMA (points)'); ax.legend(fontsize=7.5, loc='upper left')
-    ax.text(0.40, 0.60, f"Full M5: mean {H['mean']:+.2f} points.\n2022 and 2025 give {H['two_year_share_pct']:.0f}% of the total;\nwithout them the mean is {H['mean_without']:+.2f}.", transform=ax.transAxes, fontsize=7.5, color=C['ink'], va='center', ha='left')
+    ax.axhline(0, color=C['light'], lw=0.8); ax.set_xticks(xs); ax.set_xticklabels([str(s) for s in sc.index]); ax.set_ylabel('CE gain minus SARIMA (points)'); ax.grid(False, axis='x'); ax.legend(fontsize=7.5, loc='upper left', frameon=True, facecolor='white', edgecolor='none', framealpha=1)
+    ax.text(0.40, 0.60, f"Full M5: mean {H['mean']:+.2f} points.\n2022 and 2025 give {H['two_year_share_pct']:.0f}% of the total;\nwithout them the mean is {H['mean_without']:+.2f}.", transform=ax.transAxes, fontsize=7.5, color=C['ink'], va='center', ha='left', bbox=dict(facecolor='white', edgecolor='none', pad=1.5))
     fig.tight_layout(); fig.savefig(OUT + 'fig5_m5_by_season.png'); return fig
 
 

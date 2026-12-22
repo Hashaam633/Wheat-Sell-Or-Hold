@@ -158,3 +158,61 @@ def test_advice_differs_exactly_when_selling_now_lies_between_the_two_valuations
         assert (p_now != q_now) == (min(UM, UC) <= uv < max(UM, UC))
         n_diff += p_now != q_now; n_dir += (p_now and not q_now)
     assert n_diff > 10 and n_dir > 0                   # the random cases include differences in both directions
+
+
+# ---- v1.22: the paper's worked example, Equation 7, the paired season tests and the two steps of the safety-first rule
+def test_the_two_point_example_of_the_paper(monkeypatch):
+    # Section 6.5: waiting brings 0.80 with a chance of 60 percent and 2.00 otherwise; selling now is worth 1.00
+    monkeypatch.setattr(DV, 'C_STORE', 0.0)
+    draws = np.array([0.80] * 60 + [2.00] * 40)
+    ce = DV.u_inv(DV.u(draws, 2).mean(), 2)
+    assert np.median(draws) == 0.80 and abs(ce - 1 / (0.6 / 0.80 + 0.4 / 2.00)) < 1e-12 and round(ce, 2) == 1.05
+    assert _one_option(draws, 0.80) == (0, 1)          # the median says sell, the distribution says wait
+
+
+@pytest.mark.parametrize('g', [1, 2, 4])
+def test_equation_7_is_exact_for_a_lognormal_payoff(g):
+    mu, sd = 0.03, 0.12
+    z = mu + sd * np.sqrt(2) * np.polynomial.hermite.hermgauss(60)[0]
+    w = np.polynomial.hermite.hermgauss(60)[1] / np.sqrt(np.pi)
+    v = np.exp(z)
+    ce = np.exp(w @ z) if g == 1 else (w @ v ** (1 - g)) ** (1 / (1 - g))
+    assert abs((mu - np.log(ce)) - (g - 1) * sd ** 2 / 2) < 1e-10        # median(Z) = mean(Z) = mu
+
+
+def test_paired_interval_agrees_with_the_test_it_inverts():
+    import paired_tests as PT
+    x = np.array([0.0, 1.7, 1.4, 0.0, 0.0, -0.3, 0.0, 10.2, 0.2, 7.3, -7.4, -6.5, 22.7])
+    lo, hi = PT.ci(x)
+    assert abs(lo - DV.signflip_ci(x)[0]) < 1e-9 and abs(hi - DV.signflip_ci(x)[1]) < 1e-9
+    assert PT.p_greater(x, lo - 1e-6) <= 0.05 < PT.p_greater(x, lo + 1e-6)
+    assert PT.p_greater(-x, -hi - 1e-6) <= 0.05 < PT.p_greater(-x, -hi + 1e-6)
+    assert PT.p_greater(np.zeros(13)) == 1.0
+
+
+def test_safety_first_fallbacks():
+    import safety_first as SF
+    import safety_first_log as SL
+    r_ = np.random.default_rng(5)
+    for _ in range(200):                               # with its own fallback the logged rule is the paper's rule
+        R = np.exp(r_.normal(0, 0.1, 9)); b = float(r_.uniform(0.85, 1.25))
+        dist = {km: np.exp(r_.normal(0.02, 0.15, (8 - km, 100))) for km in range(8)}
+        med = {km: np.median(dist[km], axis=1, keepdims=True) for km in dist}
+        D = {'prob': dist, 'point': med}
+        for form in D:
+            assert SL.decide_sf_log(R, D, med, 0.2, 0.003, form, b, 0.10)[:2] == SF.decide_sf(R, D, 0.2, 0.003, form, b, 0.10)
+    # no option is safe: a single number gives every option a chance of one and sells at once if that has the highest value;
+    # a distribution finds the option with the smaller chance and waits; with a shared fallback both sell
+    R = np.ones(9); dist = {km: np.tile(np.r_[np.full(70, 0.90), np.full(30, 1.60)], (8 - km, 1)) for km in range(8)}
+    med = {km: np.full((8 - km, 1), 0.90) for km in range(8)}
+    D = {'prob': dist, 'point': med}
+    run = lambda form, fb: SL.decide_sf_log(R, D, med, 0.0, 0.0, form, 1.2, 0.10, fb)[1]
+    assert run('point', 'roy') == 0 and run('prob', 'roy') == 8
+    assert run('point', 'median') == 0 and run('prob', 'median') == 0
+
+
+def test_the_second_program_agrees_with_the_first():
+    """second_chain.py shares no code with the main scripts; its stored result says that every sale is the same."""
+    import json
+    J = json.load(open(RESULTS + 'second_chain.json'))
+    assert J['different'] == 0 and J['sales_compared'] == 1080
