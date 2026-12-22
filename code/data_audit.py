@@ -5,8 +5,9 @@ Exploratory (added in v1.22; defined in docs/analysis_spec_v1.22.md, part 3, bef
   results/data_audit_seasons.csv   one row per market-season of the primary panel: repeated and imputed sale months next to the
                                    sale months of the median, the recalibrated distribution and the recent errors
   results/data_corrections.csv     every corrected value (the 2024-25 row of the official wholesale table)
-  results/data_audit.json          the four markets with full history, all five markets from 2018, and the ensemble with LightGBM and
-                                   the quantile forest trained without the derived Lahore-Multan average
+  results/data_audit.json          whether a second series of the same city was also flat in the months with repeated prices; the four
+                                   markets with full history, all five markets from 2018, and the ensemble with LightGBM and the
+                                   quantile forest trained without the derived Lahore-Multan average
 Publication dates: neither WFP, FAO nor the yearbooks print the date on which a monthly value was first published; the column says
 'unknown'. DeepAR and the Temporal Fusion Transformer were also trained with the derived series, on a GPU, and are not retrained here.
 Usage: python code/data_audit.py [--reuse]   (--reuse: keep results/no_average_forecasts.csv.gz)
@@ -79,6 +80,25 @@ def summary(X):
     return out
 
 
+def repeat_check(M):
+    """Are repeated WFP grain prices genuine? In the months from January 2013 in which a city's grain price repeats the month before,
+    how much did a second series of the same city move (official wholesale grain; retail flour), against all other months?"""
+    v = M[M.month >= '2012-12'].pivot(index='month', columns='series', values='value_used_rs40'); rep = M[M.month >= '2012-12'].pivot(index='month', columns='series', values='same_as_previous_month')
+    out = {}
+    for lab, pre in (('official wholesale', 'pbs_whsl_'), ('retail flour', 'fao_flour_')):
+        a, b = [], []
+        for u in DV.PRIMARY:
+            w = pre + u.split('_')[-1]
+            if w not in v:
+                continue
+            ch = (v[w] / v[w].shift(1) - 1).abs() * 100; ok = ch.notna() & v[u].notna() & v[u].shift(1).notna(); f = rep[u].fillna(False).astype(bool)
+            a += list(ch[ok & f]); b += list(ch[ok & ~f])
+        a, b = np.array(a), np.array(b)
+        out[lab] = dict(cities=[u.split('_')[-1] for u in DV.PRIMARY if pre + u.split('_')[-1] in v], months_repeated=len(a), median_change_repeated_pct=float(np.median(a)), below_1pct_repeated_pct=100 * float((a < 1).mean()),
+                        months_other=len(b), median_change_other_pct=float(np.median(b)), below_1pct_other_pct=100 * float((b < 1).mean()))
+    return out
+
+
 def main():
     M = months(); M.to_csv(RESULTS + 'data_audit_months.csv', index=False)
     c = M[M.corrected].copy(); page = '229-230 of the 2024-25 edition'
@@ -101,6 +121,7 @@ def main():
          'market_seasons': dict(n=len(S), with_repeats=int((S.repeated_sale_months > 0).sum()), with_imputed=int((S.imputed_sale_months > 0).sum()), h1_switches=int(S.h1_switch.sum()),
                                 h1_switches_with_repeats=int((S.h1_switch & (S.repeated_sale_months > 0)).sum()), h1_switches_sold_in_repeated_month=int((S.h1_switch & S.sold_in_a_repeated_month).sum()),
                                 recent_vs_recal=int(S.recent_differs_from_recal.sum()), recent_vs_recal_with_repeats=int((S.recent_differs_from_recal & (S.repeated_sale_months > 0)).sum()))}
+    J['repeat_check'] = repeat_check(M)
     X = W.copy()
     J['subsets'] = {'all': summary(X), 'four markets, 2013-2025 (without Quetta)': summary(X[X.unique_id != 'wfp_wheat_Quetta']), 'five markets, 2018-2025': summary(X[X.season >= 2018]),
                     'without repeated sale months': summary(X.merge(S[S.repeated_sale_months == 0][['market', 'season']].rename(columns={'market': 'unique_id'}), on=KEY))}
