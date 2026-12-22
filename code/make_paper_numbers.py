@@ -13,6 +13,7 @@ import pandas as pd
 
 from paths import RAW, COMPILED, DERIVED, RESULTS, ARCHIVE, ARCHIVE11, ARCHIVE15, FIGS, EXPLORATORY, COLAB  # noqa: F401
 B = RESULTS; A10 = ARCHIVE; A11 = ARCHIVE11; A15 = ARCHIVE15
+import paired_tests as PT  # noqa: E402
 from decisions_v3 import u, u_inv, to100  # noqa: E402
 
 MAIN = ['snaive', 'm0', 'sarima', 'ets', 'ecm', 'msar', 'lgbm', 'qrf', 'deepar', 'tft', 'm5', 'ens']
@@ -435,6 +436,20 @@ N['m5_fx'] = json.load(open(B + 'm5_fx.json'))
 # well the forecasts predicted what a support-price guarantee would have paid
 N['risk_information'] = json.load(open(B + 'risk_information.json'))
 N['guarantee_errors'] = json.load(open(B + 'guarantee_payment_errors.json'))
+# v1.22 (exploratory, after an outside review of v1.21; the analyses were written down first in docs/analysis_spec_v1.22.md)
+for k_, f_ in (('risk_pair', 'risk_pair'), ('sf_audit', 'safety_first_audit'), ('data_audit', 'data_audit'), ('forecast_audit', 'forecast_audit'), ('theory_checks', 'theory_checks'),
+               ('guarantee_diagnostics', 'guarantee_diagnostics'), ('world_price_checks', 'world_price_checks'), ('worked_decisions', 'worked_decisions')):
+    N[k_] = json.load(open(B + f_ + '.json'))
+for k_, f_ in (('coverage_by_side', 'coverage_by_side_and_lead'), ('pretrained_windows', 'pretrained_windows'), ('eq7_errors', 'eq7_errors'), ('switch_followup', 'switch_followup'), ('switch_margins', 'switch_margins'),
+               ('data_corrections', 'data_corrections')):
+    N[k_] = recs(pd.read_csv(B + f_ + '.csv'))
+# every way of describing risk against the recalibrated distribution: mean realized value by season (rule B, gamma 2)
+_W = pd.read_csv(B + 'risk_information_rows.csv.gz'); _S = 100 * _W.groupby(['way', 'season']).V_B.mean().unstack('way')
+_diff = lambda a_, b_: (lambda x: PT.describe(x.where(x.abs() > 1e-6, 0.0).to_numpy(), list(x.index), 1.0))(_S[a_] - _S[b_])
+N['risk_vs_recal'] = {w_: {q_: _diff(w_, 'recal')[q_] for q_ in ('mean', 'ci90', 'positive', 'negative', 'zero')} for w_ in _S if w_ != 'recal'}
+assert abs(N['risk_vs_recal']['pr36']['mean'] - N['risk_pair']['pr36 - recal']['mean']['mean']) < 1e-9
+_h6 = {y_: v_ for y_, v_ in N['world_price_checks']['concentration']['by_season'].items() if int(y_) >= 2018}
+N['h6_from_2018'] = {k_: v_ for k_, v_ in PT.describe(np.array(list(_h6.values())), list(_h6), 1.0).items() if k_ in ('mean', 'p_greater', 'positive', 'negative', 'zero')}
 # status of the registered 2026 decisions at the registration cutoff, by forecaster and form (sold before the cutoff or still open)
 _st = json.load(open(B + 'prospective_2026_registration.json'))['status']
 N['prospective_2026_status'] = {f"{m}|{f}": {k: sum(1 for x in _st if x['model'] == m and x['form'] == f and x['status'] == k) for k in ['sold', 'open']}

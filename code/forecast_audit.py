@@ -124,7 +124,8 @@ def main():
             d = P[(P.model == m) & (P.o >= pd.Period(start, 'M'))].copy(); k = d.set_index(['unique_id', 'o', 'h']).index
             qs = {}
             for x in (m, 'sarima', 'ens', 'm5'):
-                z = P[P.model == x].set_index(['unique_id', 'o', 'h']).loc[k]; e = z.y.to_numpy()[:, None] - z[QC].to_numpy(); qs[x] = float((2 * np.maximum(QL * e, (QL - 1) * e)).mean())
+                z = P[P.model == x].set_index(['unique_id', 'o', 'h']).loc[k]; j = np.arange(1, 18, 2)      # the nine deciles, as in decile_scores.py
+                e = z.y.to_numpy()[:, None] - z[QC].to_numpy()[:, j]; qs[x] = float((2 * np.maximum(QL[j] * e, (QL[j] - 1) * e)).mean())
             rows.append(dict(model=m, family=fam[m], window=lab, first_origin=str(d.o.min()), last_origin=str(d.o.max()), origins=int(d.o.nunique()), target_months=int(pd.Series([str(o + int(h)) for o, h in zip(d.o, d.h)]).nunique()), rows=len(d),
                              leads_1_3=int(d.h.between(1, 3).sum()), leads_4_6=int(d.h.between(4, 6).sum()), leads_7_12=int(d.h.between(7, 12).sum()), qs=qs[m], qs_sarima=qs['sarima'], qs_ensemble=qs['ens'], qs_m5=qs['m5']))
     W = pd.DataFrame(rows); W.to_csv(RESULTS + 'pretrained_windows.csv', index=False, float_format='%.5f')

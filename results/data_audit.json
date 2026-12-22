@@ -113,6 +113,36 @@
   "recent_vs_recal": 18,
   "recent_vs_recal_with_repeats": 7
  },
+ "repeat_check": {
+  "official wholesale": {
+   "cities": [
+    "Lahore",
+    "Multan",
+    "Peshawar"
+   ],
+   "months_repeated": 64,
+   "median_change_repeated_pct": 0.0,
+   "below_1pct_repeated_pct": 65.625,
+   "months_other": 385,
+   "median_change_other_pct": 2.76502792678206,
+   "below_1pct_other_pct": 27.532467532467532
+  },
+  "retail flour": {
+   "cities": [
+    "Lahore",
+    "Multan",
+    "Karachi",
+    "Peshawar",
+    "Quetta"
+   ],
+   "months_repeated": 148,
+   "median_change_repeated_pct": 0.2506563798421235,
+   "below_1pct_repeated_pct": 64.1891891891892,
+   "months_other": 651,
+   "median_change_other_pct": 2.1917808219178103,
+   "below_1pct_other_pct": 32.565284178187405
+  }
+ },
  "subsets": {
   "all": {
    "market_seasons": 60,
