@@ -204,8 +204,8 @@ for rg, col, mk, lab in [('R1', C['blue'], 'o', 'Differs, 2013–2023'), ('2024'
     d = P9[P9.disagree & (P9.regime.astype(str) == rg)]
     a2.scatter(100 * d.wedge, 100 * d.delta, s=11, color=col, marker=mk, lw=0.3, edgecolors='white', label=lab, zorder=3)
 a2.set_xlim(*XL9); a2.set_ylim(*YL9)
-a2.set_xlabel('Wedge: effect of the shape on waiting (%)'); a2.set_ylabel('Median gain from waiting (%)')
-a2.set_title('Advice differs only near break-even', loc='left', fontsize=9)
+a2.set_xlabel('Gap w between the two valuations (%)'); a2.set_ylabel('Median gain from waiting (%)')
+a2.set_title('Where the advice differs', loc='left', fontsize=9)
 a2.legend(loc='upper center', bbox_to_anchor=(0.45, -0.2), ncol=2, fontsize=7, handletextpad=0.3, markerscale=1.3, columnspacing=1.2)
 for ax_, lt, dx in [(a1, 'a', -0.22), (a2, 'b', -0.18)]:
     ax_.tick_params(labelsize=7)

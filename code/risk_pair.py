@@ -142,7 +142,7 @@ def main():
     J['stress'] = {}
     for g in DV.GAMMAS:
         d = X[(X.timing == 'base') & (X.gamma == g)]
-        for a in ('pr36', 'pr'):
+        for a in WINDOWS:                                                 # every window at every risk aversion
             J['stress'][f'gamma {g}|{a} - recal'] = compare(d, a, 'recal', 'mean')
     d = X[X.timing == 'lag']
     for a, b in (('pr36', 'recal'), ('pr', 'recal'), ('pr36', 'median'), ('recal', 'median')):

@@ -1,0 +1,586 @@
+score,way,season,value
+"quantile score, all",median,2013,0.09807184
+"quantile score, all",median,2014,0.08105732
+"quantile score, all",median,2015,0.02520674
+"quantile score, all",median,2016,0.02564453
+"quantile score, all",median,2017,0.02737603
+"quantile score, all",median,2018,0.05078256
+"quantile score, all",median,2019,0.13104551
+"quantile score, all",median,2020,0.08753647
+"quantile score, all",median,2021,0.13388433
+"quantile score, all",median,2022,0.20113524
+"quantile score, all",median,2023,0.29463810
+"quantile score, all",median,2024,0.18754747
+"quantile score, all",median,2025,0.22114651
+"quantile score, lower tail",median,2013,0.04103117
+"quantile score, lower tail",median,2014,0.03801283
+"quantile score, lower tail",median,2015,0.00947788
+"quantile score, lower tail",median,2016,0.00994481
+"quantile score, lower tail",median,2017,0.00770229
+"quantile score, lower tail",median,2018,0.01069239
+"quantile score, lower tail",median,2019,0.02460974
+"quantile score, lower tail",median,2020,0.02609205
+"quantile score, lower tail",median,2021,0.02596010
+"quantile score, lower tail",median,2022,0.03890639
+"quantile score, lower tail",median,2023,0.13953193
+"quantile score, lower tail",median,2024,0.07753363
+"quantile score, lower tail",median,2025,0.04059882
+"quantile score, upper tail",median,2013,0.02271553
+"quantile score, upper tail",median,2014,0.01467443
+"quantile score, upper tail",median,2015,0.00690650
+"quantile score, upper tail",median,2016,0.00672413
+"quantile score, upper tail",median,2017,0.01009213
+"quantile score, upper tail",median,2018,0.02231627
+"quantile score, upper tail",median,2019,0.06056984
+"quantile score, upper tail",median,2020,0.03080666
+"quantile score, upper tail",median,2021,0.06106472
+"quantile score, upper tail",median,2022,0.09183151
+"quantile score, upper tail",median,2023,0.05198284
+"quantile score, upper tail",median,2024,0.04437223
+"quantile score, upper tail",median,2025,0.10314642
+"quantile score, all",mean,2013,0.09975262
+"quantile score, all",mean,2014,0.08704048
+"quantile score, all",mean,2015,0.02787302
+"quantile score, all",mean,2016,0.02630093
+"quantile score, all",mean,2017,0.02613073
+"quantile score, all",mean,2018,0.04926105
+"quantile score, all",mean,2019,0.12928380
+"quantile score, all",mean,2020,0.09215185
+"quantile score, all",mean,2021,0.12745375
+"quantile score, all",mean,2022,0.19433986
+"quantile score, all",mean,2023,0.34433710
+"quantile score, all",mean,2024,0.21938247
+"quantile score, all",mean,2025,0.16917882
+"quantile score, lower tail",mean,2013,0.04201545
+"quantile score, lower tail",mean,2014,0.04102390
+"quantile score, lower tail",mean,2015,0.01157744
+"quantile score, lower tail",mean,2016,0.01074855
+"quantile score, lower tail",mean,2017,0.00794713
+"quantile score, lower tail",mean,2018,0.01060932
+"quantile score, lower tail",mean,2019,0.02438106
+"quantile score, lower tail",mean,2020,0.02936214
+"quantile score, lower tail",mean,2021,0.02633712
+"quantile score, lower tail",mean,2022,0.03914651
+"quantile score, lower tail",mean,2023,0.16331568
+"quantile score, lower tail",mean,2024,0.09881007
+"quantile score, lower tail",mean,2025,0.03291298
+"quantile score, upper tail",mean,2013,0.02282375
+"quantile score, upper tail",mean,2014,0.01555241
+"quantile score, upper tail",mean,2015,0.00654002
+"quantile score, upper tail",mean,2016,0.00634705
+"quantile score, upper tail",mean,2017,0.00903785
+"quantile score, upper tail",mean,2018,0.02141037
+"quantile score, upper tail",mean,2019,0.05965341
+"quantile score, upper tail",mean,2020,0.03053656
+"quantile score, upper tail",mean,2021,0.05650782
+"quantile score, upper tail",mean,2022,0.08717440
+"quantile score, upper tail",mean,2023,0.06050344
+"quantile score, upper tail",mean,2024,0.04378854
+"quantile score, upper tail",mean,2025,0.07705325
+"quantile score, all",pr,2013,0.07533346
+"quantile score, all",pr,2014,0.06178750
+"quantile score, all",pr,2015,0.02566690
+"quantile score, all",pr,2016,0.02346585
+"quantile score, all",pr,2017,0.02388176
+"quantile score, all",pr,2018,0.04158605
+"quantile score, all",pr,2019,0.11216192
+"quantile score, all",pr,2020,0.06904143
+"quantile score, all",pr,2021,0.10726312
+"quantile score, all",pr,2022,0.16658394
+"quantile score, all",pr,2023,0.26255164
+"quantile score, all",pr,2024,0.14701955
+"quantile score, all",pr,2025,0.17892443
+"quantile score, lower tail",pr,2013,0.02598403
+"quantile score, lower tail",pr,2014,0.01915087
+"quantile score, lower tail",pr,2015,0.00760453
+"quantile score, lower tail",pr,2016,0.00712475
+"quantile score, lower tail",pr,2017,0.00861073
+"quantile score, lower tail",pr,2018,0.01242563
+"quantile score, lower tail",pr,2019,0.02669281
+"quantile score, lower tail",pr,2020,0.01888179
+"quantile score, lower tail",pr,2021,0.02670622
+"quantile score, lower tail",pr,2022,0.03878244
+"quantile score, lower tail",pr,2023,0.10805423
+"quantile score, lower tail",pr,2024,0.05147113
+"quantile score, lower tail",pr,2025,0.04440282
+"quantile score, upper tail",pr,2013,0.02012192
+"quantile score, upper tail",pr,2014,0.01836564
+"quantile score, upper tail",pr,2015,0.00857139
+"quantile score, upper tail",pr,2016,0.00761427
+"quantile score, upper tail",pr,2017,0.00628036
+"quantile score, upper tail",pr,2018,0.01334416
+"quantile score, upper tail",pr,2019,0.04363395
+"quantile score, upper tail",pr,2020,0.02357002
+"quantile score, upper tail",pr,2021,0.03936548
+"quantile score, upper tail",pr,2022,0.06449788
+"quantile score, upper tail",pr,2023,0.05791984
+"quantile score, upper tail",pr,2024,0.03847465
+"quantile score, upper tail",pr,2025,0.06583990
+"quantile score, all",pr36,2013,0.07556140
+"quantile score, all",pr36,2014,0.06172577
+"quantile score, all",pr36,2015,0.02896399
+"quantile score, all",pr36,2016,0.02334253
+"quantile score, all",pr36,2017,0.02056252
+"quantile score, all",pr36,2018,0.04183956
+"quantile score, all",pr36,2019,0.11480979
+"quantile score, all",pr36,2020,0.07038117
+"quantile score, all",pr36,2021,0.10450580
+"quantile score, all",pr36,2022,0.15696741
+"quantile score, all",pr36,2023,0.23461883
+"quantile score, all",pr36,2024,0.13234198
+"quantile score, all",pr36,2025,0.14936920
+"quantile score, lower tail",pr36,2013,0.02627067
+"quantile score, lower tail",pr36,2014,0.01989275
+"quantile score, lower tail",pr36,2015,0.00809428
+"quantile score, lower tail",pr36,2016,0.00735233
+"quantile score, lower tail",pr36,2017,0.00660435
+"quantile score, lower tail",pr36,2018,0.01032069
+"quantile score, lower tail",pr36,2019,0.02497274
+"quantile score, lower tail",pr36,2020,0.01962063
+"quantile score, lower tail",pr36,2021,0.02780994
+"quantile score, lower tail",pr36,2022,0.04013472
+"quantile score, lower tail",pr36,2023,0.08475620
+"quantile score, lower tail",pr36,2024,0.03888912
+"quantile score, lower tail",pr36,2025,0.04618570
+"quantile score, upper tail",pr36,2013,0.02009003
+"quantile score, upper tail",pr36,2014,0.01760650
+"quantile score, upper tail",pr36,2015,0.01010031
+"quantile score, upper tail",pr36,2016,0.00715725
+"quantile score, upper tail",pr36,2017,0.00590073
+"quantile score, upper tail",pr36,2018,0.01576451
+"quantile score, upper tail",pr36,2019,0.04736479
+"quantile score, upper tail",pr36,2020,0.02362875
+"quantile score, upper tail",pr36,2021,0.03644275
+"quantile score, upper tail",pr36,2022,0.05621156
+"quantile score, upper tail",pr36,2023,0.06040107
+"quantile score, upper tail",pr36,2024,0.04090334
+"quantile score, upper tail",pr36,2025,0.04271010
+"quantile score, all",raw,2013,0.07283526
+"quantile score, all",raw,2014,0.05995498
+"quantile score, all",raw,2015,0.02311263
+"quantile score, all",raw,2016,0.02188012
+"quantile score, all",raw,2017,0.02287887
+"quantile score, all",raw,2018,0.03928478
+"quantile score, all",raw,2019,0.10794621
+"quantile score, all",raw,2020,0.06627370
+"quantile score, all",raw,2021,0.10685430
+"quantile score, all",raw,2022,0.16453883
+"quantile score, all",raw,2023,0.25039982
+"quantile score, all",raw,2024,0.14385674
+"quantile score, all",raw,2025,0.17774399
+"quantile score, lower tail",raw,2013,0.02376517
+"quantile score, lower tail",raw,2014,0.01756358
+"quantile score, lower tail",raw,2015,0.00666003
+"quantile score, lower tail",raw,2016,0.00620258
+"quantile score, lower tail",raw,2017,0.00760524
+"quantile score, lower tail",raw,2018,0.01145402
+"quantile score, lower tail",raw,2019,0.02602301
+"quantile score, lower tail",raw,2020,0.01809160
+"quantile score, lower tail",raw,2021,0.02721085
+"quantile score, lower tail",raw,2022,0.03948549
+"quantile score, lower tail",raw,2023,0.09857845
+"quantile score, lower tail",raw,2024,0.04850860
+"quantile score, lower tail",raw,2025,0.04435731
+"quantile score, upper tail",raw,2013,0.02046295
+"quantile score, upper tail",raw,2014,0.01868601
+"quantile score, upper tail",raw,2015,0.00790252
+"quantile score, upper tail",raw,2016,0.00746008
+"quantile score, upper tail",raw,2017,0.00661730
+"quantile score, upper tail",raw,2018,0.01261616
+"quantile score, upper tail",raw,2019,0.04111133
+"quantile score, upper tail",raw,2020,0.02229690
+"quantile score, upper tail",raw,2021,0.03871733
+"quantile score, upper tail",raw,2022,0.06255358
+"quantile score, upper tail",raw,2023,0.05824405
+"quantile score, upper tail",raw,2024,0.03925898
+"quantile score, upper tail",raw,2025,0.06537721
+"quantile score, all",recal,2013,0.07547229
+"quantile score, all",recal,2014,0.06362202
+"quantile score, all",recal,2015,0.02680970
+"quantile score, all",recal,2016,0.02247209
+"quantile score, all",recal,2017,0.02179600
+"quantile score, all",recal,2018,0.03962726
+"quantile score, all",recal,2019,0.11128384
+"quantile score, all",recal,2020,0.06966861
+"quantile score, all",recal,2021,0.10615732
+"quantile score, all",recal,2022,0.15809562
+"quantile score, all",recal,2023,0.22157244
+"quantile score, all",recal,2024,0.13566588
+"quantile score, all",recal,2025,0.15989542
+"quantile score, lower tail",recal,2013,0.02613967
+"quantile score, lower tail",recal,2014,0.02018824
+"quantile score, lower tail",recal,2015,0.00793517
+"quantile score, lower tail",recal,2016,0.00638651
+"quantile score, lower tail",recal,2017,0.00716557
+"quantile score, lower tail",recal,2018,0.01061412
+"quantile score, lower tail",recal,2019,0.02536687
+"quantile score, lower tail",recal,2020,0.01876728
+"quantile score, lower tail",recal,2021,0.02942223
+"quantile score, lower tail",recal,2022,0.04220334
+"quantile score, lower tail",recal,2023,0.06772249
+"quantile score, lower tail",recal,2024,0.03666549
+"quantile score, lower tail",recal,2025,0.05626800
+"quantile score, upper tail",recal,2013,0.02003586
+"quantile score, upper tail",recal,2014,0.01883016
+"quantile score, upper tail",recal,2015,0.00916657
+"quantile score, upper tail",recal,2016,0.00770198
+"quantile score, upper tail",recal,2017,0.00627600
+"quantile score, upper tail",recal,2018,0.01373413
+"quantile score, upper tail",recal,2019,0.04434053
+"quantile score, upper tail",recal,2020,0.02413239
+"quantile score, upper tail",recal,2021,0.03583925
+"quantile score, upper tail",recal,2022,0.05473639
+"quantile score, upper tail",recal,2023,0.06683142
+"quantile score, upper tail",recal,2024,0.04599582
+"quantile score, upper tail",recal,2025,0.04052996
+"quantile score, all",pr24,2013,0.08096068
+"quantile score, all",pr24,2014,0.06139097
+"quantile score, all",pr24,2015,0.02276734
+"quantile score, all",pr24,2016,0.02048442
+"quantile score, all",pr24,2017,0.02040786
+"quantile score, all",pr24,2018,0.04245241
+"quantile score, all",pr24,2019,0.11264623
+"quantile score, all",pr24,2020,0.06682900
+"quantile score, all",pr24,2021,0.10582527
+"quantile score, all",pr24,2022,0.16045724
+"quantile score, all",pr24,2023,0.23326997
+"quantile score, all",pr24,2024,0.12780333
+"quantile score, all",pr24,2025,0.18800113
+"quantile score, lower tail",pr24,2013,0.03075558
+"quantile score, lower tail",pr24,2014,0.01872284
+"quantile score, lower tail",pr24,2015,0.00639836
+"quantile score, lower tail",pr24,2016,0.00684283
+"quantile score, lower tail",pr24,2017,0.00656078
+"quantile score, lower tail",pr24,2018,0.01037960
+"quantile score, lower tail",pr24,2019,0.02468658
+"quantile score, lower tail",pr24,2020,0.01853982
+"quantile score, lower tail",pr24,2021,0.02835328
+"quantile score, lower tail",pr24,2022,0.03926363
+"quantile score, lower tail",pr24,2023,0.08547222
+"quantile score, lower tail",pr24,2024,0.03340412
+"quantile score, lower tail",pr24,2025,0.04580113
+"quantile score, upper tail",pr24,2013,0.01969260
+"quantile score, upper tail",pr24,2014,0.01866851
+"quantile score, upper tail",pr24,2015,0.00778845
+"quantile score, upper tail",pr24,2016,0.00572855
+"quantile score, upper tail",pr24,2017,0.00582819
+"quantile score, upper tail",pr24,2018,0.01618579
+"quantile score, upper tail",pr24,2019,0.04614216
+"quantile score, upper tail",pr24,2020,0.02207706
+"quantile score, upper tail",pr24,2021,0.03685838
+"quantile score, upper tail",pr24,2022,0.05983368
+"quantile score, upper tail",pr24,2023,0.05857903
+"quantile score, upper tail",pr24,2024,0.04314766
+"quantile score, upper tail",pr24,2025,0.07222350
+"quantile score, all",pr48,2013,0.07533346
+"quantile score, all",pr48,2014,0.06176011
+"quantile score, all",pr48,2015,0.02791390
+"quantile score, all",pr48,2016,0.02460600
+"quantile score, all",pr48,2017,0.02425403
+"quantile score, all",pr48,2018,0.04166375
+"quantile score, all",pr48,2019,0.11530560
+"quantile score, all",pr48,2020,0.07152712
+"quantile score, all",pr48,2021,0.10100387
+"quantile score, all",pr48,2022,0.15962852
+"quantile score, all",pr48,2023,0.24088685
+"quantile score, all",pr48,2024,0.13646941
+"quantile score, all",pr48,2025,0.15577215
+"quantile score, lower tail",pr48,2013,0.02598403
+"quantile score, lower tail",pr48,2014,0.01899584
+"quantile score, lower tail",pr48,2015,0.00890193
+"quantile score, lower tail",pr48,2016,0.00804012
+"quantile score, lower tail",pr48,2017,0.00910401
+"quantile score, lower tail",pr48,2018,0.01047123
+"quantile score, lower tail",pr48,2019,0.02497412
+"quantile score, lower tail",pr48,2020,0.02002453
+"quantile score, lower tail",pr48,2021,0.02618849
+"quantile score, lower tail",pr48,2022,0.03942013
+"quantile score, lower tail",pr48,2023,0.08937642
+"quantile score, lower tail",pr48,2024,0.04223037
+"quantile score, lower tail",pr48,2025,0.05052239
+"quantile score, upper tail",pr48,2013,0.02012192
+"quantile score, upper tail",pr48,2014,0.01850451
+"quantile score, upper tail",pr48,2015,0.00870964
+"quantile score, upper tail",pr48,2016,0.00744693
+"quantile score, upper tail",pr48,2017,0.00593541
+"quantile score, upper tail",pr48,2018,0.01552407
+"quantile score, upper tail",pr48,2019,0.04776327
+"quantile score, upper tail",pr48,2020,0.02409225
+"quantile score, upper tail",pr48,2021,0.03548376
+"quantile score, upper tail",pr48,2022,0.05887381
+"quantile score, upper tail",pr48,2023,0.06037767
+"quantile score, upper tail",pr48,2024,0.04025353
+"quantile score, upper tail",pr48,2025,0.04365039
+"quantile score, all",pr60,2013,0.07533346
+"quantile score, all",pr60,2014,0.06178750
+"quantile score, all",pr60,2015,0.02606441
+"quantile score, all",pr60,2016,0.02392154
+"quantile score, all",pr60,2017,0.02444215
+"quantile score, all",pr60,2018,0.04422799
+"quantile score, all",pr60,2019,0.11540936
+"quantile score, all",pr60,2020,0.07197276
+"quantile score, all",pr60,2021,0.09996036
+"quantile score, all",pr60,2022,0.15609785
+"quantile score, all",pr60,2023,0.24804650
+"quantile score, all",pr60,2024,0.13232563
+"quantile score, all",pr60,2025,0.16162497
+"quantile score, lower tail",pr60,2013,0.02598403
+"quantile score, lower tail",pr60,2014,0.01915087
+"quantile score, lower tail",pr60,2015,0.00767305
+"quantile score, lower tail",pr60,2016,0.00757518
+"quantile score, lower tail",pr60,2017,0.00914396
+"quantile score, lower tail",pr60,2018,0.01256846
+"quantile score, lower tail",pr60,2019,0.02510800
+"quantile score, lower tail",pr60,2020,0.02029394
+"quantile score, lower tail",pr60,2021,0.02563838
+"quantile score, lower tail",pr60,2022,0.03802824
+"quantile score, lower tail",pr60,2023,0.09502911
+"quantile score, lower tail",pr60,2024,0.04068735
+"quantile score, lower tail",pr60,2025,0.05027852
+"quantile score, upper tail",pr60,2013,0.02012192
+"quantile score, upper tail",pr60,2014,0.01836564
+"quantile score, upper tail",pr60,2015,0.00876956
+"quantile score, upper tail",pr60,2016,0.00752459
+"quantile score, upper tail",pr60,2017,0.00612328
+"quantile score, upper tail",pr60,2018,0.01523963
+"quantile score, upper tail",pr60,2019,0.04777701
+"quantile score, upper tail",pr60,2020,0.02426326
+"quantile score, upper tail",pr60,2021,0.03515644
+"quantile score, upper tail",pr60,2022,0.05767354
+"quantile score, upper tail",pr60,2023,0.05980789
+"quantile score, upper tail",pr60,2024,0.03899223
+"quantile score, upper tail",pr60,2025,0.04765777
+"Brier score, sale below cost",mean,2013,0.00000000
+"Brier score, sale below cost",mean,2014,0.00000000
+"Brier score, sale below cost",mean,2015,0.12500000
+"Brier score, sale below cost",mean,2016,0.08333333
+"Brier score, sale below cost",mean,2017,0.00000000
+"Brier score, sale below cost",mean,2018,0.06111111
+"Brier score, sale below cost",mean,2019,0.07222222
+"Brier score, sale below cost",mean,2020,0.00000000
+"Brier score, sale below cost",mean,2021,0.00000000
+"Brier score, sale below cost",mean,2022,0.00000000
+"Brier score, sale below cost",mean,2023,0.00000000
+"Brier score, sale below cost",mean,2024,0.42222222
+"Brier score, sale below cost",mean,2025,0.53888889
+"CRPS of the shortfall, percent of the May price",mean,2013,0.00000000
+"CRPS of the shortfall, percent of the May price",mean,2014,0.00000000
+"CRPS of the shortfall, percent of the May price",mean,2015,1.34037767
+"CRPS of the shortfall, percent of the May price",mean,2016,0.33197771
+"CRPS of the shortfall, percent of the May price",mean,2017,0.00000000
+"CRPS of the shortfall, percent of the May price",mean,2018,0.03027290
+"CRPS of the shortfall, percent of the May price",mean,2019,0.05013009
+"CRPS of the shortfall, percent of the May price",mean,2020,0.00000000
+"CRPS of the shortfall, percent of the May price",mean,2021,0.00000000
+"CRPS of the shortfall, percent of the May price",mean,2022,0.00000000
+"CRPS of the shortfall, percent of the May price",mean,2023,0.00000000
+"CRPS of the shortfall, percent of the May price",mean,2024,11.20154721
+"CRPS of the shortfall, percent of the May price",mean,2025,13.86128602
+"Brier score, sale below cost",median,2013,0.00000000
+"Brier score, sale below cost",median,2014,0.00000000
+"Brier score, sale below cost",median,2015,0.08333333
+"Brier score, sale below cost",median,2016,0.08333333
+"Brier score, sale below cost",median,2017,0.00694444
+"Brier score, sale below cost",median,2018,0.06111111
+"Brier score, sale below cost",median,2019,0.07222222
+"Brier score, sale below cost",median,2020,0.00000000
+"Brier score, sale below cost",median,2021,0.00000000
+"Brier score, sale below cost",median,2022,0.00000000
+"Brier score, sale below cost",median,2023,0.00000000
+"Brier score, sale below cost",median,2024,0.23888889
+"Brier score, sale below cost",median,2025,0.53888889
+"CRPS of the shortfall, percent of the May price",median,2013,0.00000000
+"CRPS of the shortfall, percent of the May price",median,2014,0.00000000
+"CRPS of the shortfall, percent of the May price",median,2015,1.39576989
+"CRPS of the shortfall, percent of the May price",median,2016,0.34684029
+"CRPS of the shortfall, percent of the May price",median,2017,0.00002540
+"CRPS of the shortfall, percent of the May price",median,2018,0.03328743
+"CRPS of the shortfall, percent of the May price",median,2019,0.05745371
+"CRPS of the shortfall, percent of the May price",median,2020,0.00000000
+"CRPS of the shortfall, percent of the May price",median,2021,0.00000000
+"CRPS of the shortfall, percent of the May price",median,2022,0.00000000
+"CRPS of the shortfall, percent of the May price",median,2023,0.00000000
+"CRPS of the shortfall, percent of the May price",median,2024,9.25766875
+"CRPS of the shortfall, percent of the May price",median,2025,17.09260714
+"Brier score, sale below cost",pr,2013,0.00000000
+"Brier score, sale below cost",pr,2014,0.00063611
+"Brier score, sale below cost",pr,2015,0.09844931
+"Brier score, sale below cost",pr,2016,0.09118958
+"Brier score, sale below cost",pr,2017,0.02404583
+"Brier score, sale below cost",pr,2018,0.04242556
+"Brier score, sale below cost",pr,2019,0.06100389
+"Brier score, sale below cost",pr,2020,0.00047389
+"Brier score, sale below cost",pr,2021,0.00000000
+"Brier score, sale below cost",pr,2022,0.00000000
+"Brier score, sale below cost",pr,2023,0.00000000
+"Brier score, sale below cost",pr,2024,0.14557389
+"Brier score, sale below cost",pr,2025,0.50344056
+"CRPS of the shortfall, percent of the May price",pr,2013,0.00000000
+"CRPS of the shortfall, percent of the May price",pr,2014,0.00086869
+"CRPS of the shortfall, percent of the May price",pr,2015,1.05714725
+"CRPS of the shortfall, percent of the May price",pr,2016,0.38460884
+"CRPS of the shortfall, percent of the May price",pr,2017,0.04867787
+"CRPS of the shortfall, percent of the May price",pr,2018,0.06488211
+"CRPS of the shortfall, percent of the May price",pr,2019,0.14216495
+"CRPS of the shortfall, percent of the May price",pr,2020,0.00123216
+"CRPS of the shortfall, percent of the May price",pr,2021,0.00000000
+"CRPS of the shortfall, percent of the May price",pr,2022,0.00000000
+"CRPS of the shortfall, percent of the May price",pr,2023,0.00000000
+"CRPS of the shortfall, percent of the May price",pr,2024,6.84862029
+"CRPS of the shortfall, percent of the May price",pr,2025,13.51080041
+"Brier score, sale below cost",pr24,2013,0.00000000
+"Brier score, sale below cost",pr24,2014,0.00324236
+"Brier score, sale below cost",pr24,2015,0.10093750
+"Brier score, sale below cost",pr24,2016,0.08089236
+"Brier score, sale below cost",pr24,2017,0.01516319
+"Brier score, sale below cost",pr24,2018,0.04030778
+"Brier score, sale below cost",pr24,2019,0.05467389
+"Brier score, sale below cost",pr24,2020,0.00006500
+"Brier score, sale below cost",pr24,2021,0.00017444
+"Brier score, sale below cost",pr24,2022,0.00000000
+"Brier score, sale below cost",pr24,2023,0.00000000
+"Brier score, sale below cost",pr24,2024,0.14869500
+"Brier score, sale below cost",pr24,2025,0.53537333
+"CRPS of the shortfall, percent of the May price",pr24,2013,0.00000000
+"CRPS of the shortfall, percent of the May price",pr24,2014,0.00823929
+"CRPS of the shortfall, percent of the May price",pr24,2015,1.03529097
+"CRPS of the shortfall, percent of the May price",pr24,2016,0.34479589
+"CRPS of the shortfall, percent of the May price",pr24,2017,0.01448468
+"CRPS of the shortfall, percent of the May price",pr24,2018,0.03345827
+"CRPS of the shortfall, percent of the May price",pr24,2019,0.07622373
+"CRPS of the shortfall, percent of the May price",pr24,2020,0.00001900
+"CRPS of the shortfall, percent of the May price",pr24,2021,0.00028037
+"CRPS of the shortfall, percent of the May price",pr24,2022,0.00000000
+"CRPS of the shortfall, percent of the May price",pr24,2023,0.00000000
+"CRPS of the shortfall, percent of the May price",pr24,2024,5.70791986
+"CRPS of the shortfall, percent of the May price",pr24,2025,14.68640666
+"Brier score, sale below cost",pr36,2013,0.00000000
+"Brier score, sale below cost",pr36,2014,0.00102639
+"Brier score, sale below cost",pr36,2015,0.10816944
+"Brier score, sale below cost",pr36,2016,0.09790347
+"Brier score, sale below cost",pr36,2017,0.01824514
+"Brier score, sale below cost",pr36,2018,0.04208722
+"Brier score, sale below cost",pr36,2019,0.05445278
+"Brier score, sale below cost",pr36,2020,0.00001000
+"Brier score, sale below cost",pr36,2021,0.00000167
+"Brier score, sale below cost",pr36,2022,0.00000000
+"Brier score, sale below cost",pr36,2023,0.00000000
+"Brier score, sale below cost",pr36,2024,0.15102167
+"Brier score, sale below cost",pr36,2025,0.40903556
+"CRPS of the shortfall, percent of the May price",pr36,2013,0.00000000
+"CRPS of the shortfall, percent of the May price",pr36,2014,0.00198906
+"CRPS of the shortfall, percent of the May price",pr36,2015,1.11831507
+"CRPS of the shortfall, percent of the May price",pr36,2016,0.41711003
+"CRPS of the shortfall, percent of the May price",pr36,2017,0.02692684
+"CRPS of the shortfall, percent of the May price",pr36,2018,0.03131456
+"CRPS of the shortfall, percent of the May price",pr36,2019,0.08674552
+"CRPS of the shortfall, percent of the May price",pr36,2020,0.00000289
+"CRPS of the shortfall, percent of the May price",pr36,2021,0.00000059
+"CRPS of the shortfall, percent of the May price",pr36,2022,0.00000000
+"CRPS of the shortfall, percent of the May price",pr36,2023,0.00000000
+"CRPS of the shortfall, percent of the May price",pr36,2024,5.45844516
+"CRPS of the shortfall, percent of the May price",pr36,2025,11.12625867
+"Brier score, sale below cost",pr48,2013,0.00000000
+"Brier score, sale below cost",pr48,2014,0.00072292
+"Brier score, sale below cost",pr48,2015,0.09642569
+"Brier score, sale below cost",pr48,2016,0.09661736
+"Brier score, sale below cost",pr48,2017,0.02625000
+"Brier score, sale below cost",pr48,2018,0.04210222
+"Brier score, sale below cost",pr48,2019,0.05384111
+"Brier score, sale below cost",pr48,2020,0.00000500
+"Brier score, sale below cost",pr48,2021,0.00000000
+"Brier score, sale below cost",pr48,2022,0.00000000
+"Brier score, sale below cost",pr48,2023,0.00000000
+"Brier score, sale below cost",pr48,2024,0.14613000
+"Brier score, sale below cost",pr48,2025,0.40947667
+"CRPS of the shortfall, percent of the May price",pr48,2013,0.00000000
+"CRPS of the shortfall, percent of the May price",pr48,2014,0.00099918
+"CRPS of the shortfall, percent of the May price",pr48,2015,1.05831984
+"CRPS of the shortfall, percent of the May price",pr48,2016,0.43863469
+"CRPS of the shortfall, percent of the May price",pr48,2017,0.05990538
+"CRPS of the shortfall, percent of the May price",pr48,2018,0.04312978
+"CRPS of the shortfall, percent of the May price",pr48,2019,0.07860785
+"CRPS of the shortfall, percent of the May price",pr48,2020,0.00000093
+"CRPS of the shortfall, percent of the May price",pr48,2021,0.00000000
+"CRPS of the shortfall, percent of the May price",pr48,2022,0.00000000
+"CRPS of the shortfall, percent of the May price",pr48,2023,0.00000000
+"CRPS of the shortfall, percent of the May price",pr48,2024,5.86263379
+"CRPS of the shortfall, percent of the May price",pr48,2025,10.52028744
+"Brier score, sale below cost",pr60,2013,0.00000000
+"Brier score, sale below cost",pr60,2014,0.00063611
+"Brier score, sale below cost",pr60,2015,0.09825486
+"Brier score, sale below cost",pr60,2016,0.08926389
+"Brier score, sale below cost",pr60,2017,0.02531181
+"Brier score, sale below cost",pr60,2018,0.04391278
+"Brier score, sale below cost",pr60,2019,0.05721000
+"Brier score, sale below cost",pr60,2020,0.00000222
+"Brier score, sale below cost",pr60,2021,0.00000000
+"Brier score, sale below cost",pr60,2022,0.00000000
+"Brier score, sale below cost",pr60,2023,0.00000000
+"Brier score, sale below cost",pr60,2024,0.14723722
+"Brier score, sale below cost",pr60,2025,0.44649056
+"CRPS of the shortfall, percent of the May price",pr60,2013,0.00000000
+"CRPS of the shortfall, percent of the May price",pr60,2014,0.00086869
+"CRPS of the shortfall, percent of the May price",pr60,2015,1.05512438
+"CRPS of the shortfall, percent of the May price",pr60,2016,0.37736545
+"CRPS of the shortfall, percent of the May price",pr60,2017,0.05567644
+"CRPS of the shortfall, percent of the May price",pr60,2018,0.07300178
+"CRPS of the shortfall, percent of the May price",pr60,2019,0.09945185
+"CRPS of the shortfall, percent of the May price",pr60,2020,0.00000080
+"CRPS of the shortfall, percent of the May price",pr60,2021,0.00000000
+"CRPS of the shortfall, percent of the May price",pr60,2022,0.00000000
+"CRPS of the shortfall, percent of the May price",pr60,2023,0.00000000
+"CRPS of the shortfall, percent of the May price",pr60,2024,5.83718654
+"CRPS of the shortfall, percent of the May price",pr60,2025,11.52768551
+"Brier score, sale below cost",raw,2013,0.00000069
+"Brier score, sale below cost",raw,2014,0.00061458
+"Brier score, sale below cost",raw,2015,0.09909028
+"Brier score, sale below cost",raw,2016,0.08723889
+"Brier score, sale below cost",raw,2017,0.02284167
+"Brier score, sale below cost",raw,2018,0.03897278
+"Brier score, sale below cost",raw,2019,0.05648778
+"Brier score, sale below cost",raw,2020,0.00059889
+"Brier score, sale below cost",raw,2021,0.00001611
+"Brier score, sale below cost",raw,2022,0.00000000
+"Brier score, sale below cost",raw,2023,0.00000000
+"Brier score, sale below cost",raw,2024,0.14250056
+"Brier score, sale below cost",raw,2025,0.51356500
+"CRPS of the shortfall, percent of the May price",raw,2013,0.00000024
+"CRPS of the shortfall, percent of the May price",raw,2014,0.00061505
+"CRPS of the shortfall, percent of the May price",raw,2015,1.01125245
+"CRPS of the shortfall, percent of the May price",raw,2016,0.34291884
+"CRPS of the shortfall, percent of the May price",raw,2017,0.03839896
+"CRPS of the shortfall, percent of the May price",raw,2018,0.05447709
+"CRPS of the shortfall, percent of the May price",raw,2019,0.11172892
+"CRPS of the shortfall, percent of the May price",raw,2020,0.00114008
+"CRPS of the shortfall, percent of the May price",raw,2021,0.00001169
+"CRPS of the shortfall, percent of the May price",raw,2022,0.00000000
+"CRPS of the shortfall, percent of the May price",raw,2023,0.00000000
+"CRPS of the shortfall, percent of the May price",raw,2024,6.39639777
+"CRPS of the shortfall, percent of the May price",raw,2025,13.10816448
+"Brier score, sale below cost",recal,2013,0.00000000
+"Brier score, sale below cost",recal,2014,0.00106458
+"Brier score, sale below cost",recal,2015,0.11721597
+"Brier score, sale below cost",recal,2016,0.09212847
+"Brier score, sale below cost",recal,2017,0.02258056
+"Brier score, sale below cost",recal,2018,0.03924056
+"Brier score, sale below cost",recal,2019,0.05055778
+"Brier score, sale below cost",recal,2020,0.00092444
+"Brier score, sale below cost",recal,2021,0.00085833
+"Brier score, sale below cost",recal,2022,0.00000000
+"Brier score, sale below cost",recal,2023,0.00000000
+"Brier score, sale below cost",recal,2024,0.16078389
+"Brier score, sale below cost",recal,2025,0.37535278
+"CRPS of the shortfall, percent of the May price",recal,2013,0.00000000
+"CRPS of the shortfall, percent of the May price",recal,2014,0.00149711
+"CRPS of the shortfall, percent of the May price",recal,2015,1.11940694
+"CRPS of the shortfall, percent of the May price",recal,2016,0.39466074
+"CRPS of the shortfall, percent of the May price",recal,2017,0.03805668
+"CRPS of the shortfall, percent of the May price",recal,2018,0.04412178
+"CRPS of the shortfall, percent of the May price",recal,2019,0.07788980
+"CRPS of the shortfall, percent of the May price",recal,2020,0.00197576
+"CRPS of the shortfall, percent of the May price",recal,2021,0.00239439
+"CRPS of the shortfall, percent of the May price",recal,2022,0.00000000
+"CRPS of the shortfall, percent of the May price",recal,2023,0.00000000
+"CRPS of the shortfall, percent of the May price",recal,2024,5.49873481
+"CRPS of the shortfall, percent of the May price",recal,2025,10.56520122

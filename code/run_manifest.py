@@ -1,0 +1,77 @@
+"""
+Added in v1.22: records how a full run was made, so that a reader can tell what was rebuilt and from what.
+
+Writes docs/run_manifest_v1.22.json: the commit, the commands, the processor and the matrix routines (OpenBLAS kernels) actually in
+use, the versions of Python and of the packages in requirements.txt, the fixed random seeds, and SHA-256 checksums of every input
+file (data/, the stored GPU forecasts in results/colab_raw/ and the notebook) and of every result and figure.
+Usage, from the repository root after bash run_all.sh:  python code/run_manifest.py [minutes the run took]
+"""
+import datetime
+import hashlib
+import json
+import os
+import platform
+import re
+import subprocess
+import sys
+from importlib import metadata
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+
+
+def sha(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for block in iter(lambda: f.read(1 << 20), b''):
+            h.update(block)
+    return h.hexdigest()
+
+
+def tree(folder, skip=()):
+    out = {}
+    for d, _, files in sorted(os.walk(os.path.join(ROOT, folder))):
+        for f in sorted(files):
+            p = os.path.relpath(os.path.join(d, f), ROOT)
+            if not any(p.startswith(s) for s in skip) and '__pycache__' not in p:
+                out[p] = sha(os.path.join(ROOT, p))
+    return out
+
+
+def git(*args):
+    r = subprocess.run(['git', '-C', ROOT, *args], capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 else None
+
+
+def blas():
+    import numpy  # noqa: F401  (loads OpenBLAS)
+    try:
+        from threadpoolctl import threadpool_info
+        return [{k: i.get(k) for k in ('internal_api', 'version', 'architecture', 'num_threads')} for i in threadpool_info()]
+    except ImportError:
+        return 'threadpoolctl not installed'
+
+
+def seeds():
+    """Fixed seeds as they appear in the scripts (default_rng, seed=, random_state=)."""
+    out = {}
+    for f in sorted(os.listdir(os.path.join(ROOT, 'code'))):
+        if f.endswith('.py'):
+            t = open(os.path.join(ROOT, 'code', f), encoding='utf-8').read()
+            v = sorted({int(x) for x in re.findall(r'(?:default_rng\(|seed\s*=\s*|SEED\s*=\s*|random_state\s*=\s*|RandomState\()(\d+)', t)})
+            if v:
+                out[f] = v
+    return out
+
+
+if __name__ == '__main__':
+    cpu = next((line.split(':')[1].strip() for line in open('/proc/cpuinfo') if line.startswith('model name')), None) if os.path.exists('/proc/cpuinfo') else platform.processor()
+    flags = open('/proc/cpuinfo').read() if os.path.exists('/proc/cpuinfo') else ''
+    pk = [re.split(r'[=<>~ ]', line.strip())[0] for line in open(os.path.join(ROOT, 'requirements.txt')) if line.strip() and not line.startswith('#')]
+    M = dict(written=datetime.date.today().isoformat(), commit=git('rev-parse', 'HEAD'), uncommitted_changes=bool(git('status', '--porcelain', '--', 'code', 'data', 'run_all.sh')),
+             commands=['OPENBLAS_CORETYPE=SkylakeX bash run_all.sh', 'python code/run_manifest.py'], minutes=float(sys.argv[1]) if len(sys.argv) > 1 else None,
+             python=platform.python_version(), system=platform.platform(), cpu=cpu, cores=os.cpu_count(), avx512=' avx512f' in flags, openblas_coretype=os.environ.get('OPENBLAS_CORETYPE'), blas=blas(),
+             packages={p: metadata.version(p) for p in pk}, seeds=seeds(),
+             recomputed='every file in results/ and figures/ except the stored GPU forecasts in results/colab_raw/ (DeepAR, temporal fusion transformer, Chronos-Bolt, Chronos-2, TimesFM 2.5), the registration files results/prospective_*_registration.json and the archives of earlier drafts',
+             inputs={**tree('data'), **tree('results/colab_raw'), **tree('colab')}, outputs={**tree('results', ('results/colab_raw', 'results/archive_')), **tree('figures')})
+    json.dump(M, open(os.path.join(ROOT, 'docs', 'run_manifest_v1.22.json'), 'w'), indent=1)
+    print(len(M['inputs']), 'inputs,', len(M['outputs']), 'outputs; commit', M['commit'], '; kernels', M['blas'])

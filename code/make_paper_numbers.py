@@ -409,7 +409,7 @@ N['swap_test'] = json.load(open(B + 'swap_test.json'))
 # v1.15 (exploratory): the trade-aware M5 (world-price pull only while the import or export channel is open)
 N['m5_trade'] = json.load(open(B + 'm5_trade.json'))
 N['fig9_axes'] = json.load(open(B + 'fig9_axes.json'))     # v1.15: decision months beyond the axes of Figure 9b
-# v1.15 (exploratory, suggested by Cory Walters): a safety-first farmer with the cost of production as reference point
+# v1.15 (exploratory, suggested by an outside agricultural economist): a safety-first farmer with the cost of production as reference point
 N['safety_first'] = json.load(open(B + 'safety_first.json'))
 
 # ---- v1.18: checks after an outside review of v1.17
@@ -438,7 +438,7 @@ N['risk_information'] = json.load(open(B + 'risk_information.json'))
 N['guarantee_errors'] = json.load(open(B + 'guarantee_payment_errors.json'))
 # v1.22 (exploratory, after an outside review of v1.21; the analyses were written down first in docs/analysis_spec_v1.22.md)
 for k_, f_ in (('risk_pair', 'risk_pair'), ('sf_audit', 'safety_first_audit'), ('data_audit', 'data_audit'), ('forecast_audit', 'forecast_audit'), ('theory_checks', 'theory_checks'),
-               ('guarantee_diagnostics', 'guarantee_diagnostics'), ('world_price_checks', 'world_price_checks'), ('worked_decisions', 'worked_decisions')):
+               ('guarantee_diagnostics', 'guarantee_diagnostics'), ('world_price_checks', 'world_price_checks'), ('worked_decisions', 'worked_decisions'), ('second_chain', 'second_chain'), ('risk_scores', 'risk_scores')):
     N[k_] = json.load(open(B + f_ + '.json'))
 for k_, f_ in (('coverage_by_side', 'coverage_by_side_and_lead'), ('pretrained_windows', 'pretrained_windows'), ('eq7_errors', 'eq7_errors'), ('switch_followup', 'switch_followup'), ('switch_margins', 'switch_margins'),
                ('data_corrections', 'data_corrections')):
