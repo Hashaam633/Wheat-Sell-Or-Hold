@@ -580,4 +580,342 @@ for var in ['R0', 'Rh']:
     chk(f'v1.20 mean quantile score of the 12 approaches, {var}', mv(rvs[var]), RV['scores'][var]['qs_mean_12'], tol=1e-6)
     chk(f'v1.20 approaches scored, {var}', len(rvs[var]), 12, tol=0.5)
 
+# ---- v1.21: checks added after an outside review of v1.20 (all exploratory results)
+# (a) six ways of turning the recalibrated ensemble's forecasts into advice (risk_information.py), from its rows file
+RI = N['risk_information']
+rw = defaultdict(dict)
+with gzip.open(B + 'risk_information_rows.csv.gz', 'rt') as f:
+    for r in csv.DictReader(f):
+        rw[r['way']][(r['unique_id'], int(r['season']))] = {k: float(r[k]) for k in ('V_B', 'k_B', 'V_SF', 'k_SF', 'b', 'p_may')}
+W21 = ['mean', 'pr', 'pr36', 'raw', 'recal']
+k21 = sorted(rw['median'])
+chk('v1.21 risk information: market-seasons in every way', min(len(rw[w]) for w in ['median'] + W21), 60, tol=0.5)
+chk('v1.21 risk information: the same market-seasons', sum(sorted(rw[w]) != k21 for w in W21), 0, tol=0.5)
+
+
+def sdiff(a_, b_, rule, kind):                # 13 season-level differences of way a_ minus way b_
+    out = []
+    for s_ in S:
+        ks = [k for k in k21 if k[1] == s_]
+        va, vb = [rw[a_][k][f'V_{rule}'] for k in ks], [rw[b_][k][f'V_{rule}'] for k in ks]
+        out.append(ce(va) - ce(vb) if kind == 'ce' else 100 * (mv(va) - mv(vb)))
+    return out
+
+
+def sf_ci90(x):                               # invert the two one-sided exact sign-flip tests at 5 percent, by bisection
+    pats = list(itertools.product([-1, 1], repeat=len(x)))
+    SX = [sum(a * b for a, b in zip(sg, x)) for sg in pats]; SG = [sum(sg) for sg in pats]; n_ = len(x); tot = sum(x)
+    p_hi = lambda d: sum(1 for sx, sg in zip(SX, SG) if sx - d * sg >= tot - n_ * d - 1e-9) / len(pats)       # mean above d
+    p_lo = lambda d: sum(1 for sx, sg in zip(SX, SG) if -(sx - d * sg) >= -(tot - n_ * d) - 1e-9) / len(pats)  # mean below d
+    lo, hi = min(x) - 1.0, mv(x)
+    for _ in range(70):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if p_hi(mid) <= 0.05 else (lo, mid)
+    L_ = hi
+    lo, hi = mv(x), max(x) + 1.0
+    for _ in range(70):
+        mid = (lo + hi) / 2
+        lo, hi = (lo, mid) if p_lo(mid) <= 0.05 else (mid, hi)
+    return L_, lo
+
+
+below = {w: {k for k in k21 if rw[w][k]['V_SF'] < rw[w][k]['b'] - 1e-12} for w in ['median'] + W21}
+for w in W21:
+    t = RI['rules']['B'][w]
+    kd = [rw[w][k]['k_B'] - rw['median'][k]['k_B'] for k in k21]
+    chk(f'v1.21 rule B {w}: same month', sum(d == 0 for d in kd), t['same_month'], tol=0.5)
+    chk(f'v1.21 rule B {w}: earlier', sum(d < 0 for d in kd), t['earlier'], tol=0.5)
+    chk(f'v1.21 rule B {w}: later', sum(d > 0 for d in kd), t['later'], tol=0.5)
+    ar, cd = sdiff(w, 'median', 'B', 'ar'), sdiff(w, 'median', 'B', 'ce')
+    chk(f'v1.21 rule B {w}: mean value vs median', mv(ar), t['ar_mean_pp'], tol=1e-6)
+    chk(f'v1.21 rule B {w}: CE vs median', mv(cd), t['ce_mean_pp'], tol=1e-6)
+    chk(f'v1.21 rule B {w}: p (mean value)', signflip1(ar), t['ar_p'], tol=1e-9)
+    chk(f'v1.21 rule B {w}: p (CE)', signflip1(cd), t['ce_p'], tol=1e-9)
+    lo_, hi_ = sf_ci90(ar)
+    chk(f'v1.21 rule B {w}: 90% interval, low', lo_, t['ar_ci90'][0], tol=1e-6)
+    chk(f'v1.21 rule B {w}: 90% interval, high', hi_, t['ar_ci90'][1], tol=1e-6)
+    chk(f'v1.21 rule B {w}: CE by season (Table S6)', max(abs(a - RI['rules']['B'][w]['ce_by_season'][str(s_)]) for a, s_ in zip(cd, S)), 0.0, tol=1e-6)
+    tf = RI['rules']['SF'][w]
+    chk(f'v1.21 safety first {w}: below cost', len(below[w]), tf['below_cost'], tol=0.5)
+    chk(f'v1.21 safety first {w}: Rs per 40 kg vs median', mv([(rw[w][k]['V_SF'] - rw['median'][k]['V_SF']) * rw[w][k]['p_may'] for k in k21]), tf['gain_rs'], tol=1e-4)
+    chk(f'v1.21 safety first {w}: mean value vs median', mv(sdiff(w, 'median', 'SF', 'ar')), tf['ar_mean_pp'], tol=1e-6)
+chk('v1.21 safety first: median below cost', len(below['median']), RI['rules']['SF']['median']['below_cost'], tol=0.5)
+chk('v1.21 safety first: median below cost in 2025', sum(k[1] == 2025 for k in below['median']), RI['rules']['SF']['median']['below_cost_by_season']['2025'], tol=0.5)
+chk('v1.21 safety first: recal and pr36 below cost in the same market-seasons', len(below['recal'] ^ below['pr36']), 0, tol=0.5)
+chk('v1.21 safety first: recal below cost only where the median was', len(below['recal'] - below['median']), 0, tol=0.5)
+chk('v1.21 safety first: sales below cost avoided by recal', len(below['median'] - below['recal']), 7, tol=0.5)
+chk('v1.21 safety first: of them in 2025', sum(k[1] == 2025 for k in below['median'] - below['recal']), 5, tol=0.5)
+m25 = [rw['median'][k] for k in k21 if k[1] == 2025]
+chk('v1.21 2025: cost above the May price, lowest (%)', 100 * (min(r['b'] for r in m25) - 1), RI['sf_2025']['cost_over_may_pct_min'], tol=1e-6)
+chk('v1.21 2025: cost above the May price, highest (%)', 100 * (max(r['b'] for r in m25) - 1), RI['sf_2025']['cost_over_may_pct_max'], tol=1e-6)
+chk('v1.21 2025: point advice sold in May (markets)', sum(r['k_SF'] == 0 for r in m25), RI['sf_2025']['median_sold_in_may'], tol=0.5)
+chk('v1.21 recal minus median = H1, plan reading (by season)', max(abs(a - b) for a, b in zip(sdiff('recal', 'median', 'B', 'ar'), d_pl)), 0.0, tol=1e-5)
+chk('v1.21 recal minus median = H1, CE reading (by season)', max(abs(a - b) for a, b in zip(sdiff('recal', 'median', 'B', 'ce'), d_ce)), 0.0, tol=1e-5)
+for a_, b_ in [('recal', 'pr36'), ('recal', 'pr'), ('pr36', 'pr')]:
+    x = sdiff(a_, b_, 'B', 'ce')
+    chk(f'v1.21 rule B {a_} - {b_}: CE', mv(x), RI['contrasts'][f'B|{a_} - {b_}']['ce_mean_pp'], tol=1e-6)
+    chk(f'v1.21 rule B {a_} - {b_}: p', signflip1(x), RI['contrasts'][f'B|{a_} - {b_}']['ce_p'], tol=1e-9)
+
+# (b) the direction of every difference between point and probabilistic advice (decision_boundary.py), from the points file
+dirs = defaultdict(lambda: [0, 0, 0]); nneg = nmon = 0
+with gzip.open(B + 'decision_boundary_points.csv.gz', 'rt') as f:
+    for r in csv.DictReader(f):
+        if r['gamma'] != '2':
+            continue
+        nmon += 1; dl, wd = float(r['delta']), float(r['wedge']); nneg += wd < 0
+        if r['disagree'] != 'True':
+            continue
+        earlier = r['point_sells'] == 'False' and r['prob_sells'] == 'True'
+        assert earlier == (0 < dl <= wd + 1e-12) or (not earlier and wd < dl <= 0 + 1e-12)
+        for g_ in ['all', r['model'], 'reg|' + r['regime']]:
+            dirs[g_][0] += 1; dirs[g_][1] += earlier; dirs[g_][2] += not earlier
+DG = N['decision_boundary']['direction_gamma2']
+for g_, key in [('all', DG['all']), ('ens+R', DG['ens+R'])] + [(f'reg|{k}', v) for k, v in DG['all_by_regime'].items()]:
+    chk(f'v1.21 directions {g_}: differing months', dirs[g_][0], key['n'], tol=0.5)
+    chk(f'v1.21 directions {g_}: probabilistic sold earlier', dirs[g_][1], key['earlier'], tol=0.5)
+    chk(f'v1.21 directions {g_}: probabilistic waited', dirs[g_][2], key['later'], tol=0.5)
+chk('v1.21 decision months at gamma 2', nmon, DG['n_months'], tol=0.5)
+chk('v1.21 months with a negative wedge', nneg, DG['n_negative_wedge'], tol=0.5)
+
+# (c) how well the forecasts predicted the support price's payment (guarantee_payment_errors.py): at the floor finally set,
+# rebuilt from Section 8's rows, the support prices and the May prices; at the floor known, from the script's rows
+GE = N['guarantee_errors']; MAIN21 = GE['main_model']; PJ = ['wfp_wheat_Lahore', 'wfp_wheat_Multan']
+Lsp = {int(r['harvest_year']): float(r['support_price_rs40']) for r in csv.DictReader(open(R + 'data/compiled/support_prices.csv')) if r['support_price_rs40'] not in ('', 'nan')}
+mayp = {}
+for r in csv.DictReader(open(R + 'data/derived/colab_panel.csv')):
+    if r['unique_id'] in PJ and r['ds'][5:7] == '05' and r['y'] not in ('', 'nan'):
+        mayp[(r['unique_id'], int(r['ds'][:4]))] = float(r['y'])
+HV = [s_ for s_ in range(2013, 2027) if s_ in Lsp]
+chk('v1.21 payments: harvests with a support price', len(HV), 13, tol=0.5)
+
+
+def past_share(s_):                           # earlier harvests from 2007 on, both cities: average share paid and frequency
+    xs = [(max(Lsp[s2] - mayp[(a, s2)], 0) / Lsp[s2], float(mayp[(a, s2)] < Lsp[s2])) for s2 in range(2007, s_) if s2 in Lsp for a in PJ if (a, s2) in mayp]
+    return mv([x[0] for x in xs]), mv([x[1] for x in xs])
+
+
+def summ(rows):                               # rows: dicts with y, below, dist, median, mean, zero, past, p, p_past, season
+    o = {'n': len(rows), 'n_paid': sum(r['y'] > 0 for r in rows), 'mean_paid': mv([r['y'] for r in rows])}
+    for m_ in ['dist', 'median', 'mean', 'zero', 'past']:
+        o[m_] = math.sqrt(mv([(r[m_] - r['y']) ** 2 for r in rows]))
+    o['brier'] = mv([(r['p'] - r['below']) ** 2 for r in rows]); o['brier_past'] = mv([(r['p_past'] - r['below']) ** 2 for r in rows])
+    fr = mv([r['below'] for r in rows]); o['brier_in'] = mv([(fr - r['below']) ** 2 for r in rows])
+    full = o['dist'] < o['median']; o['flips'] = []
+    for s_ in sorted({r['season'] for r in rows}):
+        k = [r for r in rows if r['season'] != s_]
+        if (math.sqrt(mv([(r['dist'] - r['y']) ** 2 for r in k])) < math.sqrt(mv([(r['median'] - r['y']) ** 2 for r in k]))) != full:
+            o['flips'].append(s_)
+    return o
+
+
+sv = defaultdict(list); pdev = 0.0
+for r in csv.DictReader(open(B + 'support_price_value_rows.csv')):
+    s_ = int(r['season'])
+    if r['unique_id'] not in PJ or s_ not in HV:
+        continue
+    K, pm = float(r['L']), mayp[(r['unique_id'], s_)]
+    pdev = max(pdev, abs(K - Lsp[s_]) + abs(pm - float(r['may_price'])))
+    sh, fq = past_share(s_)
+    sv[(r['model'], r['lead'])].append(dict(season=s_, y=max(K - pm, 0), below=float(pm < K), dist=float(r['payment_rs']), median=max(K - float(r['median']), 0),
+                                         mean=max(K - float(r['EP']), 0), zero=0.0, past=K * sh, p=float(r['p_below']) / 100, p_past=fq))
+chk('v1.21 payments: support and May prices match Section 8', pdev, 0.0, tol=1e-6)
+for lead, flips in [('aug', [2026]), ('nov', [2026]), ('apr', [2024])]:
+    o, t = summ(sv[(MAIN21, lead)]), GE['tables'][f'final|{MAIN21}|punjab|{lead}']
+    chk(f'v1.21 payments {lead}, floor set: city-harvests', o['n'], t['n'], tol=0.5)
+    chk(f'v1.21 payments {lead}, floor set: paid', o['n_paid'], t['n_paid'], tol=0.5)
+    chk(f'v1.21 payments {lead}, floor set: mean paid', o['mean_paid'], t['mean_paid'], tol=1e-6)
+    for m_ in ['dist', 'median', 'mean', 'zero', 'past']:
+        chk(f'v1.21 payments {lead}, floor set: RMSE {m_}', o[m_], t[m_]['rmse'], tol=0.05)       # Section 8 rows keep 6 significant digits
+    chk(f'v1.21 payments {lead}, floor set: Brier', o['brier'], t['brier']['model'], tol=1e-4)
+    chk(f'v1.21 payments {lead}, floor set: Brier, earlier harvests', o['brier_past'], t['brier']['constant_past'], tol=1e-6)
+    chk(f'v1.21 payments {lead}, floor set: Brier, in sample', o['brier_in'], t['brier']['constant_in_sample'], tol=1e-9)
+    chk(f'v1.21 payments {lead}, floor set: leave-one-out reversal', int(o['flips'] == flips), 1, tol=0.5)
+chk('v1.21 payments aug, floor set, without recalibration: RMSE dist', summ(sv[('m5_nofloor', 'aug')])['dist'], GE['tables']['final|m5_nofloor|punjab|aug']['dist']['rmse'], tol=0.05)
+gk = defaultdict(list); kdev = 0
+for r in csv.DictReader(open(B + 'guarantee_payment_errors_rows.csv')):
+    if r['strike'] != 'known' or r['model'] != MAIN21 or r['unique_id'] not in PJ:
+        continue
+    s_, lead, K = int(r['season']), r['lead'], float(r['K'])
+    if s_ < 2024:
+        kdev += abs(K - (Lsp[s_ - 1] if lead in ('aug', 'nov') else Lsp[s_]))
+    pm = mayp[(r['unique_id'], s_)]
+    gk[lead].append(dict(season=s_, y=max(K - pm, 0), below=float(pm < K), **{m_: float(r[m_]) for m_ in ['dist', 'median', 'mean', 'zero', 'past', 'p', 'p_past']}))
+chk('v1.21 payments, floor known before 2024: last harvest in Aug and Nov, own in April', kdev, 0.0, tol=1e-9)
+for lead in ['aug', 'nov', 'apr']:
+    o, t = summ(gk[lead]), GE['tables'][f'known|{MAIN21}|punjab|{lead}']
+    chk(f'v1.21 payments {lead}, floor known: city-harvests', o['n'], t['n'], tol=0.5)
+    for m_ in ['dist', 'median', 'past']:
+        chk(f'v1.21 payments {lead}, floor known: RMSE {m_}', o[m_], t[m_]['rmse'], tol=0.05)
+    chk(f'v1.21 payments {lead}, floor known: Brier', o['brier'], t['brier']['model'], tol=1e-4)
+    chk(f'v1.21 payments {lead}, floor known: Brier, earlier harvests', o['brier_past'], t['brier']['constant_past'], tol=1e-4)
+
+# (d) the 2026 decisions at the registration cutoff (results/prospective_2026_registration.json)
+reg = json.load(open(B + 'prospective_2026_registration.json'))
+st = defaultdict(lambda: [0, 0])
+for r in reg['status']:
+    st[f"{r['model']}|{r['form']}"][r['status'] != 'sold'] += 1
+for key in ['ens+R|prob', 'ens+R|point', 'm5|prob', 'sarima|prob']:
+    chk(f'v1.21 2026 status {key}: sold', st[key][0], N['prospective_2026_status'][key]['sold'], tol=0.5)
+    chk(f'v1.21 2026 status {key}: open', st[key][1], N['prospective_2026_status'][key]['open'], tol=0.5)
+chk('v1.21 2026 status: decisions recorded', len(reg['status']), N['prospective_2026_status_n'], tol=0.5)
+
+# ---- v1.22: checks added after an outside review of v1.21 (all exploratory results)
+# (a) the main comparison, computed a second time from the models' forecasts by second_chain.py (no shared code)
+SC = json.load(open(B + 'second_chain.json')); RP, SA = N['risk_pair'], N['sf_audit']['variants']
+chk('v1.22 second program: sales that differ', SC['different'], 0, tol=0.5)
+chk('v1.22 second program: sales compared', SC['sales_compared'], 6 * 60 * 3, tol=0.5)
+for a_, b_, t in [('pr36', 'recal', RP['pr36 - recal']['mean']), ('pr', 'recal', RP['pr - recal']['mean'])]:
+    o = SC['contrasts'][f'{a_} - {b_}']
+    chk(f'v1.22 {a_} - {b_}: mean', o['mean'], t['mean'], tol=1e-6)
+    chk(f'v1.22 {a_} - {b_}: interval, low', o['interval_90'][0], t['ci90'][0], tol=1e-5)
+    chk(f'v1.22 {a_} - {b_}: interval, high', o['interval_90'][1], t['ci90'][1], tol=1e-5)
+    chk(f'v1.22 {a_} - {b_}: seasons up / down', 100 * o['seasons_up'] + o['seasons_down'], 100 * t['positive'] + t['negative'], tol=0.5)
+for w in ['median'] + W21:
+    chk(f'v1.22 {w}: below cost, own fallback', SC['below_cost_own_and_shared_fallback'][w][0], SA['main|roy'][w]['below'], tol=0.5)
+    chk(f'v1.22 {w}: below cost, shared fallback', SC['below_cost_own_and_shared_fallback'][w][1], SA['main|median'][w]['below'], tol=0.5)
+for w in ['mean', 'pr', 'pr36', 'raw']:
+    chk(f'v1.22 {w} - recal (Table 4)', SC['contrasts'][f'{w} - recal']['mean'], N['risk_vs_recal'][w]['mean'], tol=1e-6)
+for w in ['median'] + W21:
+    for mine, theirs in (('quantile_score', 'quantile score, all'), ('lower_tail', 'quantile score, lower tail'), ('upper_tail', 'quantile score, upper tail'), ('brier_below_cost', 'Brier score, sale below cost')):
+        chk(f'v1.22 {w}: {theirs}', SC['scores'][w][mine], N['risk_scores']['scores'][w][theirs], tol=1e-5)
+    chk(f'v1.22 {w}: CRPS of the shortfall', SC['scores'][w]['crps_shortfall_pct'], N['risk_scores']['scores'][w]['CRPS of the shortfall, percent of the May price'], tol=1e-4)
+sc_ = defaultdict(dict)
+for r in csv.DictReader(open(B + 'risk_scores_by_season.csv')):
+    sc_[(r['score'], r['way'])][int(r['season'])] = float(r['value'])
+for lab_ in sorted({k[0] for k in sc_}):
+    for w in ['median'] + [z for z in W21 if z != 'recal']:
+        chk(f'v1.22 {lab_}: {w} - recal, mean of 13 seasons', sum(sc_[(lab_, w)][s_] - sc_[(lab_, 'recal')][s_] for s_ in range(2013, 2026)) / 13, N['risk_scores']['minus recal'][f'{lab_}|{w}']['mean'], tol=1e-6)
+# (b) other windows, risk aversion and decisions a month before the sale, from the rows of risk_pair.py
+rp = defaultdict(dict)
+for r in csv.DictReader(open(B + 'risk_pair_rows.csv')):
+    rp[(r['way'], r['timing'], int(float(r['gamma'])))][(r['unique_id'], int(r['season']))] = (float(r['V']), int(float(r['k'])))
+def pdiff(a_, b_, timing='base', g=2):
+    A, C = rp[(a_, timing, g)], rp[(b_, timing, g)]
+    return [100 * (mv([A[k][0] for k in A if k[1] == s_]) - mv([C[k][0] for k in C if k[1] == s_])) for s_ in S]
+for w in ['pr24', 'pr36', 'pr48', 'pr60', 'pr']:
+    chk(f'v1.22 {w} - recal: mean by window', mv(pdiff(w, 'recal')), RP['stress'][f'window {w}|{w} - recal']['mean'], tol=1e-5)
+for g in (0, 1, 4):
+    for w in ['pr24', 'pr36', 'pr48', 'pr60', 'pr']:
+        chk(f'v1.22 {w} - recal: gamma {g}', mv(pdiff(w, 'recal', g=g)), RP['stress'][f'gamma {g}|{w} - recal']['mean'], tol=1e-5)
+chk('v1.22 pr36 - recal: a month earlier', mv(pdiff('pr36', 'recal', 'lag')), RP['stress']['one-month lag|pr36 - recal']['mean'], tol=1e-5)
+chk('v1.22 one number per waiting time: same month as recent errors', sum(rp[('mark36', 'base', 2)][k][1] == rp[('pr36', 'base', 2)][k][1] for k in rp[('pr36', 'base', 2)]), 60, tol=0.5)
+x = [v for v, s_ in zip(pdiff('pr36', 'recal'), S) if s_ != 2025]
+chk('v1.22 pr36 - recal: without 2025', mv(x), RP['pr36 - recal']['mean']['without_2025'], tol=1e-5)
+# (c) the safety-first rule under other costs, and the size of the shortfalls
+sa = defaultdict(list)
+for r in csv.DictReader(open(B + 'safety_first_audit_rows.csv')):
+    sa[(f"{r['setting']}|{r['fallback']}", r['way'])].append((float(r['V']), float(r['b']), float(r['p_may']), r['sold_in_fallback'] == 'True'))
+for v_ in ['cost +10%|roy', 'cost +10%|median', 'cost -10%|roy', 'without land rent|roy', 'main|sell']:
+    for w in ['median', 'recal', 'pr36']:
+        chk(f'v1.22 below cost, {v_}, {w}', sum(a < b - 1e-12 for a, b, _, _ in sa[(v_, w)]), SA[v_][w]['below'], tol=0.5)
+for w in ['median', 'recal', 'pr36']:
+    sh = [(b - a) * p_ for a, b, p_, _ in sa[('main|roy', w)] if a < b - 1e-12]
+    chk(f'v1.22 shortfall over all sales, Rs, {w}', sum(sh) / 60, SA['main|roy'][w]['shortfall_all_rs'], tol=1e-3)
+    chk(f'v1.22 shortfall of failed sales, Rs, {w}', mv(sh), SA['main|roy'][w]['shortfall_failed_rs'], tol=1e-3)
+chk('v1.22 median: failed sales made in the fallback', sum(a < b - 1e-12 and f_ for a, b, _, f_ in sa[('main|roy', 'median')]), SA['main|roy']['median']['sold_in_fallback'], tol=0.5)
+# (d) repeated prices, from the price panel
+pan = defaultdict(dict)
+for r in csv.DictReader(open(R + 'data/derived/colab_panel.csv')):
+    pan[r['unique_id']][int(r['ds'][:4]) * 12 + int(r['ds'][5:7]) - 1] = float(r['y'])
+MS = N['data_audit']['market_seasons']; rep = {}
+for u_, s_ in rp[('median', 'base', 2)]:
+    t0 = s_ * 12 + 4; rep[(u_, s_)] = [k for k in range(9) if pan[u_][t0 + k] == pan[u_].get(t0 + k - 1)]
+sw = [k for k in rep if rp[('median', 'base', 2)][k][1] != rp[('recal', 'base', 2)][k][1]]
+chk('v1.22 market-seasons with a repeated price', sum(bool(v) for v in rep.values()), MS['with_repeats'], tol=0.5)
+chk('v1.22 switches with a repeated price', sum(bool(rep[k]) for k in sw), MS['h1_switches_with_repeats'], tol=0.5)
+chk('v1.22 switches sold in a repeated month', sum(any(rp[(w, 'base', 2)][k][1] in rep[k] for w in ('median', 'recal')) for k in sw), MS['h1_switches_sold_in_repeated_month'], tol=0.5)
+chk('v1.22 repeats, all primary months', sum(pan[u_][t] == pan[u_].get(t - 1) for u_ in pan if u_ in {k[0] for k in rep} for t in pan[u_]), sum(v['repeated'] for k, v in N['data_audit']['panel'].items() if k in {q[0] for q in rep}), tol=0.5)
+# (e) misses by side and lead, from the scored rows (the PIT value is below 0.1 or above 0.9)
+cv = defaultdict(lambda: [0, 0, 0])
+with gzip.open(B + 'scored_rows.csv.gz', 'rt') as f:
+    for r in csv.DictReader(f):
+        if r['model'] == 'ens+R' and r['tier'] == 'primary' and r['masked'] == 'False' and r['o'] >= '2013-04' and r['y']:
+            h_ = int(r['h']); c_ = cv['1-3' if h_ <= 3 else '4-6' if h_ <= 6 else '7-12']; p_ = float(r['pit'])
+            c_[0] += 1; c_[1] += p_ < 0.1 - 1e-9; c_[2] += p_ > 0.9 + 1e-9
+CB = {r['leads']: r for r in N['coverage_by_side'] if r['model'] == 'ens+R'}
+for l_ in ['1-3', '4-6', '7-12']:
+    chk(f'v1.22 ens+R misses below, {l_} months', 100 * cv[l_][1] / cv[l_][0], CB[l_]['below_pct'], tol=0.06)
+    chk(f'v1.22 ens+R misses above, {l_} months', 100 * cv[l_][2] / cv[l_][0], CB[l_]['above_pct'], tol=0.06)
+# (f) what followed the switches
+fu = list(csv.DictReader(open(B + 'switch_followup.csv')))
+for w in ('recal', 'pr36'):
+    d, t = [r for r in fu if r['compared'] == w], N['theory_checks']['followup'][w]
+    chk(f'v1.22 follow-up {w}: splits', len(d), t['splits'], tol=0.5)
+    chk(f'v1.22 follow-up {w}: sold as planned', sum(r['aimed_for'] == r['sold'] for r in d), t['sold_as_planned'], tol=0.5)
+    chk(f'v1.22 follow-up {w}: waiting paid', sum(float(r['realized_gain_pp']) > 0 for r in d), t['waiting_paid'], tol=0.5)
+    chk(f'v1.22 follow-up {w}: expected gain', mv([float(r['expected_gain_pct']) for r in d]), t['mean_expected_gain_pct'], tol=1e-3)
+    chk(f'v1.22 follow-up {w}: realized gain', mv([float(r['realized_gain_pp']) for r in d]), t['mean_realized_gain_pp'], tol=1e-3)
+# (g) the two worked decisions, with plain arithmetic from the panel and the policy rate
+for c in N['worked_decisions']:
+    u_ = 'wfp_wheat_' + c['market']; t0 = c['season'] * 12 + 4; r_ = c['policy_rate_pct'] / 100 + 0.05
+    t1 = int(c['issued'][:4]) * 12 + int(c['issued'][5:7]) - 1; w0 = t1 - t0
+    nt = lambda P, k: (P * 0.997 ** k - 0.003 * k * pan[u_][t0]) / (1 + r_) ** (k / 12)
+    chk(f"v1.22 worked {c['season']}: selling now", nt(pan[u_][t1], w0), c['sell_now']['net_value'], tol=0.05)
+    for i, q_ in enumerate(c['later']):
+        chk(f"v1.22 worked {c['season']}: median value, {q_['month']}", nt(q_['median_price'], w0 + 1 + i), q_['median_value'], tol=0.05)
+        chk(f"v1.22 worked {c['season']}: price that followed, {q_['month']}", pan[u_][t1 + 1 + i], q_['actual_price'], tol=0.05)
+# (h) payment forecasts on the city-harvests that both floors share, and their mean absolute errors
+gd = defaultdict(list)
+for r in csv.DictReader(open(B + 'guarantee_diagnostics_rows.csv')):
+    gd[(r['strike'], r['lead'])].append(r)
+GD = N['guarantee_diagnostics']; rm = lambda rs, w: math.sqrt(mv([(float(r[w]) - float(r['y'])) ** 2 for r in rs])); ma = lambda rs, w: mv([abs(float(r[w]) - float(r['y'])) for r in rs])
+shared = {(r['unique_id'], r['season']) for r in gd[('known', 'aug')]}
+f24 = [r for r in gd[('final', 'aug')] if (r['unique_id'], r['season']) in shared]
+chk('v1.22 payments: shared city-harvests', len(f24), 24, tol=0.5)
+for w in ('dist', 'median', 'recent'):
+    chk(f'v1.22 payments, 24 shared rows, final floor: RMSE {w}', rm(f24, w), GD['final|aug, 24 shared rows'][w]['rmse'], tol=0.05)
+    chk(f'v1.22 payments, April: MAE {w}', ma(gd[('final', 'apr')], w), GD['final|apr'][w]['mae'], tol=0.05)
+    for l_ in ('aug', 'nov', 'apr'):
+        chk(f'v1.22 payments, {l_}: RMSE {w}', rm(gd[('final', l_)], w), GD[f'final|{l_}'][w]['rmse'], tol=0.05)
+z = [(int(r['season']), float(r['y']) ** 2) for r in gd[('final', 'aug')]]
+chk('v1.22 payments: share of 2024 in the error of no payment (%)', 100 * sum(v for s_, v in z if s_ == 2024) / sum(v for _, v in z), GD['final|aug']['zero']['top_harvests']['2024'], tol=0.01)
+# (i) the world-price gain: concentration, placebo ranks, resampled pull
+h6 = [sce('m5', 'prob', s_) - sce('sarima', 'prob', s_) for s_ in S]; WP = N['world_price_checks']
+chk('v1.22 H6: share of 2022 and 2025 (%)', 100 * (h6[9] + h6[12]) / sum(h6), WP['concentration']['two_year_share_pct'], tol=1e-3)
+chk('v1.22 H6: mean without them', (sum(h6) - h6[9] - h6[12]) / 11, WP['concentration']['mean_without'], tol=1e-4)
+pl = [(r['family'], int(r['shift_months']), float(r['h6_stat'])) for r in csv.DictReader(open(B + 'placebo_world_price.csv'))]
+for fam in ('pkr', 'usd'):
+    for name, sel in (('all shifts', lambda m: True), ('whole years', lambda m: m % 12 == 0)):
+        v = [x_ for f_, m_, x_ in pl if f_ == fam and sel(m_)]; t = WP['placebos'][f'{fam}|{name}']
+        chk(f'v1.22 placebos {fam}, {name}: rank of the real series', 1 + sum(x_ >= sum(h6) / 13 - 1e-9 for x_ in v), t['rank_of_real'], tol=0.5)
+        chk(f'v1.22 placebos {fam}, {name}: p', (1 + sum(x_ >= sum(h6) / 13 - 1e-9 for x_ in v)) / (1 + len(v)), t['p'], tol=1e-6)
+bt = defaultdict(lambda: defaultdict(list))
+for r in csv.DictReader(open(B + 'pull_bootstrap.csv')):
+    if r['draw'] not in ('-1', 'stored', 'point'):
+        bt[r['draw']][int(r['season'])].append((float(r['V']), float(r['V_sarima'])))
+hb = sorted(sum(ce([a for a, _ in d[s_]]) - ce([b for _, b in d[s_]]) for s_ in S) / 13 for d in bt.values() if len(d) == 13)
+pc = lambda v, p_: (lambda i: v[int(i)] + (i - int(i)) * (v[min(int(i) + 1, len(v) - 1)] - v[int(i)]))(p_ * (len(v) - 1))
+print('   resampled pull: draws', len(hb))
+for p_, key in ((0.05, 'h6_p5'), (0.5, 'h6_p50'), (0.95, 'h6_p95')):
+    chk(f'v1.22 resampled pull: {key}', pc(hb, p_), WP['pull'][key], tol=0.02)
+# (j) near ties: waiting must promise at least 1 percent more than selling (from the second program's functions)
+import second_chain as SCM                                      # shares no code with the main scripts
+def tie_rule(way, m, s_, t_):
+    may = SCM.month(f'{s_}-05'); r = SCM.policy[may] + 0.05; p0 = SCM.price[(m, may)]
+    for k in range(8):
+        now = SCM.price[(m, may + k)] / p0; v = float(SCM.net(now, k, r))
+        best = max(1 / float((1 / SCM.net(now * SCM.ratios(way, m, may + k, j - k), j, r).clip(min=1e-6)).mean()) for j in range(k + 1, 9))
+        if v * (1 + t_) >= best:
+            return k, v
+    return 8, float(SCM.net(SCM.price[(m, may + 8)] / p0, 8, r))
+cells = [(u_.replace('wfp_wheat_', ''), s_) for u_, s_ in rep]
+tr = {w: {c: tie_rule(w, *c, 0.01) for c in cells} for w in ('median', 'recal', 'pr36')}
+NT = N['theory_checks']['near_ties']['1 percent']
+sd = lambda a_, b_: [100 * (mv([tr[a_][c][1] for c in cells if c[1] == s_]) - mv([tr[b_][c][1] for c in cells if c[1] == s_])) for s_ in S]
+chk('v1.22 1 percent threshold: same month, median and distribution', sum(tr['median'][c][0] == tr['recal'][c][0] for c in cells), NT['recal_median_same'], tol=0.5)
+chk('v1.22 1 percent threshold: H1', mv(sd('recal', 'median')), NT['recal - median']['mean'], tol=1e-4)
+chk('v1.22 1 percent threshold: recent errors minus distribution', mv(sd('pr36', 'recal')), NT['pr36 - recal']['mean'], tol=1e-4)
+
+# (k) convergence of the maximum-likelihood fits under the two processor settings, counted again from the rows
+cf = {}
+with open(B + 'convergence_fits.csv') as f_:
+    for r in csv.DictReader(f_):
+        cf.setdefault(r['model'], {}).setdefault(r['setting'], {})[(r['series'], r['refit'])] = r
+for m_, d in sorted(cf.items()):
+    a_, b_, C = d['paper'], d['other'], N['convergence'][m_]
+    chk(f'v1.22 convergence, {m_}: fits', len(a_), C['fits'], tol=0.5)
+    chk(f'v1.22 convergence, {m_}: converged, paper setting', sum(r['converged'] == 'True' for r in a_.values()), C['converged_paper'], tol=0.5)
+    chk(f'v1.22 convergence, {m_}: converged, other setting', sum(r['converged'] == 'True' for r in b_.values()), C['converged_other'], tol=0.5)
+    chk(f'v1.22 convergence, {m_}: largest gap in log-likelihood', max(abs(float(a_[k_]['llf']) - float(b_[k_]['llf'])) for k_ in a_), C['llf_gap_max'], tol=1e-4)
+
 print('\nALL MATCH' if all(ok_all) else '\nSOME MISMATCH', f'({sum(ok_all)}/{len(ok_all)})')

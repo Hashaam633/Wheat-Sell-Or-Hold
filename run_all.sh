@@ -1,13 +1,23 @@
 #!/usr/bin/env bash
 # Rerun the analysis from the panels in data/derived to the numbers in results/paper_numbers.json.
 #
-#   bash run_all.sh                    full run (about 40 minutes on 2 CPU cores)
+#   bash run_all.sh                    full run (about 66 minutes on 2 CPU cores)
 #   SKIP_FORECASTS=1 bash run_all.sh   keep the stored local forecasts (saves about 8 minutes)
 #   REBUILD_PANELS=1 bash run_all.sh   first rebuild the panels from the raw files (download them first, see data/README.md)
 #
 # The deep-learning and foundation-model forecasts come from colab/wheat_benchmark_colab.ipynb (GPU);
 # their outputs are stored in results/colab_raw/ and are not rerun here.
+#
+# Exact reproduction: the stored results match OpenBLAS's AVX-512 kernels (SkylakeX) exactly. OpenBLAS picks its
+# kernels by CPU, and with other kernels (for example Haswell/AVX2) the SARIMA, ETS and MS-AR fits of statsmodels differ
+# in about the fourth significant digit, which changes some decisions close to break-even and so some reported numbers.
+# On a CPU with AVX-512 this script therefore asks for the SkylakeX kernels unless OPENBLAS_CORETYPE is already set
+# (OPENBLAS_CORETYPE=Haswell bash run_all.sh shows the difference). Some environments preset OPENBLAS_CORETYPE (for
+# example to Haswell); there, run OPENBLAS_CORETYPE=SkylakeX bash run_all.sh. Without AVX-512 the run completes, but
+# not bit for bit.
 set -euo pipefail
+if [ -z "${OPENBLAS_CORETYPE:-}" ] && grep -qw avx512f /proc/cpuinfo 2>/dev/null; then export OPENBLAS_CORETYPE=SkylakeX; fi
+echo "OpenBLAS kernels: ${OPENBLAS_CORETYPE:-chosen by OpenBLAS for this CPU}"
 cd "$(dirname "$0")/code"
 
 step() { echo; echo "==> $*"; python "$@"; }
@@ -43,23 +53,40 @@ step m5_fx_decomposition.py        # M5's world-price pull split into the exchan
 step safety_first.py               # safety-first farmer with the cost of production as reference point (exploratory, v1.15)
 step season_table.py               # every season-level difference behind H1 and H6; validation panel without 2024 (v1.18)
 step point_risk.py                 # the median with a spread from its own past errors (exploratory, v1.18)
+step risk_information.py           # six ways of turning the recalibrated ensemble's forecasts into advice: rule B and the safety-first rule (exploratory, v1.21)
+step risk_pair.py                  # recent errors against the model's distribution, directly; windows, risk aversion, one-month lag (exploratory, v1.22)
+step safety_first_audit.py         # the two steps of the safety-first rule: safe months and the fallback; other costs (exploratory, v1.22)
+step risk_scores.py                # the descriptions of risk compared by proper scores, over all forecasts and at the cost of production (exploratory, v1.22)
+step second_chain.py               # the main comparison and these scores computed a second time by a program that shares no code with the others (v1.22)
 step fixed_storage.py              # a storage cost that does not move with the wheat price (exploratory, v1.18)
 step decile_scores.py              # foundation models scored on the deciles that every model issues (v1.18)
 step mutation_test.py              # look-ahead audit: random data after each origin change no forecast or decision (v1.18)
+step data_audit.py                 # repeated, filled and corrected prices; the ensemble without the Lahore-Multan average (exploratory, v1.22)
+step forecast_audit.py             # misses by side and lead, cut tails, payoffs of zero or less, foundation models on a common window (exploratory, v1.22)
+if [ "${OPENBLAS_CORETYPE:-}" = "SkylakeX" ]; then
+  echo; echo "==> kernel_check.py (Haswell kernels)"; OPENBLAS_CORETYPE=Haswell python kernel_check.py   # results/other_kernel_forecasts.csv.gz (v1.22)
+  step convergence_check.py          # did the maximum-likelihood fits converge, with these kernels and with Haswell's (v1.22)
+  OPENBLAS_CORETYPE=Haswell python convergence_check.py other   # results/convergence.json
+fi
+step theory_checks.py              # errors of Equation 7, what followed the switches, near ties, the other kernels (exploratory, v1.22)
+step worked_decisions.py           # two decisions written out in rupees (v1.22)
 step placebo_world_price.py        # placebo world prices with scrambled timing (exploratory; about 20 minutes)
 step gap_predictive_test.py        # does the price gap predict price changes? all 16 series (exploratory)
+step world_price_checks.py         # concentration of the world-price gain, placebo ranks, resampled pull coefficients (exploratory, v1.22)
 step risk_sensitivity.py           # more risk aversion and utility over net value (exploratory, v1.9)
 step diagnostics.py                # M5 world-price coefficient, recalibration path, floor decisions, repeated prices (v1.9)
 step recalibration_variants.py     # recalibration per horizon, faster, with forgetting, symmetric (exploratory, v1.12)
 step support_price_value.py        # what the support price is worth, valued with the forecasts (exploratory, v1.10)
+step guarantee_payment_errors.py   # how well the forecasts predicted the support price's payment, in rupees (exploratory, v1.21)
+step guarantee_diagnostics.py      # bias, absolute error and concentration of those errors; a payment forecast from recent errors (exploratory, v1.22)
 step support_price_design.py       # choosing the level; a guarantee set from the forecast (exploratory, v1.11)
 step guarantee_exposure.py         # the guarantee's loss ratios and value per rupee at constant exposure, with season-bootstrap ranges (exploratory, v1.13-v1.14)
 step floor_access.py               # sell-or-hold with access to the support price at harvest (exploratory, v1.11)
 step cash_credit_farmgate.py       # cash needs with or without credit; farm-gate margins (exploratory, v1.11)
 step prospective_2026.py evaluate  # scores the registered 2026/2027 forecasts once new prices are in the panel (pending until then)
 step prospective_2027.py evaluate  # second addendum: the trade-aware M5's 2027 forecasts and the 2027 season (pending until then)
-step make_figure1.py               # figures/fig1_prices.png
-step make_figures_v3.py            # figures/fig2-fig9
+step make_figures_v3.py            # figures/fig2-fig9 (fig2 is in the main text; the others are in the supplement or older)
+step make_figures_v122.py          # figures of the main text in draft v1.22 (1, 3, 4, 5, 6)
 step make_paper_numbers.py         # results/paper_numbers.json (every number in the paper)
 step verify_numbers.py             # independent recomputation of key numbers
 echo; echo "==> unit tests"; (cd .. && python -m pytest -q tests)   # tests/test_core.py (v1.18)

@@ -11,3 +11,5 @@ data/raw/*.pdf
 data/raw/Policy_Rate.csv
 data/raw/Exchange_Rates_-_PKR_US_.csv
 data/raw/fao_fpma_pakistan_wheat_flour_retail.xlsx
+# pieces kept while the U.S. forecasts run
+external_us/results/parts/

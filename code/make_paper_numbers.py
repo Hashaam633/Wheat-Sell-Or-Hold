@@ -13,6 +13,7 @@ import pandas as pd
 
 from paths import RAW, COMPILED, DERIVED, RESULTS, ARCHIVE, ARCHIVE11, ARCHIVE15, FIGS, EXPLORATORY, COLAB  # noqa: F401
 B = RESULTS; A10 = ARCHIVE; A11 = ARCHIVE11; A15 = ARCHIVE15
+import paired_tests as PT  # noqa: E402
 from decisions_v3 import u, u_inv, to100  # noqa: E402
 
 MAIN = ['snaive', 'm0', 'sarima', 'ets', 'ecm', 'msar', 'lgbm', 'qrf', 'deepar', 'tft', 'm5', 'ens']
@@ -408,7 +409,7 @@ N['swap_test'] = json.load(open(B + 'swap_test.json'))
 # v1.15 (exploratory): the trade-aware M5 (world-price pull only while the import or export channel is open)
 N['m5_trade'] = json.load(open(B + 'm5_trade.json'))
 N['fig9_axes'] = json.load(open(B + 'fig9_axes.json'))     # v1.15: decision months beyond the axes of Figure 9b
-# v1.15 (exploratory, suggested by Cory Walters): a safety-first farmer with the cost of production as reference point
+# v1.15 (exploratory, suggested by an outside agricultural economist): a safety-first farmer with the cost of production as reference point
 N['safety_first'] = json.load(open(B + 'safety_first.json'))
 
 # ---- v1.18: checks after an outside review of v1.17
@@ -430,6 +431,33 @@ N['decisions_total'] = dict(n=int(len(_dr)), forecasters=int(_dr.model.nunique()
 # ---- v1.20: after an outside review of v1.19 (exploratory): M5's world-price pull split into the domestic price in
 # dollars (which moves with the exchange rate) and the world price in dollars
 N['m5_fx'] = json.load(open(B + 'm5_fx.json'))
+
+# ---- v1.21: after an outside review of v1.20 (exploratory): how much risk information the sell-or-hold decision needs, and how
+# well the forecasts predicted what a support-price guarantee would have paid
+N['risk_information'] = json.load(open(B + 'risk_information.json'))
+N['guarantee_errors'] = json.load(open(B + 'guarantee_payment_errors.json'))
+# v1.22 (exploratory, after an outside review of v1.21; the analyses were written down first in docs/analysis_spec_v1.22.md)
+for k_, f_ in (('risk_pair', 'risk_pair'), ('sf_audit', 'safety_first_audit'), ('data_audit', 'data_audit'), ('forecast_audit', 'forecast_audit'), ('theory_checks', 'theory_checks'),
+               ('guarantee_diagnostics', 'guarantee_diagnostics'), ('world_price_checks', 'world_price_checks'), ('worked_decisions', 'worked_decisions'), ('second_chain', 'second_chain'), ('risk_scores', 'risk_scores'), ('convergence', 'convergence')):
+    N[k_] = json.load(open(B + f_ + '.json'))
+for k_, f_ in (('coverage_by_side', 'coverage_by_side_and_lead'), ('pretrained_windows', 'pretrained_windows'), ('eq7_errors', 'eq7_errors'), ('switch_followup', 'switch_followup'), ('switch_margins', 'switch_margins'),
+               ('data_corrections', 'data_corrections')):
+    N[k_] = recs(pd.read_csv(B + f_ + '.csv'))
+_ms = pd.read_csv(B + 'data_audit_seasons.csv')
+N['data_audit']['matrix'] = {str(y_): {r_.market.replace('wfp_wheat_', ''): [int(r_.repeated_sale_months), bool(r_.h1_switch), bool(r_.sold_in_a_repeated_month and r_.h1_switch)] for r_ in g_.itertuples()} for y_, g_ in _ms.groupby('season')}
+assert sum(v_[0] > 0 for d_ in N['data_audit']['matrix'].values() for v_ in d_.values()) == N['data_audit']['market_seasons']['with_repeats'] and _ms.imputed_sale_months.sum() == 0
+# every way of describing risk against the recalibrated distribution: mean realized value by season (rule B, gamma 2)
+_W = pd.read_csv(B + 'risk_information_rows.csv.gz'); _S = 100 * _W.groupby(['way', 'season']).V_B.mean().unstack('way')
+_diff = lambda a_, b_: (lambda x: PT.describe(x.where(x.abs() > 1e-6, 0.0).to_numpy(), list(x.index), 1.0))(_S[a_] - _S[b_])
+N['risk_vs_recal'] = {w_: {q_: _diff(w_, 'recal')[q_] for q_ in ('mean', 'ci90', 'positive', 'negative', 'zero')} for w_ in _S if w_ != 'recal'}
+assert abs(N['risk_vs_recal']['pr36']['mean'] - N['risk_pair']['pr36 - recal']['mean']['mean']) < 1e-9
+_h6 = {y_: v_ for y_, v_ in N['world_price_checks']['concentration']['by_season'].items() if int(y_) >= 2018}
+N['h6_from_2018'] = {k_: v_ for k_, v_ in PT.describe(np.array(list(_h6.values())), list(_h6), 1.0).items() if k_ in ('mean', 'p_greater', 'positive', 'negative', 'zero')}
+# status of the registered 2026 decisions at the registration cutoff, by forecaster and form (sold before the cutoff or still open)
+_st = json.load(open(B + 'prospective_2026_registration.json'))['status']
+N['prospective_2026_status'] = {f"{m}|{f}": {k: sum(1 for x in _st if x['model'] == m and x['form'] == f and x['status'] == k) for k in ['sold', 'open']}
+                                for m, f in sorted({(x['model'], x['form']) for x in _st})}
+N['prospective_2026_status_n'] = len(_st)
 
 # ---------------------------------------------------------------- write strict JSON (NaN -> null)
 txt = json.dumps(N, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o))

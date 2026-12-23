@@ -1831,5 +1831,36 @@
    "median_abs_delta_pp": 2.851670363391678
   }
  },
- "n_cases": 1440
+ "n_cases": 1440,
+ "direction_gamma2": {
+  "all": {
+   "n": 290,
+   "earlier": 168,
+   "later": 122
+  },
+  "ens+R": {
+   "n": 8,
+   "earlier": 8,
+   "later": 0
+  },
+  "all_by_regime": {
+   "2024": {
+    "n": 35,
+    "earlier": 21,
+    "later": 14
+   },
+   "2025": {
+    "n": 42,
+    "earlier": 36,
+    "later": 6
+   },
+   "R1": {
+    "n": 213,
+    "earlier": 111,
+    "later": 102
+   }
+  },
+  "n_negative_wedge": 1925,
+  "n_months": 5386
+ }
 }

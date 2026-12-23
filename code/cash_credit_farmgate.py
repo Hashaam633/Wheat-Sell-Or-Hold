@@ -1,6 +1,6 @@
 """
-Exploratory (not in the analysis plan; added in v1.11), after advice from H. Michelson and L. Cardell (University of Illinois) and
-M. F. Ali (PIDE):
+Exploratory (not in the analysis plan; added in v1.11), after advice from outside experts on the farmer
+model and on market and farm-gate prices:
  (1) Cash needs and credit access. The farmer must pay C (share of the May value of the crop) in month kT.
      - no credit: if still holding grain at kT, sell enough grain then to raise C (at that month's price);
      - costly credit: borrow C at kT at the farmer's base rate plus a premium, repaid when the grain is sold.

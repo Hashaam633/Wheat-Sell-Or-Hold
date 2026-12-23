@@ -1,0 +1,232 @@
+{
+ "switch_forecasts": [
+  {
+   "market": "Lahore",
+   "season": 2020,
+   "origin": "2020-05",
+   "lead": 8,
+   "q10": 0.00605,
+   "median": 0.13255,
+   "q90": 0.26079,
+   "outcome": 0.3893868080330346,
+   "side": "above"
+  },
+  {
+   "market": "Lahore",
+   "season": 2022,
+   "origin": "2022-10",
+   "lead": 3,
+   "q10": -0.09607,
+   "median": 0.0639,
+   "q90": 0.2212,
+   "outcome": 0.32163449328352567,
+   "side": "above"
+  },
+  {
+   "market": "Lahore",
+   "season": 2024,
+   "origin": "2024-05",
+   "lead": 2,
+   "q10": -0.15468,
+   "median": 0.0603,
+   "q90": 0.28543,
+   "outcome": -0.041947714450360864,
+   "side": "inside"
+  },
+  {
+   "market": "Multan",
+   "season": 2020,
+   "origin": "2020-12",
+   "lead": 1,
+   "q10": -0.10885,
+   "median": 0.02283,
+   "q90": 0.13708,
+   "outcome": 0.0,
+   "side": "inside"
+  },
+  {
+   "market": "Multan",
+   "season": 2024,
+   "origin": "2024-07",
+   "lead": 6,
+   "q10": -0.2269,
+   "median": 0.15721,
+   "q90": 0.55888,
+   "outcome": -0.06560589270959298,
+   "side": "inside"
+  },
+  {
+   "market": "Multan",
+   "season": 2025,
+   "origin": "2025-05",
+   "lead": 8,
+   "q10": -0.4311,
+   "median": 0.17292,
+   "q90": 0.80717,
+   "outcome": 0.6124892775424908,
+   "side": "inside"
+  },
+  {
+   "market": "Peshawar",
+   "season": 2023,
+   "origin": "2023-06",
+   "lead": 7,
+   "q10": -0.23836,
+   "median": 0.18314,
+   "q90": 0.65067,
+   "outcome": 0.08518331821900885,
+   "side": "inside"
+  },
+  {
+   "market": "Quetta",
+   "season": 2023,
+   "origin": "2023-05",
+   "lead": 8,
+   "q10": -0.22205,
+   "median": 0.21896,
+   "q90": 0.76561,
+   "outcome": -0.02677024106460478,
+   "side": "inside"
+  }
+ ],
+ "switch_leads": [
+  1,
+  2,
+  3,
+  6,
+  7,
+  8
+ ],
+ "nonpositive": {
+  "rows": 239904,
+  "affected": 121,
+  "by_model": {
+   "deepar+R": 52,
+   "tft+R": 69
+  },
+  "by_lead": {
+   "1": 24,
+   "2": 24,
+   "3": 23,
+   "4": 19,
+   "5": 11,
+   "6": 10,
+   "7": 7,
+   "8": 3
+  },
+  "primary": 18,
+  "on_path": 28,
+  "on_path_primary": 6,
+  "ensemble": 0
+ },
+ "flat_tails": {
+  "changed": {
+   "snaive": 1,
+   "m0": 0,
+   "sarima": 0,
+   "ets": 0,
+   "ecm": 0,
+   "msar": 0,
+   "lgbm": 0,
+   "qrf": 0,
+   "deepar": 2,
+   "tft": 0,
+   "m5": 0,
+   "ens": 2,
+   "snaive+R": 0,
+   "m0+R": 1,
+   "sarima+R": 0,
+   "ets+R": 1,
+   "ecm+R": 4,
+   "msar+R": 1,
+   "lgbm+R": 2,
+   "qrf+R": 1,
+   "deepar+R": 2,
+   "tft+R": 3,
+   "m5+R": 1,
+   "ens+R": 1,
+   "pr36": 1
+  },
+  "H1 extended": {
+   "same_month": 52,
+   "mean": {
+    "mean": -0.3629750307692326,
+    "ci90": [
+     -2.4772266571428605,
+     1.758175
+    ],
+    "p_greater": 0.625
+   },
+   "ce": {
+    "mean": 0.09011466533846474,
+    "ci90": [
+     -1.889336190850185,
+     2.104433914851808
+    ],
+    "p_greater": 0.5
+   }
+  },
+  "H1 flat": {
+   "same_month": 53,
+   "mean": {
+    "mean": -0.16534983076923354,
+    "ci90": [
+     -2.172497571428573,
+     1.8654193142857107
+    ],
+    "p_greater": 0.53125
+   },
+   "ce": {
+    "mean": 0.29407420910247706,
+    "ci90": [
+     -1.61943102072873,
+     2.2842179005040144
+    ],
+    "p_greater": 0.46875
+   }
+  },
+  "pr36 - recal extended": {
+   "same_month": 42,
+   "mean": {
+    "mean": 2.235349653846154,
+    "ci90": [
+     -1.3837611875000029,
+     6.0026479642857185
+    ],
+    "p_greater": 0.16796875
+   },
+   "ce": {
+    "mean": 1.5799910681920721,
+    "ci90": [
+     -1.6308556745005973,
+     4.8869600456408575
+    ],
+    "p_greater": 0.208984375
+   }
+  },
+  "pr36 - recal flat": {
+   "same_month": 43,
+   "mean": {
+    "mean": 1.7587387615384626,
+    "ci90": [
+     -1.9784399599999944,
+     5.6807323499999995
+    ],
+    "p_greater": 0.244140625
+   },
+   "ce": {
+    "mean": 1.0544112053058485,
+    "ci90": [
+     -2.3194342313038407,
+     4.511750965824684
+    ],
+    "p_greater": 0.3046875
+   }
+  }
+ },
+ "pretrained": {
+  "families": 3,
+  "variants": 4,
+  "distinct_windows": 3
+ }
+}

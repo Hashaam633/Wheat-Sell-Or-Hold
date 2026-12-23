@@ -1,0 +1,246 @@
+[
+ {
+  "market": "Multan",
+  "season": 2024,
+  "may_price": 3199.6,
+  "policy_rate_pct": 22.0,
+  "credit_rate_pct": 27.0,
+  "split_month": "July",
+  "issued": "2024-07",
+  "local_price": 3149.6,
+  "local_price_month": "2024-07",
+  "world_price_rs": 2958.14418522353,
+  "world_price_month": "2024-06",
+  "sell_now": {
+   "grain_left_pct": 99.40090000000001,
+   "gross": 3130.7307464,
+   "storage_fees": 19.1976,
+   "interest": 121.51508567571,
+   "net_value": 2990.01806072429
+  },
+  "later": [
+   {
+    "month": "August",
+    "median_price": 3229.881536795853,
+    "low80": 2640.1228776709536,
+    "high80": 4043.1151058030664,
+    "actual_price": 2899.6,
+    "median_value": 2988.1087178784446,
+    "distribution_value": 2984.9063977734536,
+    "recent_value": 2981.993593932201
+   },
+   {
+    "month": "September",
+    "median_price": 3292.922474647251,
+    "low80": 2586.473747639209,
+    "high80": 4262.79675721564,
+    "actual_price": 2504.4,
+    "median_value": 2968.9669093003104,
+    "distribution_value": 2941.0856526982325,
+    "recent_value": 2948.4104656772784
+   },
+   {
+    "month": "October",
+    "median_price": 3399.762107008834,
+    "low80": 2560.0721985372265,
+    "high80": 4615.985835556122,
+    "actual_price": 2644.8,
+    "median_value": 2988.1615262561236,
+    "distribution_value": 2927.0484409969404,
+    "recent_value": 2936.6903726361666
+   },
+   {
+    "month": "November",
+    "median_price": 3495.0072869484484,
+    "low80": 2533.256072970293,
+    "high80": 4901.422458529209,
+    "actual_price": 2899.6,
+    "median_value": 2994.8054130675396,
+    "distribution_value": 2914.1263127484654,
+    "recent_value": 2906.8650723917167
+   },
+   {
+    "month": "December",
+    "median_price": 3556.992771048921,
+    "low80": 2490.3554732965617,
+    "high80": 5009.99772320911,
+    "actual_price": 2949.6,
+    "median_value": 2971.2340383677542,
+    "distribution_value": 2866.6825774828003,
+    "recent_value": 2850.6985382906964
+   },
+   {
+    "month": "January",
+    "median_price": 3685.7921206216206,
+    "low80": 2510.2327066209405,
+    "high80": 5507.745975691524,
+    "actual_price": 2949.6,
+    "median_value": 3002.7627255608204,
+    "distribution_value": 2896.894371546245,
+    "recent_value": 2815.0207845579744
+   }
+  ],
+  "sales": {
+   "median": {
+    "month": "January",
+    "price": 2949.6,
+    "grain_left_pct": 97.62504936564123,
+    "gross": 2879.548456088954,
+    "storage_fees": 76.7904,
+    "interest": 412.83934782715914,
+    "net_value": 2389.918708261795
+   },
+   "recal": {
+    "month": "July",
+    "price": 3149.6,
+    "grain_left_pct": 99.40090000000001,
+    "gross": 3130.7307464,
+    "storage_fees": 19.1976,
+    "interest": 121.51508567571,
+    "net_value": 2990.01806072429
+   },
+   "pr36": {
+    "month": "July",
+    "price": 3149.6,
+    "grain_left_pct": 99.40090000000001,
+    "gross": 3130.7307464,
+    "storage_fees": 19.1976,
+    "interest": 121.51508567571,
+    "net_value": 2990.01806072429
+   }
+  },
+  "distribution_minus_median_rs": 600.0993524624951
+ },
+ {
+  "market": "Multan",
+  "season": 2025,
+  "may_price": 2384.8,
+  "policy_rate_pct": 11.0,
+  "credit_rate_pct": 16.0,
+  "split_month": "May",
+  "issued": "2025-05",
+  "local_price": 2384.8,
+  "local_price_month": "2025-05",
+  "world_price_rs": 2802.90706176,
+  "world_price_month": "2025-04",
+  "sell_now": {
+   "grain_left_pct": 100.0,
+   "gross": 2384.8,
+   "storage_fees": 0.0,
+   "interest": 0.0,
+   "net_value": 2384.8
+  },
+  "later": [
+   {
+    "month": "June",
+    "median_price": 2451.512701922621,
+    "low80": 1766.491301006394,
+    "high80": 3430.3258730383786,
+    "actual_price": 2449.6,
+    "median_value": 2407.047722925711,
+    "distribution_value": 2346.095228481469,
+    "recent_value": 2403.380405313892
+   },
+   {
+    "month": "July",
+    "median_price": 2509.1530436250523,
+    "low80": 1714.0436102101075,
+    "high80": 3690.8074800023182,
+    "actual_price": 2449.6,
+    "median_value": 2419.222109471942,
+    "distribution_value": 2323.1617196433353,
+    "recent_value": 2411.5090075522717
+   },
+   {
+    "month": "August",
+    "median_price": 2531.027288930337,
+    "low80": 1633.5495142961088,
+    "high80": 3977.8650802629313,
+    "actual_price": 2862.4,
+    "median_value": 2396.269372294973,
+    "distribution_value": 2263.0946003162153,
+    "recent_value": 2399.746813639221
+   },
+   {
+    "month": "September",
+    "median_price": 2522.4616334100824,
+    "low80": 1548.6835746395354,
+    "high80": 4237.931359939811,
+    "actual_price": 3737.2,
+    "median_value": 2344.788451541369,
+    "distribution_value": 2202.30916485541,
+    "recent_value": 2352.640468746922
+   },
+   {
+    "month": "October",
+    "median_price": 2614.140240103501,
+    "low80": 1564.5296933261077,
+    "high80": 4491.53836518515,
+    "actual_price": 3624.8,
+    "median_value": 2387.1077896311217,
+    "distribution_value": 2213.466834909423,
+    "recent_value": 2397.41004819426
+   },
+   {
+    "month": "November",
+    "median_price": 2713.5432775778145,
+    "low80": 1594.8907895351613,
+    "high80": 4719.88891036903,
+    "actual_price": 3640.0,
+    "median_value": 2434.593980698227,
+    "distribution_value": 2228.136187020049,
+    "recent_value": 2446.8459138941894
+   },
+   {
+    "month": "December",
+    "median_price": 2751.662469491457,
+    "low80": 1553.2589365254137,
+    "high80": 4737.8586090323615,
+    "actual_price": 3624.0,
+    "median_value": 2425.0046084772594,
+    "distribution_value": 2199.711218632231,
+    "recent_value": 2456.5719209590125
+   },
+   {
+    "month": "January",
+    "median_price": 2834.981079845831,
+    "low80": 1549.6285598112406,
+    "high80": 5345.661318453662,
+    "actual_price": 4400.0,
+    "median_value": 2455.070886540549,
+    "distribution_value": 2188.2686447458163,
+    "recent_value": 2484.9476506882484
+   }
+  ],
+  "sales": {
+   "median": {
+    "month": "November",
+    "price": 3640.0,
+    "grain_left_pct": 98.21344612135428,
+    "gross": 3574.9694388172957,
+    "storage_fees": 42.9264,
+    "interest": 252.62340607189708,
+    "net_value": 3279.4196327453988
+   },
+   "recal": {
+    "month": "May",
+    "price": 2384.8,
+    "grain_left_pct": 100.0,
+    "gross": 2384.8,
+    "storage_fees": 0.0,
+    "interest": 0.0,
+    "net_value": 2384.8
+   },
+   "pr36": {
+    "month": "January",
+    "price": 4400.0,
+    "grain_left_pct": 97.62504936564123,
+    "gross": 4295.502172088214,
+    "storage_fees": 57.235200000000006,
+    "interest": 399.2828402003088,
+    "net_value": 3838.9841318879053
+   }
+  },
+  "distribution_minus_median_rs": -894.6196327453986
+ }
+]

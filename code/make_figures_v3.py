@@ -113,57 +113,7 @@ az.set_title('(b) Detail of the dashed box: each recalibrated model labeled (+R)
 fig.tight_layout(); fig.savefig(FIG + 'fig2_accuracy_calibration.png'); plt.close(fig)
 print('fig7 written')
 
-# ---------------------------------------------------------------- Figure 8 (paper v1.0 Figure 4): M5 minus SARIMA by season, with ablations
-A = pd.read_csv(B + 'ablation_decisions.csv')
-A = A[(A.tier == 'primary') & (A.gamma == 2) & (A.form == 'prob')]
-sc = A.groupby(['model', 'season']).V.apply(lambda v: 100 * (u_inv(u(v.to_numpy(), 2).mean(), 2) - 1)).unstack('model')
-var = [('m5_full', 'Full M5', C['blue']), ('m5_nofloor', 'Without the support-price floor', C['aqua']), ('m5_nogap', 'Without the world-price term', C['grey'])]
-fig, ax = plt.subplots(figsize=(W, 2.9))
-xs = np.arange(len(sc.index)); wd = 0.26
-for i, (m, lab, c) in enumerate(var):
-    ax.bar(xs + (i - 1) * wd, (sc[m] - sc['sarima']).to_numpy(), width=wd - 0.03, color=c, label=lab, zorder=3)
-ax.axhline(0, color='#b5b4ae', lw=0.8)
-ax.set_xticks(xs); ax.set_xticklabels([str(s) for s in sc.index], fontsize=7.5)
-ax.set_ylabel('CE gain minus SARIMA (% points)'); ax.legend(fontsize=7, loc='upper left')
-fig.tight_layout(); fig.savefig(FIG + 'fig4_m5_ablation_by_season.png'); plt.close(fig)
-print('fig8 written')
-
-# ---------------------------------------------------------------- Paper Figure 5 (v1.10, exploratory): what the support price is worth, by harvest
-SV = pd.read_csv(B + 'support_price_value.csv')
-SV = SV[SV.model == 'm5_nofloor+R']
-years = list(range(2013, 2028))
-fig, axes = plt.subplots(2, 1, figsize=(W, 5.2), sharex=True, sharey=True)
-panels = [('aug', '(a) Seen from August, nine months before harvest'), ('apr', '(b) Seen from April, one month before harvest')]
-for ax, (lead, title) in zip(axes, panels):
-    d = SV[SV.lead == lead].set_index('season')
-    xs = np.array([years.index(s) for s in d.index])
-    ax.bar(xs, d.transfer, width=0.66, color=C['blue'], edgecolor='white', linewidth=0.6, zorder=3,
-           label='Transfer (support price above the expected price)')
-    ax.bar(xs, d.insurance, bottom=d.transfer, width=0.66, color=C['aqua'], edgecolor='white', linewidth=0.6, zorder=3,
-           label='Insurance (pays only because the price is uncertain)')
-    ax.scatter(xs, d.point, marker='_', s=110, linewidths=1.6, color=C['ink'], zorder=5, label='Value with a single-number (median) forecast')
-    rz = d.realized.dropna()
-    ax.scatter([years.index(s) for s in rz.index], rz, s=24, color=C['orange'], edgecolors='white', linewidths=0.7, zorder=6,
-               label='Realized gain from selling at the support price in May')
-    ax.text(years.index(2025), 0.6, 'no support price', ha='center', va='bottom', rotation=90, fontsize=6.5, color=C['ink2'])
-    if lead == 'apr':
-        ax.text(years.index(2027), 0.6, 'not yet known', ha='center', va='bottom', rotation=90, fontsize=6.5, color=C['ink2'])
-    else:
-        v = d.loc[2027]
-        ax.text(years.index(2027), v.payment + 0.5, f'{v.payment:.1f}', ha='center', va='bottom', fontsize=7, color=C['ink'])
-    v24 = d.loc[2024]
-    ax.text(years.index(2024) + 0.3, v24.realized, f'{v24.realized:.1f}', ha='left', va='center', fontsize=7, color=C['ink'])
-    ax.set_title(title, fontsize=8.5, color=C['ink'], loc='left')
-    ax.set_ylabel('Percent of the May price')
-    ax.set_ylim(0, 26)
-h, l = axes[0].get_legend_handles_labels()
-order = [2, 3, 0, 1]
-fig.legend([h[i] for i in order], [l[i] for i in order], fontsize=6.8, loc='upper center', ncol=2, handletextpad=0.4, columnspacing=1.2,
-           bbox_to_anchor=(0.5, 1.0))
-axes[1].set_xticks(range(len(years))); axes[1].set_xticklabels([str(s) for s in years], fontsize=7.5)
-axes[1].set_xlabel('Harvest year')
-fig.tight_layout(rect=(0, 0, 1, 0.92)); fig.savefig(FIG + 'fig5_support_price_value.png'); plt.close(fig)
-print('fig5 written')
+# (Figures 1, 3, 4, 5 and 6 of the main text come from make_figures_v122.py since draft v1.22.)
 
 # ---------------------------------------------------------------- Paper Figure 6 (v1.11, exploratory): choosing the level of a price guarantee
 import json as _json
@@ -221,7 +171,7 @@ for ax, (m, title) in zip(axes, [('ens+R', '(a) Ensemble, recalibrated'), ('m5+R
     ax.axhline(0, color=C['ink2'], lw=0.6)
     ax.set_xticks(xs); ax.set_xticklabels([str(s)[2:] for s in ss], fontsize=7)
     ax.set_title(title, fontsize=8.5, color=C['ink'], loc='left'); ax.set_xlabel('Season (20xx)')
-axes[0].set_ylabel('Full range minus single number (points)')
+axes[0].set_ylabel('Probabilistic minus point (points)')
 axes[0].set_ylim(-31, 13)
 axes[1].text(len(ss) - 1.5, -28.7, '−28.7', ha='right', va='center', fontsize=6.5, color=C['ink2'])
 h, l = axes[0].get_legend_handles_labels()
@@ -254,8 +204,8 @@ for rg, col, mk, lab in [('R1', C['blue'], 'o', 'Differs, 2013–2023'), ('2024'
     d = P9[P9.disagree & (P9.regime.astype(str) == rg)]
     a2.scatter(100 * d.wedge, 100 * d.delta, s=11, color=col, marker=mk, lw=0.3, edgecolors='white', label=lab, zorder=3)
 a2.set_xlim(*XL9); a2.set_ylim(*YL9)
-a2.set_xlabel('Wedge: effect of the shape on waiting (%)'); a2.set_ylabel('Median gain from waiting (%)')
-a2.set_title('Advice differs only near break-even', loc='left', fontsize=9)
+a2.set_xlabel('Gap w between the two valuations (%)'); a2.set_ylabel('Median gain from waiting (%)')
+a2.set_title('Where the advice differs', loc='left', fontsize=9)
 a2.legend(loc='upper center', bbox_to_anchor=(0.45, -0.2), ncol=2, fontsize=7, handletextpad=0.3, markerscale=1.3, columnspacing=1.2)
 for ax_, lt, dx in [(a1, 'a', -0.22), (a2, 'b', -0.18)]:
     ax_.tick_params(labelsize=7)
