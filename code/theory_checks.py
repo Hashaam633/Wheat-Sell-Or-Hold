@@ -131,7 +131,8 @@ def main():
         for w in ('mean', 'pr', 'pr36', 'raw', 'recal'):
             J['rules'][f'{rule}|{w} - median'] = {'same_month': int((X[X.way == w].set_index(KEY).k == med).sum()), **short(X, w, 'median'), 'ce': short(X, w, 'median', 'ce')['mean']}
         J['rules'][f'{rule}|pr36 - recal'] = {'same_month': int((X[X.way == 'pr36'].set_index(KEY).k == X[X.way == 'recal'].set_index(KEY).k).sum()), **short(X, 'pr36', 'recal'), 'ce': short(X, 'pr36', 'recal', 'ce')['mean']}
-    assert abs(J['rules']['B|recal - median']['mean'] + 0.363) < 1e-3
+    T4 = pd.read_csv(RESULTS + 'risk_information_rows.csv.gz').pivot(index=KEY, columns='way', values='V_B')                   # Table 4 of this run
+    assert abs(J['rules']['B|recal - median']['mean'] - 100 * (T4['recal'] - T4['median']).groupby('season').mean().mean()) < 1e-4
 
     # ---- 3. another processor setting
     path = RESULTS + 'other_kernel_forecasts.csv.gz'
