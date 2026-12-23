@@ -48,6 +48,7 @@ python -c "import arch, matplotlib, quantile_forest, scipy, sklearn, statsmodels
 echo "all libraries start"
 
 say "Step 4 of 5: the analysis (about an hour; leave the Mac plugged in and this window open)"
+rm -f "$DIR"/rerun_log.txt "$DIR"/rerun_summary.txt "$DIR"/rerun_report.json "$DIR"/paper_numbers.json "$DIR"/risk_information_rows.csv.gz "$DIR"/safety_first_audit_rows.csv
 AWAKE=""; command -v caffeinate >/dev/null && AWAKE="caffeinate -i"                          # keeps the Mac awake
 N=$(grep -c 'step [a-z_0-9]*\.py' run_all.sh); date
 $AWAKE bash run_all.sh 2>&1 | tee "$DIR/rerun_log.txt" | awk -v n="$N" '/^==>/ { i++; printf "[%d of about %d] %s\n", i, n, $2; fflush() }'
@@ -56,10 +57,10 @@ CODE=${PIPESTATUS[0]}; date
 say "Step 5 of 5: comparison with the stored results"
 if [ "$CODE" = 0 ]; then
   python code/compare_run.py 2>&1 | tee "$DIR/rerun_summary.txt"
+  cp results/rerun_report.json results/paper_numbers.json results/risk_information_rows.csv.gz results/safety_first_audit_rows.csv "$DIR" 2>/dev/null
 else
   { echo "The analysis stopped with an error (code $CODE). The last lines were:"; tail -15 "$DIR/rerun_log.txt"; } | tee "$DIR/rerun_summary.txt"
 fi
-cp results/rerun_report.json results/paper_numbers.json results/risk_information_rows.csv.gz results/safety_first_audit_rows.csv "$DIR" 2>/dev/null
 cd "$DIR" && rm -f wheat_rerun_report.zip
 zip -q wheat_rerun_report.zip rerun_log.txt rerun_summary.txt rerun_report.json paper_numbers.json risk_information_rows.csv.gz safety_first_audit_rows.csv 2>/dev/null
 [ -f wheat_rerun_report.zip ] || stop "the report could not be packed. Please send the file $DIR/rerun_log.txt to Hashaam."
