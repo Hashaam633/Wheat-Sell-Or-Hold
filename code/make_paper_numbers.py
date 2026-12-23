@@ -453,6 +453,13 @@ N['risk_vs_recal'] = {w_: {q_: _diff(w_, 'recal')[q_] for q_ in ('mean', 'ci90',
 assert abs(N['risk_vs_recal']['pr36']['mean'] - N['risk_pair']['pr36 - recal']['mean']['mean']) < 1e-9
 _h6 = {y_: v_ for y_, v_ in N['world_price_checks']['concentration']['by_season'].items() if int(y_) >= 2018}
 N['h6_from_2018'] = {k_: v_ for k_, v_ in PT.describe(np.array(list(_h6.values())), list(_h6), 1.0).items() if k_ in ('mean', 'p_greater', 'positive', 'negative', 'zero')}
+# ---------------------------------------------------------------- v1.23: checks after the review of v1.22 (docs/analysis_spec_v1.23.md, parts 3 to 13)
+for k_, f_ in (('accounting', 'decision_accounting'), ('safety_proceeds', 'safety_proceeds'), ('matched_scores', 'matched_scores'), ('switch_errors', 'switch_errors'), ('guarantee_parts', 'guarantee_parts'),
+               ('gap_by_harvest', 'gap_by_harvest'), ('unit_check', 'unit_check'), ('screen_payoff', 'screen_payoff'), ('decision_trace', 'decision_trace')):
+    N[k_] = json.load(open(B + f_ + '.json'))
+for k_ in ('three_way_cases', 'window_split', 'safety_cases', 'switch_errors_months'):
+    N[k_] = recs(pd.read_csv(B + k_ + '.csv'))
+N['gap_by_harvest']['rows'] = recs(pd.read_csv(B + 'gap_by_harvest.csv'))
 # status of the registered 2026 decisions at the registration cutoff, by forecaster and form (sold before the cutoff or still open)
 _st = json.load(open(B + 'prospective_2026_registration.json'))['status']
 N['prospective_2026_status'] = {f"{m}|{f}": {k: sum(1 for x in _st if x['model'] == m and x['form'] == f and x['status'] == k) for k in ['sold', 'open']}

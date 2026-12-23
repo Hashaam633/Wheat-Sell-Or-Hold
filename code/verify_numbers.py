@@ -918,4 +918,162 @@ for m_, d in sorted(cf.items()):
     chk(f'v1.22 convergence, {m_}: converged, other setting', sum(r['converged'] == 'True' for r in b_.values()), C['converged_other'], tol=0.5)
     chk(f'v1.22 convergence, {m_}: largest gap in log-likelihood', max(abs(float(a_[k_]['llf']) - float(b_[k_]['llf'])) for k_ in a_), C['llf_gap_max'], tol=1e-4)
 
+# ================================================================ v1.23: the checks after the review of v1.22
+import itertools
+# (a) whose advice changed the sale, from the rows of risk_pair.py
+AC = N['accounting']; M3, D3, R3 = (rp[(w, 'base', 2)] for w in ('median', 'recal', 'pr36')); nmk = {s_: sum(k[1] == s_ for k in M3) for s_ in S}; pat = defaultdict(list)
+for k in M3:
+    a_, b_, c_ = M3[k][1], D3[k][1], R3[k][1]
+    pat['all the same' if a_ == b_ == c_ else 'only the recent errors' if a_ == b_ else 'only the distribution' if a_ == c_ else 'both together' if b_ == c_ else 'all three differ'].append(k)
+for name, t in AC['patterns'].items():
+    chk(f'v1.23 pattern {name}: sales', len(pat[name]), t['cases'], tol=0.5)
+    for lab, A_, C_ in (('r_minus_d', R3, D3), ('d_minus_m', D3, M3), ('r_minus_m', R3, M3)):
+        chk(f'v1.23 pattern {name}: {lab}', sum(100 * (A_[k][0] - C_[k][0]) / 13 / nmk[k[1]] for k in pat[name]), t[lab], tol=1e-4)
+for lab, A_, C_ in (('r_minus_d', R3, D3), ('d_minus_m', D3, M3)):
+    d = [(100 * (A_[k][0] - C_[k][0]), A_[k][1] - C_[k][1]) for k in M3 if A_[k][1] != C_[k][1]]
+    chk(f'v1.23 {lab}: changed sales better / worse', 100 * sum(v > 1e-6 for v, _ in d) + sum(v < -1e-6 for v, _ in d), 100 * AC[lab]['sales']['better'] + AC[lab]['sales']['worse'], tol=0.5)
+    chk(f'v1.23 {lab}: later / earlier', 100 * sum(z_ > 0 for _, z_ in d) + sum(z_ < 0 for _, z_ in d), 100 * AC[lab]['sales']['later'] + AC[lab]['sales']['earlier'], tol=0.5)
+    y_ = [mv([100 * (A_[k][0] - C_[k][0]) for k in A_ if k[1] == s_]) for s_ in S]
+    chk(f'v1.23 {lab}: harvests better / worse', 100 * sum(v > 1e-6 for v in y_) + sum(v < -1e-6 for v in y_), 100 * AC[lab]['seasons']['better'] + AC[lab]['seasons']['worse'], tol=0.5)
+# (b) one and two harvests left out
+for lab, w1, w2 in (('d_minus_m', 'recal', 'median'), ('r_minus_d', 'pr36', 'recal'), ('r_minus_m', 'pr36', 'median')):
+    y_ = pdiff(w1, w2)
+    for n_ in (1, 2):
+        z = sorted((mv([v for v, s_ in zip(y_, S) if s_ not in out]), out) for out in itertools.combinations(S, n_)); t = AC['influence'][lab][f'without {n_}']
+        chk(f'v1.23 {lab} without {n_}: lowest', z[0][0], t['lowest'], tol=1e-5); chk(f'v1.23 {lab} without {n_}: highest', z[-1][0], t['highest'], tol=1e-5)
+        chk(f'v1.23 {lab} without {n_}: which harvests', sum(z[0][1]) * 1e4 + sum(z[-1][1]), sum(t['lowest_without']) * 1e4 + sum(t['highest_without']), tol=0.5)
+        chk(f'v1.23 {lab} without {n_}: same sign', sum(v * mv(y_) > 0 for v, _ in z), t['same_sign'], tol=0.5)
+# (c) error windows without 2025, and how many different months they give
+for w in ['pr24', 'pr36', 'pr48', 'pr60', 'pr']:
+    chk(f'v1.23 window {w}: without 2025', mv([v for v, s_ in zip(pdiff(w, 'recal'), S) if s_ != 2025]), AC['windows'][w]['without_2025'], tol=1e-5)
+    chk(f'v1.23 window {w}: sales that differ', sum(rp[(w, 'base', 2)][k][1] != D3[k][1] for k in D3), AC['windows'][w]['differ'], tol=0.5)
+nw = [len({rp[(w, 'base', 2)][k][1] for w in ['pr24', 'pr36', 'pr48', 'pr60', 'pr']}) for k in D3]
+for j_, t in AC['windows']['different sale months among the five windows'].items():
+    chk(f'v1.23 windows: sales with {j_} different month(s)', nw.count(int(j_)), t, tol=0.5)
+# (d) the split of the 24- and the 36-month rules in 2025, with the functions of the second program
+def pool_(o, h, new_, old_):
+    return sorted(x for a, b, x in SCM.errors[h] if b <= o and a <= o - new_ and (old_ is None or a > o - old_))
+def centered(e):
+    n_ = len(e); mid = (e[(n_ - 1) // 2] + e[n_ // 2]) / 2
+    return SCM.np.array([e[int(p_ * (n_ - 1))] + (p_ * (n_ - 1) - int(p_ * (n_ - 1))) * (e[min(int(p_ * (n_ - 1)) + 1, n_ - 1)] - e[int(p_ * (n_ - 1))]) - mid for p_ in SCM.LEVELS])
+MON = ['May', 'June', 'July', 'August', 'September', 'October', 'November', 'December', 'January']
+for m_ in ('Lahore', 'Multan'):
+    t = AC['split'][m_]; k0 = MON.index(t['month']); may = SCM.month('2025-05'); r_ = SCM.policy[may] + 0.05; now = SCM.price[(m_, may + k0)] / SCM.price[(m_, may)]
+    chk(f'v1.23 split {m_}: selling now', float(SCM.net(now, k0, r_)), t['median']['sell_now'], tol=1e-6)
+    for lab, a_, b_ in (('errors of 24 months', 0, 24), ('errors of 36 months', 0, 36), ('only the 12 extra months', 24, 36), ('all past errors', 0, None)):
+        v = [1 / float((1 / SCM.net(now * SCM.np.exp(SCM.hundred(SCM.Q[(m_, may + k0, j - k0)][9] + centered(pool_(may + k0, j - k0, a_, b_)))), j, r_).clip(min=1e-6)).mean()) for j in range(k0 + 1, 9)]
+        chk(f'v1.23 split {m_}, {lab}: best value of waiting', max(v), t[lab]['best_wait'], tol=1e-5)
+        e = pool_(may + k0, MON.index(t['common_month']) - k0, a_, b_); chk(f'v1.23 split {m_}, {lab}: errors', len(e), t[lab]['errors'], tol=0.5)
+    v = [1 / float((1 / SCM.net(now * SCM.ratios('recal', m_, may + k0, j - k0), j, r_).clip(min=1e-6)).mean()) for j in range(k0 + 1, 9)]; chk(f'v1.23 split {m_}, distribution: best value of waiting', max(v), t['distribution']['best_wait'], tol=1e-5)
+# (e) protection and proceeds under the safety-first rule
+sq = {}
+for r in csv.DictReader(open(B + 'safety_first_audit_rows.csv')):
+    if r['setting'] == 'main':
+        sq[(r['fallback'], r['way'], r['unique_id'], int(r['season']))] = (float(r['V']), float(r['b']), float(r['p_may']), int(float(r['k'])))
+for lab, fb in (('own', 'roy'), ('shared', 'median')):
+    for per, keep in (('all', S), ('without 2025', [s_ for s_ in S if s_ != 2025])):
+        t = N['safety_proceeds'][lab][per]; cells_ = [k for k in M3 if k[1] in keep]
+        for w in ('median', 'recal', 'pr36'):
+            f_ = [(sq[(fb, w, *k)][1] - sq[(fb, w, *k)][0]) * sq[(fb, w, *k)][2] for k in cells_ if sq[(fb, w, *k)][0] < sq[(fb, w, *k)][1] - 1e-12]
+            chk(f'v1.23 {lab} fallback, {per}, {w}: sales below cost', len(f_), t['ways'][w]['below'], tol=0.5); chk(f'v1.23 {lab} fallback, {per}, {w}: shortfall over all sales', sum(f_) / len(cells_), t['ways'][w]['shortfall_all'], tol=1e-3)
+            chk(f'v1.23 {lab} fallback, {per}, {w}: shortfall of these sales', mv(f_), t['ways'][w]['shortfall_failed'], tol=1e-3)
+        for c, w1, w2 in (('d_minus_m', 'recal', 'median'), ('r_minus_m', 'pr36', 'median'), ('r_minus_d', 'pr36', 'recal')):
+            dv = {k: sq[(fb, w1, *k)][0] - sq[(fb, w2, *k)][0] for k in cells_}; rs = {k: dv[k] * sq[(fb, w1, *k)][2] for k in cells_}
+            chk(f'v1.23 {lab} fallback, {per}, {c}: rupees', mv(list(rs.values())), t[c]['rupees'], tol=1e-3)
+            chk(f'v1.23 {lab} fallback, {per}, {c}: rupees, equal harvests', mv([mv([v for k, v in rs.items() if k[1] == s_]) for s_ in keep]), t[c]['rupees_equal_seasons'], tol=1e-3)
+            y_ = [mv([100 * v for k, v in dv.items() if k[1] == s_]) for s_ in keep]; chk(f'v1.23 {lab} fallback, {per}, {c}: points, equal harvests', mv(y_), t[c]['points_equal_seasons'], tol=1e-4)
+            ch = [k for k in cells_ if sq[(fb, w1, *k)][3] != sq[(fb, w2, *k)][3]]; chk(f'v1.23 {lab} fallback, {per}, {c}: different months, better', 100 * len(ch) + sum(dv[k] > 1e-8 for k in ch), 100 * t[c]['different_months'] + t[c]['better'], tol=0.5)
+            if per == 'all':
+                SCM.PAT = SCM.np.array(list(itertools.product([1.0, -1.0], repeat=13))); iv = SCM.interval(y_); chk(f'v1.23 {lab} fallback, {c}: interval, lower end', iv[0], t[c]['points_ci90'][0], tol=2e-3); chk(f'v1.23 {lab} fallback, {c}: interval, upper end', iv[1], t[c]['points_ci90'][1], tol=2e-3)
+# (f) scores on the forecasts that a sale could use, with the second program's quantiles
+def quant(way, m, o, h):
+    q = SCM.Q[(m, o, h)]; med = q[9]
+    return SCM.np.full(19, med) if way == 'median' else med + SCM.factor[(m, o, h)] * (q - med) if way == 'recal' else q if way == 'raw' else med + spm(o, h, None if way == 'pr' else 36)
+_sp = {}
+def spm(o, h, w):
+    if (o, h, w) not in _sp:
+        _sp[(o, h, w)] = SCM.spread(o, h, w)
+    return _sp[(o, h, w)]
+tau_ = SCM.np.array(SCM.LEVELS); qloss = lambda q, y: float((200 * SCM.np.where(y >= q, tau_ * (y - q), (tau_ - 1) * (y - q))).mean())
+grid = [(m, s_, k, h) for m, s_ in cells for k in range(8) for h in range(1, 9 - k)]; MSC = N['matched_scores']['decision grid']['ways']; gs = {}
+for w in ('median', 'recal', 'pr36', 'pr', 'raw'):
+    z = gs[w] = {g_: qloss(quant(w, g_[0], SCM.month(f'{g_[1]}-05') + g_[2], g_[3]), SCM.outcome(g_[0], SCM.month(f'{g_[1]}-05') + g_[2], g_[3])) for g_ in grid}
+    chk(f'v1.23 decision grid, {w}: forecasts', len(z), MSC[w]['forecasts'], tol=0.5); chk(f'v1.23 decision grid, {w}: score', mv(list(z.values())), MSC[w]['mean'], tol=1e-3)
+    chk(f'v1.23 decision grid, {w}: mean of the harvests', mv([mv([v for g_, v in z.items() if g_[1] == s_]) for s_ in S]), MSC[w]['season_mean'], tol=1e-3)
+    for lab, a_, b_ in (('1-3', 1, 3), ('4-6', 4, 6), ('7-12', 7, 12)):
+        chk(f'v1.23 decision grid, {w}: leads {lab}', mv([v for g_, v in z.items() if a_ <= g_[3] <= b_]), MSC[w][f'lead {lab}'], tol=1e-3)
+seas_ = set(cells)
+for w in ('median', 'recal', 'pr36'):
+    z = [qloss(quant(w, *k), SCM.outcome(*k)) for k in SCM.Q if SCM.month('2013-04') <= k[1] <= SCM.month('2026-03') and (k[0], (k[1] - 3) // 12) in seas_ and SCM.outcome(*k) is not None]
+    chk(f'v1.23 completed harvests, {w}: forecasts', len(z), N['matched_scores']['completed seasons']['ways'][w]['forecasts'], tol=0.5); chk(f'v1.23 completed harvests, {w}: score', mv(z), N['matched_scores']['completed seasons']['ways'][w]['mean'], tol=1e-3)
+# (g) actions in all 480 decision months, the error of Equation 7 where they differ, and the screen for the ensemble
+act = {}; cut_ = N['theory_checks']['screen']['cut_by_season']
+for m, s_ in cells:
+    may = SCM.month(f'{s_}-05'); r_ = SCM.policy[may] + 0.05
+    for k in range(8):
+        now = SCM.price[(m, may + k)] / SCM.price[(m, may)]; v0 = math.log(max(float(SCM.net(now, k, r_)), 1e-6)); mm, cc, aa, rr = [], [], [], []
+        for j in range(k + 1, 9):
+            med_ = math.log(float(SCM.net(now * math.exp(SCM.Q[(m, may + k, j - k)][9]), j, r_))); z = SCM.np.log(SCM.net(now * SCM.ratios('recal', m, may + k, j - k), j, r_).clip(min=1e-6))
+            mm.append(med_); cc.append(-math.log(float(SCM.np.exp(-z).mean()))); aa.append(med_ - float(z.mean()) + float(z.var()) / 2)
+            rr.append(-math.log(float((1 / SCM.net(now * SCM.ratios('pr36', m, may + k, j - k), j, r_).clip(min=1e-6)).mean())))
+        j_ = cc.index(max(cc)); i_ = mm.index(max(mm)); e36 = spm(may + k, i_ + 1, 36)
+        act[(m, s_, k)] = dict(median=v0 >= max(mm), recal=v0 >= max(cc), pr36=v0 >= max(rr), approx=v0 >= max(a - b for a, b in zip(mm, aa)), err=100 * abs(aa[j_] - (mm[j_] - cc[j_])), gain=100 * (math.exp(max(mm) - v0) - 1), z=abs(max(mm) - v0) / float(e36[17] - e36[1]))
+sale = lambda f_: {c: next((k for k in range(8) if f_(act[(*c, k)], c)), 8) for c in cells}
+SE = N['switch_errors']['recalibrated ensemble']; dif = [v['err'] for v in act.values() if v['median'] != v['recal']]; alike = [v['err'] for v in act.values() if v['median'] == v['recal']]
+chk('v1.23 Equation 7: months in which the advice differs', len(dif), SE['act differently']['months'], tol=0.5); chk('v1.23 Equation 7: median error there', pc(sorted(dif), 0.5), SE['act differently']['median'], tol=1e-5)
+chk('v1.23 Equation 7: largest error there', max(dif), SE['act differently']['largest'], tol=1e-4); chk('v1.23 Equation 7: largest error elsewhere', max(alike), SE['act alike']['largest'], tol=1e-4)
+k_ex, k_ap, k_me = sale(lambda v, c: v['recal']), sale(lambda v, c: v['approx']), sale(lambda v, c: v['median'])
+chk('v1.23 Equation 7: sale months that the approximation changes', sum(k_ex[c] != k_ap[c] for c in cells), SE['sales']['approximation changes the sale month'], tol=0.5)
+MD = N['matched_scores']['decision months']; sc480 = {w: {(m, s_, k): mv([gs[w][(m, s_, k, h)] for h in range(1, 9 - k)]) for m, s_, k in act} for w in ('median', 'recal', 'pr36')}
+for lab, f_ in (('distribution and median act differently', lambda v: v['median'] != v['recal']), ('recent errors and distribution act differently', lambda v: v['pr36'] != v['recal']), ('best gain within 1 percent', lambda v: abs(v['gain']) <= 1), ('best gain beyond 3 percent', lambda v: abs(v['gain']) > 3)):
+    ks = [k for k, v in act.items() if f_(v)]; chk(f'v1.23 {lab}: months', len(ks), MD[lab]['months'], tol=0.5)
+    for w in ('median', 'recal', 'pr36'):
+        chk(f'v1.23 {lab}: score of {w}', mv([sc480[w][k] for k in ks]), MD[lab][w], tol=2e-3)
+scr = {k: v for k, v in act.items() if k[1] >= 2016}; flg = {k: v['z'] <= cut_[str(k[1])] + 1e-9 for k, v in scr.items()}; SP = N['screen_payoff']['recalibrated ensemble']; late_ = [c for c in cells if c[1] >= 2016]
+chk('v1.23 screen, ensemble: decision months', len(scr), SP['decision months'], tol=0.5); chk('v1.23 screen, ensemble: flagged', sum(flg.values()), SP['flagged'], tol=0.5)
+ks_ = {c: next((k for k in range(8) if act[(*c, k)]['recal' if flg[(*c, k)] else 'median']), 8) for c in late_}
+chk('v1.23 screen, ensemble: sales that differ from the distribution', sum(ks_[c] != k_ex[c] for c in late_), SP['sale month differs from the distribution'], tol=0.5)
+chk('v1.23 screen, ensemble: sales on which median and distribution differ', sum(k_me[c] != k_ex[c] for c in late_), SP['median differs from the distribution'], tol=0.5)
+# (h) the guarantee's payment in three parts
+for l_ in ('aug', 'nov', 'apr'):
+    t = N['guarantee_parts'][l_]; rs = gd[('final', l_)]; hit = [r for r in rs if float(r['y']) > 0]; chk(f'v1.23 guarantee, {l_}: shortfalls', len(hit), t['shortfalls'], tol=0.5); chk(f'v1.23 guarantee, {l_}: actual size', mv([float(r['y']) for r in hit]), t['actual_size'], tol=1e-3)
+    for lab, a_, b_ in (('distribution', 'dist', 'p'), ('recent errors', 'recent', 'p_recent')):
+        o = t[lab]; ok_ = [r for r in hit if float(r[b_]) > 0]; sz = [float(r[a_]) / float(r[b_]) for r in ok_]
+        chk(f'v1.23 guarantee, {l_}, {lab}: mean chance', mv([float(r[b_]) for r in rs]), o['mean_chance'], tol=1e-4); chk(f'v1.23 guarantee, {l_}, {lab}: Brier score', mv([(float(r[b_]) - (float(r['y']) > 0)) ** 2 for r in rs]), o['brier'], tol=1e-4)
+        chk(f'v1.23 guarantee, {l_}, {lab}: mean size', mv(sz), o['mean_size'], tol=0.05); chk(f'v1.23 guarantee, {l_}, {lab}: RMSE of the size', math.sqrt(mv([(a - float(r['y'])) ** 2 for a, r in zip(sz, ok_)])), o['size_rmse'], tol=0.05)
+        chk(f'v1.23 guarantee, {l_}, {lab}: chance when it fell short', mv([float(r[b_]) for r in hit]), o['mean_chance_when_it_fell_short'], tol=1e-4)
+        chk(f'v1.23 guarantee, {l_}, {lab}: RMSE without the largest harvest', math.sqrt(mv([(float(r[a_]) - float(r['y'])) ** 2 for r in rs if int(r['season']) != o['largest_harvest']])), o['payment_rmse_without_it'], tol=0.05)
+# (i) the gap to the world price in May, from the panel, and what M5 did in each harvest
+wld = {SCM.month(r['month']): float(r['world_hrw_rs40']) for r in csv.DictReader(open(R + 'data/derived/monthly_panel.csv')) if r['world_hrw_rs40']}
+prim = sorted({k[0] for k in M3}); g_ = {}
+for u_, s_ in M3:
+    o = s_ * 12 + 4; ga = {t: math.log(pan[u_][t] / wld[t - 1]) for t in pan[u_] if t - 1 in wld}; av = mv([v for t, v in ga.items() if t < o]); g_[(u_, s_)] = (ga[o] - av, ga[o])
+GH = {int(r['season']): r for r in N['gap_by_harvest']['rows']}
+rowk = defaultdict(dict)
+with gzip.open(B + 'decisions_v3_rows.csv.gz', 'rt') as f:
+    for r in csv.DictReader(f):
+        if r['model'] in ('m5', 'sarima') and r['form'] == 'prob' and r['gamma'] == '2' and r['rule'] == 'B' and r['costs'] == 'base' and r['kbar'] == '8' and r['unique_id'] in prim and 2013 <= int(r['season']) <= 2025:
+            rowk[r['model']][(r['unique_id'], int(r['season']))] = int(float(r['k']))
+for s_ in S:
+    ks = [k for k in g_ if k[1] == s_]; chk(f'v1.23 gap in May {s_} (log)', mv([g_[k][0] for k in ks]), GH[s_]['gap_log'], tol=2e-3); chk(f'v1.23 plain gap in May {s_} (%)', 100 * (math.exp(mv([g_[k][1] for k in ks])) - 1), GH[s_]['plain_gap_pct'], tol=0.3)
+    chk(f'v1.23 M5 later / earlier in {s_}', 10 * sum(rowk['m5'][k] > rowk['sarima'][k] for k in ks) + sum(rowk['m5'][k] < rowk['sarima'][k] for k in ks), 10 * GH[s_]['m5_later'] + GH[s_]['m5_earlier'], tol=0.5)
+    chk(f'v1.23 M5 - SARIMA in {s_}', sce('m5', 'prob', s_) - sce('sarima', 'prob', s_), GH[s_]['gain'], tol=1e-4)
+# (j) the wholesale row of 2024-25 against the WFP price of the same city and month
+imp = {(r['unique_id'], SCM.month(r['ds'])) for r in csv.DictReader(open(R + 'data/derived/panel_flags.csv')) if r['imputed'] == 'True'}; q1, q2 = [], []
+for r in csv.DictReader(open(R + 'data/derived/pbs_wholesale_wheat.csv')):
+    u_, t = 'wfp_wheat_' + r['market'], SCM.month(r['month'])
+    if r['market'] in ('Lahore', 'Multan', 'Peshawar') and r['rs40'] and SCM.month('2021-07') <= t <= SCM.month('2025-06') and t in pan[u_] and (u_, t) not in imp:
+        (q2 if t >= SCM.month('2024-07') else q1).append(float(r['rs40']) / pan[u_][t])
+UC = N['unit_check']['ratio of the official to the WFP price']
+for lab, v in (('before July 2024, as printed', q1), ('from July 2024, as printed', [2.5 * x for x in q2]), ('from July 2024, divided by 2.5', q2)):
+    chk(f'v1.23 official to WFP price, {lab}: pairs', len(v), UC[lab]['pairs'], tol=0.5)
+    for n_, x in (('mean', mv(v)), ('lowest', min(v)), ('highest', max(v))):
+        chk(f'v1.23 official to WFP price, {lab}: {n_}', x, UC[lab][n_], tol=1e-4)
+# (k) the threshold of 2 percent, and the traced decision
+tr = {w: {c: tie_rule(w, *c, 0.02) for c in cells} for w in ('median', 'recal', 'pr36')}; NT = N['decision_trace']['thresholds']['2 percent']
+chk('v1.23 2 percent threshold: sales that differ', sum(tr['median'][c][0] != tr['recal'][c][0] for c in cells), NT['distribution and median differ'], tol=0.5); chk('v1.23 2 percent threshold: H1', mv(sd('recal', 'median')), NT['H1'], tol=1e-4); chk('v1.23 2 percent threshold: recent errors minus distribution', mv(sd('pr36', 'recal')), NT['recent - distribution'], tol=1e-4)
+DT = N['decision_trace']['trace']; o = SCM.month(DT['origin']); chk('v1.23 trace: recalibration factor', SCM.factor[('Multan', o, 1)], DT['recalibration_factor'], tol=1e-3); chk('v1.23 trace: world price', wld[SCM.month(DT['world_price_month'])], DT['world_price_rs'], tol=0.01)
+for h in (1, 6):
+    e = [(a, b) for a, b, _ in SCM.errors[h] if b <= o and a > o - 36]; t = DT['recent_errors'][f'lead {h}']; chk(f'v1.23 trace: recent errors at lead {h}', len(e), t['errors'], tol=0.5); chk(f'v1.23 trace: last outcome used at lead {h}', max(b for _, b in e), SCM.month(t['last_outcome']), tol=0.5)
+
 print('\nALL MATCH' if all(ok_all) else '\nSOME MISMATCH', f'({sum(ok_all)}/{len(ok_all)})')
