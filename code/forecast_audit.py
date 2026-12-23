@@ -114,7 +114,8 @@ def main():
     for lab, a, b in [('H1 extended', 'recal ext', 'median'), ('H1 flat', 'recal', 'median'), ('pr36 - recal extended', 'pr36 ext', 'recal ext'), ('pr36 - recal flat', 'pr36', 'recal')]:
         ka, kb = [X[X.way == w].set_index(KEY).k for w in (a, b)]
         J['flat_tails'][lab] = {'same_month': int((ka == kb).sum()), **{st: {k: v for k, v in PT.describe(season_diff(X, a, b, st).to_numpy(), list(range(2013, 2026)), 1.0).items() if k in ('mean', 'ci90', 'p_greater')} for st in ('mean', 'ce')}}
-    assert abs(J['flat_tails']['H1 extended']['mean']['mean'] + 0.363) < 1e-3
+    T4 = pd.read_csv(RESULTS + 'risk_information_rows.csv.gz').pivot(index=KEY, columns='way', values='V_B')                   # Table 4 of this run
+    assert abs(J['flat_tails']['H1 extended']['mean']['mean'] - 100 * (T4['recal'] - T4['median']).groupby('season').mean().mean()) < 1e-4
 
     # ---- 4. pretrained models: families, variants, windows, on the rows of the primary panel
     fam = {'chronos_bolt_base': 'Chronos-Bolt', 'chronos2': 'Chronos-2', 'chronos2_worldcov': 'Chronos-2', 'timesfm25': 'TimesFM 2.5'}; rows = []
