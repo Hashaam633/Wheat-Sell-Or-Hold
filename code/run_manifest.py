@@ -71,7 +71,7 @@ if __name__ == '__main__':
              commands=['OPENBLAS_CORETYPE=SkylakeX bash run_all.sh', 'python code/run_manifest.py'], minutes=float(sys.argv[1]) if len(sys.argv) > 1 else None, note=sys.argv[2] if len(sys.argv) > 2 else None,
              python=platform.python_version(), system=platform.platform(), cpu=cpu, cores=os.cpu_count(), avx512=' avx512f' in flags, openblas_coretype=os.environ.get('OPENBLAS_CORETYPE'), blas=blas(),
              packages={p: metadata.version(p) for p in pk}, seeds=seeds(),
-             recomputed='every file in results/ and figures/ except the stored GPU forecasts in results/colab_raw/ (DeepAR, temporal fusion transformer, Chronos-Bolt, Chronos-2, TimesFM 2.5), the registration files results/prospective_*_registration.json the archives of earlier drafts, and the computing time in results/screen_timing.json, which is measured once',
+             recomputed='every file in results/ and figures/ except the stored GPU forecasts in results/colab_raw/ (DeepAR, temporal fusion transformer, Chronos-Bolt, Chronos-2, TimesFM 2.5), the registration files results/prospective_*_registration.json, the archives of earlier drafts, and the computing time in results/screen_timing.json, which is measured once',
              inputs={**tree('data'), **tree('results/colab_raw'), **tree('colab')}, outputs={**tree('results', ('results/colab_raw', 'results/archive_')), **tree('figures')})
     json.dump(M, open(os.path.join(ROOT, 'docs', 'run_manifest_v1.23.json'), 'w'), indent=1)
     print(len(M['inputs']), 'inputs,', len(M['outputs']), 'outputs; commit', M['commit'], '; kernels', M['blas'])

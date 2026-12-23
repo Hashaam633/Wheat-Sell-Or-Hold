@@ -79,7 +79,7 @@
    2026
   ]
  },
- "recomputed": "every file in results/ and figures/ except the stored GPU forecasts in results/colab_raw/ (DeepAR, temporal fusion transformer, Chronos-Bolt, Chronos-2, TimesFM 2.5), the registration files results/prospective_*_registration.json the archives of earlier drafts, and the computing time in results/screen_timing.json, which is measured once",
+ "recomputed": "every file in results/ and figures/ except the stored GPU forecasts in results/colab_raw/ (DeepAR, temporal fusion transformer, Chronos-Bolt, Chronos-2, TimesFM 2.5), the registration files results/prospective_*_registration.json, the archives of earlier drafts, and the computing time in results/screen_timing.json, which is measured once",
  "inputs": {
   "data/README.md": "de687f59809a28039b71c3747c50e5db393456debe50a2af1b6e4a74730ec5f2",
   "data/compiled/support_price_events_2027.csv": "3bd275db47b176860d279bfb6f347c34e2abf661288b2b8adf6bc7d1eb2d696a",
