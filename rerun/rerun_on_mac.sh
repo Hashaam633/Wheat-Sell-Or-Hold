@@ -57,6 +57,8 @@ CODE=${PIPESTATUS[0]}; date
 say "Step 5 of 5: comparison with the stored results"
 if [ "$CODE" = 0 ]; then
   python code/compare_run.py 2>&1 | tee "$DIR/rerun_summary.txt"
+  printf '\nChecks inside the run: ' | tee -a "$DIR/rerun_summary.txt"
+  grep -E 'ALL MATCH|SOME MISMATCH|[0-9]+ (passed|failed)' "$DIR/rerun_log.txt" | tr '\n' ' ' | tee -a "$DIR/rerun_summary.txt"; echo
   cp results/rerun_report.json results/paper_numbers.json results/risk_information_rows.csv.gz results/safety_first_audit_rows.csv "$DIR" 2>/dev/null
 else
   { echo "The analysis stopped with an error (code $CODE). The last lines were:"; tail -15 "$DIR/rerun_log.txt"; } | tee "$DIR/rerun_summary.txt"
