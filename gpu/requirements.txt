@@ -1,0 +1,9 @@
+# Versions for retrain_deep_models.py: the library version of the paper's own run (November 20, 2026) and a PyTorch version that
+# works with it (2.16 does not: it refuses the library's learning-rate schedule for the transformer).
+neuralforecast==3.3.1
+torch==2.15.0
+pytorch-lightning==2.6.6
+utilsforecast==0.2.17
+coreforecast==0.0.20
+numpy==2.5.5
+pandas==3.1.2

@@ -38,8 +38,10 @@ Tested with Python 3.13 on Linux. `run_all.sh` needs a Unix shell; on Windows, u
 | `results/archive_v1.5/` | Outputs of drafts v1.4–v1.5, kept only for the third correction reported in the paper (see below) |
 | `figures/` | The figures of the paper and its supplement (the table below says which file is which figure) |
 | `tests/` | Unit tests of the decision, scoring and test code (`test_core.py`) and of the U.S. test (`test_us.py`, about 80 seconds) |
-| `docs/` | The specification of the v1.22 analyses, a workbook for checking seven results by hand, and the manifest of the last full run |
+| `docs/` | The specifications of the v1.22 and v1.23 analyses, a workbook for checking seven results by hand, and the manifest of the last full run |
 | `external_us/` | The locked outside test on U.S. farm prices of wheat, corn and soybeans: protocol, code and its own README (not part of `run_all.sh`; not yet run) |
+| `gpu/` | Trains DeepAR and the TFT again from five random starts in three versions, on any computer with an NVIDIA card (`START_HERE.txt`; defined in `docs/analysis_spec_v1.23.md`, part 1; not part of `run_all.sh`; not yet run). `code/deep_refits.py` evaluates the runs |
+| `rerun/` | One script that downloads this repository, runs `run_all.sh` on a Mac and compares the results with the stored ones (`START_HERE.txt`; part 2 of the same specification; not yet run). `code/compare_run.py` makes the comparison and also works after a run on any other computer |
 | `exploratory/` | The earlier exploratory analysis disclosed in the paper (not part of the registered pipeline) |
 
 See `data/README.md` for every data source, its license, and how to download the files that are not included.

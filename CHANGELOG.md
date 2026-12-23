@@ -4,6 +4,12 @@
 
 Each entry gives the date printed on the draft. Section, table and figure numbers refer to the draft named in the entry. Corrections are also reported in the paper's table of deviations from the analysis plan (Table S5 of the online supplement in v1.21), with their effect on the numbers.
 
+## v1.23 (in preparation)
+
+- Two checks are written down in `docs/analysis_spec_v1.23.md` before being run; no result of v1.22 changes.
+  1. DeepAR and the transformer trained again (`gpu/retrain_deep_models.py`, evaluated by `code/deep_refits.py`): with the paper's settings, without the Lahore-Multan average, and in the library's default size and training length, each from five random starts. Draft v1.22 could not refit these two networks. Before the runs, the program was tested on made-up errors and interruptions, one yearly refit was compared with the stored forecasts of the same year (same settings, similar spread), and the evaluation was tested on the stored forecasts, for which it returns the published results.
+  2. The whole analysis run on a co-author's Mac (`rerun/rerun_on_mac.sh`, `code/compare_run.py`).
+
 ## v1.22 (December 23, 2026)
 
 - Answers an outside review of v1.21. No earlier result changed. All new analyses are exploratory; they were written down before they were run in `docs/analysis_spec_v1.22.md` (parts 1-6, 8 and 9), and the few additions made after the first results had been seen are marked there (part 7 and the end of part 9). The review's main points: the two ways of describing risk had only been compared through the median, the safety-first result mixed two steps of the rule, and Equation 7 and one comparison in Section 7.4 were not exact.

@@ -1,0 +1,72 @@
+WHEAT PAPER: TRAIN TWO NEURAL NETWORKS AGAIN
+============================================
+
+What this does
+  Our paper uses two neural networks (DeepAR and TFT). They were trained only once. This program trains
+  them again: 5 random starts in each of 3 versions. Then we can say whether our results depend on luck.
+  It uses only the price file in this folder. It needs no account and sends nothing to anyone.
+
+What you need
+  - a Windows laptop with an NVIDIA graphics card, about 15 GB of free disk space
+  - internet for the installation (a download of a few GB, one time)
+  - the laptop plugged in; the job may take one night
+
+STEP 1. Unzip the file, for example to  C:\  (not into OneDrive). This makes the folder  wheat_gpu .
+
+STEP 2. Open the folder  wheat_gpu  in File Explorer, so that you see this file. Click the address bar,
+  type  powershell  and press Enter.
+
+STEP 3. Install uv, a small tool that installs Python programs:
+
+    winget install --id=astral-sh.uv -e
+
+  If it asks whether you agree to the terms, type Y. Then close PowerShell and open it again as in step 2.
+
+STEP 4. Install Python and the libraries (5 to 20 minutes, one time). Run one line after the other:
+
+    uv venv --python 3.12
+    uv pip install -r requirements.txt --torch-backend=auto
+
+STEP 5. Test (a few minutes):
+
+    .venv\Scripts\python retrain_deep_models.py --test
+
+  It must say  "Graphics card found: NVIDIA ..."  and  "TEST PASSED".
+  It also says how long the whole job will take on your laptop.
+
+STEP 6. Start the job. First plug in the laptop and set sleep to "Never"
+  (Settings > System > Power & battery > Screen and sleep). Leave the window open:
+
+    .venv\Scripts\python retrain_deep_models.py
+
+  You can stop it with Ctrl+C at any time. The same command goes on where it stopped.
+
+STEP 7. When it says  ALL DONE , send the file  wheat_networks_results.zip  (about 15 MB) to Hashaam.
+  Please keep the folder  output  until the paper is published.
+
+If the test says that the job takes too long, run only the most important part (10 of the 15 runs):
+
+    .venv\Scripts\python retrain_deep_models.py --versions no_average,paper
+
+
+If something goes wrong
+-----------------------
+"No NVIDIA graphics card found"
+    Type  nvidia-smi . If it shows your card, update the NVIDIA driver, restart the laptop and run:
+    uv pip install --reinstall -r requirements.txt --torch-backend=auto
+
+"no version of torch==2.15.0"
+    The NVIDIA driver is too old. Update it, restart the laptop and run the second line of step 4 again.
+
+"winget is not recognized"
+    Use this line in step 3 instead:
+    powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+
+"DLL load failed"
+    Install the "Microsoft Visual C++ Redistributable (x64)" from microsoft.com and try again.
+
+Anything else
+    Send Hashaam a photo of the last lines in the window and the file  output\run_info.json .
+
+Please do not change the program or the settings. All 15 runs were fixed in writing before the first one
+was made, and we report every run, good or bad.
