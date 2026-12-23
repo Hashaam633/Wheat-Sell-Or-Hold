@@ -1,0 +1,66 @@
+{
+ "recalibrated ensemble": {
+  "act alike": {
+   "months": 430,
+   "median": 0.0004285374425289524,
+   "p90": 0.016235060433563167,
+   "largest": 0.1695292805675933,
+   "wrong actions of the approximation": 0
+  },
+  "act differently": {
+   "months": 50,
+   "median": 0.0034059547392748662,
+   "p90": 0.028734076358567968,
+   "largest": 0.2005674396814025,
+   "wrong actions of the approximation": 0
+  },
+  "first month in which the two sales part": {
+   "months": 8,
+   "median": 0.005608183074049845,
+   "p90": 0.08483148302426842,
+   "largest": 0.2005674396814025
+  },
+  "sales": {
+   "number": 60,
+   "median and distribution differ": 8,
+   "approximation changes the sale month": 0,
+   "approximation finds the same changes": 60
+  },
+  "distribution minus median, mean value in points": {
+   "exact": -0.36297504248695545,
+   "approx": -0.36297504248695545
+  }
+ },
+ "24 forecasters": {
+  "act alike": {
+   "months": 10455,
+   "median": 0.0005387965640332379,
+   "p90": 0.0348276288649279,
+   "largest": 641.846192671806,
+   "wrong actions of the approximation": 7
+  },
+  "act differently": {
+   "months": 1065,
+   "median": 0.006801137405698307,
+   "p90": 0.4861326409603652,
+   "largest": 14.349516795889228,
+   "wrong actions of the approximation": 8
+  },
+  "first month in which the two sales part": {
+   "months": 290,
+   "median": 0.005872925967411943,
+   "p90": 0.35866542148866176,
+   "largest": 14.349516795889228
+  },
+  "sales": {
+   "number": 1440,
+   "median and distribution differ": 290,
+   "approximation changes the sale month": 8,
+   "approximation finds the same changes": 1435
+  },
+  "distribution minus median, mean value in points": {
+   "exact": -0.2669407943755591,
+   "approx": -0.30615261858711457
+  }
+ }
+}

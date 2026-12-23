@@ -1,0 +1,290 @@
+{
+ "own": {
+  "all": {
+   "market_seasons": 60,
+   "ways": {
+    "median": {
+     "below": 9,
+     "shortfall_all": 74.2118914592,
+     "shortfall_failed": 494.7459430613334,
+     "largest_shortfall": 913.6013055599999,
+     "below_share_equal_seasons_pct": 14.615384615384613
+    },
+    "recal": {
+     "below": 2,
+     "shortfall_all": 16.286909299333335,
+     "shortfall_failed": 488.60727898,
+     "largest_shortfall": 913.6013055599999,
+     "below_share_equal_seasons_pct": 3.4615384615384617
+    },
+    "pr36": {
+     "below": 2,
+     "shortfall_all": 16.286909299333335,
+     "shortfall_failed": 488.60727898,
+     "largest_shortfall": 913.6013055599999,
+     "below_share_equal_seasons_pct": 3.4615384615384617
+    }
+   },
+   "d_minus_m": {
+    "rupees": 49.20446735733335,
+    "rupees_equal_seasons": 45.55681157095387,
+    "points_equal_seasons": 2.075598696153847,
+    "points_ci90": [
+     -1.3987757000000005,
+     6.277777000000002
+    ],
+    "p_greater": 0.345703125,
+    "different_months": 16,
+    "better": 10,
+    "worse": 6
+   },
+   "r_minus_m": {
+    "rupees": 83.11162091940001,
+    "rupees_equal_seasons": 77.3918669057231,
+    "points_equal_seasons": 3.511149346153846,
+    "points_ci90": [
+     -0.5467230999999995,
+     8.4653469
+    ],
+    "p_greater": 0.10888671875,
+    "different_months": 21,
+    "better": 14,
+    "worse": 7
+   },
+   "r_minus_d": {
+    "rupees": 33.90715356206667,
+    "rupees_equal_seasons": 31.83505533476923,
+    "points_equal_seasons": 1.4355506499999997,
+    "points_ci90": [
+     0.14121230000000023,
+     2.817895749999999
+    ],
+    "p_greater": 0.02734375,
+    "different_months": 13,
+    "better": 10,
+    "worse": 3
+   },
+   "seasons_in_which_the_share_below_cost_differs": 3,
+   "smallest_possible_p": 0.125
+  },
+  "without 2025": {
+   "market_seasons": 55,
+   "ways": {
+    "median": {
+     "below": 4,
+     "shortfall_all": 31.36969332523637,
+     "shortfall_failed": 431.3332832220001,
+     "largest_shortfall": 913.6013055599999,
+     "below_share_equal_seasons_pct": 7.5
+    },
+    "recal": {
+     "below": 2,
+     "shortfall_all": 17.767537417454545,
+     "shortfall_failed": 488.60727898,
+     "largest_shortfall": 913.6013055599999,
+     "below_share_equal_seasons_pct": 3.75
+    },
+    "pr36": {
+     "below": 2,
+     "shortfall_all": 17.767537417454545,
+     "shortfall_failed": 488.60727898,
+     "largest_shortfall": 913.6013055599999,
+     "below_share_equal_seasons_pct": 3.75
+    }
+   },
+   "d_minus_m": {
+    "rupees": -19.681132628800004,
+    "rupees_equal_seasons": -17.892293065199997,
+    "points_equal_seasons": -0.31432591249999997,
+    "points_ci90": [
+     -1.6876534599999995,
+     1.0193555500000007
+    ],
+    "p_greater": 0.69140625,
+    "different_months": 11,
+    "better": 5,
+    "worse": 6
+   },
+   "r_minus_m": {
+    "rupees": 6.5816432698909155,
+    "rupees_equal_seasons": 6.762741225866677,
+    "points_equal_seasons": 0.879142975,
+    "points_ci90": [
+     -0.933944171428571,
+     2.7039661666666674
+    ],
+    "p_greater": 0.2177734375,
+    "different_months": 16,
+    "better": 9,
+    "worse": 7
+   },
+   "r_minus_d": {
+    "rupees": 26.26277589869091,
+    "rupees_equal_seasons": 24.65503429106667,
+    "points_equal_seasons": 1.1934688875,
+    "points_ci90": [
+     0.0,
+     2.6593995874999994
+    ],
+    "p_greater": 0.0546875,
+    "different_months": 11,
+    "better": 8,
+    "worse": 3
+   },
+   "seasons_in_which_the_share_below_cost_differs": 2,
+   "smallest_possible_p": 0.25
+  }
+ },
+ "shared": {
+  "all": {
+   "market_seasons": 60,
+   "ways": {
+    "median": {
+     "below": 9,
+     "shortfall_all": 74.2118914592,
+     "shortfall_failed": 494.7459430613334,
+     "largest_shortfall": 913.6013055599999,
+     "below_share_equal_seasons_pct": 14.615384615384613
+    },
+    "recal": {
+     "below": 7,
+     "shortfall_all": 61.96662653813334,
+     "shortfall_failed": 531.142513184,
+     "largest_shortfall": 913.6013055599999,
+     "below_share_equal_seasons_pct": 11.538461538461538
+    },
+    "pr36": {
+     "below": 7,
+     "shortfall_all": 61.96662653813334,
+     "shortfall_failed": 531.142513184,
+     "largest_shortfall": 913.6013055599999,
+     "below_share_equal_seasons_pct": 11.538461538461538
+    }
+   },
+   "d_minus_m": {
+    "rupees": -15.498468628399992,
+    "rupees_equal_seasons": -14.380926612799993,
+    "points_equal_seasons": -0.24390984230769208,
+    "points_ci90": [
+     -1.5281337583333336,
+     0.9943339142857147
+    ],
+    "p_greater": 0.65625,
+    "different_months": 10,
+    "better": 4,
+    "worse": 6
+   },
+   "r_minus_m": {
+    "rupees": 8.575742612066678,
+    "rupees_equal_seasons": 8.37756657895386,
+    "points_equal_seasons": 0.8577537461538464,
+    "points_ci90": [
+     -0.7825964571428565,
+     2.56585595
+    ],
+    "p_greater": 0.205078125,
+    "different_months": 15,
+    "better": 8,
+    "worse": 7
+   },
+   "r_minus_d": {
+    "rupees": 24.07421124046667,
+    "rupees_equal_seasons": 22.75849319175385,
+    "points_equal_seasons": 1.1016635884615384,
+    "points_ci90": [
+     0.0,
+     2.4061309833333326
+    ],
+    "p_greater": 0.0546875,
+    "different_months": 11,
+    "better": 8,
+    "worse": 3
+   },
+   "seasons_in_which_the_share_below_cost_differs": 2,
+   "smallest_possible_p": 0.25
+  },
+  "without 2025": {
+   "market_seasons": 55,
+   "ways": {
+    "median": {
+     "below": 4,
+     "shortfall_all": 31.36969332523637,
+     "shortfall_failed": 431.3332832220001,
+     "largest_shortfall": 913.6013055599999,
+     "below_share_equal_seasons_pct": 7.5
+    },
+    "recal": {
+     "below": 3,
+     "shortfall_all": 18.449410857454545,
+     "shortfall_failed": 338.2391990533333,
+     "largest_shortfall": 913.6013055599999,
+     "below_share_equal_seasons_pct": 5.833333333333333
+    },
+    "pr36": {
+     "below": 3,
+     "shortfall_all": 18.449410857454545,
+     "shortfall_failed": 338.2391990533333,
+     "largest_shortfall": 913.6013055599999,
+     "below_share_equal_seasons_pct": 5.833333333333333
+    }
+   },
+   "d_minus_m": {
+    "rupees": -20.68308337789091,
+    "rupees_equal_seasons": -19.040361631866663,
+    "points_equal_seasons": -0.40936416249999996,
+    "points_ci90": [
+     -1.7499521600000005,
+     0.9157053900000006
+    ],
+    "p_greater": 0.7265625,
+    "different_months": 9,
+    "better": 3,
+    "worse": 6
+   },
+   "r_minus_m": {
+    "rupees": 5.579692520800007,
+    "rupees_equal_seasons": 5.614672659200011,
+    "points_equal_seasons": 0.7841047250000001,
+    "points_ci90": [
+     -1.0210451666666664,
+     2.6470388399999996
+    ],
+    "p_greater": 0.25390625,
+    "different_months": 14,
+    "better": 7,
+    "worse": 7
+   },
+   "r_minus_d": {
+    "rupees": 26.26277589869091,
+    "rupees_equal_seasons": 24.65503429106667,
+    "points_equal_seasons": 1.1934688875,
+    "points_ci90": [
+     0.0,
+     2.6593995874999994
+    ],
+    "p_greater": 0.0546875,
+    "different_months": 11,
+    "better": 8,
+    "worse": 3
+   },
+   "seasons_in_which_the_share_below_cost_differs": 1,
+   "smallest_possible_p": 0.5
+  }
+ },
+ "avoided": {
+  "own": 7,
+  "shared": 2,
+  "new shortfalls": {
+   "own": 0,
+   "shared": 0
+  },
+  "also with the shared fallback": {
+   "before 2025": 1,
+   "2025": 1
+  },
+  "only with the own fallback": {
+   "before 2025": 1,
+   "2025": 4
+  }
+ }
+}

@@ -1,0 +1,20 @@
+season,pattern,median,distribution,recent_errors,k_median,k_distribution,k_recent_errors,r_minus_d,contribution_r_minus_d,d_minus_m,contribution_d_minus_m,r_minus_m,contribution_r_minus_m,market
+2014,only the recent errors,January,January,December,8,8,7,6.635347,0.127603,0.000000,0.000000,6.635347,0.127603,Peshawar
+2015,only the recent errors,August,August,May,3,3,0,5.317443,0.102259,0.000000,0.000000,5.317443,0.102259,Multan
+2018,only the recent errors,November,November,December,6,6,7,-1.357377,-0.020883,0.000000,0.000000,-1.357377,-0.020883,Multan
+2020,only the recent errors,May,May,January,0,0,8,14.360752,0.220935,0.000000,0.000000,14.360752,0.220935,Karachi
+2020,only the distribution,June,May,June,1,0,1,12.845638,0.197625,-12.845638,-0.197625,0.000000,0.000000,Lahore
+2020,only the distribution,January,December,January,8,7,8,-2.180120,-0.033540,2.180120,0.033540,0.000000,0.000000,Multan
+2020,only the recent errors,May,May,July,0,0,2,25.426497,0.391177,0.000000,0.000000,25.426497,0.391177,Peshawar
+2021,only the recent errors,November,November,January,6,6,8,-1.116362,-0.017175,0.000000,0.000000,-1.116362,-0.017175,Multan
+2021,only the recent errors,November,November,January,6,6,8,2.266682,0.034872,0.000000,0.000000,2.266682,0.034872,Peshawar
+2022,only the distribution,January,October,January,8,5,8,38.524012,0.592677,-38.524012,-0.592677,0.000000,0.000000,Lahore
+2022,only the recent errors,October,October,November,5,5,6,-2.150308,-0.033082,0.000000,0.000000,-2.150308,-0.033082,Peshawar
+2023,only the recent errors,July,July,September,2,2,4,-8.742003,-0.134492,0.000000,0.000000,-8.742003,-0.134492,Karachi
+2023,all three differ,July,June,January,2,1,8,-7.993907,-0.122983,-1.427675,-0.021964,-9.421582,-0.144947,Peshawar
+2023,only the distribution,January,May,January,8,0,8,-20.582856,-0.316659,20.582856,0.316659,0.000000,0.000000,Quetta
+2024,only the distribution,January,May,January,8,0,8,-25.198925,-0.387676,25.198925,0.387676,0.000000,0.000000,Lahore
+2024,both together,January,July,July,8,2,2,0.000000,0.000000,18.755450,0.288545,18.755450,0.288545,Multan
+2024,only the recent errors,May,May,July,0,0,2,-7.566687,-0.116411,0.000000,0.000000,-7.566687,-0.116411,Peshawar
+2025,only the recent errors,May,May,January,0,0,8,52.844510,0.812992,0.000000,0.000000,52.844510,0.812992,Lahore
+2025,all three differ,November,May,January,6,0,8,60.977194,0.938111,-37.513403,-0.577129,23.463791,0.360981,Multan

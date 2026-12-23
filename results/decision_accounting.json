@@ -1,0 +1,580 @@
+{
+ "patterns": {
+  "all the same": {
+   "cases": 41,
+   "r_minus_d": 0.0,
+   "d_minus_m": 0.0,
+   "r_minus_m": 0.0
+  },
+  "only the recent errors": {
+   "cases": 11,
+   "r_minus_d": 1.367795253846153,
+   "d_minus_m": 0.0,
+   "r_minus_m": 1.367795253846153
+  },
+  "only the distribution": {
+   "cases": 5,
+   "r_minus_d": 0.052426907692307845,
+   "d_minus_m": -0.052426907692307845,
+   "r_minus_m": 0.0
+  },
+  "both together": {
+   "cases": 1,
+   "r_minus_d": 0.0,
+   "d_minus_m": 0.2885453846153846,
+   "r_minus_m": 0.2885453846153846
+  },
+  "all three differ": {
+   "cases": 2,
+   "r_minus_d": 0.8151274923076922,
+   "d_minus_m": -0.5990935076923075,
+   "r_minus_m": 0.21603398461538467
+  }
+ },
+ "r_minus_d": {
+  "mean": 2.235349653846153,
+  "by_season": {
+   "2013": 0.0,
+   "2014": 1.6588367500000007,
+   "2015": 1.3293607499999998,
+   "2016": 0.0,
+   "2017": 0.0,
+   "2018": -0.2714754000000008,
+   "2019": 0.0,
+   "2020": 10.090553400000001,
+   "2021": 0.23006399999999871,
+   "2022": 7.274740799999999,
+   "2023": -7.463753200000004,
+   "2024": -6.553122400000002,
+   "2025": 22.764340799999996
+  },
+  "sales": {
+   "changed": 18,
+   "better": 9,
+   "worse": 9,
+   "equal": 0,
+   "later": 16,
+   "earlier": 2
+  },
+  "seasons": {
+   "better": 6,
+   "worse": 3,
+   "equal": 4
+  },
+  "mean_when_seasons_differ": 3.2288383888888874
+ },
+ "d_minus_m": {
+  "mean": -0.3629750307692307,
+  "by_season": {
+   "2013": 0.0,
+   "2014": 0.0,
+   "2015": 0.0,
+   "2016": 0.0,
+   "2017": 0.0,
+   "2018": 0.0,
+   "2019": 0.0,
+   "2020": -2.133103600000004,
+   "2021": 0.0,
+   "2022": -7.7048024,
+   "2023": 3.8310362000000024,
+   "2024": 8.790875,
+   "2025": -7.502680599999998
+  },
+  "sales": {
+   "changed": 8,
+   "better": 4,
+   "worse": 4,
+   "equal": 0,
+   "later": 0,
+   "earlier": 8
+  },
+  "seasons": {
+   "better": 2,
+   "worse": 3,
+   "equal": 8
+  },
+  "mean_when_seasons_differ": -0.94373508
+ },
+ "r_minus_m": {
+  "mean": 1.8723746230769223,
+  "by_season": {
+   "2013": 0.0,
+   "2014": 1.6588367500000007,
+   "2015": 1.3293607499999998,
+   "2016": 0.0,
+   "2017": 0.0,
+   "2018": -0.2714754000000008,
+   "2019": 0.0,
+   "2020": 7.957449799999997,
+   "2021": 0.23006399999999871,
+   "2022": -0.43006160000000015,
+   "2023": -3.632717000000001,
+   "2024": 2.237752599999998,
+   "2025": 15.261660199999998
+  },
+  "sales": {
+   "changed": 14,
+   "better": 8,
+   "worse": 6,
+   "equal": 0,
+   "later": 11,
+   "earlier": 3
+  },
+  "seasons": {
+   "better": 6,
+   "worse": 3,
+   "equal": 4
+  },
+  "mean_when_seasons_differ": 2.704541122222221
+ },
+ "2025": {
+  "contribution": {
+   "Karachi": 0.0,
+   "Lahore": 0.8129924615384614,
+   "Multan": 0.9381106769230768,
+   "Peshawar": 0.0,
+   "Quetta": 0.0
+  },
+  "difference": {
+   "Karachi": 0.0,
+   "Lahore": 52.844509999999985,
+   "Multan": 60.97719399999999,
+   "Peshawar": 0.0,
+   "Quetta": 0.0
+  },
+  "share_of_net_mean": 0.7833687832454229,
+  "share_of_absolute_changes": 0.3949656993196859
+ },
+ "influence": {
+  "d_minus_m": {
+   "mean": -0.3629750307692307,
+   "without 1": {
+    "sets": 13,
+    "lowest": -1.1257958666666665,
+    "lowest_without": [
+     2024
+    ],
+    "second_lowest": -0.7124759666666668,
+    "second_lowest_without": [
+     2023
+    ],
+    "highest": 0.24884391666666664,
+    "highest_without": [
+     2022
+    ],
+    "same_sign": 11
+   },
+   "without 2": {
+    "sets": 78,
+    "lowest": -1.5764169636363639,
+    "lowest_without": [
+     2023,
+     2024
+    ],
+    "second_lowest": -1.2281409454545453,
+    "second_lowest_without": [
+     2013,
+     2024
+    ],
+    "highest": 0.9535279636363634,
+    "highest_without": [
+     2022,
+     2025
+    ],
+    "same_sign": 59
+   }
+  },
+  "r_minus_d": {
+   "mean": 2.235349653846153,
+   "without 1": {
+    "sets": 13,
+    "lowest": 0.524600391666666,
+    "lowest_without": [
+     2025
+    ],
+    "second_lowest": 1.5807493416666656,
+    "second_lowest_without": [
+     2020
+    ],
+    "highest": 3.0436082249999994,
+    "highest_without": [
+     2023
+    ],
+    "same_sign": 13
+   },
+   "without 2": {
+    "sets": 78,
+    "lowest": -0.3450317000000008,
+    "lowest_without": [
+     2020,
+     2025
+    ],
+    "second_lowest": -0.08904873636363692,
+    "second_lowest_without": [
+     2022,
+     2025
+    ],
+    "highest": 3.916038281818181,
+    "highest_without": [
+     2023,
+     2024
+    ],
+    "same_sign": 76
+   }
+  },
+  "r_minus_m": {
+   "mean": 1.8723746230769223,
+   "without 1": {
+    "sets": 13,
+    "lowest": 0.7566008249999995,
+    "lowest_without": [
+     2025
+    ],
+    "second_lowest": 1.3652850249999995,
+    "second_lowest_without": [
+     2020
+    ],
+    "highest": 2.3311322583333327,
+    "highest_without": [
+     2023
+    ],
+    "same_sign": 13
+   },
+   "without 2": {
+    "sets": 78,
+    "lowest": 0.1019781909090905,
+    "lowest_without": [
+     2020,
+     2025
+    ],
+    "second_lowest": 0.6219506636363632,
+    "second_lowest_without": [
+     2024,
+     2025
+    ],
+    "highest": 2.582149881818181,
+    "highest_without": [
+     2022,
+     2023
+    ],
+    "same_sign": 78
+   }
+  }
+ },
+ "windows": {
+  "pr24": {
+   "mean": -0.6015931230769229,
+   "ci90": [
+    -3.5345668666666654,
+    2.3531571600000007
+   ],
+   "without_2025": -0.6354227666666666,
+   "differ": 18,
+   "later": 16,
+   "earlier": 2,
+   "2025": {
+    "Lahore": "May",
+    "Multan": "July"
+   }
+  },
+  "pr36": {
+   "mean": 2.235349653846153,
+   "ci90": [
+    -1.3837611875000009,
+    6.002647964285714
+   ],
+   "without_2025": 0.524600391666666,
+   "differ": 18,
+   "later": 16,
+   "earlier": 2,
+   "2025": {
+    "Lahore": "January",
+    "Multan": "January"
+   }
+  },
+  "pr48": {
+   "mean": 0.6360719461538458,
+   "ci90": [
+    -1.4996568400000003,
+    2.739376358333333
+   ],
+   "without_2025": 0.06385455833333313,
+   "differ": 16,
+   "later": 13,
+   "earlier": 3,
+   "2025": {
+    "Lahore": "May",
+    "Multan": "November"
+   }
+  },
+  "pr60": {
+   "mean": -0.2693019884615384,
+   "ci90": [
+    -2.3558139499999995,
+    1.8499056785714287
+   ],
+   "without_2025": -0.27544070416666666,
+   "differ": 14,
+   "later": 12,
+   "earlier": 2,
+   "2025": {
+    "Lahore": "May",
+    "Multan": "July"
+   }
+  },
+  "pr": {
+   "mean": -0.7116332807692307,
+   "ci90": [
+    -2.633259066666667,
+    1.3453000583333337
+   ],
+   "without_2025": -0.7546329374999999,
+   "differ": 11,
+   "later": 8,
+   "earlier": 3,
+   "2025": {
+    "Lahore": "May",
+    "Multan": "July"
+   }
+  },
+  "different sale months among the five windows": {
+   "1": 40,
+   "2": 16,
+   "3": 4
+  }
+ },
+ "split": {
+  "Lahore": {
+   "month": "May",
+   "common_month": "December",
+   "median": {
+    "sell_now": 1.0,
+    "best_wait": 0.9942218115693002,
+    "best_month": "December",
+    "gain_pct": -0.5778188430699771,
+    "sells": true,
+    "value_at_common_month": 0.9942218115693002,
+    "errors": null,
+    "median_error": null,
+    "p10": null,
+    "p90": null,
+    "p10_centered": null,
+    "p90_centered": null
+   },
+   "distribution": {
+    "sell_now": 1.0,
+    "best_wait": 0.9693036459581664,
+    "best_month": "June",
+    "gain_pct": -3.0696354041833573,
+    "sells": true,
+    "value_at_common_month": 0.9390974477972506,
+    "errors": null,
+    "median_error": null,
+    "p10": null,
+    "p90": null,
+    "p10_centered": null,
+    "p90_centered": null
+   },
+   "errors of 24 months": {
+    "sell_now": 1.0,
+    "best_wait": 0.979012275731842,
+    "best_month": "January",
+    "gain_pct": -2.098772426815798,
+    "sells": true,
+    "value_at_common_month": 0.9546031070037994,
+    "errors": 85.0,
+    "median_error": -0.26535596594641714,
+    "p10": -0.4943867704740676,
+    "p90": -0.13905207897451208,
+    "p10_centered": -0.22903080452765043,
+    "p90_centered": 0.12630388697190506
+   },
+   "errors of 36 months": {
+    "sell_now": 1.0,
+    "best_wait": 1.0071410804161123,
+    "best_month": "December",
+    "gain_pct": 0.7141080416112278,
+    "sells": false,
+    "value_at_common_month": 1.0071410804161123,
+    "errors": 145.0,
+    "median_error": -0.16384788753781715,
+    "p10": -0.4497073052546981,
+    "p90": 0.3078981097363793,
+    "p10_centered": -0.28585941771688095,
+    "p90_centered": 0.47174599727419647
+   },
+   "errors of 48 months": {
+    "sell_now": 1.0,
+    "best_wait": 0.984412230825433,
+    "best_month": "June",
+    "gain_pct": -1.5587769174566946,
+    "sells": true,
+    "value_at_common_month": 0.9672629910205954,
+    "errors": 205.0,
+    "median_error": -0.048861200813197364,
+    "p10": -0.42368028185197204,
+    "p90": 0.3015811282900978,
+    "p10_centered": -0.3748190810387747,
+    "p90_centered": 0.35044232910329515
+   },
+   "errors of 60 months": {
+    "sell_now": 1.0,
+    "best_wait": 0.9824653816833967,
+    "best_month": "June",
+    "gain_pct": -1.75346183166033,
+    "sells": true,
+    "value_at_common_month": 0.9670893105676831,
+    "errors": 265.0,
+    "median_error": -0.03439927483140663,
+    "p10": -0.3850202490281736,
+    "p90": 0.2939783798298661,
+    "p10_centered": -0.35062097419676697,
+    "p90_centered": 0.3283776546612727
+   },
+   "all past errors": {
+    "sell_now": 1.0,
+    "best_wait": 0.9884028393283499,
+    "best_month": "July",
+    "gain_pct": -1.1597160671650064,
+    "sells": true,
+    "value_at_common_month": 0.9798882983069404,
+    "errors": 779.0,
+    "median_error": -0.0018118958440705088,
+    "p10": -0.17982289890773825,
+    "p90": 0.1930488271786221,
+    "p10_centered": -0.17801100306366774,
+    "p90_centered": 0.1948607230226926
+   },
+   "only the 12 extra months": {
+    "sell_now": 1.0,
+    "best_wait": 0.9999026619564392,
+    "best_month": "July",
+    "gain_pct": -0.009733804356082398,
+    "sells": true,
+    "value_at_common_month": 0.914774391073443,
+    "errors": 60.0,
+    "median_error": 0.2068041435138667,
+    "p10": -0.14428351649560686,
+    "p90": 0.3702606463789931,
+    "p10_centered": -0.3510876600094736,
+    "p90_centered": 0.16345650286512642
+   }
+  },
+  "Multan": {
+   "month": "July",
+   "common_month": "January",
+   "median": {
+    "sell_now": 0.9902181330122124,
+    "best_wait": 0.9967669063275107,
+    "best_month": "January",
+    "gain_pct": 0.6613465353716652,
+    "sells": false,
+    "value_at_common_month": 0.9967669063275107,
+    "errors": null,
+    "median_error": null,
+    "p10": null,
+    "p90": null,
+    "p10_centered": null,
+    "p90_centered": null
+   },
+   "distribution": {
+    "sell_now": 0.9902181330122124,
+    "best_wait": 0.9589371309753698,
+    "best_month": "August",
+    "gain_pct": -3.1590011325773992,
+    "sells": true,
+    "value_at_common_month": 0.9299202337831306,
+    "errors": null,
+    "median_error": null,
+    "p10": null,
+    "p90": null,
+    "p10_centered": null,
+    "p90_centered": null
+   },
+   "errors of 24 months": {
+    "sell_now": 0.9902181330122124,
+    "best_wait": 0.9717385864699967,
+    "best_month": "August",
+    "gain_pct": -1.8662096689748053,
+    "sells": true,
+    "value_at_common_month": 0.9505118841674146,
+    "errors": 90.0,
+    "median_error": -0.22923279914254674,
+    "p10": -0.4537443579598968,
+    "p90": -0.11976274583827352,
+    "p10_centered": -0.2245115588173501,
+    "p90_centered": 0.10947005330427322
+   },
+   "errors of 36 months": {
+    "sell_now": 0.9902181330122124,
+    "best_wait": 1.004698767000258,
+    "best_month": "January",
+    "gain_pct": 1.4623680889377377,
+    "sells": false,
+    "value_at_common_month": 1.004698767000258,
+    "errors": 150.0,
+    "median_error": -0.16311907060588068,
+    "p10": -0.4211296655166118,
+    "p90": 0.2632912382643761,
+    "p10_centered": -0.2580105949107311,
+    "p90_centered": 0.42641030887025677
+   },
+   "errors of 48 months": {
+    "sell_now": 0.9902181330122124,
+    "best_wait": 1.0089546294885612,
+    "best_month": "January",
+    "gain_pct": 1.8921584903068833,
+    "sells": false,
+    "value_at_common_month": 1.0089546294885612,
+    "errors": 210.0,
+    "median_error": -0.0885672423701648,
+    "p10": -0.37727565705949123,
+    "p90": 0.2823085105581221,
+    "p10_centered": -0.28870841468932645,
+    "p90_centered": 0.3708757529282869
+   },
+   "errors of 60 months": {
+    "sell_now": 0.9902181330122124,
+    "best_wait": 0.9795868798641582,
+    "best_month": "January",
+    "gain_pct": -1.0736273951795106,
+    "sells": true,
+    "value_at_common_month": 0.9795868798641582,
+    "errors": 270.0,
+    "median_error": -0.05109474450633675,
+    "p10": -0.32877761020848634,
+    "p90": 0.2646240341940982,
+    "p10_centered": -0.27768286570214956,
+    "p90_centered": 0.31571877870043497
+   },
+   "all past errors": {
+    "sell_now": 0.9902181330122124,
+    "best_wait": 0.9852800477691023,
+    "best_month": "January",
+    "gain_pct": -0.49868661040256557,
+    "sells": true,
+    "value_at_common_month": 0.9852800477691023,
+    "errors": 794.0,
+    "median_error": -0.0036808622645222912,
+    "p10": -0.1797426652661592,
+    "p90": 0.17426675529063212,
+    "p10_centered": -0.1760618030016369,
+    "p90_centered": 0.17794761755515442
+   },
+   "only the 12 extra months": {
+    "sell_now": 0.9902181330122124,
+    "best_wait": 1.0153154086698952,
+    "best_month": "November",
+    "gain_pct": 2.5345199023307785,
+    "sells": false,
+    "value_at_common_month": 0.9975548466047431,
+    "errors": 60.0,
+    "median_error": 0.051223588942057495,
+    "p10": -0.18985345611317264,
+    "p90": 0.33259944656449414,
+    "p10_centered": -0.24107704505523014,
+    "p90_centered": 0.28137585762243666
+   }
+  }
+ }
+}

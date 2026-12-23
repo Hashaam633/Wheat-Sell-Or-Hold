@@ -1,0 +1,9 @@
+model,unique_id,season,k_median,k_distribution,k_screen,V_median,V_distribution,V_screen,months_on_path,flagged_on_path,screen_minus_distribution
+ens+R,wfp_wheat_Lahore,2020,1,0,0,1.128456,1.000000,1.000000,1,1,0.000000
+ens+R,wfp_wheat_Lahore,2022,8,5,5,1.639959,1.254718,1.254718,6,6,0.000000
+ens+R,wfp_wheat_Lahore,2024,8,0,0,0.748011,1.000000,1.000000,1,1,0.000000
+ens+R,wfp_wheat_Multan,2020,8,7,7,1.426591,1.448392,1.448392,8,7,0.000000
+ens+R,wfp_wheat_Multan,2024,8,2,2,0.746943,0.934497,0.934497,3,3,0.000000
+ens+R,wfp_wheat_Multan,2025,6,0,0,1.375134,1.000000,1.000000,1,1,0.000000
+ens+R,wfp_wheat_Peshawar,2023,2,1,1,0.924625,0.910348,0.910348,2,2,0.000000
+ens+R,wfp_wheat_Quetta,2023,8,0,0,0.794171,1.000000,1.000000,1,1,0.000000

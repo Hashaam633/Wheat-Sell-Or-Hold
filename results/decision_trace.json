@@ -1,0 +1,209 @@
+{
+ "trace": {
+  "market": "Multan",
+  "origin": "2024-07",
+  "local_price": 3149.6,
+  "may_price": 3199.6,
+  "world_price_month": "2024-06",
+  "world_price_rs": 2958.14418522353,
+  "policy_rate_of_may_pct": 22.0,
+  "policy_rate_at_origin_pct": 19.5,
+  "support_price": 3900.0,
+  "punjab_buys": "no",
+  "last_refit": "2024-04",
+  "recalibration_factor": 2.555722230684579,
+  "recent_errors": {
+   "lead 1": {
+    "errors": 175,
+    "first_origin": "2021-08",
+    "last_origin": "2024-06",
+    "last_outcome": "2024-07"
+   },
+   "lead 6": {
+    "errors": 150,
+    "first_origin": "2021-08",
+    "last_origin": "2024-01",
+    "last_outcome": "2024-07"
+   }
+  },
+  "sell_now": 2990.01806072429,
+  "best_by_median": {
+   "month": "January",
+   "median_price": 3685.7921206216206,
+   "low80": 2510.2327066209405,
+   "high80": 5507.745975691524,
+   "actual_price": 2949.6,
+   "median_value": 3002.7627255608204,
+   "distribution_value": 2896.894371546245,
+   "recent_value": 2815.0207845579744
+  },
+  "best_by_distribution": {
+   "month": "August",
+   "median_price": 3229.881536795853,
+   "low80": 2640.1228776709536,
+   "high80": 4043.1151058030664,
+   "actual_price": 2899.6,
+   "median_value": 2988.1087178784446,
+   "distribution_value": 2984.9063977734536,
+   "recent_value": 2981.993593932201
+  },
+  "sales": {
+   "median": {
+    "month": "January",
+    "price": 2949.6,
+    "net_value": 2389.918708261795
+   },
+   "recal": {
+    "month": "July",
+    "price": 3149.6,
+    "net_value": 2990.01806072429
+   },
+   "pr36": {
+    "month": "July",
+    "price": 3149.6,
+    "net_value": 2990.01806072429
+   }
+  },
+  "decided one month before the sale": {
+   "point": {
+    "month": "January",
+    "net_value": 2389.918694816
+   },
+   "prob": {
+    "month": "July",
+    "net_value": 2990.018073016
+   }
+  }
+ },
+ "flat_tails": [
+  {
+   "way": "raw",
+   "market": "Lahore",
+   "season": 2020,
+   "extended": "May",
+   "flat": "June",
+   "difference": 12.84563841600872
+  },
+  {
+   "way": "raw",
+   "market": "Lahore",
+   "season": 2022,
+   "extended": "December",
+   "flat": "January",
+   "difference": 27.12577541192318
+  },
+  {
+   "way": "recal",
+   "market": "Lahore",
+   "season": 2020,
+   "extended": "May",
+   "flat": "June",
+   "difference": 12.84563841600872
+  },
+  {
+   "way": "pr36",
+   "market": "Peshawar",
+   "season": 2024,
+   "extended": "July",
+   "flat": "January",
+   "difference": -18.134069852033907
+  }
+ ],
+ "thresholds": {
+  "0 percent": {
+   "distribution and median differ": 8,
+   "H1": -0.3629750307692326,
+   "H1 ci90": [
+    -2.4772266571428605,
+    1.758175
+   ],
+   "recent errors and distribution differ": 18,
+   "recent - distribution": 2.235349653846154,
+   "recent - distribution ci90": [
+    -1.3837611875000029,
+    6.0026479642857185
+   ],
+   "mean months of storage": {
+    "median": 2.7666666666666666,
+    "pr36": 3.2,
+    "recal": 2.2
+   }
+  },
+  "0.25 percent": {
+   "distribution and median differ": 11,
+   "H1": -1.0607199192307677,
+   "H1 ci90": [
+    -3.631575499999993,
+    1.4923028500000015
+   ],
+   "recent errors and distribution differ": 18,
+   "recent - distribution": 2.8633695346153827,
+   "recent - distribution ci90": [
+    -1.223923899999999,
+    6.798356466666664
+   ],
+   "mean months of storage": {
+    "median": 2.6166666666666667,
+    "pr36": 3.1166666666666667,
+    "recal": 1.8833333333333333
+   }
+  },
+  "0.5 percent": {
+   "distribution and median differ": 8,
+   "H1": -0.048951061538463576,
+   "H1 ci90": [
+    -1.2908516400000025,
+    1.163578879999997
+   ],
+   "recent errors and distribution differ": 19,
+   "recent - distribution": 2.697348619230769,
+   "recent - distribution ci90": [
+    -0.45726065833333723,
+    5.802212371428573
+   ],
+   "mean months of storage": {
+    "median": 2.1666666666666665,
+    "pr36": 2.65,
+    "recal": 1.65
+   }
+  },
+  "1 percent": {
+   "distribution and median differ": 10,
+   "H1": -0.034270338461541226,
+   "H1 ci90": [
+    -0.768178033333335,
+    0.7935832799999958
+   ],
+   "recent errors and distribution differ": 18,
+   "recent - distribution": 1.6501525923076945,
+   "recent - distribution ci90": [
+    -0.40630404000000053,
+    3.7476394714285743
+   ],
+   "mean months of storage": {
+    "median": 1.7,
+    "pr36": 2.2,
+    "recal": 1.35
+   }
+  },
+  "2 percent": {
+   "distribution and median differ": 7,
+   "H1": 0.3217448307692304,
+   "H1 ci90": [
+    -0.4640534400000007,
+    1.274611759999999
+   ],
+   "recent errors and distribution differ": 16,
+   "recent - distribution": 0.4702952884615384,
+   "recent - distribution ci90": [
+    -0.797317775000001,
+    1.7181428374999967
+   ],
+   "mean months of storage": {
+    "median": 1.2166666666666666,
+    "pr36": 1.5833333333333333,
+    "recal": 0.9833333333333333
+   }
+  }
+ }
+}

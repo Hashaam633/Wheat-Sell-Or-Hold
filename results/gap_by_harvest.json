@@ -1,0 +1,50 @@
+{
+ "mean_gain": 5.7460322446647165,
+ "mean_gain_without_2022_and_2025": 0.4164256585895174,
+ "changed_sales": 23,
+ "changed_sales_in_2022_and_2025": 7,
+ "rank correlation of gap and gain, all": -0.21733170491288817,
+ "rank correlation of size of the gap and gain, all": 0.6354889093022426,
+ "rank correlation of gap and gain, without 2022 and 2025": 0.2870166899742693,
+ "rank correlation of size of the gap and gain, without 2022 and 2025": 0.4692495090055514,
+ "gap below -10 percent": {
+  "seasons": [
+   2020,
+   2022,
+   2023,
+   2025
+  ],
+  "mean_gain": 17.789836938970748,
+  "better": 3,
+  "worse": 1,
+  "m5_later": 8,
+  "m5_earlier": 1
+ },
+ "gap within 10 percent": {
+  "seasons": [
+   2013,
+   2014,
+   2018,
+   2019,
+   2021,
+   2024
+  ],
+  "mean_gain": -0.3322294220328388,
+  "better": 3,
+  "worse": 1,
+  "m5_later": 4,
+  "m5_earlier": 2
+ },
+ "gap above +10 percent": {
+  "seasons": [
+   2015,
+   2016,
+   2017
+  ],
+  "mean_gain": 1.8441493189851172,
+  "better": 3,
+  "worse": 0,
+  "m5_later": 0,
+  "m5_earlier": 8
+ }
+}
