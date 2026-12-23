@@ -154,3 +154,9 @@ the markets of a season equally and then the seasons equally; intervals are the 
 - A table of the waiting thresholds of v1.22 (0, 0.25, 0.5, 1 and 2 percent) with the sale months that agree.
 - The sale month that changes when the forecast tails are cut off, by name.
 - One decision traced from its inputs to the sale (Multan, July 2024).
+
+## Added while the scripts were written (not in the text above)
+- Part 11: the two models are also refitted with the row as printed, as an outer bound.
+- Part 9: a forecast that gives a shortfall no chance at all has no size; such cases are counted apart. The payment's error is also given without the
+  harvest that adds most to it.
+- Part 5b: besides the pools named above, the errors of the last 48 and 60 months and all past errors are shown for the same month.

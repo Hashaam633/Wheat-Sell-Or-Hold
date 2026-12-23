@@ -32,7 +32,7 @@ def trace():
     return {'market': 'Multan', 'origin': str(O), 'local_price': price[(U, O)], 'may_price': price[(U, pd.Period(f'{S}-05', 'M'))], 'world_price_month': str(O - 1), 'world_price_rs': float(MP.world_hrw_rs40[str(O - 1)]),
             'policy_rate_of_may_pct': 100 * float(pol[pd.Period(f'{S}-05', 'M')]), 'policy_rate_at_origin_pct': float(MP.policy_rate_pct[str(O)]), 'support_price': float(SP.support_price_rs40), 'punjab_buys': str(SP.punjab_procurement),
             'last_refit': f'{S}-04', 'recalibration_factor': float(w.mean()), 'recent_errors': {f'lead {h}': {'errors': len(p), 'first_origin': str(p.o.min()), 'last_origin': str(p.o.max()), 'last_outcome': str(p.t.max())} for h, p in pool.items()},
-            'sell_now': wd['sell_now']['net_value'], 'best_by_median': max(wd['later'], key=lambda z: z['median_value']), 'best_by_distribution': max(wd['later'], key=lambda z: z['distribution_value']),
+            'sell_now': wd['sell_now']['net_value'], 'best_by_median': max(wd['later'], key=lambda z: z['median_value']), 'best_by_distribution': max(wd['later'], key=lambda z: z['distribution_value']), 'best_by_recent_errors': max(wd['later'], key=lambda z: z['recent_value']),
             'sales': {k: {'month': v['month'], 'price': v['price'], 'net_value': v['net_value']} for k, v in wd['sales'].items()},
             'decided one month before the sale': {f: {'month': MONTH[int(lag.k[f])], 'net_value': float(lag.V[f] * wd['may_price'])} for f in ('point', 'prob')}}
 

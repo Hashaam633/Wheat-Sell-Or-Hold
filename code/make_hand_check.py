@@ -1,12 +1,13 @@
 """
-Added in v1.22: builds docs/hand_check_v1.22.xlsx, a workbook in which a co-author repeats the key steps of the paper by hand,
+Added in v1.22, extended in v1.23: builds docs/hand_check_v1.23.xlsx, a workbook in which a co-author repeats the key steps of the paper by hand,
 starting from the raw price file, with ordinary spreadsheet formulas.
 
 Yellow cells are for the co-author. Until a yellow cell is filled the sheet calculates with the paper's own input, and the check
 says "to do". The paper's values are written next to each result, so the sheet says OK or DIFFERENT by itself.
 Sheets: the two-point example of Section 6.5; the two decisions of Section 7.4 (Multan 2024 and 2025); one decision in which both
 kinds of advice agree (Karachi 2022); the value of one later month under the full distribution; the season table behind H1 and the
-direct comparison; the shortfalls behind Section 8.
+direct comparison; the shortfalls behind Section 8; the two sales of 2025 that carry most of the direct comparison, and the one
+shortfall that both descriptions of risk avoid under every version of the safety-first rule (v1.23).
 Usage: python code/make_hand_check.py [output file]
 """
 import csv
@@ -23,7 +24,7 @@ from openpyxl.utils import get_column_letter
 import second_chain as SC
 from paths import COMPILED, RESULTS
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else RESULTS + '../docs/hand_check_v1.22.xlsx'
+OUT = sys.argv[1] if len(sys.argv) > 1 else RESULTS + '../docs/hand_check_v1.23.xlsx'
 F = 'Arial'
 YEL, HEAD, LIGHT = PatternFill('solid', fgColor='FFFF99'), PatternFill('solid', fgColor='D9E1EC'), PatternFill('solid', fgColor='F3F5F8')
 THIN = Side(style='thin', color='BFC5CE'); BOX = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)
@@ -215,7 +216,7 @@ put(ws, 'G34', 'p-value (one-sided)', 'label'); ws.merge_cells('G34:I34'); put(w
 RESULT[nm] = f"=IF(COUNTIF('{nm}'!J23:J25,\"to do\")>0,\"to do\",IF(COUNTIF('{nm}'!J23:J27,\"DIFFERENT\")+COUNTIF('{nm}'!L34,\"DIFFERENT\")>0,\"DIFFERENT\",\"OK\"))"
 
 # ---- 7 the shortfall behind the price guarantee
-nm = '7 Price guarantee'; ws = sheet(nm, 'What a guarantee at the support price would have paid (Section 8, Table 8)', [12, 11, 16, 16, 14, 16, 18, 16, 14])
+nm = '7 Price guarantee'; ws = sheet(nm, 'What a guarantee at the support price would have paid (Section 8, Table 9)', [12, 11, 16, 16, 14, 16, 18, 16, 14])
 text(ws, 'A2', 'Hypothetical shortfall = support price − May price, if positive; otherwise zero. Punjab did not buy in 2024, so nobody received it. Type the two May 2024 prices from the raw file and the 2024 support price from the source in data/compiled/support_prices.csv.', 'I2', height=48)
 heads(ws, 4, ['City', 'Harvest', 'Support price (Rs per 40 kg)', 'May price: your value', 'May price: paper', 'May price used', 'Shortfall (Rs per 40 kg)', 'Shortfall squared', 'Match']); ws.row_dimensions[4].height = 42
 sup = {int(r['harvest_year']): float(r['support_price_rs40']) for r in SC.rows(COMPILED + 'support_prices.csv') if r['support_price_rs40']}
@@ -237,17 +238,60 @@ for r, (lab, f_, p, fmt, tol) in enumerate((('Mean shortfall (Rs)', f'=AVERAGE(G
 flag(ws, f'I{first}:I{last}'); flag(ws, 'D33:D33'); flag(ws, 'E38:E40'); ws.freeze_panes = 'A5'
 RESULT[nm] = f"=IF(COUNTIF('{nm}'!E38:E40,\"to do\")>0,\"to do\",IF(COUNTIF('{nm}'!E38:E40,\"DIFFERENT\")+COUNTIF('{nm}'!I{first}:I{last},\"DIFFERENT\")+COUNTIF('{nm}'!D33,\"DIFFERENT\")>0,\"DIFFERENT\",\"OK\"))"
 
+# ---- 8 and 9: two sales of 2025, one avoided shortfall (v1.23)
+def sales(name, title, story, items, settings_row, blocks, extra):
+    """Raw inputs, then net values of one sale each, then results that combine them. blocks: label, price cell row, May price row, k, paper value in points or rupees."""
+    ws = sheet(name, title, [46, 44, 16, 16, 17, 15]); text(ws, 'A2', story, 'F2', height=62); a, z = inputs(ws, 4, items)
+    r0 = z + 2; text(ws, f'A{r0}', 'Fixed settings of the paper', f'B{r0}', bold=True)
+    for i, (lab, v, fmt) in enumerate((('Credit spread over the policy rate (points)', 5, '0.0'), ('Loss in store per month', 0.003, '0.0%'), ('Storage fee per month, share of the May price', 0.003, '0.0%')), r0 + 1):
+        put(ws, f'A{i}', lab, 'label'); put(ws, f'B{i}', v, 'paper', fmt)
+    text(ws, f'C{r0 + 1}', 'Net value k months after May  =  [ price × (1 − loss)^k  −  fee × k × May price ] / (1 + r)^(k/12),  with r = policy rate + credit spread.', f'F{r0 + 3}')
+    t = r0 + 5; heads(ws, t, ['Result', 'How', 'You', 'Paper', 'Match']); E = lambda n: f'$E${a + n}'
+    net = lambda price, may, rate, k: f'({E(price)}*(1-$B${r0 + 2})^{k}-$B${r0 + 3}*{k}*{E(may)})/(1+({E(rate)}+$B${r0 + 1})/100)^({k}/12)'
+    rows = blocks(E, net, t)
+    for i, (lab, how, f_, paper, fmt, tol) in enumerate(rows, t + 1):
+        put(ws, f'A{i}', lab, 'label'); put(ws, f'B{i}', how, 'label'); put(ws, f'C{i}', f_, 'formula', fmt, True); put(ws, f'D{i}', paper, 'paper', fmt, True)
+        put(ws, f'E{i}', f'=IF(COUNTIF($F${a}:$F${z},"to do")>0,"to do",IF(ABS(C{i}-D{i})<={tol},"OK","DIFFERENT"))', 'formula', center=True); ws.row_dimensions[i].height = 40
+    last = t + len(rows); flag(ws, f'E{t + 1}:E{last}'); text(ws, f'A{last + 2}', extra, f'F{last + 2}', height=48)
+    RESULT[name] = f"=IF(COUNTIF('{name}'!F{a}:F{z},\"to do\")>0,\"to do\",IF(COUNTIF('{name}'!F{a}:F{z},\"DIFFERENT\")+COUNTIF('{name}'!E{t + 1}:E{last},\"DIFFERENT\")>0,\"DIFFERENT\",\"OK\"))"
+
+
+wfp = lambda m, ym: f'{RAW}: market {m}, commodity Wheat, unit KG, Retail, date {ym}-15. Multiply by 40.'
+prc = lambda m, ym: round(SC.price[(m, SC.month(ym))], 4)
+sbp = 'State Bank of Pakistan, EasyData, policy rate at the end of the month: https://easydata.sbp.org.pk'
+A25 = N['accounting']['2025']; two = A25['contribution']['Lahore'] + A25['contribution']['Multan']
+sales('8 Two sales of 2025', 'The two sales that carry most of the difference between recent errors and distribution (Section 7.5)',
+      'In 2025 the distribution sold in May in all five markets. The recent errors did the same in three and held until January 2026 in Lahore and Multan. Selling in May is worth 1.00 by definition. In the mean over 13 harvests with five markets in 2025, each of these sales has the weight 1/13/5.',
+      [('Lahore, price in May 2025 (Rs per 40 kg)', wfp('Lahore', '2025-05'), prc('Lahore', '2025-05'), RS, 0.05), ('Lahore, price in January 2026 (Rs per 40 kg)', wfp('Lahore', '2026-01'), prc('Lahore', '2026-01'), RS, 0.05),
+       ('Multan, price in May 2025 (Rs per 40 kg)', wfp('Multan', '2025-05'), prc('Multan', '2025-05'), RS, 0.05), ('Multan, price in January 2026 (Rs per 40 kg)', wfp('Multan', '2026-01'), prc('Multan', '2026-01'), RS, 0.05),
+       ('Policy rate in May 2025 (percent a year)', sbp, round(100 * SC.policy[SC.month('2025-05')], 4), PCT1, 0.005)], None,
+      lambda E, net, t: [('Lahore: gain of waiting until January (points)', '100 × (net value in January / May price − 1)', f'=100*({net(1, 0, 4, 8)}/{E(0)}-1)', round(A25['difference']['Lahore'], 4), PT, 0.02),
+                         ('Multan: gain of waiting until January (points)', 'the same for Multan', f'=100*({net(3, 2, 4, 8)}/{E(2)}-1)', round(A25['difference']['Multan'], 4), PT, 0.02),
+                         ('Contribution of the two sales to the mean (points)', '(sum of the two) / 13 / 5', f'=(C{t + 1}+C{t + 2})/13/5', round(two, 4), PT, 0.005),
+                         ('Share of the mean difference (percent)', 'contribution / mean of sheet 6, column L', f"=100*C{t + 3}/'6 Season table'!L18", round(100 * A25['share_of_net_mean'], 4), '0.0', 0.1)],
+      'Reading: without these two sales the difference of 2.24 points would be about 0.5. The sheet checks the arithmetic, not whether January prices could have been foreseen.')
+C24 = [r for r in N['safety_cases'] if r['season'] == 2024 and r['market'] == 'Lahore'][0]
+sales('9 One avoided shortfall', 'Lahore 2024: the shortfall that both descriptions of risk avoid in every version (Section 7.5)',
+      'The farmer who puts safety first wants above all to avoid a sale below the cost of production. With the median as his only guide he held until January 2025; with either description of risk he sold in May 2024, with the rule’s own fallback and with the shared one, and this case remains when 2025 is left out.',
+      [('Lahore, price in May 2024 (Rs per 40 kg)', wfp('Lahore', '2024-05'), prc('Lahore', '2024-05'), RS, 0.05), ('Lahore, price in January 2025 (Rs per 40 kg)', wfp('Lahore', '2025-01'), prc('Lahore', '2025-01'), RS, 0.05),
+       ('Policy rate in May 2024 (percent a year)', sbp, round(100 * SC.policy[SC.month('2024-05')], 4), PCT1, 0.005),
+       ('Cost of production 2023-24, with land rent (Rs per 40 kg)', 'data/compiled/wheat_cost_of_production.csv gives the report and its link: Agriculture Policy Institute, Series 287, Table 12, cost at the market', round(C24['cost'], 4), RS, 0.05)], None,
+      lambda E, net, t: [('Sale in May: shortfall below the cost (Rs)', 'cost − May price, if positive', f'=MAX({E(3)}-{E(0)},0)', 0, RS, 0.05),
+                         ('Sale in January: net value (Rs)', 'the formula above with k = 8', f'={net(1, 0, 2, 8)}', round(C24['median_value'], 4), RS, 0.1),
+                         ('Sale in January: shortfall below the cost (Rs)', 'cost − net value, if positive', f'=MAX({E(3)}-C{t + 2},0)', round(C24['median_shortfall'], 4), RS, 0.1)],
+      'Reading: the sale in May covers the cost and the sale in January misses it by about Rs711 per 40 kg. Whether a month counts as safe is decided by the forecasts, which this sheet does not check.')
+
 # ---- first sheet
 ws = wb['Sheet']; ws.title = 'Start here'; ws.sheet_view.showGridLines = False
 for c, w in zip('ABCDEF', (44, 24, 16, 24, 14, 48)):
     ws.column_dimensions[c].width = w
-ws['A1'] = 'Hand check of draft v1.22'; ws['A1'].font = Font(name=F, size=14, bold=True, color='1F3552'); ws.row_dimensions[1].height = 24
-text(ws, 'A2', 'All numbers in the paper come from programs. Here a co-author repeats the key steps by hand, from the raw price file to the main results. It takes about an hour.', 'F2', height=30)
+ws['A1'] = 'Hand check of draft v1.23'; ws['A1'].font = Font(name=F, size=14, bold=True, color='1F3552'); ws.row_dimensions[1].height = 24
+text(ws, 'A2', 'All numbers in the paper come from programs. Here a co-author repeats the key steps by hand, from the raw price file to the main results. It takes an hour to an hour and a half.', 'F2', height=30)
 steps = ['Get the raw price file: in the GitHub repository open data/raw, then wfp_food_prices_pak.csv. It is the World Food Programme’s own file; prices are in rupees per kg.',
-         'Go through sheets 1 to 7. Type only in the yellow cells. For a price, find the row named in the sheet, multiply the price by 40 and type the result.',
+         'Go through sheets 1 to 9. Type only in the yellow cells. For a price, find the row named in the sheet, multiply the price by 40 and type the result.',
          'Each sheet compares your result with the paper’s and says OK or DIFFERENT. “To do” means that a yellow cell is still empty.',
          'If something says DIFFERENT, check your entry once. If it stays different, do not change anything: write what you found in the last column below and tell the others.',
-         'When a sheet is done, fill in your name and the date. If you can, two people should do it: one sheets 1 to 5, another sheets 6 and 7.']
+         'When a sheet is done, fill in your name and the date. If you can, two people should do it: one sheets 1 to 5, another sheets 6 to 9.']
 for i, s in enumerate(steps, 4):
     text(ws, f'A{i}', f'{i - 3}.  {s}', f'F{i}', height=30)
 text(ws, 'A10', 'Colors', bold=True); put(ws, 'A11', 'Yellow: type here', 'you'); put(ws, 'A12', 'Blue text: taken from the paper or its result files', 'paper'); put(ws, 'A13', 'Black text: formula, do not change', 'formula')
@@ -256,14 +300,15 @@ put(ws, 'A16', 'Example of a finished line', 'label'); put(ws, 'B16', '–', 'la
 for c in 'ABCDEF':
     ws[f'{c}16'].font = Font(name=F, size=10, italic=True, color='7F7F7F')
 what = {'1 Two-point example': 'A distribution and its median can give opposite advice', '2 Multan 2024': 'An early sale that paid', '3 Multan 2025': 'An early sale that cost money', '4 Karachi 2022': 'A decision on which both agree',
-        '5 Full distribution': 'The value of one later month under the distribution', '6 Season table': 'The two main estimates, −0.36 and +2.24, and the p-value of H1', '7 Price guarantee': 'The shortfalls behind Section 8'}
+        '5 Full distribution': 'The value of one later month under the distribution', '6 Season table': 'The two main estimates, −0.36 and +2.24, and the p-value of H1', '7 Price guarantee': 'A support price, the payments and the error of forecasting none',
+        '8 Two sales of 2025': 'The two sales that carry most of the difference', '9 One avoided shortfall': 'The one shortfall avoided in every version'}
 for i, (nm, lab) in enumerate(what.items(), 17):
     put(ws, f'A{i}', lab, 'label'); put(ws, f'B{i}', nm, 'label'); ws[f'B{i}'].hyperlink = f"#'{nm}'!A1"; ws[f'B{i}'].font = Font(name=F, size=10, color='0563C1', underline='single')
     put(ws, f'C{i}', RESULT[nm], 'formula', center=True)
     for c in 'DEF':
         put(ws, f'{c}{i}', None, 'you')
     ws.row_dimensions[i].height = 30
-flag(ws, 'C17:C23')
-text(ws, 'A25', 'The checks cover the arithmetic of the decisions and of the averages. They take the forecasts from the paper’s files, so they do not check the forecasting models.', 'F25', height=30, italic=True)
+flag(ws, 'C17:C25')
+text(ws, 'A27', 'The checks cover the arithmetic of the decisions and of the averages. They take the forecasts from the paper’s files, so they do not check the forecasting models.', 'F27', height=30, italic=True)
 ws.page_setup.orientation = 'landscape'; ws.page_setup.fitToWidth = 1; ws.page_setup.fitToHeight = 0; ws.sheet_properties.pageSetUpPr.fitToPage = True
 wb.save(OUT); print('written', OUT)

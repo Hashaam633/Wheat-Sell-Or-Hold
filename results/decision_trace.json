@@ -47,6 +47,16 @@
    "distribution_value": 2984.9063977734536,
    "recent_value": 2981.993593932201
   },
+  "best_by_recent_errors": {
+   "month": "August",
+   "median_price": 3229.881536795853,
+   "low80": 2640.1228776709536,
+   "high80": 4043.1151058030664,
+   "actual_price": 2899.6,
+   "median_value": 2988.1087178784446,
+   "distribution_value": 2984.9063977734536,
+   "recent_value": 2981.993593932201
+  },
   "sales": {
    "median": {
     "month": "January",

@@ -8,7 +8,7 @@ and Multan, the final floor, forecasts made in August, November and April.
   (b) size       only the city-harvests with a shortfall: forecast size against actual size (means, RMSE); a forecast that gives a
                  shortfall no chance at all has no size and is counted apart
   (c) payment    the product: means and RMSE, also without the harvest that adds most to the squared error
-Every payment is hypothetical: a farmer with full access who sells at the April price of the next year.
+Every payment is hypothetical: a farmer with full access to the support price, against the May price of the harvest.
 Input : results/guarantee_diagnostics_rows.csv (guarantee_diagnostics.py)
 Output: results/guarantee_parts.json
 """
