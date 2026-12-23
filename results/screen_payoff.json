@@ -1,9 +1,5 @@
 {
  "first season": 2016,
- "milliseconds per decision month": {
-  "median": 0.006681627257254519,
-  "distribution": 0.08828791970486212
- },
  "24 forecasters": {
   "sales": 1152,
   "decision months": 9216,

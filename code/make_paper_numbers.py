@@ -460,6 +460,7 @@ for k_, f_ in (('accounting', 'decision_accounting'), ('safety_proceeds', 'safet
 for k_ in ('three_way_cases', 'window_split', 'safety_cases', 'switch_errors_months'):
     N[k_] = recs(pd.read_csv(B + k_ + '.csv'))
 N['gap_by_harvest']['rows'] = recs(pd.read_csv(B + 'gap_by_harvest.csv'))
+N['screen_payoff']['milliseconds per decision month'] = json.load(open(B + 'screen_timing.json'))          # measured once and kept (differs from run to run)
 N['bridge'] = json.load(open(B + '../external_us/results/bridge_pakistan.json'))              # seven price-only models in Pakistan, run before the U.S. protocol was written
 N['us_power'] = json.load(open(B + '../external_us/results/us_power.json'))                   # planning calculation of the U.S. protocol, no U.S. data
 # status of the registered 2026 decisions at the registration cutoff, by forecaster and form (sold before the cutoff or still open)

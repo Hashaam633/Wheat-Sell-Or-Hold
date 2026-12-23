@@ -6,10 +6,12 @@ recent errors at that waiting time. The cut-off of a season is the one that woul
 and the distribution act differently (24 forecasters pooled; first use 2016). Here the adviser follows the distribution in flagged months and the
 median in all others, and sells accordingly.
 Compared with following the distribution every month: sale months that differ, value (seasons weighted equally), largest single loss and gain, and
-the share of flagged months on the way to the sale. The time of the full calculation is measured on the machine that runs the script.
-Output: results/screen_payoff.json, results/screen_payoff_cases.csv (the ensemble's sales that differ)
+the share of flagged months on the way to the sale. The time of the full calculation is measured on the machine that runs the script and printed; it
+is stored only if results/screen_timing.json does not exist, because it differs from run to run.
+Output: results/screen_payoff.json, results/screen_payoff_cases.csv (the ensemble's sales that differ), results/screen_timing.json (see above)
 """
 import json
+import os
 import time
 
 import numpy as np
@@ -52,7 +54,9 @@ def main():
     for (f, u, s), d in P.sort_values('km').groupby(['model', 'unique_id', 'season']):
         k = {w: next((int(a) for a, b in zip(d.km, d[c]) if b), 8) for w, c in (('median', 'sell_median'), ('distribution', 'sell_dist'), ('screen', 'sell_screen'))}
         held = d[d.km <= k['screen']]; out.append(dict(model=f, unique_id=u, season=s, **{f'k_{w}': v for w, v in k.items()}, **{f'V_{w}': real[(u, s)][v] for w, v in k.items()}, months_on_path=len(held), flagged_on_path=int(held.flag.sum())))
-    X = pd.DataFrame(out); J = {'first season': FIRST, 'milliseconds per decision month': {w: 1000 * v / (len(rows)) for w, v in clock.items()}}
+    X = pd.DataFrame(out); J = {'first season': FIRST}; ms = {w: 1000 * v / len(rows) for w, v in clock.items()}; print('milliseconds per decision month', ms)
+    if not os.path.exists(RESULTS + 'screen_timing.json'):
+        json.dump(ms, open(RESULTS + 'screen_timing.json', 'w'), indent=1)
     for lab, d in (('24 forecasters', X), ('recalibrated ensemble', X[X.model == 'ens+R'])):
         x = 100 * (d.V_screen - d.V_distribution); y = x.groupby(d.season).mean().where(lambda v: v.abs() > 1e-9, 0.0); z = (100 * (d.V_median - d.V_distribution)).groupby(d.season).mean(); q = sel[lab]
         J[lab] = {'sales': len(d), 'decision months': len(q), 'flagged': int(q.flag.sum()), 'flagged_pct': 100 * float(q.flag.mean()), 'months in which median and distribution differ': int(q.switch.sum()), 'of these flagged': int((q.switch & q.flag).sum()),
