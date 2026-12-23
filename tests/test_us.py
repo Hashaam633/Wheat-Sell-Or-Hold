@@ -42,6 +42,22 @@ def test_calendar(folder):
         assert abs(N.reference(u, 2001) * N.actual[(u, t)] - np.mean([N.actual[(u, t - 12 * j)] for j in range(1, 6)])) < 1e-9
 
 
+def test_missing_months_at_the_turn_of_the_year(folder, tmp_path):
+    """A month without a price removes the one harvest whose nine sale months contain it, also when it lies in the next calendar year,
+    and the harvest is listed as left out. A missing harvest month also removes the safety-first reference of the next five years."""
+    d = str(tmp_path); P = pd.read_csv(os.path.join(folder, 'us_panel.csv')); pd.read_csv(os.path.join(folder, 'fedfunds.csv')).to_csv(os.path.join(d, 'fedfunds.csv'), index=False)
+    gaps = [('corn_ohio', '2001-01', 2000), ('wheat_kansas', '2001-03', 2000), ('soybeans_iowa', '1999-12', 1999), ('wheat_montana', '1995-08', 1995)]
+    for u, ym, _ in gaps:
+        m = (P.unique_id == u) & (P.ym == ym); assert m.sum() == 1; P.loc[m, 'imputed'] = True
+    P.to_csv(os.path.join(d, 'us_panel.csv'), index=False); Ns = {c: UT.Panel(d, c) for c in C.CROPS}
+    for u, _, s in gaps:
+        N = Ns[u.split('_')[0]]; assert N.ratios(u, s) is None and N.ratios(u, s - 1) is not None and N.ratios(u, s + 1) is not None
+    assert [Ns['wheat'].reference('wheat_montana', s) is None for s in range(1995, 2002)] == [False, True, True, True, True, True, False]
+    X = pd.DataFrame([(u, s, 'B', 'base', 2) for N in Ns.values() for u in N.states for s in range(1984, 2026) if N.ratios(u, s) is not None], columns=['unique_id', 'season', 'rule', 'variant', 'gamma'])
+    out = UT.left_out(X[~((X.unique_id == 'corn_iowa') & (X.season == 2010))], Ns)
+    assert {(o['state'], o['season'], o['reason']) for o in out} == {(u, s, 'a sale month without a published price') for u, _, s in gaps} | {('corn_iowa', 2010, 'a forecast is missing')}
+
+
 def test_no_look_ahead(folder, monkeypatch):
     """Changing every price after June 1988 leaves all forecasts, spreads and error pools issued up to June 1988 as they were."""
     monkeypatch.setattr(UF, 'cutoffs', lambda b: [pd.Period(f'{y}-{b:02d}', 'M') - 1 for y in range(1980, 1990)])
@@ -67,8 +83,30 @@ def test_intervals_and_readings():
     assert d['wide90'][0] <= min(d['ci90'][0], d['boot_t90'][0]) + 1e-12 and d['wide90'][1] >= max(d['ci90'][1], d['boot_t90'][1]) - 1e-12
     for k, side in (('above_minus_margin', d['wide90'][0] > -1), ('above_zero', d['wide90'][0] > 0), ('below_plus_margin', d['wide90'][1] < 1)):
         assert (d['p_both'][k] <= 0.05 + 2e-4) == side                                                     # tests and interval tell the same story
+
+
+def test_combined_interval_when_neither_contains_the_other(monkeypatch):
+    """The combined interval takes the smaller lower end and the larger upper end. Taking the longer of the two intervals instead would
+    say 'not worse' here although one method does not support it."""
+    monkeypatch.setattr(PT, 'ci', lambda x, level=0.90, S=None: (-0.9, 1.3)); monkeypatch.setattr(PT, 'boot_t_ci', lambda x, level=0.90, t=None: (-1.1, 0.8))
+    d = PT.describe(np.array([0.5, -0.4, 0.3, 0.1]), [1, 2, 3, 4], 1.0, both=True)
+    assert d['wide90'] == [-1.1, 1.3] and UT.case(*d['wide90']) == 7 and UT.case(-0.9, 1.3) == 5
+
+
+def test_every_interval_has_exactly_one_reading():
+    """The seven cases of the table in Section 6 of the protocol, written out again as conditions, with ends exactly at -1, 0 and +1."""
+    rows = {1: lambda L, U: L > -1 and U < 1 and L <= 0 <= U, 2: lambda L, U: L > 0 and U < 1, 3: lambda L, U: L > -1 and U < 0, 4: lambda L, U: L > 0 and U >= 1,
+            5: lambda L, U: -1 < L <= 0 and U >= 1, 6: lambda L, U: L <= -1 and U < 0, 7: lambda L, U: L <= -1 and U >= 0}
+    e = 1e-12; ends = [-3, -1 - e, -1, -1 + e, -0.5, -e, 0, e, 0.5, 1 - e, 1, 1 + e, 3]
+    for L in ends:
+        for U in [u for u in ends if u >= L]:
+            assert [c for c, f in rows.items() if f(L, U)] == [UT.case(L, U)], (L, U)
+    assert [UT.case(*x) for x in ((-0.6, 0.7), (0.2, 0.8), (-0.8, -0.2), (0.3, 1.6), (-0.7, 1.4), (-1.8, -0.2), (-1.4, 1.2), (-2.2, -1.2))] == [1, 2, 3, 4, 5, 6, 7, 6]     # the protocol's examples
     f = lambda lo, hi: UT.verdict({'wide90': [lo, hi]}, 'A', 'B')
-    assert (f(-0.5, 0.5), f(0.2, 0.9), f(0.2, 3), f(-0.5, 3), f(-3, -0.1), f(-3, 0.5), f(-3, 3)) == ('equivalent within 1 point', 'equivalent within 1 point; A slightly better', 'A better', 'A not worse by more than 1 point', 'B better', 'undecided', 'undecided')
+    assert (f(-0.5, 0.5), f(0.2, 0.9), f(0.2, 3), f(-0.5, 3), f(-3, -0.1), f(-3, 0.5), f(-3, 3)) == (
+        'case 1: equivalent within 1 point, direction open', 'case 2: equivalent within 1 point, A slightly ahead', 'case 4: A ahead, by more than 1 point: open',
+        'case 5: A not worse by more than 1 point, equivalence and direction open', 'case 6: B ahead, by more than 1 point: open', 'case 7: undecided', 'case 7: undecided')
+    assert f(1.2, 3) == 'case 4: A ahead, by more than 1 point' and f(-3, -1.2) == 'case 6: B ahead, by more than 1 point'
 
 
 def test_harvest_months():

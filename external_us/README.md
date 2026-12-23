@@ -1,7 +1,7 @@
 # Outside test on U.S. wheat, corn and soybean prices
 
-`PROTOCOL.md` is the registered plan. It was written, and the code below was finished and tested on made-up prices, before any U.S.
-price was downloaded.
+`PROTOCOL.md` is the plan. It was written, and the code below was finished and tested on made-up prices, before any U.S. price was
+downloaded. Status: prepared, not yet registered (see `LOG.md`). `run_us.sh` stops until `registration.txt` holds the OSF link.
 
 | File | What it does |
 | --- | --- |
@@ -12,7 +12,8 @@ price was downloaded.
 | `bridge_pakistan.py` | the same seven-model ensemble on the Pakistani data (run before the registration) |
 | `us_power.py` | the planning calculation of Section 8 (uses no U.S. data) |
 | `make_synthetic.py` | made-up data in the format of the two downloads, for testing |
-| `run_us.sh` | the whole test in order, with checksums of inputs and outputs |
+| `run_us.sh` | the whole test in order, with checksums of inputs and outputs and the times of the run |
+| `LOG.md` | when the protocol was registered, when the first price file was opened, when the test ran, and every departure from the protocol |
 
 **Data.** `data/nass_prices_received_wheat.csv`, `..._corn.csv` and `..._soybeans.csv`, one file for each crop because the site gives at
 most 50,000 rows at a time: at https://quickstats.nass.usda.gov choose Program SURVEY, Sector CROPS, Group FIELD CROPS, the commodity
