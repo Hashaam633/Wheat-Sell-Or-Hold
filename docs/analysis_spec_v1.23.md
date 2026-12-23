@@ -1,6 +1,7 @@
 # Analyses planned for draft v1.23, written before running them
 
-Date: December 23, 2026. Both analyses are **exploratory**: they were chosen after the results of draft v1.22 were known. This file
+Date: December 23, 2026 (parts 1 and 2 in the morning, parts 3 to 13 in the evening, after an outside review of v1.22). All analyses are
+**exploratory**: they were chosen after the results of draft v1.22 were known. This file
 fixes the definitions first, so that every result is reported whatever it shows. Nothing here changes a registered test, and no new
 price is downloaded. The U.S. test has its own protocol (`external_us/PROTOCOL.md`), and none of the files locked by it is touched.
 
@@ -70,3 +71,86 @@ versions. The same seed gives other numbers on other hardware, so seed 1 of `pap
 **Reported:** whether the run completes; the paper's main numbers next to his; how many of the numbers in
 `results/paper_numbers.json` differ, and by how much; which of the 60 sale months of each way of giving advice change. The paper's
 numbers stay as they are.
+
+# Parts 3 to 13: added after the review of v1.22
+
+**Already known when parts 3 to 13 were written.** The review computed most numbers of parts 3, 4, 5a and 6 from our public result files,
+and we ran its code to check them, so these numbers were known: the three-way counts (41, 11, 5, 1 and 2 of the 60 market-seasons), the
+ranges after leaving out one and two harvests, the five error windows with and without 2025, the shortfall counts under both fallbacks
+with and without 2025, and the proceeds in rupees. The other parts had not been computed. Nothing here is a test of a planned hypothesis.
+
+Settings unless stated: primary panel, 60 market-seasons, seasons 2013-2025, base costs, the recalibrated ensemble's forecasts. M is the
+median treated as certain, D the recalibrated distribution, R the median plus the errors of the previous 36 months. Season means weight
+the markets of a season equally and then the seasons equally; intervals are the 90 percent sign-flip intervals of `code/paired_tests.py`.
+
+## 3. Who changed the sale? (`code/decision_accounting.py`)
+- Rule B, gamma 2. Every market-season falls in one of five patterns: all three ways sell in the same month; only R differs; only D differs;
+  R and D agree and differ from M; all three differ. Number of market-seasons, and contribution of each pattern to the mean of R minus D and of
+  D minus M (difference x 1/13 x 1/markets of the season).
+- A list of every market-season in which the three do not agree: the three months, the pattern, the differences in value, the contributions.
+- Wins, losses and ties of R against D, by changed sale and by season.
+
+## 4. How much do single harvests matter? (same script)
+- D minus M, R minus D and R minus M: means after leaving out every season (13) and every pair (78): lowest and highest, which seasons, and
+  how many keep the sign of the full mean. The deletions reuse almost the same data, so these counts are not probabilities.
+
+## 5. The error window (same script)
+- (a) Errors of 24, 36, 48 and 60 months and all errors, each minus D: mean with and without 2025, sale months that differ from D, later and
+  earlier, sale months in Lahore and Multan in 2025; number of different sale months among the five windows in each market-season.
+- (b) The split. In Lahore and Multan in 2025, take the first month in which the 24- and the 36-month rules act differently. With median and
+  costs fixed, give the value of selling and the best value of waiting under the median, under each window, under D, and under a pool that
+  holds only the 12 extra months (forecasts issued 25 to 36 months earlier). For the horizon of the best waiting month: number, median and
+  10th and 90th percentile of the errors of the last 24 months and of the 12 extra months, before centering.
+
+## 6. Protection and proceeds under the safety-first rule (`code/safety_proceeds.py`)
+- M, D and R; own and shared fallback; all seasons and without 2025: sales below cost, shortfall averaged over all sales and over the sales
+  that fell short, value minus M's in rupees (market-seasons weighted equally, as in Table 4), and in rupees and in points with seasons weighted
+  equally, with the interval for the points.
+- A list of every market-season in which one of the three sold below cost: price and cost of May, sale month, shortfall in rupees and in percent
+  of the cost, under both fallbacks. Which avoided shortfalls are from 2025, and which are avoided only with the own fallback.
+- R against D: sale months that differ, wins and losses. Smallest one-sided sign-flip p-value that the number of seasons with a difference allows.
+
+## 7. Scores and decisions on the same forecasts (`code/matched_scores.py`)
+- Four sets of forecasts: (A) all 8,586 of Table 2; (B) those of A with an origin in the completed seasons, April 2013 to March 2026, for the 60
+  market-seasons of the decisions; (C) the fixed decision grid: origins May to December, target months up to January, the same rows for every way
+  whatever month it sold in; (D) as C, but for each way only the origins up to its own sale month under rule B (a diagnostic: its rows depend
+  on the decisions).
+- Quantile score of M, D, R, all past errors and the distribution as issued: mean over the rows and mean over the 13 seasons; D and R in
+  percent of M; R minus D by season with its interval. By lead: 1-3, 4-6 and 7-12 months (A, B), 1-3, 4-6 and 7-8 (C).
+- By decision month on the grid (480 market-months, each with the mean score of its reachable targets): months in which D and M act alike or
+  not, in which R and D act alike or not, and in which the median's best gain from waiting is within 1 percent of the value of selling, between 1
+  and 3 percent, or further away.
+- Reading: if D improves on M by less than half as much on the grid as over all forecasts, the 22 percent of the abstract is qualified there.
+
+## 8. Equation 7 where it matters (`code/switch_errors.py`)
+- The 11,520 market-months of v1.22, part 5, split into those in which M and D act alike and those in which they act differently, for the
+  recalibrated ensemble and for all 24 forecasters: absolute error of the approximation at the month that D values most, median, 90th percentile
+  and largest; wrong actions.
+- Rule B with the approximation in place of the exact certainty equivalent: how many of the 60 (ensemble) and 1,440 (24 forecasters) sale months
+  change, and H1.
+
+## 9. The price guarantee in three parts (`code/guarantee_parts.py`)
+- M5 without its floor, recalibrated; Lahore and Multan; final floor; August, November and April forecasts. (a) Chance of a shortfall: mean forecast,
+  frequency, Brier score. (b) Size if there is a shortfall: the forecast mean of F - P given P < F against the actual size in the city-harvests
+  with a shortfall: means and RMSE. (c) Their product, the expected payment of Table 8. The same with the median plus recent errors.
+
+## 10. The gap to the world price in every harvest (`code/gap_by_harvest.py`)
+- For each of the 13 seasons: the gap that M5 used in May (its deviation from the training average, mean over the markets, percent), the number of
+  markets in which M5 and SARIMA sold in different months (probabilistic advice, rule B, gamma 2), later and earlier, and M5 minus SARIMA in seasonal
+  CE. A figure of the gain against the gap, with 2022 and 2025 marked. Rank correlation with and without these two (description only).
+
+## 11. The wholesale row of 2024-25 (`code/unit_check.py`)
+- Second record: for every city and month from July 2021 to June 2025 with both an official wholesale and a WFP price, the ratio of the printed official
+  value to the WFP price: mean, lowest and highest before July 2024 and from July 2024 on.
+- Trace: every result that uses the row. The row is in the validation panel, and in the training data of the four global models from the
+  refit of April 2025 on. LightGBM and the forest are refitted without it; the ensemble, H1 and R minus D are computed again.
+
+## 12. What the screen would lose (`code/screen_payoff.py`)
+- The screen of v1.22, part 5 (cut-off from earlier seasons, first use 2016, 24 forecasters). The adviser follows D in flagged months and M in the
+  others. Against following D everywhere: sale months that differ, mean value (seasons weighted equally), largest single loss and gain, share of the
+  months on the selling path that are flagged. Inputs the screen needs, and the time to compute the distribution once the models are fitted.
+
+## 13. Presentation only, no new analysis
+- A table of the waiting thresholds of v1.22 (0, 0.25, 0.5, 1 and 2 percent) with the sale months that agree.
+- The sale month that changes when the forecast tails are cut off, by name.
+- One decision traced from its inputs to the sale (Multan, July 2024).
