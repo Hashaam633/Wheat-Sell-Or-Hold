@@ -1,4 +1,4 @@
-Output of the last two steps of run_all.sh in the full run of December 23, 2026 (draft v1.23; commit and versions: docs/run_manifest_v1.23.json).
+Output of the last two steps of run_all.sh in the full run of December 25, 2026 (draft v1.24; commit and versions: docs/run_manifest_v1.24.json).
 First the number check (left: computed here with separate code; right: the paper's file), then the unit tests.
 
 ==> verify_numbers.py
@@ -971,17 +971,256 @@ v1.23 trace: recent errors at lead 1           independent          175  paper f
 v1.23 trace: last outcome used at lead 1       independent        24294  paper file        24294  OK
 v1.23 trace: recent errors at lead 6           independent          150  paper file          150  OK
 v1.23 trace: last outcome used at lead 6       independent        24294  paper file        24294  OK
+v1.24 threshold 0: sale months that differ from the stored ones independent            0  paper file            0  OK
+v1.24 threshold 0: sales of M that change      independent            0  paper file            0  OK
+v1.24 threshold 0: sales of D that change      independent            0  paper file            0  OK
+v1.24 threshold 0: sales of R that change      independent            0  paper file            0  OK
+v1.24 threshold 0: R - D                       independent 2.2353496768840673  paper file 2.235349653846153  OK
+v1.24 threshold 0: sales in which R and D differ independent           18  paper file           18  OK
+v1.24 threshold 0: interval, lower end         independent -1.3837611603060678  paper file -1.3837611875000009  OK
+v1.24 threshold 0: interval, upper end         independent 6.002648001461584  paper file 6.002647964285714  OK
+v1.24 threshold 0: Lahore and Multan 2025      independent 1.7511031498240937  paper file 1.7511031384615383  OK
+v1.24 threshold 0: other harvests              independent 0.4842465270599701  paper file 0.4842465153846147  OK
+v1.24 threshold 0: largest other sale (Lahore 2022) independent 0.5926770996531222  paper file 0.5926771076923077  OK
+v1.24 threshold 0.25: sale months that differ from the stored ones independent            0  paper file            0  OK
+v1.24 threshold 0.25: sales of M that change   independent            5  paper file            5  OK
+v1.24 threshold 0.25: sales of D that change   independent            7  paper file            7  OK
+v1.24 threshold 0.25: sales of R that change   independent            4  paper file            4  OK
+v1.24 threshold 0.25: R - D                    independent 2.863369536713445  paper file 2.863369534615384  OK
+v1.24 threshold 0.25: sales in which R and D differ independent           18  paper file           18  OK
+v1.24 threshold 0.25: interval, lower end      independent -1.2239238799030097  paper file -1.2239239000000015  OK
+v1.24 threshold 0.25: interval, upper end      independent 6.798356446454125  paper file 6.798356466666665  OK
+v1.24 threshold 0.25: Lahore and Multan 2025   independent 1.581270278688824  paper file 1.5812702769230769  OK
+v1.24 threshold 0.25: other harvests           independent 1.2820992580246193  paper file 1.2820992576923071  OK
+v1.24 threshold 0.25: largest other sale (Lahore 2022) independent 0.5926770996531222  paper file 0.5926771076923077  OK
+v1.24 threshold 0.5: sale months that differ from the stored ones independent            0  paper file            0  OK
+v1.24 threshold 0.5: sales of M that change    independent           11  paper file           11  OK
+v1.24 threshold 0.5: sales of D that change    independent           10  paper file           10  OK
+v1.24 threshold 0.5: sales of R that change    independent           11  paper file           11  OK
+v1.24 threshold 0.5: R - D                     independent 2.697348611812946  paper file 2.6973486192307687  OK
+v1.24 threshold 0.5: sales in which R and D differ independent           19  paper file           19  OK
+v1.24 threshold 0.5: interval, lower end       independent -0.4572606575397411  paper file -0.4572606583333337  OK
+v1.24 threshold 0.5: interval, upper end       independent 5.802212341864012  paper file 5.80221237142857  OK
+v1.24 threshold 0.5: Lahore and Multan 2025    independent 0.8546959332113117  paper file 0.8546959384615382  OK
+v1.24 threshold 0.5: other harvests            independent 1.8426526786016346  paper file 1.8426526807692305  OK
+v1.24 threshold 0.5: largest other sale (Lahore 2022) independent 0.5926770996531222  paper file 0.5926771076923077  OK
+v1.24 threshold 1: sale months that differ from the stored ones independent            0  paper file            0  OK
+v1.24 threshold 1: sales of M that change      independent           19  paper file           19  OK
+v1.24 threshold 1: sales of D that change      independent           17  paper file           17  OK
+v1.24 threshold 1: sales of R that change      independent           16  paper file           16  OK
+v1.24 threshold 1: R - D                       independent 1.6501525922694509  paper file 1.6501525923076916  OK
+v1.24 threshold 1: sales in which R and D differ independent           18  paper file           18  OK
+v1.24 threshold 1: interval, lower end         independent -0.4063040666808446  paper file -0.40630404000000075  OK
+v1.24 threshold 1: interval, upper end         independent 3.747639488618565  paper file 3.747639471428571  OK
+v1.24 threshold 1: Lahore and Multan 2025      independent 0.21153633749406775  paper file 0.21153633846153833  OK
+v1.24 threshold 1: other harvests              independent 1.438616254775385  paper file 1.4386162538461535  OK
+v1.24 threshold 1: largest other sale (Lahore 2022) independent 0.636685010052937  paper file 0.6366850153846154  OK
+v1.24 threshold 2: sale months that differ from the stored ones independent            0  paper file            0  OK
+v1.24 threshold 2: sales of M that change      independent           24  paper file           24  OK
+v1.24 threshold 2: sales of D that change      independent           21  paper file           21  OK
+v1.24 threshold 2: sales of R that change      independent           25  paper file           25  OK
+v1.24 threshold 2: R - D                       independent 0.4702952990554326  paper file 0.47029528846153773  OK
+v1.24 threshold 2: sales in which R and D differ independent           16  paper file           16  OK
+v1.24 threshold 2: interval, lower end         independent -0.797317813210713  paper file -0.7973177750000007  OK
+v1.24 threshold 2: interval, upper end         independent 1.7181428610571674  paper file 1.7181428374999994  OK
+v1.24 threshold 2: Lahore and Multan 2025      independent -0.01504902613505785  paper file -0.015049030769230724  OK
+v1.24 threshold 2: other harvests              independent 0.48534432519048964  paper file 0.4853443192307686  OK
+v1.24 threshold 2: largest other sale (Quetta 2023) independent -0.316659327696885  paper file -0.3166593230769232  OK
+v1.24 Lahore May 2025, median: promised gain from waiting (%) independent -0.5781637157558861  paper file -0.5778188430699771  OK
+v1.24 Lahore May 2025, recal: promised gain from waiting (%) independent -3.0696295986394895  paper file -3.0696354041833573  OK
+v1.24 Lahore May 2025, pr36: promised gain from waiting (%) independent 0.7137583299432482  paper file 0.7141080416112278  OK
+v1.24 Lahore June 2025, pr36: promised gain from waiting (%) independent 2.478541983043403  paper file 2.478793094658438  OK
+v1.24 Lahore July 2025, pr36: promised gain from waiting (%) independent 1.7835651089572302  paper file 1.78334001212328  OK
+v1.24 Lahore August 2025, pr36: promised gain from waiting (%) independent 1.8322557638250192  paper file 1.832431518651223  OK
+v1.24 Lahore September 2025, pr36: promised gain from waiting (%) independent 3.0226653097905176  paper file 3.0224026510174085  OK
+v1.24 Lahore October 2025, pr36: promised gain from waiting (%) independent 1.417447870443378  paper file 1.4170103637224818  OK
+v1.24 Lahore November 2025, pr36: promised gain from waiting (%) independent 1.3544951167154151  paper file 1.3549958405195461  OK
+v1.24 Lahore December 2025, pr36: promised gain from waiting (%) independent 0.10490207747433367  paper file 0.10482546495462763  OK
+v1.24 Multan May 2025, median: promised gain from waiting (%) independent 2.94627897797477  paper file 2.946615504048511  OK
+v1.24 Multan June 2025, median: promised gain from waiting (%) independent 1.7157666824451523  paper file 1.7159511497237379  OK
+v1.24 Multan July 2025, median: promised gain from waiting (%) independent 0.6615327106652025  paper file 0.6613465353716652  OK
+v1.24 Multan August 2025, median: promised gain from waiting (%) independent 0.3611382995057033  paper file 0.36139213345209864  OK
+v1.24 Multan September 2025, median: promised gain from waiting (%) independent 1.439998074788118  paper file 1.4402944974998722  OK
+v1.24 Multan October 2025, median: promised gain from waiting (%) independent 0.7913971103754802  paper file 0.791731854444433  OK
+v1.24 Multan November 2025, median: promised gain from waiting (%) independent -0.48845527134229183  paper file -0.48849228254357335  OK
+v1.24 Multan May 2025, recal: promised gain from waiting (%) independent -1.623044826673048  paper file -1.6229776718605815  OK
+v1.24 Multan May 2025, pr36: promised gain from waiting (%) independent 4.199074018930871  paper file 4.199415074146584  OK
+v1.24 Multan June 2025, pr36: promised gain from waiting (%) independent 2.7885110201512076  paper file 2.7886976210389935  OK
+v1.24 Multan July 2025, pr36: promised gain from waiting (%) independent 1.4625559062815263  paper file 1.4623680889377377  OK
+v1.24 Multan August 2025, pr36: promised gain from waiting (%) independent 0.44217062876479307  paper file 0.44242483503211805  OK
+v1.24 Multan September 2025, pr36: promised gain from waiting (%) independent 2.4444564563384175  paper file 2.444755832690393  OK
+v1.24 Multan October 2025, pr36: promised gain from waiting (%) independent 1.6979054011065253  paper file 1.6982431450641489  OK
+v1.24 Multan November 2025, pr36: promised gain from waiting (%) independent 0.3081595384677671  paper file 0.30812222703098247  OK
+v1.24 Multan December 2025, pr36: promised gain from waiting (%) independent 1.1550542378813144  paper file 1.1555477539436643  OK
+v1.24 own fallback, all, d_minus_m: rupee interval, lower end independent -65.70900192381666  paper file -65.70900192373334  OK
+v1.24 own fallback, all, d_minus_m: rupee interval, upper end independent 164.41542699421672  paper file 164.41542699413336  OK
+v1.24 own fallback, all, r_minus_m: rupee interval, lower end independent -36.075572384750004  paper file -36.075572384666664  OK
+v1.24 own fallback, all, r_minus_m: rupee interval, upper end independent 214.97540574394012  paper file 214.97540574384007  OK
+v1.24 own fallback, all, r_minus_d: rupee interval, lower end independent 2.8082225352750214  paper file 2.80822253540002  OK
+v1.24 own fallback, all, r_minus_d: rupee interval, upper end independent 60.004512334471414  paper file 60.00451233439999  OK
+v1.24 own fallback, without 2025, d_minus_m: rupee interval, lower end independent -78.85080230857999  paper file -78.85080230848  OK
+v1.24 own fallback, without 2025, d_minus_m: rupee interval, upper end independent 34.920682648100026  paper file 34.92068264800001  OK
+v1.24 own fallback, without 2025, r_minus_m: rupee interval, lower end independent -49.16617972745998  paper file -49.16617972735999  OK
+v1.24 own fallback, without 2025, r_minus_m: rupee interval, upper end independent 58.256049118616666  paper file 58.25604911853335  OK
+v1.24 own fallback, without 2025, r_minus_d: rupee interval, lower end independent -1.7719108135  paper file -1.7719108133333334  OK
+v1.24 own fallback, without 2025, r_minus_d: rupee interval, upper end independent 52.202205691460016  paper file 52.20220569136002  OK
+v1.24 shared fallback, all, d_minus_m: rupee interval, lower end independent -69.29167783337999  paper file -69.29167783327999  OK
+v1.24 shared fallback, all, d_minus_m: rupee interval, upper end independent 34.315124824083355  paper file 34.315124824000016  OK
+v1.24 shared fallback, all, r_minus_m: rupee interval, lower end independent -42.74674402532856  paper file -42.74674402525712  OK
+v1.24 shared fallback, all, r_minus_m: rupee interval, upper end independent 55.56709990995  paper file 55.56709990986666  OK
+v1.24 shared fallback, all, r_minus_d: rupee interval, lower end independent -1.3289331101250068  paper file -1.3289331100000001  OK
+v1.24 shared fallback, all, r_minus_d: rupee interval, upper end independent 48.12652307401428  paper file 48.126523073942856  OK
+v1.24 shared fallback, without 2025, d_minus_m: rupee interval, lower end independent -79.80648815658  paper file -79.80648815648  OK
+v1.24 shared fallback, without 2025, d_minus_m: rupee interval, upper end independent 33.68715569610001  paper file 33.68715569600001  OK
+v1.24 shared fallback, without 2025, r_minus_m: rupee interval, lower end independent -50.2129431921  paper file -50.212943192  OK
+v1.24 shared fallback, without 2025, r_minus_m: rupee interval, upper end independent 57.72214749861667  paper file 57.72214749853333  OK
+v1.24 shared fallback, without 2025, r_minus_d: rupee interval, lower end independent -1.7719108135  paper file -1.7719108133333334  OK
+v1.24 shared fallback, without 2025, r_minus_d: rupee interval, upper end independent 52.202205691460016  paper file 52.20220569136002  OK
+v1.24 seven models: sale months that differ from the stored ones independent            0  paper file            0  OK
+v1.24 seven models, R - D                      independent 1.6076349214269412  paper file 1.6076349461538457  OK
+v1.24 seven models, R - D: sales that differ   independent           13  paper file           13  OK
+v1.24 seven less eleven, R - D                 independent -0.6277147554571262  paper file -0.6277147076923071  OK
+v1.24 seven less eleven, R - D: lower end      independent -4.403740474647566  paper file -4.403740425  OK
+v1.24 seven less eleven, R - D: upper end      independent 2.6525401199019014  paper file 2.6525401500000005  OK
+v1.24 seven less eleven, R - D, 2013           independent          0.0  paper file          0.0  OK
+v1.24 seven less eleven, R - D, 2014           independent -1.6588368397164044  paper file -1.6588367500000007  OK
+v1.24 seven less eleven, R - D, 2015           independent -1.329360818162073  paper file -1.3293607499999998  OK
+v1.24 seven less eleven, R - D, 2016           independent          0.0  paper file          0.0  OK
+v1.24 seven less eleven, R - D, 2017           independent -0.049743617292674625  paper file -0.04974350000000183  OK
+v1.24 seven less eleven, R - D, 2018           independent          0.0  paper file          0.0  OK
+v1.24 seven less eleven, R - D, 2019           independent          0.0  paper file          0.0  OK
+v1.24 seven less eleven, R - D, 2020           independent -2.133103741754349  paper file -2.1331036000000037  OK
+v1.24 seven less eleven, R - D, 2021           independent -2.0595139152778996  paper file -2.059513799999999  OK
+v1.24 seven less eleven, R - D, 2022           independent 7.738798048971263  paper file 7.738797800000001  OK
+v1.24 seven less eleven, R - D, 2023           independent 7.463753024567454  paper file 7.463753200000004  OK
+v1.24 seven less eleven, R - D, 2024           independent 6.827694325191014  paper file 6.827694400000002  OK
+v1.24 seven less eleven, R - D, 2025           independent -22.95997828746897  paper file -22.959978199999995  OK
+v1.24 seven models, D - M                      independent -0.126425732751937  paper file -0.12642573846153857  OK
+v1.24 seven models, D - M: sales that differ   independent            6  paper file            6  OK
+v1.24 seven less eleven, D - M                 independent 0.23654930973501845  paper file 0.23654929230769223  OK
+v1.24 seven less eleven, D - M: lower end      independent -2.033972947087833  paper file -2.0339729714285717  OK
+v1.24 seven less eleven, D - M: upper end      independent 2.493843330473718  paper file 2.493843333333333  OK
+v1.24 seven less eleven, D - M, 2013           independent          0.0  paper file          0.0  OK
+v1.24 seven less eleven, D - M, 2014           independent          0.0  paper file          0.0  OK
+v1.24 seven less eleven, D - M, 2015           independent 0.50100790540063  paper file     0.501008  OK
+v1.24 seven less eleven, D - M, 2016           independent          0.0  paper file          0.0  OK
+v1.24 seven less eleven, D - M, 2017           independent          0.0  paper file          0.0  OK
+v1.24 seven less eleven, D - M, 2018           independent          0.0  paper file          0.0  OK
+v1.24 seven less eleven, D - M, 2019           independent          0.0  paper file          0.0  OK
+v1.24 seven less eleven, D - M, 2020           independent 2.1331037417543497  paper file 2.133103600000004  OK
+v1.24 seven less eleven, D - M, 2021           independent -0.22327230456944402  paper file -0.22327240000000081  OK
+v1.24 seven less eleven, D - M, 2022           independent 7.704802295490598  paper file    7.7048024  OK
+v1.24 seven less eleven, D - M, 2023           independent -5.6733718555196155  paper file -5.673371800000003  OK
+v1.24 seven less eleven, D - M, 2024           independent -9.065446678995848  paper file -9.065446999999999  OK
+v1.24 seven less eleven, D - M, 2025           independent 7.698317922994569  paper file 7.698317999999997  OK
+v1.24 seven models, R - M                      independent 1.481209188675004  paper file 1.4812092076923071  OK
+v1.24 seven models, R - M: sales that differ   independent           13  paper file           13  OK
+v1.24 seven less eleven, R - M                 independent -0.39116544572210815  paper file -0.3911654153846151  OK
+v1.24 seven less eleven, R - M: lower end      independent -3.4825804510980634  paper file -3.482580349999999  OK
+v1.24 seven less eleven, R - M: upper end      independent 2.725980830659263  paper file 2.725980891666667  OK
+v1.24 seven less eleven, R - M, 2013           independent          0.0  paper file          0.0  OK
+v1.24 seven less eleven, R - M, 2014           independent -1.6588368397164044  paper file -1.6588367500000007  OK
+v1.24 seven less eleven, R - M, 2015           independent -0.8283529127614431  paper file -0.8283527499999997  OK
+v1.24 seven less eleven, R - M, 2016           independent          0.0  paper file          0.0  OK
+v1.24 seven less eleven, R - M, 2017           independent -0.049743617292674625  paper file -0.04974350000000183  OK
+v1.24 seven less eleven, R - M, 2018           independent          0.0  paper file          0.0  OK
+v1.24 seven less eleven, R - M, 2019           independent          0.0  paper file          0.0  OK
+v1.24 seven less eleven, R - M, 2020           independent          0.0  paper file          0.0  OK
+v1.24 seven less eleven, R - M, 2021           independent -2.2827862198473436  paper file   -2.2827862  OK
+v1.24 seven less eleven, R - M, 2022           independent 15.44360034446186  paper file   15.4436002  OK
+v1.24 seven less eleven, R - M, 2023           independent 1.7903811690478388  paper file 1.7903814000000007  OK
+v1.24 seven less eleven, R - M, 2024           independent -2.237752353804834  paper file -2.237752599999998  OK
+v1.24 seven less eleven, R - M, 2025           independent -15.261660364474405  paper file -15.261660199999998  OK
+v1.24 sales of M that change                   independent           14  paper file           14  OK
+v1.24 sales of M that move later               independent            7  paper file            7  OK
+v1.24 sales of D that change                   independent           13  paper file           13  OK
+v1.24 sales of D that move later               independent           10  paper file           10  OK
+v1.24 sales of R that change                   independent           15  paper file           15  OK
+v1.24 sales of R that move later               independent            9  paper file            9  OK
+v1.24 seven models: quantile score, median     independent 0.12879093505747571  paper file 0.12879093505747571  OK
+v1.24 seven models: quantile score, recal      independent 0.10040743401712601  paper file 0.100407434017126  OK
+v1.24 seven models: quantile score, pr36       independent 0.10041607534898507  paper file 0.10041607534898507  OK
+v1.24 sales whose R - D differs between the sets independent           20  paper file           20  OK
+v1.24 networks, start 1: sales of median that change without the row independent            1  paper file            1  OK
+v1.24 networks, start 1: sales of recal that change without the row independent            0  paper file            0  OK
+v1.24 networks, start 1: sales of pr36 that change without the row independent            1  paper file            1  OK
+v1.24 networks, start 1, as used: H1           independent -0.9373781846153836  paper file -0.9373781846153866  OK
+v1.24 networks, start 1, as used: R - D        independent 2.065516792307689  paper file 2.065516792307691  OK
+v1.24 networks, start 1, without the row: H1   independent -0.863986938461538  paper file -0.863986938461541  OK
+v1.24 networks, start 1, without the row: R - D independent 1.7045353923076882  paper file 1.7045353923076902  OK
+v1.24 networks, start 2: sales of median that change without the row independent            1  paper file            1  OK
+v1.24 networks, start 2: sales of recal that change without the row independent            0  paper file            0  OK
+v1.24 networks, start 2: sales of pr36 that change without the row independent            2  paper file            2  OK
+v1.24 networks, start 2, as used: H1           independent -0.863986938461538  paper file -0.863986938461541  OK
+v1.24 networks, start 2, as used: R - D        independent 1.7045353923076882  paper file 1.7045353923076902  OK
+v1.24 networks, start 2, without the row: H1   independent -1.611426292307692  paper file -1.6114262923076956  OK
+v1.24 networks, start 2, without the row: R - D independent 3.1335085153846127  paper file 3.133508515384615  OK
+v1.24 networks, start 3: sales of median that change without the row independent            1  paper file            1  OK
+v1.24 networks, start 3: sales of recal that change without the row independent            0  paper file            0  OK
+v1.24 networks, start 3: sales of pr36 that change without the row independent            2  paper file            2  OK
+v1.24 networks, start 3, as used: H1           independent -0.36297503076922943  paper file -0.3629750307692326  OK
+v1.24 networks, start 3, as used: R - D        independent 1.7045353923076882  paper file 1.7045353923076902  OK
+v1.24 networks, start 3, without the row: H1   independent -0.863986938461538  paper file -0.863986938461541  OK
+v1.24 networks, start 3, without the row: R - D independent 2.8745791769230737  paper file 2.8745791769230755  OK
+v1.24 networks, start 4: sales of median that change without the row independent            3  paper file            3  OK
+v1.24 networks, start 4: sales of recal that change without the row independent            0  paper file            0  OK
+v1.24 networks, start 4: sales of pr36 that change without the row independent            3  paper file            3  OK
+v1.24 networks, start 4, as used: H1           independent -1.0061346307692287  paper file -1.0061346307692314  OK
+v1.24 networks, start 4, as used: R - D        independent 2.065516792307689  paper file 2.065516792307691  OK
+v1.24 networks, start 4, without the row: H1   independent -2.2379274769230775  paper file -2.2379274769230793  OK
+v1.24 networks, start 4, without the row: R - D independent 2.9758478076923054  paper file 2.9758478076923085  OK
+v1.24 networks, start 5: sales of median that change without the row independent            2  paper file            2  OK
+v1.24 networks, start 5: sales of recal that change without the row independent            0  paper file            0  OK
+v1.24 networks, start 5: sales of pr36 that change without the row independent            2  paper file            2  OK
+v1.24 networks, start 5, as used: H1           independent -0.8920975692307679  paper file -0.8920975692307707  OK
+v1.24 networks, start 5, as used: R - D        independent 2.451974746153844  paper file 2.451974746153847  OK
+v1.24 networks, start 5, without the row: H1   independent -1.0061346307692287  paper file -1.0061346307692314  OK
+v1.24 networks, start 5, without the row: R - D independent 3.12785802307692  paper file 3.127858023076923  OK
+v1.24 networks, start 1, as used: sale months that differ from the stored ones independent            0  paper file            0  OK
+v1.24 networks: sale months of 2025 that differ from the stored ones independent            0  paper file            0  OK
+v1.24 networks: forecasts below 1 percent of the price independent           13  paper file           13  OK
+v1.24 networks: of these, known by December 2025 independent            0  paper file            0  OK
+v1.24 networks, deepar: change without the row (%) independent 5.961535076376601  paper file 5.961535076376685  OK
+v1.24 networks, deepar: change between two starts (%) independent 4.23533752503058  paper file 4.235337525030504  OK
+v1.24 networks, tft: change without the row (%) independent 5.600015864656349  paper file 5.600015864656305  OK
+v1.24 networks, tft: change between two starts (%) independent 6.2384417944977955  paper file 6.23844179449779  OK
+v1.24 headline number 60 (market-seasons: five markets, 2013 to 2025 (Quetta from 2018) independent         60.0  paper file         60.0  OK
+v1.24 headline number 13 (harvests with a complete selling season) independent         13.0  paper file         13.0  OK
+v1.24 headline number 22 (percent by which the recalibrated distribution scores better) independent         22.0  paper file         22.0  OK
+v1.24 headline number 52 (market-seasons in which the distribution and the median sell) independent         52.0  paper file         52.0  OK
+v1.24 headline number −0.36 (planned test: distribution minus median, points of the harve) independent        -0.36  paper file        -0.36  OK
+v1.24 headline number −2.48 (lower end of its 90 percent interval) independent        -2.48  paper file        -2.48  OK
+v1.24 headline number +1.76 (upper end of its 90 percent interval) independent         1.76  paper file         1.76  OK
+v1.24 headline number 2.24 (recent errors (36 months) minus distribution, points of the ) independent         2.24  paper file         2.24  OK
+v1.24 headline number −1.38 (lower end of its 90 percent interval) independent        -1.38  paper file        -1.38  OK
+v1.24 headline number +6.00 (upper end of its 90 percent interval) independent          6.0  paper file          6.0  OK
+v1.24 headline number 78 (percent of this difference that comes from two sales of 2025) independent         78.0  paper file         78.0  OK
+v1.24 headline number −0.60 (the same difference with errors of 24 months (abstract and c) independent         -0.6  paper file         -0.6  OK
+v1.24 headline number +0.64 (with errors of 48 months (abstract in words: shrank)) independent         0.64  paper file         0.64  OK
+v1.24 headline number −0.27 (with errors of 60 months (in words: reversed)) independent        -0.27  paper file        -0.27  OK
+v1.24 headline number −0.71 (with all past errors (in words: reversed)) independent        -0.71  paper file        -0.71  OK
+v1.24 headline number +1.75 (points that two sales of 2025 add to the difference of 2.24) independent         1.75  paper file         1.75  OK
+v1.24 headline number +0.21 (the same if waiting must promise 1 percent more than selling) independent         0.21  paper file         0.21  OK
+v1.24 headline number +1.61 (recent errors minus distribution with seven of the eleven mo) independent         1.61  paper file         1.61  OK
+v1.24 headline number +15.01 (its largest harvest, 2022 (in words: with seven models the d) independent        15.01  paper file        15.01  OK
+v1.24 headline number −0.20 (its harvest of 2025, +22.76 with eleven models) independent         -0.2  paper file         -0.2  OK
+v1.24 headline number 9 (sales below the cost of production, safety-first rule, media) independent          9.0  paper file          9.0  OK
+v1.24 headline number 2 (the same with the distribution (and with the recent errors)) independent          2.0  paper file          2.0  OK
+v1.24 headline number 7 (the same when all methods share one fallback) independent          7.0  paper file          7.0  OK
+v1.24 headline number 4 (shared fallback, without 2025, median) independent          4.0  paper file          4.0  OK
+v1.24 headline number 3 (shared fallback, without 2025, distribution) independent          3.0  paper file          3.0  OK
+v1.24 headline number 94 (percent of the world-price model's gain over SARIMA that com) independent         94.0  paper file         94.0  OK
 
-ALL MATCH (966/966)
+ALL MATCH (1205/1205)
 
 ==> unit tests
-.....................................                                    [100%]
+.........................................                                [100%]
 =============================== warnings summary ===============================
 tests/test_us.py::test_no_look_ahead
 tests/test_us.py::test_no_look_ahead
-  /usr/local/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=10560) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  /usr/local/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=1763) is multi-threaded, use of fork() may lead to deadlocks in the child.
     self.pid = os.fork()
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-37 passed, 2 warnings in 61.48s (0:01:01)
+41 passed, 2 warnings in 68.15s (0:01:08)
 exit 0
