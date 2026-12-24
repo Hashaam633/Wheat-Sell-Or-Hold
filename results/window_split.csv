@@ -1,0 +1,17 @@
+market,month,description,sell_now,best_wait,best_month,gain_pct,sells,value_at_common_month,common_month,errors,median_error,p10,p90,p10_centered,p90_centered
+Lahore,May,median,1.000000,0.994222,December,-0.577819,True,0.994222,December,,,,,,
+Lahore,May,distribution,1.000000,0.969304,June,-3.069635,True,0.939097,December,,,,,,
+Lahore,May,errors of 24 months,1.000000,0.979012,January,-2.098772,True,0.954603,December,85.000000,-0.265356,-0.494387,-0.139052,-0.229031,0.126304
+Lahore,May,errors of 36 months,1.000000,1.007141,December,0.714108,False,1.007141,December,145.000000,-0.163848,-0.449707,0.307898,-0.285859,0.471746
+Lahore,May,errors of 48 months,1.000000,0.984412,June,-1.558777,True,0.967263,December,205.000000,-0.048861,-0.423680,0.301581,-0.374819,0.350442
+Lahore,May,errors of 60 months,1.000000,0.982465,June,-1.753462,True,0.967089,December,265.000000,-0.034399,-0.385020,0.293978,-0.350621,0.328378
+Lahore,May,all past errors,1.000000,0.988403,July,-1.159716,True,0.979888,December,779.000000,-0.001812,-0.179823,0.193049,-0.178011,0.194861
+Lahore,May,only the 12 extra months,1.000000,0.999903,July,-0.009734,True,0.914774,December,60.000000,0.206804,-0.144284,0.370261,-0.351088,0.163457
+Multan,July,median,0.990218,0.996767,January,0.661347,False,0.996767,January,,,,,,
+Multan,July,distribution,0.990218,0.958937,August,-3.159001,True,0.929920,January,,,,,,
+Multan,July,errors of 24 months,0.990218,0.971739,August,-1.866210,True,0.950512,January,90.000000,-0.229233,-0.453744,-0.119763,-0.224512,0.109470
+Multan,July,errors of 36 months,0.990218,1.004699,January,1.462368,False,1.004699,January,150.000000,-0.163119,-0.421130,0.263291,-0.258011,0.426410
+Multan,July,errors of 48 months,0.990218,1.008955,January,1.892158,False,1.008955,January,210.000000,-0.088567,-0.377276,0.282309,-0.288708,0.370876
+Multan,July,errors of 60 months,0.990218,0.979587,January,-1.073627,True,0.979587,January,270.000000,-0.051095,-0.328778,0.264624,-0.277683,0.315719
+Multan,July,all past errors,0.990218,0.985280,January,-0.498687,True,0.985280,January,794.000000,-0.003681,-0.179743,0.174267,-0.176062,0.177948
+Multan,July,only the 12 extra months,0.990218,1.015315,November,2.534520,False,0.997555,January,60.000000,0.051224,-0.189853,0.332599,-0.241077,0.281376

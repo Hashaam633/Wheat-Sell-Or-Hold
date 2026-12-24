@@ -1,61 +1,61 @@
-market,season,sale_month_median,sale_month_recal,sale_month_pr36,shortfall_pct_median,shortfall_pct_recal,shortfall_pct_pr36,fallback_median,fallback_recal,fallback_pr36
-Lahore,2013,Dec,Dec,Dec,0,0,0,False,False,False
-Multan,2013,Jan,Jan,Jan,0,0,0,False,False,False
-Karachi,2013,May,May,May,0,0,0,False,False,False
-Peshawar,2013,Jan,Jan,Jan,0,0,0,False,False,False
-Lahore,2014,Dec,Dec,Dec,0,0,0,False,False,False
-Multan,2014,Jan,Jan,Jan,0,0,0,False,False,False
-Karachi,2014,May,May,May,0,0,0,False,False,False
-Peshawar,2014,Jan,Jan,Dec,0,0,0,False,False,False
-Lahore,2015,May,May,May,0,0,0,False,False,False
-Multan,2015,Aug,Aug,May,6.04325,5.1301,5.1301,True,True,True
-Karachi,2015,May,May,May,0,0,0,False,False,False
-Peshawar,2015,May,May,May,0,0,0,False,False,False
-Lahore,2016,May,May,May,0,0,0,False,False,False
-Multan,2016,May,May,May,2.18167,0,0,True,True,True
-Karachi,2016,May,May,May,0,0,0,False,False,False
-Peshawar,2016,May,May,May,0,0,0,False,False,False
-Lahore,2017,May,May,May,0,0,0,False,False,False
-Multan,2017,May,May,May,0,0,0,False,False,False
-Karachi,2017,May,May,May,0,0,0,False,False,False
-Peshawar,2017,May,May,May,0,0,0,False,False,False
-Lahore,2018,May,May,May,0,0,0,False,False,False
-Multan,2018,Nov,Nov,Dec,0,0,0,False,True,True
-Karachi,2018,May,May,May,0,0,0,False,False,False
-Peshawar,2018,May,May,May,0,0,0,False,False,False
-Quetta,2018,May,May,May,0,0,0,False,False,False
-Lahore,2019,May,May,May,0,0,0,False,False,False
-Multan,2019,Jun,Jun,Jun,0,0,0,False,False,False
-Karachi,2019,May,May,May,0,0,0,False,False,False
-Peshawar,2019,May,May,May,0,0,0,False,False,False
-Quetta,2019,May,May,May,0,0,0,False,False,False
-Lahore,2020,Jun,May,Jun,0,0,0,False,False,False
-Multan,2020,Jan,Dec,Jan,0,0,0,False,False,False
-Karachi,2020,May,May,Jan,0,0,0,False,False,False
-Peshawar,2020,May,May,Jul,0,0,0,False,False,False
-Quetta,2020,May,May,May,0,0,0,False,False,False
-Lahore,2021,Jan,Jan,Jan,0,0,0,False,False,False
-Multan,2021,Nov,Nov,Jan,0,0,0,False,False,False
-Karachi,2021,Jan,Jan,Jan,0,0,0,False,False,False
-Peshawar,2021,Nov,Nov,Jan,0,0,0,False,False,False
-Quetta,2021,May,May,May,0,0,0,False,False,False
-Lahore,2022,Jan,Oct,Jan,0,0,0,False,False,False
-Multan,2022,Oct,Oct,Oct,0,0,0,False,False,False
-Karachi,2022,Oct,Oct,Oct,0,0,0,False,False,False
-Peshawar,2022,Oct,Oct,Nov,0,0,0,False,False,False
-Quetta,2022,May,May,May,0,0,0,False,False,False
-Lahore,2023,Jan,Jan,Jan,0,0,0,False,False,False
-Multan,2023,Jan,Jan,Jan,0,0,0,False,False,False
-Karachi,2023,Jul,Jul,Sep,0,0,0,False,False,False
-Peshawar,2023,Jul,Jun,Jan,0,0,0,False,False,False
-Quetta,2023,Jan,May,Jan,0,0,0,False,False,False
-Lahore,2024,Jan,May,Jan,20.5001,0,0,True,False,False
-Multan,2024,Jan,Jul,Jul,28.5536,28.5536,28.5536,True,True,True
-Karachi,2024,May,May,May,0,0,0,False,False,False
-Peshawar,2024,May,May,Jul,0,0,0,False,False,False
-Quetta,2024,May,May,May,0,0,0,False,False,False
-Lahore,2025,May,May,Jan,25.8963,0,0,True,True,True
-Multan,2025,Nov,May,Jan,1.01058,0,0,True,True,True
-Karachi,2025,May,May,May,28.0434,0,0,True,True,True
-Peshawar,2025,May,May,May,21.1501,0,0,True,True,True
-Quetta,2025,May,May,May,28.0434,0,0,True,True,True
+market,season,whose_month_differs,recent_errors_minus_distribution_pp,sale_month_median,sale_month_recal,sale_month_pr36,shortfall_pct_median,shortfall_pct_recal,shortfall_pct_pr36,fallback_median,fallback_recal,fallback_pr36
+Lahore,2013,none,0,Dec,Dec,Dec,0,0,0,False,False,False
+Multan,2013,none,0,Jan,Jan,Jan,0,0,0,False,False,False
+Karachi,2013,none,0,May,May,May,0,0,0,False,False,False
+Peshawar,2013,none,0,Jan,Jan,Jan,0,0,0,False,False,False
+Lahore,2014,none,0,Dec,Dec,Dec,0,0,0,False,False,False
+Multan,2014,none,0,Jan,Jan,Jan,0,0,0,False,False,False
+Karachi,2014,none,0,May,May,May,0,0,0,False,False,False
+Peshawar,2014,only the recent errors,6.63535,Jan,Jan,Dec,0,0,0,False,False,False
+Lahore,2015,none,0,May,May,May,0,0,0,False,False,False
+Multan,2015,only the recent errors,5.31744,Aug,Aug,May,6.04325,5.1301,5.1301,True,True,True
+Karachi,2015,none,0,May,May,May,0,0,0,False,False,False
+Peshawar,2015,none,0,May,May,May,0,0,0,False,False,False
+Lahore,2016,none,0,May,May,May,0,0,0,False,False,False
+Multan,2016,none,0,May,May,May,2.18167,0,0,True,True,True
+Karachi,2016,none,0,May,May,May,0,0,0,False,False,False
+Peshawar,2016,none,0,May,May,May,0,0,0,False,False,False
+Lahore,2017,none,0,May,May,May,0,0,0,False,False,False
+Multan,2017,none,0,May,May,May,0,0,0,False,False,False
+Karachi,2017,none,0,May,May,May,0,0,0,False,False,False
+Peshawar,2017,none,0,May,May,May,0,0,0,False,False,False
+Lahore,2018,none,0,May,May,May,0,0,0,False,False,False
+Multan,2018,only the recent errors,-1.35738,Nov,Nov,Dec,0,0,0,False,True,True
+Karachi,2018,none,0,May,May,May,0,0,0,False,False,False
+Peshawar,2018,none,0,May,May,May,0,0,0,False,False,False
+Quetta,2018,none,0,May,May,May,0,0,0,False,False,False
+Lahore,2019,none,0,May,May,May,0,0,0,False,False,False
+Multan,2019,none,0,Jun,Jun,Jun,0,0,0,False,False,False
+Karachi,2019,none,0,May,May,May,0,0,0,False,False,False
+Peshawar,2019,none,0,May,May,May,0,0,0,False,False,False
+Quetta,2019,none,0,May,May,May,0,0,0,False,False,False
+Lahore,2020,only the distribution,12.8456,Jun,May,Jun,0,0,0,False,False,False
+Multan,2020,only the distribution,-2.18012,Jan,Dec,Jan,0,0,0,False,False,False
+Karachi,2020,only the recent errors,14.3608,May,May,Jan,0,0,0,False,False,False
+Peshawar,2020,only the recent errors,25.4265,May,May,Jul,0,0,0,False,False,False
+Quetta,2020,none,0,May,May,May,0,0,0,False,False,False
+Lahore,2021,none,0,Jan,Jan,Jan,0,0,0,False,False,False
+Multan,2021,only the recent errors,-1.11636,Nov,Nov,Jan,0,0,0,False,False,False
+Karachi,2021,none,0,Jan,Jan,Jan,0,0,0,False,False,False
+Peshawar,2021,only the recent errors,2.26668,Nov,Nov,Jan,0,0,0,False,False,False
+Quetta,2021,none,0,May,May,May,0,0,0,False,False,False
+Lahore,2022,only the distribution,38.524,Jan,Oct,Jan,0,0,0,False,False,False
+Multan,2022,none,0,Oct,Oct,Oct,0,0,0,False,False,False
+Karachi,2022,none,0,Oct,Oct,Oct,0,0,0,False,False,False
+Peshawar,2022,only the recent errors,-2.15031,Oct,Oct,Nov,0,0,0,False,False,False
+Quetta,2022,none,0,May,May,May,0,0,0,False,False,False
+Lahore,2023,none,0,Jan,Jan,Jan,0,0,0,False,False,False
+Multan,2023,none,0,Jan,Jan,Jan,0,0,0,False,False,False
+Karachi,2023,only the recent errors,-8.742,Jul,Jul,Sep,0,0,0,False,False,False
+Peshawar,2023,all three differ,-7.99391,Jul,Jun,Jan,0,0,0,False,False,False
+Quetta,2023,only the distribution,-20.5829,Jan,May,Jan,0,0,0,False,False,False
+Lahore,2024,only the distribution,-25.1989,Jan,May,Jan,20.5001,0,0,True,False,False
+Multan,2024,both together,0,Jan,Jul,Jul,28.5536,28.5536,28.5536,True,True,True
+Karachi,2024,none,0,May,May,May,0,0,0,False,False,False
+Peshawar,2024,only the recent errors,-7.56669,May,May,Jul,0,0,0,False,False,False
+Quetta,2024,none,0,May,May,May,0,0,0,False,False,False
+Lahore,2025,only the recent errors,52.8445,May,May,Jan,25.8963,0,0,True,True,True
+Multan,2025,all three differ,60.9772,Nov,May,Jan,1.01058,0,0,True,True,True
+Karachi,2025,none,0,May,May,May,28.0434,0,0,True,True,True
+Peshawar,2025,none,0,May,May,May,21.1501,0,0,True,True,True
+Quetta,2025,none,0,May,May,May,28.0434,0,0,True,True,True

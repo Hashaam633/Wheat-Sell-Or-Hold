@@ -113,7 +113,7 @@ az.set_title('(b) Detail of the dashed box: each recalibrated model labeled (+R)
 fig.tight_layout(); fig.savefig(FIG + 'fig2_accuracy_calibration.png'); plt.close(fig)
 print('fig7 written')
 
-# (Figures 1, 3, 4, 5 and 6 of the main text come from make_figures_v122.py since draft v1.22.)
+# (Figures 1, 3, 4, 5 and 6 of the main text come from make_figures_v123.py since draft v1.22.)
 
 # ---------------------------------------------------------------- Paper Figure 6 (v1.11, exploratory): choosing the level of a price guarantee
 import json as _json

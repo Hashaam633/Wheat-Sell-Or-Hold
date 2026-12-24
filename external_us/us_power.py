@@ -7,7 +7,7 @@ the true mean is known; the three crops of a year share one draw with probabilit
 yearly number is their average. The rule of us_test.py is then applied: a statement needs both the sign-flip test (here 1,999 random
 patterns) and the studentized bootstrap (here 999 draws). U.S. differences may vary more or less than Pakistani ones, so the
 calculation is repeated with half and with 1.5 times the spread. The rows with a true mean of -1 and +1 show the error rates of
-'not worse' and 'equivalent' at the margin.
+'not worse' and 'equivalent' at the margin. case_1 to case_7: share of the studies in each row of the table in Section 6 of the protocol.
 Output: printed table and external_us/results/us_power.json
 """
 import json
@@ -18,6 +18,7 @@ import pandas as pd
 
 from us_config import HERE, MARGIN, SEASONS, SEED
 import paired_tests as PT
+from us_test import case
 
 
 def main(n_sim=2000, n_flips=1999, n_boot=999):
@@ -40,8 +41,9 @@ def main(n_sim=2000, n_flips=1999, n_boot=999):
             e = np.where(rng.random((n_sim, n, 1)) < shared, common, own).mean(2); lo, hi = lower(e), -lower(-e)
             for mu in (-1, 0, 1, 2):
                 ni, sup, up = lo + mu > -MARGIN, lo + mu > 0, hi + mu < MARGIN
+                c = np.array([case(a, b) for a, b in zip(lo + mu, hi + mu)])
                 out['rows'].append(dict(crops=crops, shared=shared, spread=scale, sd_of_yearly_number=float(e.std()), half_width=float(((hi - lo) / 2).mean()), true_mean=mu,
-                                        not_worse=float(ni.mean()), better=float(sup.mean()), equivalent=float((ni & up).mean())))
+                                        not_worse=float(ni.mean()), better=float(sup.mean()), equivalent=float((ni & up).mean()), **{f'case_{j}': float((c == j).mean()) for j in range(1, 8)}))
     print(json.dumps(out['pakistan'])); print(pd.DataFrame(out['rows']).round(3).to_string(index=False))
     os.makedirs(os.path.join(HERE, 'results'), exist_ok=True)
     json.dump(out, open(os.path.join(HERE, 'results', 'us_power.json'), 'w'), indent=1)

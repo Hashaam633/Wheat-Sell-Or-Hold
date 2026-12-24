@@ -227,3 +227,59 @@ def test_crps_of_equally_likely_points():
         x = np.sort(r_.normal(size=30)); y = float(r_.normal()); z = np.sort(np.r_[x, y]); m = (z[:-1] + z[1:]) / 2
         F = np.searchsorted(x, m, side='right') / len(x)
         assert abs(RS.crps_equal_points(x, y) - float(((F - (y <= m)) ** 2 * np.diff(z)).sum())) < 1e-10
+
+
+# ---- v1.23: accounting of decisions, influence of harvests, the safety table, Equation 7 at a decision
+def _small_panel():
+    """Three harvests with 2, 2 and 3 markets; values and sale months chosen by hand so that every pattern occurs."""
+    idx = pd.MultiIndex.from_tuples([(2023, 'a'), (2023, 'b'), (2024, 'a'), (2024, 'b'), (2025, 'a'), (2025, 'b'), (2025, 'c')], names=['season', 'unique_id'])
+    K = pd.DataFrame({'median': [0, 2, 8, 8, 3, 1, 5], 'recal': [0, 2, 0, 2, 1, 1, 0], 'pr36': [0, 8, 8, 2, 8, 1, 0]}, index=idx)
+    path = np.array([1.0, 1.1, 0.9, 1.2, 1.0, 1.3, 1.0, 1.0, 0.8])
+    return K.map(lambda k: path[k]), K
+
+
+def test_three_way_accounting_adds_up():
+    import decision_accounting as DA
+    V, K = _small_panel(); J, T = DA.three_way(V, K); p = J['patterns']
+    assert [p[k]['cases'] for k in ('all the same', 'only the recent errors', 'only the distribution', 'both together', 'all three differ')] == [2, 1, 1, 2, 1]
+    for c, a, b in (('r_minus_d', 'pr36', 'recal'), ('d_minus_m', 'recal', 'median'), ('r_minus_m', 'pr36', 'median')):
+        whole = 100 * (V[a] - V[b]).groupby(level=0).mean().mean()                   # markets equal within a harvest, then harvests equal
+        assert abs(sum(x[c] for x in p.values()) - whole) < 1e-9 and abs(J[c]['mean'] - whole) < 1e-9
+    assert p['all the same'] == {'cases': 2, 'r_minus_d': 0.0, 'd_minus_m': 0.0, 'r_minus_m': 0.0} and p['both together']['r_minus_d'] == 0.0
+    assert J['r_minus_d']['sales']['changed'] == 3 and J['r_minus_d']['sales']['later'] == 3
+    assert np.allclose(T.contribution_r_minus_m, T.contribution_r_minus_d + T.contribution_d_minus_m)
+
+
+def test_influence_of_one_and_two_harvests():
+    import decision_accounting as DA
+    idx = pd.MultiIndex.from_product([[1, 2, 3, 4], ['a']], names=['season', 'unique_id'])
+    V = pd.DataFrame({'median': [1.0] * 4, 'recal': [1.00, 1.01, 0.98, 1.05], 'pr36': [1.0] * 4}, index=idx); x = DA.influence(V)['d_minus_m']       # 0, 1, -2 and 5 points
+    assert abs(x['mean'] - 1.0) < 1e-9 and x['without 1']['sets'] == 4 and x['without 2']['sets'] == 6
+    assert x['without 1']['lowest_without'] == [4] and abs(x['without 1']['lowest'] + 1 / 3) < 1e-9 and x['without 1']['same_sign'] == 3
+    assert x['without 2']['highest_without'] == [1, 3] and abs(x['without 2']['highest'] - 3.0) < 1e-9
+
+
+def test_safety_table_weights_harvests_equally():
+    import safety_proceeds as SP
+    idx = pd.MultiIndex.from_tuples([(1, 'a'), (2, 'a'), (2, 'b')], names=['season', 'unique_id'])
+    t = {'V': pd.DataFrame({'median': [0.9, 1.0, 1.0], 'recal': [1.1, 1.0, 1.2], 'pr36': [1.1, 0.8, 1.2]}, index=idx), 'k': pd.DataFrame({'median': [0, 0, 0], 'recal': [1, 0, 2], 'pr36': [1, 3, 2]}, index=idx),
+         'b': pd.Series([1.0, 0.9, 0.9], index=idx), 'p': pd.Series([100.0, 200.0, 300.0], index=idx)}
+    t['below'] = t['V'].lt(t['b'] - 1e-12, axis=0); o = SP.panel(t, pd.Series(True, index=idx))
+    assert [o['ways'][w]['below'] for w in ('median', 'recal', 'pr36')] == [1, 0, 1] and abs(o['ways']['median']['shortfall_all'] - 10 / 3) < 1e-9 and abs(o['ways']['pr36']['shortfall_failed'] - 20.0) < 1e-9
+    assert abs(o['d_minus_m']['rupees'] - (20 + 0 + 60) / 3) < 1e-9 and abs(o['d_minus_m']['rupees_equal_seasons'] - (20 + 30) / 2) < 1e-9 and abs(o['d_minus_m']['points_equal_seasons'] - (20 + 10) / 2) < 1e-9
+    assert o['r_minus_d']['different_months'] == 1 and o['r_minus_d']['worse'] == 1
+
+
+def test_equation_7_at_one_decision():
+    import switch_errors as SW
+    from scipy.stats import norm
+    q = 0.02 + 0.10 * norm.ppf(DV.QL)[None, :].repeat(3, 0); R = np.array([1.0] * 9)             # a normal log price change, three waiting times
+    now, M, C, A = SW.month(R, np.vstack([q, np.tile(q[:1], (5, 1))])[:8 - 5], 5, 0.2)
+    assert len(M) == 3 and (M > C).all() and np.abs(A - (M - C)).max() < 2e-3 and abs(now - np.log(DV.value(1.0, 5, 0.2, 0.003))) < 1e-12
+
+
+def test_score_of_a_single_number_is_its_absolute_error():
+    """Table 2 scores a median treated as certain by putting all 19 quantiles at it: the score is then the absolute error."""
+    import matched_scores as MS
+    d = pd.DataFrame({c: [0.1, -0.3] for c in DV.QC}); d['y'] = [0.25, 0.05]
+    assert np.allclose(MS.quantile_score(d, 'median'), 100 * np.array([0.15, 0.35]))

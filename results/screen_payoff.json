@@ -1,0 +1,63 @@
+{
+ "first season": 2016,
+ "24 forecasters": {
+  "sales": 1152,
+  "decision months": 9216,
+  "flagged": 6230,
+  "flagged_pct": 67.59982638888889,
+  "months in which median and distribution differ": 920,
+  "of these flagged": 861,
+  "months on the way to the sale": 4351,
+  "flagged on the way": 2733,
+  "sale month differs from the distribution": 25,
+  "median differs from the distribution": 229,
+  "screen minus distribution, points": -0.06026570984958979,
+  "median minus distribution, points": 0.34611336973776147,
+  "largest loss": -25.700757278612162,
+  "largest gain": 20.582856300297525,
+  "by season": {
+   "2016": -0.000514103097357226,
+   "2017": 0.029691495874874702,
+   "2018": 0.008757124368679406,
+   "2019": 0.0,
+   "2020": 0.3459179143687143,
+   "2021": 0.0,
+   "2022": -0.026348592747648114,
+   "2023": 0.1431987805158036,
+   "2024": -1.1033597177789645,
+   "2025": 0.0
+  }
+ },
+ "recalibrated ensemble": {
+  "sales": 48,
+  "decision months": 384,
+  "flagged": 313,
+  "flagged_pct": 81.51041666666666,
+  "months in which median and distribution differ": 49,
+  "of these flagged": 49,
+  "months on the way to the sale": 127,
+  "flagged on the way": 103,
+  "sale month differs from the distribution": 0,
+  "median differs from the distribution": 8,
+  "screen minus distribution, points": 0.0,
+  "median minus distribution, points": 0.4718675552330409,
+  "largest loss": 0.0,
+  "largest gain": 0.0,
+  "by season": {
+   "2016": 0.0,
+   "2017": 0.0,
+   "2018": 0.0,
+   "2019": 0.0,
+   "2020": 0.0,
+   "2021": 0.0,
+   "2022": 0.0,
+   "2023": 0.0,
+   "2024": 0.0,
+   "2025": 0.0
+  },
+  "ci90": [
+   0.0,
+   0.0
+  ]
+ }
+}

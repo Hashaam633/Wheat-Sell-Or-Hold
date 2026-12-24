@@ -1,0 +1,39 @@
+WHEAT PAPER: RUN THE WHOLE ANALYSIS AGAIN ON A MAC
+==================================================
+
+What this does
+  All numbers of our paper were computed on one type of computer. This script downloads the code and the
+  data from our GitHub page, runs everything again on your Mac and compares the results with ours. So a
+  second person on another computer checks our numbers. It changes nothing on GitHub. Everything it
+  installs or makes is in one folder, wheat_rerun, in your home folder.
+
+What you need
+  - a MacBook with macOS 14 or newer, plugged in, about 3 GB of free disk space
+  - internet for the installation
+  - about one hour in which the Mac is on and the Terminal window stays open (you can do other work)
+
+STEP 1. Unzip this folder in Downloads. Open Terminal: press Cmd + Space, type Terminal, press Enter.
+
+STEP 2. Type these two lines, each followed by Enter:
+
+    cd ~/Downloads/wheat_rerun_for_hamza
+    bash rerun_on_mac.sh
+
+  If a window asks to install the "command line developer tools", click Install, wait until it has
+  finished and type the second line again. If the script stops for any other reason, start it again
+  with the same line.
+
+STEP 3. When it says  DONE , send this file to Hashaam (a Finder window shows it):
+
+    wheat_rerun/wheat_rerun_report.zip
+
+What to expect
+  Small differences are normal, because a Mac calculates with other matrix routines. For example, one or
+  two of the 60 sale months may change. Please do not change anything to make the numbers fit. We want to
+  know how large the differences really are, and we will report them.
+
+If something goes wrong
+  Send Hashaam a photo of the last lines in the window and, if it exists, the file
+  wheat_rerun/rerun_log.txt .
+
+To remove everything afterwards, delete the folder wheat_rerun in your home folder.

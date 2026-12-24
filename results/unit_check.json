@@ -1,0 +1,67 @@
+{
+ "ratio of the official to the WFP price": {
+  "before July 2024, as printed": {
+   "pairs": 104,
+   "mean": 0.99953439182727,
+   "lowest": 0.9030303030303031,
+   "highest": 1.3362098408104197
+  },
+  "from July 2024, as printed": {
+   "pairs": 36,
+   "mean": 2.4530576340386543,
+   "lowest": 2.1802325581395348,
+   "highest": 2.614942528735632
+  },
+  "from July 2024, divided by 2.5": {
+   "pairs": 36,
+   "mean": 0.9812230536154615,
+   "lowest": 0.872093023255814,
+   "highest": 1.0459770114942528
+  }
+ },
+ "refits": {
+  "as used": {
+   "training rows, April 2025": 38850,
+   "largest change of a quantile (log points x 100)": 0.0,
+   "median change of a median forecast (log points x 100)": 0.0,
+   "changed sale months": {
+    "raw": 0,
+    "recal": 0,
+    "pr": 0,
+    "pr36": 0,
+    "median": 0
+   },
+   "H1, points": -0.36297503076922943,
+   "recent errors - distribution, points": 2.2353496538461517
+  },
+  "without the row": {
+   "training rows, April 2025": 38130,
+   "largest change of a quantile (log points x 100)": 19.012257615524003,
+   "median change of a median forecast (log points x 100)": 0.933227074501063,
+   "changed sale months": {
+    "raw": 1,
+    "recal": 0,
+    "pr": 0,
+    "pr36": 0,
+    "median": 0
+   },
+   "H1, points": -0.36297503076922943,
+   "recent errors - distribution, points": 2.2353496538461517
+  },
+  "as printed": {
+   "training rows, April 2025": 38850,
+   "largest change of a quantile (log points x 100)": 20.0048913349973,
+   "median change of a median forecast (log points x 100)": 1.3032768144978324,
+   "changed sale months": {
+    "raw": 1,
+    "recal": 0,
+    "pr": 0,
+    "pr36": 0,
+    "median": 1
+   },
+   "H1, points": -1.0061346307692287,
+   "recent errors - distribution, points": 2.2353496538461517
+  }
+ },
+ "values of the row": 70
+}

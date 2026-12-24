@@ -1,0 +1,987 @@
+Output of the last two steps of run_all.sh in the full run of December 23, 2026 (draft v1.23; commit and versions: docs/run_manifest_v1.23.json).
+First the number check (left: computed here with separate code; right: the paper's file), then the unit tests.
+
+==> verify_numbers.py
+H1 ens+R prob - point                          independent 0.09011466533846645  paper file     0.090115  OK
+H6 M5 - SARIMA (prob)                          independent 5.746032244664719  paper file     5.746032  OK
+H6b M5+R - SARIMA+R (prob)                     independent 4.875367276309797  paper file     4.875367  OK
+pooled CE ens+R prob                           independent 2.2389318582334505  paper file     2.238932  OK
+pooled CE ens point                            independent 1.7457076887470002  paper file     1.745708  OK
+pooled CE M5 prob (Table 9)                    independent 6.077378060730054  paper file     6.077378  OK
+pooled CE M5+R prob (Table 9)                  independent 5.790054270397582  paper file     5.790054  OK
+market-seasons                                 independent           60  paper file           60  OK
+v1.2 7.5: M5+R - M5 (prob), 2025               independent -28.728909614192588  paper file    -28.72891  OK
+v1.2 7.4: M5+R prob - point, 2025              independent -28.728909614192588  paper file    -28.72891  OK
+v1.2 7.5: mean recal effect, other 12          independent 0.9339629810536478  paper file     0.933963  OK
+v1.2 7.5: pooled M5 prob without 2025          independent 3.1844230978539168  paper file     3.184423  OK
+v1.2 7.5: pooled M5+R prob without 2025        independent 4.354565711488845  paper file     4.354566  OK
+v1.2 7.5: mean sale month 2025, M5             independent          6.8  paper file          6.8  OK
+v1.2 7.5: mean sale month 2025, M5+R           independent          3.4  paper file          3.4  OK
+v1.2 7.5: rule D pooled CE, M5                 independent 6.456813128946659  paper file     6.456813  OK
+v1.2 7.5: rule D pooled CE, M5+R               independent 5.191940562586805  paper file     5.191941  OK
+v1.2 7.5: rule D sale month 2022, m5           independent          8.0  paper file          8.0  OK
+v1.2 7.5: rule D sale month 2025, m5           independent          6.8  paper file          6.8  OK
+v1.2 7.5: rule D sale month 2022, m5+R         independent          8.0  paper file          8.0  OK
+v1.2 7.5: rule D sale month 2025, m5+R         independent          4.8  paper file          4.8  OK
+C2 deepar: cov90                               independent 0.365595154903331  paper file     0.365595  OK
+C2 deepar: PIT sd                              independent 0.41886610086515114  paper file     0.418866  OK
+C2 deepar: below 5%                            independent 0.281504775215467  paper file     0.281505  OK
+C2 deepar: above 95%                           independent 0.352900069881202  paper file       0.3529  OK
+C2 m5: cov90                                   independent 0.7373631493128349  paper file     0.737363  OK
+C2 m5: PIT sd                                  independent 0.33466024429075836  paper file      0.33466  OK
+C2 m5: below 5%                                independent 0.13929652923363614  paper file     0.139297  OK
+C2 m5: above 95%                               independent 0.123340321453529  paper file      0.12334  OK
+C2 ens+R: cov90                                independent 0.8172606568832984  paper file     0.817261  OK
+C2 ens+R: PIT sd                               independent 0.30265476572910477  paper file     0.302655  OK
+C2 ens+R: below 5%                             independent 0.06813417190775681  paper file     0.068134  OK
+C2 ens+R: above 95%                            independent 0.1146051712089448  paper file     0.114605  OK
+C2 tft+R: cov90                                independent 0.867808059631959  paper file     0.867808  OK
+C2 tft+R: PIT sd                               independent 0.26755524244919776  paper file     0.267555  OK
+C2 tft+R: below 5%                             independent 0.009084556254367574  paper file     0.009085  OK
+C2 tft+R: above 95%                            independent 0.12310738411367342  paper file     0.123107  OK
+7.1 counts (upper > lower): 8 as issued, 9 after recalibration; PIT mean > 0.5: 9
+7.1 90% misses as issued 24-63%, recalibrated 12-21%
+5.3 share below support, Jul-Mar               independent 0.07407407407407407  paper file     0.074074  OK
+5.3 share below support, Apr-Jun               independent 0.3148148148148148  paper file     0.314815  OK
+8.1 realized gain 2018                         independent 5.084745762711864  paper file     5.084746  OK
+8.1 realized gain 2024                         independent 17.199445395710235  paper file    17.199445  OK
+8.1 expected payment 2027 (Aug)                independent 8.050464999999999  paper file     8.050485  OK
+8.1 value at gamma 2, 2027 (Aug)               independent     13.56909  paper file    13.569064  OK
+8.1 harvests, single-number value zero (Aug)   independent            7  paper file            7  OK
+8.1 ... of which full forecast positive (Aug)  independent            6  paper file            6  OK
+8.1 Brier score (aug)                          independent 0.31992692307692305  paper file     0.319927  OK
+8.1 Brier score (apr)                          independent 0.09988461538461538  paper file     0.099885  OK
+8.2 expected payment at Rs4,500 (design script) independent 8.050464999999999  paper file     8.050485  OK
+8.2 value per rupee at Rs4,500 (rupee means)   independent 1.6865617780801454  paper file     1.686557  OK
+8.2 = 8.1: same 2027 payment in both scripts   independent     8.050485  paper file     8.050485  OK
+8.3 loss ratio, 85% guarantee set in November  independent 1.9883287349801015  paper file     1.988321  OK
+8.3 market-harvests with a payout              independent            4  paper file            4  OK
+8.4 pooled CE ('none', 'm5', 'prob')           independent 6.077378056541827  paper file     6.077378  OK
+8.4 pooled CE ('access_mayjun', 'ens+R', 'point') independent 4.37846038549321  paper file      4.37846  OK
+8.4 pooled CE ('access_mayjun', 'm5+R', 'prob') independent 7.942202946773702  paper file     7.942203  OK
+8.4 none scenario = paper (M5, prob)           independent     6.077378  paper file     6.077378  OK
+7.9 cash scenarios                             independent           16  paper file           16  OK
+7.9 base M5 gain = paper                       independent 6.077378060530236  paper file     6.077378  OK
+9.3 M5 2025 CE, variant R0                     independent 24.65167899673979  paper file    24.651679  OK
+9.3 ensemble prob - point, variant R0          independent 0.09011464943749517  paper file     0.090115  OK
+9.3 M5 2025 CE, variant Rh                     independent 36.645410861881885  paper file    36.645411  OK
+9.3 ensemble prob - point, variant Rh          independent -0.7490251834155809  paper file    -0.749025  OK
+9.3 M5 2025 CE, variant Rd                     independent 53.38058863328652  paper file    53.380589  OK
+9.3 ensemble prob - point, variant Rd          independent -0.946963961286751  paper file    -0.946964  OK
+9.3 R0 = paper (ens+R gap)                     independent     0.090115  paper file 0.09011466533846645  OK
+8.1 Brier score at sowing (November)           independent 0.2765730769230769  paper file     0.276573  OK
+8.3 loss ratio at constant exposure, m5_nofloor+R 0.85 independent 1.553947023976507  paper file     1.553942  OK
+8.2 value per rupee at constant exposure, m5_nofloor+R 0.85 independent 1.6612303716957824  paper file      1.66123  OK
+8.3 loss ratio at constant exposure, m5_nofloor+R 0.70 independent 0.37384913188250096  paper file     0.373844  OK
+8.2 value per rupee at constant exposure, m5_nofloor+R 0.70 independent 2.1560779881958423  paper file     2.156078  OK
+8.3 loss ratio at constant exposure, m5_nofloor+R 1.10 independent 0.9507368415846019  paper file     0.950732  OK
+8.2 value per rupee at constant exposure, m5_nofloor+R 1.10 independent 1.13930815821902  paper file     1.139308  OK
+8.3 loss ratio at constant exposure, m5_nofloor 0.85 independent 5.971846102381753  paper file     5.971868  OK
+8.2 value per rupee at constant exposure, m5_nofloor 0.85 independent 1.4268283570668805  paper file     1.426828  OK
+8.3 rupee-basis loss ratio kept (85%)          independent     1.988321  paper file     1.988321  OK
+9.3 forecasters per rule (11 trained models and the ensemble) independent           12  paper file           12  OK
+9.3 mean quantile score over them, paper rule  independent 0.10748366591666668  paper file     0.107484  OK
+7.6 M5 pooled gain without 2022 and 2025 (primary) independent -0.3064492615000858  paper file    -0.306449  OK
+7.6 M5 pooled gain (validation)                independent 1.5014704314953553  paper file      1.50147  OK
+7.6 M5 pooled gain without 2022 and 2025 (validation) independent 0.8775129732450537  paper file     0.877513  OK
+7.6 validation panel has no 2025 season        independent        False  paper file        False  OK
+7.7 lag: H1 (ens+R prob - point, CE)           independent 0.3355236527388141  paper file     0.335524  OK
+7.7 lag: H6 (M5 - SARIMA, prob)                independent 7.651568765855877  paper file     7.651569  OK
+7.7 lag: base column reproduces H6 of the main analysis independent 5.746032244664719  paper file     5.746032  OK
+7.7 lag: 60 primary market-seasons             independent           60  paper file           60  OK
+8.3 bootstrap: share of draws with neither 2024 nor 2025 = (12/14)^14 independent     0.117012  paper file 0.11554334736330474  OK
+8.3 bootstrap: 5th percentile of the 85% loss ratio is zero independent          0.0  paper file          0.0  OK
+4.1 exchange rates: months compared with the State Bank series independent          101  paper file          101  OK
+4.1 exchange rates: mean absolute difference, % independent 0.07796557669909505  paper file        0.078  OK
+v1.15 boundary: same month, 24 forecasters, gamma 2, 2013-2023 independent        82.25  paper file        82.25  OK
+v1.15 boundary: same as the earlier same-decision share (R1) independent        82.25  paper file        82.25  OK
+v1.15 boundary: symmetric forecasters agree at gamma 1 independent        100.0  paper file        100.0  OK
+v1.15 boundary: realized prob - point, ens+R, gamma 2 independent -0.3932229499999999  paper file -0.39322296269420076  OK
+v1.15 swap: M5 - SARIMA reproduces H6          independent 5.7460321491542485  paper file     5.746032  OK
+v1.15 swap: M5+R - SARIMA+R reproduces H6b     independent 4.875367197610787  paper file     4.875367  OK
+v1.15 swap: center effect, M5 vs SARIMA        independent 5.847454227588055  paper file 5.847454129238291  OK
+v1.15 trade-aware: m5_trade - m5, gamma 2, primary independent -5.671702751895909  paper file -5.671702646204529  OK
+v1.15 trade-aware: M5 - SARIMA in the same run reproduces H6 independent 5.746032244664719  paper file     5.746032  OK
+v1.15 trade-aware: 2024-2025 decisions equal M5 without the pull (both channels closed) independent          0.0  paper file          0.0  OK
+v1.15 trade-aware: M5 and SARIMA scored on the main benchmark rows independent          0.0  paper file          0.0  OK
+v1.15 trade state: import channel closed 2014-10 to 2019-12 and 2024-03 to 2026-06 (months) independent           91  paper file           91  OK
+v1.15 safety-first: reference point = cost / May price independent 4.999999969612645e-09  paper file          0.0  OK
+v1.15 safety-first: CRRA farmer rows equal decisions_v3 independent          0.0  paper file          0.0  OK
+v1.15 safety-first: ens+R point, share below cost (%) independent         15.0  paper file         15.0  OK
+v1.15 safety-first: ens+R prob, share below cost (%) independent 3.3333333333333335  paper file 3.3333333333333335  OK
+v1.15 safety-first: May price below cost (market-seasons) independent            9  paper file            9  OK
+v1.15 safety-first: forecasters with fewer shortfalls (of 24) independent           24  paper file           24  OK
+v1.17 safety-first: home-use reference = cost without land rent / share sold / May price independent 4.979978096564253e-09  paper file          0.0  OK
+v1.17 safety-first: ms67 ens+R point, share below the reference (%) independent         20.0  paper file         20.0  OK
+v1.17 safety-first: ms67 ens+R prob, share below the reference (%) independent         10.0  paper file         10.0  OK
+v1.17 safety-first: ms67, forecasters with fewer shortfalls (of 24) independent           24  paper file           24  OK
+v1.17 safety-first: ms56 ens+R point, share below the reference (%) independent 43.333333333333336  paper file 43.333333333333336  OK
+v1.17 safety-first: ms56 ens+R prob, share below the reference (%) independent         35.0  paper file         35.0  OK
+v1.17 safety-first: ms56, forecasters with fewer shortfalls (of 24) independent           24  paper file           24  OK
+v1.17 safety-first: ms41 ens+R point, share below the reference (%) independent 81.66666666666667  paper file 81.66666666666667  OK
+v1.17 safety-first: ms41 ens+R prob, share below the reference (%) independent         75.0  paper file         75.0  OK
+v1.17 safety-first: ms41, forecasters with fewer shortfalls (of 24) independent           23  paper file           23  OK
+v1.17 safety-first: ms41 reference above the May price (market-seasons) independent           50  paper file           50  OK
+v1.17 support price above the cost with land rent, median 2013-2024 (%) independent 11.599805562583542  paper file 11.599805562583542  OK
+v1.16 Figure 4b: differing months in the band  independent          290  paper file          290  OK
+v1.16 Figure 4b: all differing months in the band independent          290  paper file          290  OK
+v1.16 Figure 4b: agreeing months in the band   independent            0  paper file            0  OK
+v1.18 season table H1 (CE): median             independent          0.0  paper file          0.0  OK
+v1.18 season table H1 (CE): leave-two-out min  independent -1.2487452495343414  paper file -1.2487452495343412  OK
+v1.18 season table H1 (CE): leave-two-out max  independent 1.1370461631364703  paper file 1.1370461631364672  OK
+v1.18 season table H1 (CE): zero seasons       independent            8  paper file            8  OK
+v1.18 season table H1 (plan): median           independent          0.0  paper file          0.0  OK
+v1.18 season table H1 (plan): leave-two-out min independent -1.5764169636363632  paper file -1.5764169636363632  OK
+v1.18 season table H1 (plan): leave-two-out max independent 0.953527963636364  paper file 0.953527963636364  OK
+v1.18 season table H1 (plan): zero seasons     independent            8  paper file            8  OK
+v1.18 season table H6: median                  independent 1.4128641246673013  paper file 1.4128641246673013  OK
+v1.18 season table H6: leave-two-out min       independent 0.4164256585895212  paper file 0.4164256585895183  OK
+v1.18 season table H6: leave-two-out max       independent 7.481881357940966  paper file 7.481881357940966  OK
+v1.18 season table H6: zero seasons            independent            2  paper file            2  OK
+v1.18 simulated decisions in the backtest      independent       479808  paper file       479808  OK
+v1.18 validation without 2024: seasons         independent           11  paper file           11  OK
+v1.18 validation without 2024: H1 (CE)         independent -0.511886113659295  paper file -0.511886113659295  OK
+v1.18 validation without 2024: H1 (CE) p       independent      0.71875  paper file      0.71875  OK
+v1.18 validation without 2024: H6              independent 4.778618514539743  paper file 4.778618514539737  OK
+v1.18 validation without 2024: H6 p            independent   0.00390625  paper file   0.00390625  OK
+v1.18 point-risk pr: ensemble, spread - median independent -0.9294222138644803  paper file -0.9294222033331002  OK
+v1.18 point-risk pr: ensemble p                independent       0.9375  paper file       0.9375  OK
+v1.18 point-risk pr: models helped             independent            3  paper file            3  OK
+v1.18 point-risk pr: own +R better than spread independent            6  paper file            6  OK
+v1.18 point-risk pr: ensemble below cost with spread (%) independent 6.666666666666667  paper file 6.666666666666667  OK
+v1.18 point-risk pr36: ensemble, spread - median independent 1.6701057335305367  paper file 1.6701057393547787  OK
+v1.18 point-risk pr36: ensemble p              independent  0.091796875  paper file  0.091796875  OK
+v1.18 point-risk pr36: models helped           independent           11  paper file           11  OK
+v1.18 point-risk pr36: own +R better than spread independent            3  paper file            3  OK
+v1.18 point-risk pr36: ensemble below cost with spread (%) independent 3.3333333333333335  paper file 3.3333333333333335  OK
+v1.18 point-risk: ensemble below cost, median alone (%) independent         15.0  paper file         15.0  OK
+v1.18 point-risk: ensemble below cost, own +R (%) independent 3.3333333333333335  paper file 3.3333333333333335  OK
+v1.18 fixed storage cost = 0.3% of cost / May price independent 4.689591507223839e-09  paper file          0.0  OK
+v1.18 fixed storage: H1 (CE)                   independent 0.5872474100089738  paper file 0.587247403455517  OK
+v1.18 fixed storage: H6                        independent 5.759788991109851  paper file 5.7597890179866535  OK
+v1.18 deciles: 19-level scores match Table C1 of v1.17 independent 4.574999999951146e-07  paper file          0.0  OK
+v1.18 deciles: rows match                      independent            0  paper file            0  OK
+v1.18 look-ahead: largest change with random later data independent          0.0  paper file          0.0  OK
+v1.18 look-ahead: forecasts compared           independent          392  paper file          392  OK
+v1.20 world price in rupees = HRW $ x fx x 0.04 independent 1.7763568394002505e-15  paper file          0.0  OK
+v1.20 May gap split, all seasons and parts     independent 8.881784197001252e-16  paper file          0.0  OK
+v1.20 May 2022 d_world_usd, percent            independent 76.26334519572968  paper file 76.26334519572968  OK
+v1.20 May 2022 d_fx, percent                   independent 20.495013141893793  paper file 20.495013141893793  OK
+v1.20 May 2022 x_dom, percent                  independent 13.53741132480122  paper file 13.537411324801196  OK
+v1.20 May 2023 d_fx, percent                   independent 54.33158679665995  paper file 54.33158679665995  OK
+v1.20 May 2025 d_fx, percent                   independent 0.9153858838351292  paper file 0.9153858838351292  OK
+v1.20 2023 is the largest rise of the rupee    independent         2023  paper file         2023  OK
+v1.20 primary: m5 - SARIMA, mean               independent 5.746032244664719  paper file 5.746032149154249  OK
+v1.20 primary: m5 - SARIMA, p                  independent 0.07568359375  paper file 0.07568359375  OK
+v1.20 primary: m5 - SARIMA, 2022               independent 33.683473484977  paper file 33.68347322015839  OK
+v1.20 primary: m5 - SARIMA, 2025               independent 36.43426345117962  paper file 36.43426349408783  OK
+v1.20 primary: pooled CE m5                    independent 6.077378060730054  paper file 6.077378060530236  OK
+v1.20 primary: m5_dom - SARIMA, mean           independent 1.0696884904890576  paper file 1.0696884856217888  OK
+v1.20 primary: m5_dom - SARIMA, p              independent 0.25732421875  paper file 0.25732421875  OK
+v1.20 primary: m5_dom - SARIMA, 2022           independent -17.65111450683876  paper file -17.651114554474656  OK
+v1.20 primary: m5_dom - SARIMA, 2025           independent 18.391149363142503  paper file 18.391149418966428  OK
+v1.20 primary: pooled CE m5_dom                independent 3.489860997380978  paper file 3.4898610817973186  OK
+v1.20 primary: m5_world - SARIMA, mean         independent -0.7876773343360354  paper file -0.7876773518106825  OK
+v1.20 primary: m5_world - SARIMA, p            independent  0.869140625  paper file  0.869140625  OK
+v1.20 primary: m5_world - SARIMA, 2022         independent 0.5884481318931378  paper file 0.5884480227314803  OK
+v1.20 primary: m5_world - SARIMA, 2025         independent          0.0  paper file          0.0  OK
+v1.20 primary: pooled CE m5_world              independent 1.5672235124452483  paper file 1.5672235891369457  OK
+v1.20 primary: m5_two - SARIMA, mean           independent 4.388381516515185  paper file 4.38838146151313  OK
+v1.20 primary: m5_two - SARIMA, p              independent 0.0166015625  paper file 0.0166015625  OK
+v1.20 primary: m5_two - SARIMA, 2022           independent 4.08258058664568  paper file 4.082580562583082  OK
+v1.20 primary: m5_two - SARIMA, 2025           independent 36.43426345117962  paper file 36.43426349408783  OK
+v1.20 primary: pooled CE m5_two                independent 5.73433352200905  paper file 5.73433355522428  OK
+v1.20 validation: m5 - SARIMA, mean            independent 3.9717749815253143  paper file 3.971775035105727  OK
+v1.20 validation: m5 - SARIMA, p               independent  0.037109375  paper file  0.037109375  OK
+v1.20 validation: m5_dom - SARIMA, mean        independent 0.0583061910907143  paper file 0.058306193010648176  OK
+v1.20 validation: m5_dom - SARIMA, p           independent 0.49169921875  paper file 0.49169921875  OK
+v1.20 validation: m5_world - SARIMA, mean      independent 2.185110347682477  paper file 2.1851103636498985  OK
+v1.20 validation: m5_world - SARIMA, p         independent       0.3125  paper file       0.3125  OK
+v1.20 validation: m5_two - SARIMA, mean        independent 2.337186778858233  paper file 2.3371867684948704  OK
+v1.20 validation: m5_two - SARIMA, p           independent 0.1123046875  paper file 0.1123046875  OK
+v1.20 robustness: m5 - SARIMA, mean            independent 4.214260982445596  paper file 4.214260991967563  OK
+v1.20 robustness: m5 - SARIMA, p               independent 0.0068359375  paper file 0.0068359375  OK
+v1.20 robustness: m5_dom - SARIMA, mean        independent 4.314834414909755  paper file 4.314834441956013  OK
+v1.20 robustness: m5_dom - SARIMA, p           independent 0.0224609375  paper file 0.0224609375  OK
+v1.20 robustness: m5_world - SARIMA, mean      independent 0.4947718374143085  paper file 0.4947718637610573  OK
+v1.20 robustness: m5_world - SARIMA, p         independent    0.1953125  paper file    0.1953125  OK
+v1.20 robustness: m5_two - SARIMA, mean        independent 5.606946539203159  paper file 5.606946550795517  OK
+v1.20 robustness: m5_two - SARIMA, p           independent 0.0009765625  paper file 0.0009765625  OK
+v1.20 the rebuilt M5 - SARIMA = H6 of the main analysis independent 5.746032244664719  paper file 5.746032244664719  OK
+v1.20 M5 lost to SARIMA in 2023                independent -2.043435202928645  paper file -2.043435202928645  OK
+v1.20 quantile score m5_dom (as issued)        independent 0.09716905752043123  paper file 0.0971691559314872  OK
+v1.20 quantile score m5_dom: rows              independent         8521  paper file         8521  OK
+v1.20 quantile score m5_world (as issued)      independent 0.10459850781581015  paper file 0.10459861126598402  OK
+v1.20 quantile score m5_world: rows            independent         8521  paper file         8521  OK
+v1.20 quantile score m5_two (as issued)        independent 0.08966409135001437  paper file 0.08966417594280812  OK
+v1.20 quantile score m5_two: rows              independent         8521  paper file         8521  OK
+v1.20 quantile score M5 on the same rows       independent 0.09014401009271213  paper file 0.09014409697180585  OK
+v1.20 quantile score SARIMA on the same rows   independent 0.10355937096584908  paper file 0.10355938440788026  OK
+v1.20 farm-gate scenarios                      independent            4  paper file            4  OK
+v1.20 farm-gate: lowest M5 gain                independent 1.9665670811083835  paper file 1.9665670807452518  OK
+v1.20 farm-gate: highest M5 gain               independent 17.229464477146106  paper file 17.229464473572385  OK
+v1.20 farm-gate: M5 ahead of SARIMA in every scenario independent            4  paper file            4  OK
+v1.20 farm-gate: smallest p of the ensemble gap independent        0.125  paper file        0.125  OK
+v1.20 mean quantile score of the 12 approaches, R0 independent 0.10748366591666668  paper file     0.107484  OK
+v1.20 approaches scored, R0                    independent           12  paper file           12  OK
+v1.20 mean quantile score of the 12 approaches, Rh independent 0.10893494208333333  paper file     0.108935  OK
+v1.20 approaches scored, Rh                    independent           12  paper file           12  OK
+v1.21 risk information: market-seasons in every way independent           60  paper file           60  OK
+v1.21 risk information: the same market-seasons independent            0  paper file            0  OK
+v1.21 rule B mean: same month                  independent           47  paper file           47  OK
+v1.21 rule B mean: earlier                     independent            0  paper file            0  OK
+v1.21 rule B mean: later                       independent           13  paper file           13  OK
+v1.21 rule B mean: mean value vs median        independent 2.454458584615385  paper file 2.4544585846153866  OK
+v1.21 rule B mean: CE vs median                independent 2.5715200578463686  paper file 2.571520057846367  OK
+v1.21 rule B mean: p (mean value)              independent          0.5  paper file          0.5  OK
+v1.21 rule B mean: p (CE)                      independent          0.5  paper file          0.5  OK
+v1.21 rule B mean: 90% interval, low           independent -2.7634351334166642  paper file -2.7634351333333345  OK
+v1.21 rule B mean: 90% interval, high          independent 9.698565280099999  paper file 9.698565280000008  OK
+v1.21 rule B mean: CE by season (Table S6)     independent 2.1316282072803006e-14  paper file          0.0  OK
+v1.21 safety first mean: below cost            independent            6  paper file            6  OK
+v1.21 safety first mean: Rs per 40 kg vs median independent 49.100690676666666  paper file 49.10069067666666  OK
+v1.21 safety first mean: mean value vs median  independent 2.454458584615385  paper file 2.4544585846153866  OK
+v1.21 rule B pr: same month                    independent           53  paper file           53  OK
+v1.21 rule B pr: earlier                       independent            5  paper file            5  OK
+v1.21 rule B pr: later                         independent            2  paper file            2  OK
+v1.21 rule B pr: mean value vs median          independent -1.0746083115384608  paper file -1.07460831153846  OK
+v1.21 rule B pr: CE vs median                  independent -0.9294222138644803  paper file -0.9294222138644811  OK
+v1.21 rule B pr: p (mean value)                independent     0.953125  paper file     0.953125  OK
+v1.21 rule B pr: p (CE)                        independent       0.9375  paper file       0.9375  OK
+v1.21 rule B pr: 90% interval, low             independent -2.245961680099999  paper file -2.245961679999997  OK
+v1.21 rule B pr: 90% interval, high            independent 2.500001573253499e-10  paper file          0.0  OK
+v1.21 rule B pr: CE by season (Table S6)       independent 1.0658141036401503e-14  paper file          0.0  OK
+v1.21 safety first pr: below cost              independent            4  paper file            4  OK
+v1.21 safety first pr: Rs per 40 kg vs median  independent 43.27512972240001  paper file 43.27512972240001  OK
+v1.21 safety first pr: mean value vs median    independent 1.9176839807692327  paper file 1.917683980769231  OK
+v1.21 rule B pr36: same month                  independent           46  paper file           46  OK
+v1.21 rule B pr36: earlier                     independent            3  paper file            3  OK
+v1.21 rule B pr36: later                       independent           11  paper file           11  OK
+v1.21 rule B pr36: mean value vs median        independent 1.8723746230769223  paper file 1.8723746230769234  OK
+v1.21 rule B pr36: CE vs median                independent 1.6701057335305367  paper file 1.6701057335305383  OK
+v1.21 rule B pr36: p (mean value)              independent   0.11328125  paper file   0.11328125  OK
+v1.21 rule B pr36: p (CE)                      independent  0.091796875  paper file  0.091796875  OK
+v1.21 rule B pr36: 90% interval, low           independent -0.32898004175000073  paper file -0.3289800416666655  OK
+v1.21 rule B pr36: 90% interval, high          independent 4.205271237625005  paper file 4.205271237500005  OK
+v1.21 rule B pr36: CE by season (Table S6)     independent 2.3092638912203256e-14  paper file          0.0  OK
+v1.21 safety first pr36: below cost            independent            2  paper file            2  OK
+v1.21 safety first pr36: Rs per 40 kg vs median independent 83.11162091940001  paper file 83.11162091940001  OK
+v1.21 safety first pr36: mean value vs median  independent 3.511149346153846  paper file 3.5111493461538497  OK
+v1.21 rule B raw: same month                   independent           57  paper file           57  OK
+v1.21 rule B raw: earlier                      independent            3  paper file            3  OK
+v1.21 rule B raw: later                        independent            0  paper file            0  OK
+v1.21 rule B raw: mean value vs median         independent -1.2071231384615386  paper file -1.2071231384615377  OK
+v1.21 rule B raw: CE vs median                 independent -0.9428802262398019  paper file -0.9428802262398027  OK
+v1.21 rule B raw: p (mean value)               independent          1.0  paper file          1.0  OK
+v1.21 rule B raw: p (CE)                       independent          1.0  paper file          1.0  OK
+v1.21 rule B raw: 90% interval, low            independent -2.566861400125001  paper file -2.566861399999998  OK
+v1.21 rule B raw: 90% interval, high           independent 1.0000007659465392e-10  paper file          0.0  OK
+v1.21 rule B raw: CE by season (Table S6)      independent 1.0658141036401503e-14  paper file          0.0  OK
+v1.21 safety first raw: below cost             independent            3  paper file            3  OK
+v1.21 safety first raw: Rs per 40 kg vs median independent 56.653208974000016  paper file 56.65320897400001  OK
+v1.21 safety first raw: mean value vs median   independent 2.1948549884615405  paper file 2.1948549884615405  OK
+v1.21 rule B recal: same month                 independent           52  paper file           52  OK
+v1.21 rule B recal: earlier                    independent            8  paper file            8  OK
+v1.21 rule B recal: later                      independent            0  paper file            0  OK
+v1.21 rule B recal: mean value vs median       independent -0.3629750307692295  paper file -0.36297503076923116  OK
+v1.21 rule B recal: CE vs median               independent 0.09011466533846645  paper file 0.09011466533846399  OK
+v1.21 rule B recal: p (mean value)             independent        0.625  paper file        0.625  OK
+v1.21 rule B recal: p (CE)                     independent          0.5  paper file          0.5  OK
+v1.21 rule B recal: 90% interval, low          independent -2.477226657214285  paper file -2.4772266571428596  OK
+v1.21 rule B recal: 90% interval, high         independent 1.7581750001000018  paper file 1.7581750000000018  OK
+v1.21 rule B recal: CE by season (Table S6)    independent 3.2862601528904634e-14  paper file          0.0  OK
+v1.21 safety first recal: below cost           independent            2  paper file            2  OK
+v1.21 safety first recal: Rs per 40 kg vs median independent 49.20446735733335  paper file 49.20446735733335  OK
+v1.21 safety first recal: mean value vs median independent 2.0755986961538486  paper file 2.0755986961538473  OK
+v1.21 safety first: median below cost          independent            9  paper file            9  OK
+v1.21 safety first: median below cost in 2025  independent            5  paper file            5  OK
+v1.21 safety first: recal and pr36 below cost in the same market-seasons independent            0  paper file            0  OK
+v1.21 safety first: recal below cost only where the median was independent            0  paper file            0  OK
+v1.21 safety first: sales below cost avoided by recal independent            7  paper file            7  OK
+v1.21 safety first: of them in 2025            independent            5  paper file            5  OK
+v1.21 2025: cost above the May price, lowest (%) independent 21.150066000000002  paper file 21.150066000000002  OK
+v1.21 2025: cost above the May price, highest (%) independent    38.523985  paper file    38.523985  OK
+v1.21 2025: point advice sold in May (markets) independent            4  paper file            4  OK
+v1.21 recal minus median = H1, plan reading (by season) independent          0.0  paper file          0.0  OK
+v1.21 recal minus median = H1, CE reading (by season) independent          0.0  paper file          0.0  OK
+v1.21 rule B recal - pr36: CE                  independent -1.5799910681920701  paper file -1.5799910681920741  OK
+v1.21 rule B recal - pr36: p                   independent   0.79296875  paper file   0.79296875  OK
+v1.21 rule B recal - pr: CE                    independent 1.0195368792029467  paper file 1.0195368792029451  OK
+v1.21 rule B recal - pr: p                     independent    0.1796875  paper file    0.1796875  OK
+v1.21 rule B pr36 - pr: CE                     independent 2.599527947395017  paper file 2.59952794739502  OK
+v1.21 rule B pr36 - pr: p                      independent   0.01953125  paper file   0.01953125  OK
+v1.21 directions all: differing months         independent          290  paper file          290  OK
+v1.21 directions all: probabilistic sold earlier independent          168  paper file          168  OK
+v1.21 directions all: probabilistic waited     independent          122  paper file          122  OK
+v1.21 directions ens+R: differing months       independent            8  paper file            8  OK
+v1.21 directions ens+R: probabilistic sold earlier independent            8  paper file            8  OK
+v1.21 directions ens+R: probabilistic waited   independent            0  paper file            0  OK
+v1.21 directions reg|2024: differing months    independent           35  paper file           35  OK
+v1.21 directions reg|2024: probabilistic sold earlier independent           21  paper file           21  OK
+v1.21 directions reg|2024: probabilistic waited independent           14  paper file           14  OK
+v1.21 directions reg|2025: differing months    independent           42  paper file           42  OK
+v1.21 directions reg|2025: probabilistic sold earlier independent           36  paper file           36  OK
+v1.21 directions reg|2025: probabilistic waited independent            6  paper file            6  OK
+v1.21 directions reg|R1: differing months      independent          213  paper file          213  OK
+v1.21 directions reg|R1: probabilistic sold earlier independent          111  paper file          111  OK
+v1.21 directions reg|R1: probabilistic waited  independent          102  paper file          102  OK
+v1.21 decision months at gamma 2               independent         5386  paper file         5386  OK
+v1.21 months with a negative wedge             independent         1925  paper file         1925  OK
+v1.21 payments: harvests with a support price  independent           13  paper file           13  OK
+v1.21 payments: support and May prices match Section 8 independent          0.0  paper file          0.0  OK
+v1.21 payments aug, floor set: city-harvests   independent           26  paper file           26  OK
+v1.21 payments aug, floor set: paid            independent            8  paper file            8  OK
+v1.21 payments aug, floor set: mean paid       independent 58.69230769230769  paper file 58.69230769230769  OK
+v1.21 payments aug, floor set: RMSE dist       independent 327.0462006360214  paper file 327.04624107759304  OK
+v1.21 payments aug, floor set: RMSE median     independent 309.72617088449147  paper file 309.7272123752721  OK
+v1.21 payments aug, floor set: RMSE mean       independent 281.4075426521799  paper file 281.4072090867903  OK
+v1.21 payments aug, floor set: RMSE zero       independent 166.0214443980054  paper file 166.0214443980054  OK
+v1.21 payments aug, floor set: RMSE past       independent 151.89271980593102  paper file 151.89271980593102  OK
+v1.21 payments aug, floor set: Brier           independent 0.31992692307692305  paper file 0.3199269230769231  OK
+v1.21 payments aug, floor set: Brier, earlier harvests independent 0.2466886247570295  paper file 0.2466886247570295  OK
+v1.21 payments aug, floor set: Brier, in sample independent 0.21301775147928995  paper file 0.21301775147928986  OK
+v1.21 payments aug, floor set: leave-one-out reversal independent            1  paper file            1  OK
+v1.21 payments nov, floor set: city-harvests   independent           26  paper file           26  OK
+v1.21 payments nov, floor set: paid            independent            8  paper file            8  OK
+v1.21 payments nov, floor set: mean paid       independent 58.69230769230769  paper file 58.69230769230769  OK
+v1.21 payments nov, floor set: RMSE dist       independent 250.48365886159146  paper file 250.48361791917188  OK
+v1.21 payments nov, floor set: RMSE median     independent 241.48980044554838  paper file 241.48986914121883  OK
+v1.21 payments nov, floor set: RMSE mean       independent 231.37012919695442  paper file 231.36983753934643  OK
+v1.21 payments nov, floor set: RMSE zero       independent 166.0214443980054  paper file 166.0214443980054  OK
+v1.21 payments nov, floor set: RMSE past       independent 151.89271980593102  paper file 151.89271980593102  OK
+v1.21 payments nov, floor set: Brier           independent 0.2765730769230769  paper file 0.27657307692307687  OK
+v1.21 payments nov, floor set: Brier, earlier harvests independent 0.2466886247570295  paper file 0.2466886247570295  OK
+v1.21 payments nov, floor set: Brier, in sample independent 0.21301775147928995  paper file 0.21301775147928986  OK
+v1.21 payments nov, floor set: leave-one-out reversal independent            1  paper file            1  OK
+v1.21 payments apr, floor set: city-harvests   independent           26  paper file           26  OK
+v1.21 payments apr, floor set: paid            independent            8  paper file            8  OK
+v1.21 payments apr, floor set: mean paid       independent 58.69230769230769  paper file 58.69230769230769  OK
+v1.21 payments apr, floor set: RMSE dist       independent 124.29137001561766  paper file 124.29142350223427  OK
+v1.21 payments apr, floor set: RMSE median     independent 125.58219380150993  paper file 125.5828276880749  OK
+v1.21 payments apr, floor set: RMSE mean       independent 127.12632701069737  paper file 127.12647744049539  OK
+v1.21 payments apr, floor set: RMSE zero       independent 166.0214443980054  paper file 166.0214443980054  OK
+v1.21 payments apr, floor set: RMSE past       independent 151.89271980593102  paper file 151.89271980593102  OK
+v1.21 payments apr, floor set: Brier           independent 0.09988461538461538  paper file 0.09988461538461538  OK
+v1.21 payments apr, floor set: Brier, earlier harvests independent 0.2466886247570295  paper file 0.2466886247570295  OK
+v1.21 payments apr, floor set: Brier, in sample independent 0.21301775147928995  paper file 0.21301775147928986  OK
+v1.21 payments apr, floor set: leave-one-out reversal independent            1  paper file            1  OK
+v1.21 payments aug, floor set, without recalibration: RMSE dist independent 310.8032051696895  paper file 310.80312598076273  OK
+v1.21 payments, floor known before 2024: last harvest in Aug and Nov, own in April independent          0.0  paper file          0.0  OK
+v1.21 payments aug, floor known: city-harvests independent           24  paper file           24  OK
+v1.21 payments aug, floor known: RMSE dist     independent 168.41602760358407  paper file 168.41607566490268  OK
+v1.21 payments aug, floor known: RMSE median   independent 177.79768509657848  paper file 177.79769257288604  OK
+v1.21 payments aug, floor known: RMSE past     independent 154.96688599653044  paper file 154.96689773432286  OK
+v1.21 payments aug, floor known: Brier         independent      0.16265  paper file      0.16265  OK
+v1.21 payments aug, floor known: Brier, earlier harvests independent 0.25972286239366665  paper file 0.2597228620053005  OK
+v1.21 payments nov, floor known: city-harvests independent           26  paper file           26  OK
+v1.21 payments nov, floor known: RMSE dist     independent 190.88333466141194  paper file 190.8832707550333  OK
+v1.21 payments nov, floor known: RMSE median   independent 182.2360743055145  paper file 182.23609646219674  OK
+v1.21 payments nov, floor known: RMSE past     independent 150.6347684992004  paper file 150.63478010929308  OK
+v1.21 payments nov, floor known: Brier         independent 0.1759769230769231  paper file 0.1759769230769231  OK
+v1.21 payments nov, floor known: Brier, earlier harvests independent 0.25309890289330766  paper file 0.2530988811672859  OK
+v1.21 payments apr, floor known: city-harvests independent           26  paper file           26  OK
+v1.21 payments apr, floor known: RMSE dist     independent 124.29137001561766  paper file 124.29142350223427  OK
+v1.21 payments apr, floor known: RMSE median   independent 125.5827697083466  paper file 125.5828276880749  OK
+v1.21 payments apr, floor known: RMSE past     independent 151.89270707386996  paper file 151.89271980593102  OK
+v1.21 payments apr, floor known: Brier         independent 0.09988461538461538  paper file 0.09988461538461538  OK
+v1.21 payments apr, floor known: Brier, earlier harvests independent 0.24668867212407694  paper file 0.2466886247570295  OK
+v1.21 2026 status ens+R|prob: sold             independent            2  paper file            2  OK
+v1.21 2026 status ens+R|prob: open             independent            3  paper file            3  OK
+v1.21 2026 status ens+R|point: sold            independent            0  paper file            0  OK
+v1.21 2026 status ens+R|point: open            independent            5  paper file            5  OK
+v1.21 2026 status m5|prob: sold                independent            2  paper file            2  OK
+v1.21 2026 status m5|prob: open                independent            3  paper file            3  OK
+v1.21 2026 status sarima|prob: sold            independent            0  paper file            0  OK
+v1.21 2026 status sarima|prob: open            independent            5  paper file            5  OK
+v1.21 2026 status: decisions recorded          independent           90  paper file           90  OK
+v1.22 second program: sales that differ        independent            0  paper file            0  OK
+v1.22 second program: sales compared           independent         1080  paper file         1080  OK
+v1.22 pr36 - recal: mean                       independent 2.2353496768840646  paper file 2.235349653846154  OK
+v1.22 pr36 - recal: interval, low              independent -1.3837611603060733  paper file -1.3837611875000029  OK
+v1.22 pr36 - recal: interval, high             independent 6.002648001461584  paper file 6.0026479642857185  OK
+v1.22 pr36 - recal: seasons up / down          independent          603  paper file          603  OK
+v1.22 pr - recal: mean                         independent -0.7116332601189824  paper file -0.711633280769229  OK
+v1.22 pr - recal: interval, low                independent -2.633258988838295  paper file -2.6332590666666675  OK
+v1.22 pr - recal: interval, high               independent 1.3453000407907356  paper file 1.3453000583333363  OK
+v1.22 pr - recal: seasons up / down            independent          206  paper file          206  OK
+v1.22 median: below cost, own fallback         independent            9  paper file            9  OK
+v1.22 median: below cost, shared fallback      independent            9  paper file            9  OK
+v1.22 mean: below cost, own fallback           independent            6  paper file            6  OK
+v1.22 mean: below cost, shared fallback        independent           10  paper file           10  OK
+v1.22 pr: below cost, own fallback             independent            4  paper file            4  OK
+v1.22 pr: below cost, shared fallback          independent            9  paper file            9  OK
+v1.22 pr36: below cost, own fallback           independent            2  paper file            2  OK
+v1.22 pr36: below cost, shared fallback        independent            7  paper file            7  OK
+v1.22 raw: below cost, own fallback            independent            3  paper file            3  OK
+v1.22 raw: below cost, shared fallback         independent            7  paper file            7  OK
+v1.22 recal: below cost, own fallback          independent            2  paper file            2  OK
+v1.22 recal: below cost, shared fallback       independent            7  paper file            7  OK
+v1.22 mean - recal (Table 4)                   independent 2.817433649304286  paper file 2.8174336153846156  OK
+v1.22 pr - recal (Table 4)                     independent -0.7116332601189824  paper file -0.7116332807692323  OK
+v1.22 pr36 - recal (Table 4)                   independent 2.2353496768840646  paper file 2.2353496538461517  OK
+v1.22 raw - recal (Table 4)                    independent -0.8441480874038901  paper file -0.8441481076923087  OK
+v1.22 median: quantile score, all              independent 0.12436018703341435  paper file 0.12436018703341487  OK
+v1.22 median: quantile score, lower tail       independent 0.038861858647518524  paper file 0.03886185864751854  OK
+v1.22 median: quantile score, upper tail       independent 0.04197226292420119  paper file 0.04197226292420111  OK
+v1.22 median: Brier score, sale below cost     independent       0.0875  paper file       0.0875  OK
+v1.22 median: CRPS of the shortfall            independent 2.3195967824380674  paper file 2.3195937912313696  OK
+v1.22 mean: quantile score, all                independent 0.1271531304253363  paper file 0.12715313042533663  OK
+v1.22 mean: quantile score, lower tail         independent 0.042888309239877825  paper file 0.04288830923987789  OK
+v1.22 mean: quantile score, upper tail         independent 0.039761225536590894  paper file 0.039761225536590936  OK
+v1.22 mean: Brier score, sale below cost       independent 0.1050925925925926  paper file 0.1050925925925926  OK
+v1.22 mean: CRPS of the shortfall              independent 2.2067600433448695  paper file 2.2067600433448695  OK
+v1.22 pr: quantile score, all                  independent 0.10298222631031935  paper file 0.10298222631031945  OK
+v1.22 pr: quantile score, lower tail           independent 0.03154208479230526  paper file 0.03154208479230516  OK
+v1.22 pr: quantile score, upper tail           independent 0.03235994738002091  paper file 0.032359947380020834  OK
+v1.22 pr: Brier score, sale below cost         independent 0.0770324537037037  paper file 0.07703120370370371  OK
+v1.22 pr: CRPS of the shortfall                independent 1.813396563730406  paper file 1.813395170856551  OK
+v1.22 pr36: quantile score, all                independent 0.0966506774461376  paper file 0.0966506774461371  OK
+v1.22 pr36: quantile score, lower tail         independent 0.028597280558699596  paper file 0.028597280558699627  OK
+v1.22 pr36: quantile score, upper tail         independent 0.030714945638699552  paper file 0.030714945638699608  OK
+v1.22 pr36: Brier score, sale below cost       independent 0.0697373611111111  paper file 0.06974037037037037  OK
+v1.22 pr36: CRPS of the shortfall              independent 1.4961874548289689  paper file 1.4961866819196248  OK
+v1.22 raw: quantile score, all                 independent 0.09999190440640487  paper file 0.09999190440640446  OK
+v1.22 raw: quantile score, lower tail          independent 0.02995482276235541  paper file 0.029954822762355473  OK
+v1.22 raw: quantile score, upper tail          independent 0.0318243409155307  paper file 0.031824340915530575  OK
+v1.22 raw: Brier score, sale below cost        independent 0.07666560185185184  paper file 0.07666416666666667  OK
+v1.22 raw: CRPS of the shortfall               independent 1.732205513872063  paper file 1.7322057039520897  OK
+v1.22 recal: quantile score, all               independent 0.09638524472012834  paper file 0.09638524472012837  OK
+v1.22 recal: quantile score, lower tail        independent 0.02801703170087292  paper file 0.02801703170087294  OK
+v1.22 recal: quantile score, upper tail        independent 0.0310740592143252  paper file 0.031074059214325135  OK
+v1.22 recal: Brier score, sale below cost      independent 0.0678424537037037  paper file 0.0678424537037037  OK
+v1.22 recal: CRPS of the shortfall             independent 1.4527681177790024  paper file 1.452767911603397  OK
+v1.22 Brier score, sale below cost: median - recal, mean of 13 seasons independent 0.017231911538461535  paper file 0.017231912393162387  OK
+v1.22 Brier score, sale below cost: mean - recal, mean of 13 seasons independent 0.03400541615384615  paper file 0.03400541666666666  OK
+v1.22 Brier score, sale below cost: pr - recal, mean of 13 seasons independent 0.00819471230769231  paper file 0.008194711538461536  OK
+v1.22 Brier score, sale below cost: pr36 - recal, mean of 13 seasons independent 0.001634306153846155  paper file 0.0016343055555555555  OK
+v1.22 Brier score, sale below cost: raw - recal, mean of 13 seasons independent 0.007786143846153849  paper file 0.007786143162393156  OK
+v1.22 CRPS of the shortfall, percent of the May price: median - recal, mean of 13 seasons independent 0.8030548753846153  paper file 0.8030548752164594  OK
+v1.22 CRPS of the shortfall, percent of the May price: mean - recal, mean of 13 seasons independent 0.697819413076923  paper file 0.6978194123892004  OK
+v1.22 CRPS of the shortfall, percent of the May price: pr - recal, mean of 13 seasons independent 0.33192794923076924  paper file 0.33192794978555246  OK
+v1.22 CRPS of the shortfall, percent of the May price: pr36 - recal, mean of 13 seasons independent 0.040243781538461525  paper file 0.04024378082711259  OK
+v1.22 CRPS of the shortfall, percent of the May price: raw - recal, mean of 13 seasons independent 0.25547433384615376  paper file 0.25547433231085404  OK
+v1.22 quantile score, all: median - recal, mean of 13 seasons independent 0.02714878153846154  paper file 0.027148782633125736  OK
+v1.22 quantile score, all: mean - recal, mean of 13 seasons independent 0.029257537692307694  paper file 0.02925753856899745  OK
+v1.22 quantile score, all: pr - recal, mean of 13 seasons independent 0.006394543076923076  paper file 0.006394543639335385  OK
+v1.22 quantile score, all: pr36 - recal, mean of 13 seasons independent 0.00021934307692307746  paper file 0.00021934348832437696  OK
+v1.22 quantile score, all: raw - recal, mean of 13 seasons independent   0.00349398  paper file 0.003493980506755294  OK
+v1.22 quantile score, lower tail: median - recal, mean of 13 seasons independent 0.010403773076923077  paper file 0.010403773585160276  OK
+v1.22 quantile score, lower tail: mean - recal, mean of 13 seasons independent 0.014103259230769232  paper file 0.01410325961030087  OK
+v1.22 quantile score, lower tail: pr - recal, mean of 13 seasons independent 0.003157461538461539  paper file 0.0031574625133454076  OK
+v1.22 quantile score, lower tail: pr36 - recal, mean of 13 seasons independent 0.000466087692307693  paper file 0.00046608932822095436  OK
+v1.22 quantile score, lower tail: raw - recal, mean of 13 seasons independent 0.0015893038461538456  paper file 0.0015893056597579525  OK
+v1.22 quantile score, upper tail: median - recal, mean of 13 seasons independent 0.010696365384615384  paper file 0.010696365227259103  OK
+v1.22 quantile score, upper tail: mean - recal, mean of 13 seasons independent   0.00836757  paper file 0.00836757056043513  OK
+v1.22 quantile score, upper tail: pr - recal, mean of 13 seasons independent 0.0014960769230769227  paper file 0.0014960769495215112  OK
+v1.22 quantile score, upper tail: pr36 - recal, mean of 13 seasons independent -0.00029759769230769254  paper file -0.000297597899819469  OK
+v1.22 quantile score, upper tail: raw - recal, mean of 13 seasons independent 0.0010118415384615382  paper file 0.0010118406019975108  OK
+v1.22 pr24 - recal: mean by window             independent -0.6015931230769248  paper file -0.6015931230769197  OK
+v1.22 pr36 - recal: mean by window             independent 2.2353496538461517  paper file 2.235349653846154  OK
+v1.22 pr48 - recal: mean by window             independent 0.6360719461538438  paper file 0.6360719461538458  OK
+v1.22 pr60 - recal: mean by window             independent -0.2693019884615395  paper file -0.2693019884615353  OK
+v1.22 pr - recal: mean by window               independent -0.7116332807692314  paper file -0.711633280769229  OK
+v1.22 pr24 - recal: gamma 0                    independent -3.425112380769233  paper file -3.4251123807692343  OK
+v1.22 pr36 - recal: gamma 0                    independent 1.4447028999999985  paper file 1.4447029000000013  OK
+v1.22 pr48 - recal: gamma 0                    independent 0.44713895000000003  paper file 0.44713895000000237  OK
+v1.22 pr60 - recal: gamma 0                    independent -0.6152022807692309  paper file -0.6152022807692291  OK
+v1.22 pr - recal: gamma 0                      independent -2.2643000961538458  paper file -2.2643000961538484  OK
+v1.22 pr24 - recal: gamma 1                    independent -0.09682186153846521  paper file -0.09682186153846299  OK
+v1.22 pr36 - recal: gamma 1                    independent 3.577580469230765  paper file 3.5775804692307673  OK
+v1.22 pr48 - recal: gamma 1                    independent 2.1568705653846143  paper file 2.156870565384611  OK
+v1.22 pr60 - recal: gamma 1                    independent 1.1460798884615377  paper file 1.1460798884615395  OK
+v1.22 pr - recal: gamma 1                      independent -0.364120034615386  paper file -0.3641200346153878  OK
+v1.22 pr24 - recal: gamma 4                    independent 1.0020534500000033  paper file 1.0020534500000053  OK
+v1.22 pr36 - recal: gamma 4                    independent 1.167983134615386  paper file 1.1679831346153866  OK
+v1.22 pr48 - recal: gamma 4                    independent 0.5100770269230794  paper file 0.5100770269230807  OK
+v1.22 pr60 - recal: gamma 4                    independent 0.5293809384615417  paper file 0.5293809384615429  OK
+v1.22 pr - recal: gamma 4                      independent -0.16359919999999664  paper file -0.16359919999999634  OK
+v1.22 pr36 - recal: a month earlier            independent 0.9875363384615365  paper file 0.9875363384615394  OK
+v1.22 one number per waiting time: same month as recent errors independent           60  paper file           60  OK
+v1.22 pr36 - recal: without 2025               independent 0.5246003916666638  paper file 0.5246003916666666  OK
+v1.22 below cost, cost +10%|roy, median        independent           22  paper file           22  OK
+v1.22 below cost, cost +10%|roy, recal         independent           14  paper file           14  OK
+v1.22 below cost, cost +10%|roy, pr36          independent           14  paper file           14  OK
+v1.22 below cost, cost +10%|median, median     independent           22  paper file           22  OK
+v1.22 below cost, cost +10%|median, recal      independent           20  paper file           20  OK
+v1.22 below cost, cost +10%|median, pr36       independent           20  paper file           20  OK
+v1.22 below cost, cost -10%|roy, median        independent            6  paper file            6  OK
+v1.22 below cost, cost -10%|roy, recal         independent            0  paper file            0  OK
+v1.22 below cost, cost -10%|roy, pr36          independent            1  paper file            1  OK
+v1.22 below cost, without land rent|roy, median independent            0  paper file            0  OK
+v1.22 below cost, without land rent|roy, recal independent            0  paper file            0  OK
+v1.22 below cost, without land rent|roy, pr36  independent            0  paper file            0  OK
+v1.22 below cost, main|sell, median            independent            9  paper file            9  OK
+v1.22 below cost, main|sell, recal             independent            9  paper file            9  OK
+v1.22 below cost, main|sell, pr36              independent            9  paper file            9  OK
+v1.22 shortfall over all sales, Rs, median     independent 74.2118914592  paper file 74.211891664  OK
+v1.22 shortfall of failed sales, Rs, median    independent 494.7459430613334  paper file 494.7459444266668  OK
+v1.22 shortfall over all sales, Rs, recal      independent 16.286909299333335  paper file 16.2869093864  OK
+v1.22 shortfall of failed sales, Rs, recal     independent 488.60727898  paper file 488.607281592  OK
+v1.22 shortfall over all sales, Rs, pr36       independent 16.286909299333335  paper file 16.2869093864  OK
+v1.22 shortfall of failed sales, Rs, pr36      independent 488.60727898  paper file 488.607281592  OK
+v1.22 median: failed sales made in the fallback independent            7  paper file            7  OK
+v1.22 market-seasons with a repeated price     independent           35  paper file           35  OK
+v1.22 switches with a repeated price           independent            5  paper file            5  OK
+v1.22 switches sold in a repeated month        independent            3  paper file            3  OK
+v1.22 repeats, all primary months              independent          209  paper file          209  OK
+v1.22 ens+R misses below, 1-3 months           independent 6.142728093947606  paper file       6.1427  OK
+v1.22 ens+R misses above, 1-3 months           independent 10.749774164408311  paper file      10.7498  OK
+v1.22 ens+R misses below, 4-6 months           independent 9.313047487321347  paper file        9.313  OK
+v1.22 ens+R misses above, 4-6 months           independent 15.629322268326417  paper file      15.6293  OK
+v1.22 ens+R misses below, 7-12 months          independent 13.561741613133476  paper file      13.5617  OK
+v1.22 ens+R misses above, 7-12 months          independent 21.032595764929813  paper file      21.0326  OK
+v1.22 follow-up recal: splits                  independent            8  paper file            8  OK
+v1.22 follow-up recal: sold as planned         independent            4  paper file            4  OK
+v1.22 follow-up recal: waiting paid            independent            4  paper file            4  OK
+v1.22 follow-up recal: expected gain           independent      1.14455  paper file 1.144566324634941  OK
+v1.22 follow-up recal: realized gain           independent     2.949175  paper file 2.949172220206505  OK
+v1.22 follow-up pr36: splits                   independent           14  paper file           14  OK
+v1.22 follow-up pr36: sold as planned          independent            9  paper file            9  OK
+v1.22 follow-up pr36: waiting paid             independent            5  paper file            5  OK
+v1.22 follow-up pr36: expected gain            independent 0.47182142857142856  paper file 0.4718243994285173  OK
+v1.22 follow-up pr36: realized gain            independent 4.092842857142856  paper file 4.092833851692925  OK
+v1.22 worked 2024: selling now                 independent 2990.01806072429  paper file 2990.01806072429  OK
+v1.22 worked 2024: median value, August        independent 2988.1087178784446  paper file 2988.1087178784446  OK
+v1.22 worked 2024: price that followed, August independent       2899.6  paper file       2899.6  OK
+v1.22 worked 2024: median value, September     independent 2968.9669093003104  paper file 2968.9669093003104  OK
+v1.22 worked 2024: price that followed, September independent       2504.4  paper file       2504.4  OK
+v1.22 worked 2024: median value, October       independent 2988.1615262561236  paper file 2988.1615262561236  OK
+v1.22 worked 2024: price that followed, October independent       2644.8  paper file       2644.8  OK
+v1.22 worked 2024: median value, November      independent 2994.8054130675396  paper file 2994.8054130675396  OK
+v1.22 worked 2024: price that followed, November independent       2899.6  paper file       2899.6  OK
+v1.22 worked 2024: median value, December      independent 2971.2340383677542  paper file 2971.2340383677542  OK
+v1.22 worked 2024: price that followed, December independent       2949.6  paper file       2949.6  OK
+v1.22 worked 2024: median value, January       independent 3002.76272556082  paper file 3002.7627255608204  OK
+v1.22 worked 2024: price that followed, January independent       2949.6  paper file       2949.6  OK
+v1.22 worked 2025: selling now                 independent       2384.8  paper file       2384.8  OK
+v1.22 worked 2025: median value, June          independent 2407.047722925711  paper file 2407.047722925711  OK
+v1.22 worked 2025: price that followed, June   independent       2449.6  paper file       2449.6  OK
+v1.22 worked 2025: median value, July          independent 2419.2221094719425  paper file 2419.222109471942  OK
+v1.22 worked 2025: price that followed, July   independent       2449.6  paper file       2449.6  OK
+v1.22 worked 2025: median value, August        independent 2396.269372294973  paper file 2396.269372294973  OK
+v1.22 worked 2025: price that followed, August independent       2862.4  paper file       2862.4  OK
+v1.22 worked 2025: median value, September     independent 2344.788451541369  paper file 2344.788451541369  OK
+v1.22 worked 2025: price that followed, September independent       3737.2  paper file       3737.2  OK
+v1.22 worked 2025: median value, October       independent 2387.1077896311217  paper file 2387.1077896311217  OK
+v1.22 worked 2025: price that followed, October independent       3624.8  paper file       3624.8  OK
+v1.22 worked 2025: median value, November      independent 2434.593980698227  paper file 2434.593980698227  OK
+v1.22 worked 2025: price that followed, November independent       3640.0  paper file       3640.0  OK
+v1.22 worked 2025: median value, December      independent 2425.004608477259  paper file 2425.0046084772594  OK
+v1.22 worked 2025: price that followed, December independent       3624.0  paper file       3624.0  OK
+v1.22 worked 2025: median value, January       independent 2455.070886540549  paper file 2455.070886540549  OK
+v1.22 worked 2025: price that followed, January independent       4400.0  paper file       4400.0  OK
+v1.22 payments: shared city-harvests           independent           24  paper file           24  OK
+v1.22 payments, 24 shared rows, final floor: RMSE dist independent 281.4393498241729  paper file 281.4393498241729  OK
+v1.22 payments, April: MAE dist                independent 53.59373323076923  paper file 53.59373323076923  OK
+v1.22 payments, aug: RMSE dist                 independent 327.0462006360214  paper file 327.0462006360214  OK
+v1.22 payments, nov: RMSE dist                 independent 250.48365886159146  paper file 250.48365886159146  OK
+v1.22 payments, apr: RMSE dist                 independent 124.29137001561764  paper file 124.29137001561764  OK
+v1.22 payments, 24 shared rows, final floor: RMSE median independent 286.87307666420253  paper file 286.87307666420253  OK
+v1.22 payments, April: MAE median              independent 42.34887307692308  paper file 42.34887307692308  OK
+v1.22 payments, aug: RMSE median               independent 309.72727065987795  paper file 309.72727065987795  OK
+v1.22 payments, nov: RMSE median               independent 241.48985021793632  paper file 241.48985021793635  OK
+v1.22 payments, apr: RMSE median               independent 125.5827697083466  paper file 125.5827697083466  OK
+v1.22 payments, 24 shared rows, final floor: RMSE recent independent 281.58776503507  paper file 281.5877857987678  OK
+v1.22 payments, April: MAE recent              independent 49.15091669230769  paper file 49.15096276839719  OK
+v1.22 payments, aug: RMSE recent               independent 308.3286694456158  paper file 308.3287189516848  OK
+v1.22 payments, nov: RMSE recent               independent 240.85841789681294  paper file 240.85841699301614  OK
+v1.22 payments, apr: RMSE recent               independent 126.61806333683421  paper file 126.61813039481648  OK
+v1.22 payments: share of 2024 in the error of no payment (%) independent 94.68743853269262  paper file 94.68743853269262  OK
+v1.22 H6: share of 2022 and 2025 (%)           independent 93.86776548321942  paper file 93.86776548834962  OK
+v1.22 H6: mean without them                    independent 0.4164256585895213  paper file 0.41642565818181826  OK
+v1.22 placebos pkr, all shifts: rank of the real series independent            1  paper file            1  OK
+v1.22 placebos pkr, all shifts: p              independent 0.0049261083743842365  paper file 0.0049261083743842365  OK
+v1.22 placebos pkr, whole years: rank of the real series independent            1  paper file            1  OK
+v1.22 placebos pkr, whole years: p             independent 0.05555555555555555  paper file 0.05555555555555555  OK
+v1.22 placebos usd, all shifts: rank of the real series independent            1  paper file            1  OK
+v1.22 placebos usd, all shifts: p              independent 0.0049261083743842365  paper file 0.0049261083743842365  OK
+v1.22 placebos usd, whole years: rank of the real series independent            1  paper file            1  OK
+v1.22 placebos usd, whole years: p             independent 0.05555555555555555  paper file 0.05555555555555555  OK
+   resampled pull: draws 500
+v1.22 resampled pull: h6_p5                    independent 3.4254909057363534  paper file 3.4254885326443194  OK
+v1.22 resampled pull: h6_p50                   independent 4.9773584954628305  paper file 4.977357154016646  OK
+v1.22 resampled pull: h6_p95                   independent 5.865568304843257  paper file 5.865568629256095  OK
+v1.22 1 percent threshold: same month, median and distribution independent           50  paper file           50  OK
+v1.22 1 percent threshold: H1                  independent -0.0342703444330081  paper file -0.034270338461541226  OK
+v1.22 1 percent threshold: recent errors minus distribution independent 1.6501525922694509  paper file 1.6501525923076945  OK
+v1.22 convergence, ets: fits                   independent          265  paper file          265  OK
+v1.22 convergence, ets: converged, paper setting independent          264  paper file          264  OK
+v1.22 convergence, ets: converged, other setting independent          261  paper file          261  OK
+v1.22 convergence, ets: largest gap in log-likelihood independent 1.4146089999999845  paper file 1.4146089999999845  OK
+v1.22 convergence, msar: fits                  independent          265  paper file          265  OK
+v1.22 convergence, msar: converged, paper setting independent          253  paper file          253  OK
+v1.22 convergence, msar: converged, other setting independent          254  paper file          254  OK
+v1.22 convergence, msar: largest gap in log-likelihood independent 5.5350329999999985  paper file 5.5350329999999985  OK
+v1.22 convergence, sarima: fits                independent          265  paper file          265  OK
+v1.22 convergence, sarima: converged, paper setting independent          265  paper file          265  OK
+v1.22 convergence, sarima: converged, other setting independent          265  paper file          265  OK
+v1.22 convergence, sarima: largest gap in log-likelihood independent 19.99208999999999  paper file 19.99208999999999  OK
+v1.23 pattern all the same: sales              independent           41  paper file           41  OK
+v1.23 pattern all the same: r_minus_d          independent          0.0  paper file          0.0  OK
+v1.23 pattern all the same: d_minus_m          independent          0.0  paper file          0.0  OK
+v1.23 pattern all the same: r_minus_m          independent          0.0  paper file          0.0  OK
+v1.23 pattern only the recent errors: sales    independent           11  paper file           11  OK
+v1.23 pattern only the recent errors: r_minus_d independent 1.367795253846153  paper file 1.367795253846153  OK
+v1.23 pattern only the recent errors: d_minus_m independent          0.0  paper file          0.0  OK
+v1.23 pattern only the recent errors: r_minus_m independent 1.367795253846153  paper file 1.367795253846153  OK
+v1.23 pattern only the distribution: sales     independent            5  paper file            5  OK
+v1.23 pattern only the distribution: r_minus_d independent 0.05242690769230772  paper file 0.052426907692307845  OK
+v1.23 pattern only the distribution: d_minus_m independent -0.05242690769230772  paper file -0.052426907692307845  OK
+v1.23 pattern only the distribution: r_minus_m independent          0.0  paper file          0.0  OK
+v1.23 pattern both together: sales             independent            1  paper file            1  OK
+v1.23 pattern both together: r_minus_d         independent          0.0  paper file          0.0  OK
+v1.23 pattern both together: d_minus_m         independent 0.2885453846153846  paper file 0.2885453846153846  OK
+v1.23 pattern both together: r_minus_m         independent 0.2885453846153846  paper file 0.2885453846153846  OK
+v1.23 pattern all three differ: sales          independent            2  paper file            2  OK
+v1.23 pattern all three differ: r_minus_d      independent 0.8151274923076921  paper file 0.8151274923076922  OK
+v1.23 pattern all three differ: d_minus_m      independent -0.5990935076923075  paper file -0.5990935076923075  OK
+v1.23 pattern all three differ: r_minus_m      independent 0.2160339846153847  paper file 0.21603398461538467  OK
+v1.23 r_minus_d: changed sales better / worse  independent          909  paper file          909  OK
+v1.23 r_minus_d: later / earlier               independent         1602  paper file         1602  OK
+v1.23 r_minus_d: harvests better / worse       independent          603  paper file          603  OK
+v1.23 d_minus_m: changed sales better / worse  independent          404  paper file          404  OK
+v1.23 d_minus_m: later / earlier               independent            8  paper file            8  OK
+v1.23 d_minus_m: harvests better / worse       independent          203  paper file          203  OK
+v1.23 d_minus_m without 1: lowest              independent -1.1257958666666659  paper file -1.1257958666666665  OK
+v1.23 d_minus_m without 1: highest             independent 0.24884391666666797  paper file 0.24884391666666664  OK
+v1.23 d_minus_m without 1: which harvests      independent   20242022.0  paper file   20242022.0  OK
+v1.23 d_minus_m without 1: same sign           independent           11  paper file           11  OK
+v1.23 d_minus_m without 2: lowest              independent -1.5764169636363632  paper file -1.5764169636363639  OK
+v1.23 d_minus_m without 2: highest             independent 0.953527963636364  paper file 0.9535279636363634  OK
+v1.23 d_minus_m without 2: which harvests      independent   40474047.0  paper file   40474047.0  OK
+v1.23 d_minus_m without 2: same sign           independent           59  paper file           59  OK
+v1.23 r_minus_d without 1: lowest              independent 0.5246003916666638  paper file 0.524600391666666  OK
+v1.23 r_minus_d without 1: highest             independent 3.043608224999998  paper file 3.0436082249999994  OK
+v1.23 r_minus_d without 1: which harvests      independent   20252023.0  paper file   20252023.0  OK
+v1.23 r_minus_d without 1: same sign           independent           13  paper file           13  OK
+v1.23 r_minus_d without 2: lowest              independent -0.34503170000000316  paper file -0.3450317000000008  OK
+v1.23 r_minus_d without 2: highest             independent 3.9160382818181803  paper file 3.916038281818181  OK
+v1.23 r_minus_d without 2: which harvests      independent   40454047.0  paper file   40454047.0  OK
+v1.23 r_minus_d without 2: same sign           independent           76  paper file           76  OK
+v1.23 r_minus_m without 1: lowest              independent 0.7566008249999978  paper file 0.7566008249999995  OK
+v1.23 r_minus_m without 1: highest             independent 2.3311322583333323  paper file 2.3311322583333327  OK
+v1.23 r_minus_m without 1: which harvests      independent   20252023.0  paper file   20252023.0  OK
+v1.23 r_minus_m without 1: same sign           independent           13  paper file           13  OK
+v1.23 r_minus_m without 2: lowest              independent 0.10197819090908909  paper file 0.1019781909090905  OK
+v1.23 r_minus_m without 2: highest             independent 2.5821498818181814  paper file 2.582149881818181  OK
+v1.23 r_minus_m without 2: which harvests      independent   40454045.0  paper file   40454045.0  OK
+v1.23 r_minus_m without 2: same sign           independent           78  paper file           78  OK
+v1.23 window pr24: without 2025                independent -0.6354227666666682  paper file -0.6354227666666666  OK
+v1.23 window pr24: sales that differ           independent           18  paper file           18  OK
+v1.23 window pr36: without 2025                independent 0.5246003916666638  paper file 0.524600391666666  OK
+v1.23 window pr36: sales that differ           independent           18  paper file           18  OK
+v1.23 window pr48: without 2025                independent 0.06385455833333165  paper file 0.06385455833333313  OK
+v1.23 window pr48: sales that differ           independent           16  paper file           16  OK
+v1.23 window pr60: without 2025                independent -0.2754407041666675  paper file -0.27544070416666666  OK
+v1.23 window pr60: sales that differ           independent           14  paper file           14  OK
+v1.23 window pr: without 2025                  independent -0.7546329375000003  paper file -0.7546329374999999  OK
+v1.23 window pr: sales that differ             independent           11  paper file           11  OK
+v1.23 windows: sales with 1 different month(s) independent           40  paper file           40  OK
+v1.23 windows: sales with 2 different month(s) independent           16  paper file           16  OK
+v1.23 windows: sales with 3 different month(s) independent            4  paper file            4  OK
+v1.23 split Lahore: selling now                independent          1.0  paper file          1.0  OK
+v1.23 split Lahore, errors of 24 months: best value of waiting independent 0.979008329319588  paper file 0.979012275731842  OK
+v1.23 split Lahore, errors of 24 months: errors independent           85  paper file         85.0  OK
+v1.23 split Lahore, errors of 36 months: best value of waiting independent 1.0071375832994325  paper file 1.0071410804161123  OK
+v1.23 split Lahore, errors of 36 months: errors independent          145  paper file        145.0  OK
+v1.23 split Lahore, only the 12 extra months: best value of waiting independent 0.9999023713462546  paper file 0.9999026619564392  OK
+v1.23 split Lahore, only the 12 extra months: errors independent           60  paper file         60.0  OK
+v1.23 split Lahore, all past errors: best value of waiting independent 0.988402552051715  paper file 0.9884028393283499  OK
+v1.23 split Lahore, all past errors: errors    independent          779  paper file        779.0  OK
+v1.23 split Lahore, distribution: best value of waiting independent 0.9693037040136051  paper file 0.9693036459581664  OK
+v1.23 split Multan: selling now                independent 0.9902181330122124  paper file 0.9902181330122124  OK
+v1.23 split Multan, errors of 24 months: best value of waiting independent 0.9717405392470136  paper file 0.9717385864699967  OK
+v1.23 split Multan, errors of 24 months: errors independent           90  paper file         90.0  OK
+v1.23 split Multan, errors of 36 months: best value of waiting independent 1.0047006268016532  paper file 1.004698767000258  OK
+v1.23 split Multan, errors of 36 months: errors independent          150  paper file        150.0  OK
+v1.23 split Multan, only the 12 extra months: best value of waiting independent 1.015314433113374  paper file 1.0153154086698952  OK
+v1.23 split Multan, only the 12 extra months: errors independent           60  paper file         60.0  OK
+v1.23 split Multan, all past errors: best value of waiting independent 0.9852818712338409  paper file 0.9852800477691023  OK
+v1.23 split Multan, all past errors: errors    independent          794  paper file        794.0  OK
+v1.23 split Multan, distribution: best value of waiting independent 0.9589364135713015  paper file 0.9589371309753698  OK
+v1.23 own fallback, all, median: sales below cost independent            9  paper file            9  OK
+v1.23 own fallback, all, median: shortfall over all sales independent 74.2118914592  paper file 74.2118914592  OK
+v1.23 own fallback, all, median: shortfall of these sales independent 494.7459430613334  paper file 494.7459430613334  OK
+v1.23 own fallback, all, recal: sales below cost independent            2  paper file            2  OK
+v1.23 own fallback, all, recal: shortfall over all sales independent 16.286909299333335  paper file 16.286909299333335  OK
+v1.23 own fallback, all, recal: shortfall of these sales independent 488.60727898  paper file 488.60727898  OK
+v1.23 own fallback, all, pr36: sales below cost independent            2  paper file            2  OK
+v1.23 own fallback, all, pr36: shortfall over all sales independent 16.286909299333335  paper file 16.286909299333335  OK
+v1.23 own fallback, all, pr36: shortfall of these sales independent 488.60727898  paper file 488.60727898  OK
+v1.23 own fallback, all, d_minus_m: rupees     independent 49.20446735733335  paper file 49.20446735733335  OK
+v1.23 own fallback, all, d_minus_m: rupees, equal harvests independent 45.55681157095387  paper file 45.55681157095387  OK
+v1.23 own fallback, all, d_minus_m: points, equal harvests independent 2.075598696153847  paper file 2.075598696153847  OK
+v1.23 own fallback, all, d_minus_m: different months, better independent         1610  paper file         1610  OK
+v1.23 own fallback, d_minus_m: interval, lower end independent -1.3987757000833336  paper file -1.3987757000000005  OK
+v1.23 own fallback, d_minus_m: interval, upper end independent 6.277777000125  paper file 6.277777000000002  OK
+v1.23 own fallback, all, r_minus_m: rupees     independent 83.11162091940001  paper file 83.11162091940001  OK
+v1.23 own fallback, all, r_minus_m: rupees, equal harvests independent 77.3918669057231  paper file 77.3918669057231  OK
+v1.23 own fallback, all, r_minus_m: points, equal harvests independent 3.511149346153846  paper file 3.511149346153846  OK
+v1.23 own fallback, all, r_minus_m: different months, better independent         2114  paper file         2114  OK
+v1.23 own fallback, r_minus_m: interval, lower end independent -0.5467231002499999  paper file -0.5467230999999995  OK
+v1.23 own fallback, r_minus_m: interval, upper end independent 8.465346900125  paper file    8.4653469  OK
+v1.23 own fallback, all, r_minus_d: rupees     independent 33.90715356206667  paper file 33.90715356206667  OK
+v1.23 own fallback, all, r_minus_d: rupees, equal harvests independent 31.83505533476923  paper file 31.83505533476923  OK
+v1.23 own fallback, all, r_minus_d: points, equal harvests independent 1.4355506499999997  paper file 1.4355506499999997  OK
+v1.23 own fallback, all, r_minus_d: different months, better independent         1310  paper file         1310  OK
+v1.23 own fallback, r_minus_d: interval, lower end independent 0.14121229992857168  paper file 0.14121230000000023  OK
+v1.23 own fallback, r_minus_d: interval, upper end independent 2.8178957501249986  paper file 2.817895749999999  OK
+v1.23 own fallback, without 2025, median: sales below cost independent            4  paper file            4  OK
+v1.23 own fallback, without 2025, median: shortfall over all sales independent 31.369693325236366  paper file 31.36969332523637  OK
+v1.23 own fallback, without 2025, median: shortfall of these sales independent 431.33328322200003  paper file 431.3332832220001  OK
+v1.23 own fallback, without 2025, recal: sales below cost independent            2  paper file            2  OK
+v1.23 own fallback, without 2025, recal: shortfall over all sales independent 17.767537417454545  paper file 17.767537417454545  OK
+v1.23 own fallback, without 2025, recal: shortfall of these sales independent 488.60727898  paper file 488.60727898  OK
+v1.23 own fallback, without 2025, pr36: sales below cost independent            2  paper file            2  OK
+v1.23 own fallback, without 2025, pr36: shortfall over all sales independent 17.767537417454545  paper file 17.767537417454545  OK
+v1.23 own fallback, without 2025, pr36: shortfall of these sales independent 488.60727898  paper file 488.60727898  OK
+v1.23 own fallback, without 2025, d_minus_m: rupees independent -19.681132628799997  paper file -19.681132628800004  OK
+v1.23 own fallback, without 2025, d_minus_m: rupees, equal harvests independent -17.892293065199997  paper file -17.892293065199997  OK
+v1.23 own fallback, without 2025, d_minus_m: points, equal harvests independent -0.31432591249999997  paper file -0.31432591249999997  OK
+v1.23 own fallback, without 2025, d_minus_m: different months, better independent         1105  paper file         1105  OK
+v1.23 own fallback, without 2025, r_minus_m: rupees independent 6.581643269890914  paper file 6.5816432698909155  OK
+v1.23 own fallback, without 2025, r_minus_m: rupees, equal harvests independent 6.762741225866673  paper file 6.762741225866677  OK
+v1.23 own fallback, without 2025, r_minus_m: points, equal harvests independent  0.879142975  paper file  0.879142975  OK
+v1.23 own fallback, without 2025, r_minus_m: different months, better independent         1609  paper file         1609  OK
+v1.23 own fallback, without 2025, r_minus_d: rupees independent 26.26277589869091  paper file 26.26277589869091  OK
+v1.23 own fallback, without 2025, r_minus_d: rupees, equal harvests independent 24.65503429106667  paper file 24.65503429106667  OK
+v1.23 own fallback, without 2025, r_minus_d: points, equal harvests independent 1.1934688875  paper file 1.1934688875  OK
+v1.23 own fallback, without 2025, r_minus_d: different months, better independent         1108  paper file         1108  OK
+v1.23 shared fallback, all, median: sales below cost independent            9  paper file            9  OK
+v1.23 shared fallback, all, median: shortfall over all sales independent 74.2118914592  paper file 74.2118914592  OK
+v1.23 shared fallback, all, median: shortfall of these sales independent 494.7459430613334  paper file 494.7459430613334  OK
+v1.23 shared fallback, all, recal: sales below cost independent            7  paper file            7  OK
+v1.23 shared fallback, all, recal: shortfall over all sales independent 61.96662653813334  paper file 61.96662653813334  OK
+v1.23 shared fallback, all, recal: shortfall of these sales independent 531.142513184  paper file 531.142513184  OK
+v1.23 shared fallback, all, pr36: sales below cost independent            7  paper file            7  OK
+v1.23 shared fallback, all, pr36: shortfall over all sales independent 61.96662653813334  paper file 61.96662653813334  OK
+v1.23 shared fallback, all, pr36: shortfall of these sales independent 531.142513184  paper file 531.142513184  OK
+v1.23 shared fallback, all, d_minus_m: rupees  independent -15.498468628399992  paper file -15.498468628399992  OK
+v1.23 shared fallback, all, d_minus_m: rupees, equal harvests independent -14.38092661279999  paper file -14.380926612799993  OK
+v1.23 shared fallback, all, d_minus_m: points, equal harvests independent -0.243909842307692  paper file -0.24390984230769208  OK
+v1.23 shared fallback, all, d_minus_m: different months, better independent         1004  paper file         1004  OK
+v1.23 shared fallback, d_minus_m: interval, lower end independent -1.528133758416667  paper file -1.5281337583333336  OK
+v1.23 shared fallback, d_minus_m: interval, upper end independent 0.9943339143571435  paper file 0.9943339142857147  OK
+v1.23 shared fallback, all, r_minus_m: rupees  independent 8.575742612066676  paper file 8.575742612066678  OK
+v1.23 shared fallback, all, r_minus_m: rupees, equal harvests independent 8.377566578953857  paper file 8.37756657895386  OK
+v1.23 shared fallback, all, r_minus_m: points, equal harvests independent 0.8577537461538464  paper file 0.8577537461538464  OK
+v1.23 shared fallback, all, r_minus_m: different months, better independent         1508  paper file         1508  OK
+v1.23 shared fallback, r_minus_m: interval, lower end independent -0.7825964572142848  paper file -0.7825964571428565  OK
+v1.23 shared fallback, r_minus_m: interval, upper end independent 2.565855950083333  paper file   2.56585595  OK
+v1.23 shared fallback, all, r_minus_d: rupees  independent 24.07421124046667  paper file 24.07421124046667  OK
+v1.23 shared fallback, all, r_minus_d: rupees, equal harvests independent 22.75849319175385  paper file 22.75849319175385  OK
+v1.23 shared fallback, all, r_minus_d: points, equal harvests independent 1.1016635884615384  paper file 1.1016635884615384  OK
+v1.23 shared fallback, all, r_minus_d: different months, better independent         1108  paper file         1108  OK
+v1.23 shared fallback, r_minus_d: interval, lower end independent -1.666675672571692e-10  paper file          0.0  OK
+v1.23 shared fallback, r_minus_d: interval, upper end independent 2.4061309834166655  paper file 2.4061309833333326  OK
+v1.23 shared fallback, without 2025, median: sales below cost independent            4  paper file            4  OK
+v1.23 shared fallback, without 2025, median: shortfall over all sales independent 31.369693325236366  paper file 31.36969332523637  OK
+v1.23 shared fallback, without 2025, median: shortfall of these sales independent 431.33328322200003  paper file 431.3332832220001  OK
+v1.23 shared fallback, without 2025, recal: sales below cost independent            3  paper file            3  OK
+v1.23 shared fallback, without 2025, recal: shortfall over all sales independent 18.449410857454545  paper file 18.449410857454545  OK
+v1.23 shared fallback, without 2025, recal: shortfall of these sales independent 338.2391990533333  paper file 338.2391990533333  OK
+v1.23 shared fallback, without 2025, pr36: sales below cost independent            3  paper file            3  OK
+v1.23 shared fallback, without 2025, pr36: shortfall over all sales independent 18.449410857454545  paper file 18.449410857454545  OK
+v1.23 shared fallback, without 2025, pr36: shortfall of these sales independent 338.2391990533333  paper file 338.2391990533333  OK
+v1.23 shared fallback, without 2025, d_minus_m: rupees independent -20.683083377890906  paper file -20.68308337789091  OK
+v1.23 shared fallback, without 2025, d_minus_m: rupees, equal harvests independent -19.040361631866663  paper file -19.040361631866663  OK
+v1.23 shared fallback, without 2025, d_minus_m: points, equal harvests independent -0.4093641624999999  paper file -0.40936416249999996  OK
+v1.23 shared fallback, without 2025, d_minus_m: different months, better independent          903  paper file          903  OK
+v1.23 shared fallback, without 2025, r_minus_m: rupees independent 5.579692520800005  paper file 5.579692520800007  OK
+v1.23 shared fallback, without 2025, r_minus_m: rupees, equal harvests independent 5.614672659200007  paper file 5.614672659200011  OK
+v1.23 shared fallback, without 2025, r_minus_m: points, equal harvests independent 0.7841047250000001  paper file 0.7841047250000001  OK
+v1.23 shared fallback, without 2025, r_minus_m: different months, better independent         1407  paper file         1407  OK
+v1.23 shared fallback, without 2025, r_minus_d: rupees independent 26.26277589869091  paper file 26.26277589869091  OK
+v1.23 shared fallback, without 2025, r_minus_d: rupees, equal harvests independent 24.65503429106667  paper file 24.65503429106667  OK
+v1.23 shared fallback, without 2025, r_minus_d: points, equal harvests independent 1.1934688875  paper file 1.1934688875  OK
+v1.23 shared fallback, without 2025, r_minus_d: different months, better independent         1108  paper file         1108  OK
+v1.23 decision grid, median: forecasts         independent         2160  paper file         2160  OK
+v1.23 decision grid, median: score             independent 7.992793550935074  paper file 7.99280147734725  OK
+v1.23 decision grid, median: mean of the harvests independent 7.6356553888159775  paper file 7.635662867249725  OK
+v1.23 decision grid, median: leads 1-3         independent 5.455742205745403  paper file 5.455747122820218  OK
+v1.23 decision grid, median: leads 4-6         independent 10.706533333178585  paper file 10.706537938597998  OK
+v1.23 decision grid, median: leads 7-12        independent 14.897193838288736  paper file 14.897236114033461  OK
+v1.23 decision grid, recal: forecasts          independent         2160  paper file         2160  OK
+v1.23 decision grid, recal: score              independent 6.144398644493769  paper file 6.144400599326632  OK
+v1.23 decision grid, recal: mean of the harvests independent 5.871863596218828  paper file 5.871865373389199  OK
+v1.23 decision grid, recal: leads 1-3          independent 4.395959934321502  paper file 4.395961105141582  OK
+v1.23 decision grid, recal: leads 4-6          independent 7.936038319104481  paper file 7.936040662558761  OK
+v1.23 decision grid, recal: leads 7-12         independent 11.216910917256795  paper file 11.216916805693474  OK
+v1.23 decision grid, pr36: forecasts           independent         2160  paper file         2160  OK
+v1.23 decision grid, pr36: score               independent 6.053277796190572  paper file 6.053282681520147  OK
+v1.23 decision grid, pr36: mean of the harvests independent 5.787093182895775  paper file 5.7870978745592065  OK
+v1.23 decision grid, pr36: leads 1-3           independent 4.253274887138049  paper file 4.253278087410916  OK
+v1.23 decision grid, pr36: leads 4-6           independent 7.946976315498199  paper file 7.946977156884279  OK
+v1.23 decision grid, pr36: leads 7-12          independent 11.078504082327724  paper file 11.078536938828245  OK
+v1.23 decision grid, pr: forecasts             independent         2160  paper file         2160  OK
+v1.23 decision grid, pr: score                 independent 6.546547014648816  paper file 6.546551432771511  OK
+v1.23 decision grid, pr: mean of the harvests  independent 6.237534046495612  paper file 6.237538265419403  OK
+v1.23 decision grid, pr: leads 1-3             independent 4.4312342426403095  paper file 4.431235822876011  OK
+v1.23 decision grid, pr: leads 4-6             independent 8.766694349743144  paper file 8.766698129115372  OK
+v1.23 decision grid, pr: leads 7-12            independent 12.473147078331037  paper file 12.47317391666457  OK
+v1.23 decision grid, raw: forecasts            independent         2160  paper file         2160  OK
+v1.23 decision grid, raw: score                independent 6.332918663658075  paper file 6.332919329748928  OK
+v1.23 decision grid, raw: mean of the harvests independent 6.039891703915543  paper file 6.039892167493989  OK
+v1.23 decision grid, raw: leads 1-3            independent 4.310261652393532  paper file 4.310262544815318  OK
+v1.23 decision grid, raw: leads 4-6            independent 8.454211904316042  paper file 8.454213038680011  OK
+v1.23 decision grid, raw: leads 7-12           independent 12.006344779878019  paper file 12.006341988559875  OK
+v1.23 completed harvests, median: forecasts    independent         8521  paper file         8521  OK
+v1.23 completed harvests, median: score        independent 12.48065425924527  paper file 12.48065425924527  OK
+v1.23 completed harvests, recal: forecasts     independent         8521  paper file         8521  OK
+v1.23 completed harvests, recal: score         independent 9.663741017859925  paper file 9.663741017859925  OK
+v1.23 completed harvests, pr36: forecasts      independent         8521  paper file         8521  OK
+v1.23 completed harvests, pr36: score          independent 9.70256229240046  paper file 9.702562292400458  OK
+v1.23 Equation 7: months in which the advice differs independent           50  paper file           50  OK
+v1.23 Equation 7: median error there           independent 0.0034082222869553057  paper file 0.0034059547392748662  OK
+v1.23 Equation 7: largest error there          independent 0.20058838647963387  paper file 0.2005674396814025  OK
+v1.23 Equation 7: largest error elsewhere      independent 0.16953262287954068  paper file 0.1695292805675933  OK
+v1.23 Equation 7: sale months that the approximation changes independent            0  paper file            0  OK
+v1.23 distribution and median act differently: months independent           50  paper file           50  OK
+v1.23 distribution and median act differently: score of median independent 11.913548253402732  paper file 11.913552732344044  OK
+v1.23 distribution and median act differently: score of recal independent 8.825820253953442  paper file 8.825824350789228  OK
+v1.23 distribution and median act differently: score of pr36 independent 9.097745627512193  paper file 9.097750332207301  OK
+v1.23 recent errors and distribution act differently: months independent           79  paper file           79  OK
+v1.23 recent errors and distribution act differently: score of median independent 11.40381133616345  paper file 11.403825167778313  OK
+v1.23 recent errors and distribution act differently: score of recal independent 8.453126899219487  paper file 8.453128326823187  OK
+v1.23 recent errors and distribution act differently: score of pr36 independent 8.622559617143866  paper file 8.62257386281523  OK
+v1.23 best gain within 1 percent: months       independent          209  paper file          209  OK
+v1.23 best gain within 1 percent: score of median independent 6.519467319096618  paper file 6.519472367546014  OK
+v1.23 best gain within 1 percent: score of recal independent 5.0351112172461  paper file 5.035114828743676  OK
+v1.23 best gain within 1 percent: score of pr36 independent 5.033856712827762  paper file 5.033860501787245  OK
+v1.23 best gain beyond 3 percent: months       independent           89  paper file           89  OK
+v1.23 best gain beyond 3 percent: score of median independent 8.330756979646852  paper file 8.330740172704122  OK
+v1.23 best gain beyond 3 percent: score of recal independent 6.640270515351052  paper file 6.640268452968236  OK
+v1.23 best gain beyond 3 percent: score of pr36 independent 6.243484774297393  paper file 6.243475497761711  OK
+v1.23 screen, ensemble: decision months        independent          384  paper file          384  OK
+v1.23 screen, ensemble: flagged                independent          313  paper file          313  OK
+v1.23 screen, ensemble: sales that differ from the distribution independent            0  paper file            0  OK
+v1.23 screen, ensemble: sales on which median and distribution differ independent            8  paper file            8  OK
+v1.23 guarantee, aug: shortfalls               independent            8  paper file            8  OK
+v1.23 guarantee, aug: actual size              independent       190.75  paper file       190.75  OK
+v1.23 guarantee, aug, distribution: mean chance independent 0.4734615384615385  paper file 0.4734615384615383  OK
+v1.23 guarantee, aug, distribution: Brier score independent 0.31992692307692305  paper file 0.3199269230769231  OK
+v1.23 guarantee, aug, distribution: mean size  independent 195.57027715340215  paper file 195.57027715340215  OK
+v1.23 guarantee, aug, distribution: RMSE of the size independent 157.7748831352288  paper file 157.77488313522878  OK
+v1.23 guarantee, aug, distribution: chance when it fell short independent         0.52  paper file         0.52  OK
+v1.23 guarantee, aug, distribution: RMSE without the largest harvest independent 260.77533437000227  paper file 260.77533437000227  OK
+v1.23 guarantee, aug, recent errors: mean chance independent 0.45884615384615385  paper file 0.4588461538461539  OK
+v1.23 guarantee, aug, recent errors: Brier score independent 0.3335730769230769  paper file 0.33357307692307686  OK
+v1.23 guarantee, aug, recent errors: mean size independent 127.53453679357888  paper file 127.53453679357884  OK
+v1.23 guarantee, aug, recent errors: RMSE of the size independent 259.63552842585  paper file 259.63552842585  OK
+v1.23 guarantee, aug, recent errors: chance when it fell short independent       0.4975  paper file 0.49750000000000005  OK
+v1.23 guarantee, aug, recent errors: RMSE without the largest harvest independent 239.62558625599465  paper file 239.62558625599465  OK
+v1.23 guarantee, nov: shortfalls               independent            8  paper file            8  OK
+v1.23 guarantee, nov: actual size              independent       190.75  paper file       190.75  OK
+v1.23 guarantee, nov, distribution: mean chance independent 0.5196153846153846  paper file 0.5196153846153846  OK
+v1.23 guarantee, nov, distribution: Brier score independent 0.2765730769230769  paper file 0.27657307692307687  OK
+v1.23 guarantee, nov, distribution: mean size  independent 195.1015806949165  paper file 195.1015806949165  OK
+v1.23 guarantee, nov, distribution: RMSE of the size independent 144.39462428962975  paper file 144.39462428962975  OK
+v1.23 guarantee, nov, distribution: chance when it fell short independent      0.66625  paper file      0.66625  OK
+v1.23 guarantee, nov, distribution: RMSE without the largest harvest independent 200.95414629554833  paper file 200.95414629554833  OK
+v1.23 guarantee, nov, recent errors: mean chance independent 0.5142307692307692  paper file 0.5142307692307693  OK
+v1.23 guarantee, nov, recent errors: Brier score independent 0.28787307692307695  paper file 0.28787307692307695  OK
+v1.23 guarantee, nov, recent errors: mean size independent 141.09676242771144  paper file 141.09676242771144  OK
+v1.23 guarantee, nov, recent errors: RMSE of the size independent 229.17445423415748  paper file 229.17445423415748  OK
+v1.23 guarantee, nov, recent errors: chance when it fell short independent      0.66875  paper file      0.66875  OK
+v1.23 guarantee, nov, recent errors: RMSE without the largest harvest independent 193.6084638663956  paper file 193.6084638663956  OK
+v1.23 guarantee, apr: shortfalls               independent            8  paper file            8  OK
+v1.23 guarantee, apr: actual size              independent       190.75  paper file       190.75  OK
+v1.23 guarantee, apr, distribution: mean chance independent 0.4215384615384616  paper file 0.42153846153846153  OK
+v1.23 guarantee, apr, distribution: Brier score independent 0.09988461538461538  paper file 0.09988461538461538  OK
+v1.23 guarantee, apr, distribution: mean size  independent 126.6214138429297  paper file 126.62141384292968  OK
+v1.23 guarantee, apr, distribution: RMSE of the size independent 171.40639428823886  paper file 171.40639428823883  OK
+v1.23 guarantee, apr, distribution: chance when it fell short independent         0.85  paper file         0.85  OK
+v1.23 guarantee, apr, distribution: RMSE without the largest harvest independent 42.348155525382985  paper file 42.34815552538299  OK
+v1.23 guarantee, apr, recent errors: mean chance independent 0.40576923076923077  paper file 0.40576923076923077  OK
+v1.23 guarantee, apr, recent errors: Brier score independent 0.09798846153846155  paper file 0.09798846153846154  OK
+v1.23 guarantee, apr, recent errors: mean size independent 122.9974632688094  paper file 122.99746326880938  OK
+v1.23 guarantee, apr, recent errors: RMSE of the size independent 183.07685428115985  paper file 183.07685428115985  OK
+v1.23 guarantee, apr, recent errors: chance when it fell short independent         0.85  paper file 0.8500000000000001  OK
+v1.23 guarantee, apr, recent errors: RMSE without the largest harvest independent 26.423814237968934  paper file 26.423814237968937  OK
+v1.23 gap in May 2013 (log)                    independent -0.033270692056809395  paper file    -0.033271  OK
+v1.23 plain gap in May 2013 (%)                independent 3.909984631433705  paper file     3.909979  OK
+v1.23 M5 later / earlier in 2013               independent            1  paper file            1  OK
+v1.23 M5 - SARIMA in 2013                      independent 0.564092003607918  paper file     0.564092  OK
+v1.23 gap in May 2014 (log)                    independent -0.018655373251872394  paper file    -0.018655  OK
+v1.23 plain gap in May 2014 (%)                independent 6.399028803245521  paper file     6.399042  OK
+v1.23 M5 later / earlier in 2014               independent            1  paper file            1  OK
+v1.23 M5 - SARIMA in 2014                      independent 1.4128641246673013  paper file     1.412864  OK
+v1.23 gap in May 2015 (log)                    independent 0.2739807729896799  paper file     0.273981  OK
+v1.23 plain gap in May 2015 (%)                independent 45.20335151451891  paper file    45.203348  OK
+v1.23 M5 later / earlier in 2015               independent            2  paper file            2  OK
+v1.23 M5 - SARIMA in 2015                      independent 0.8445646610381492  paper file     0.844565  OK
+v1.23 gap in May 2016 (log)                    independent 0.36447086740993284  paper file     0.364471  OK
+v1.23 plain gap in May 2016 (%)                independent 65.7809490474526  paper file     65.78093  OK
+v1.23 M5 later / earlier in 2016               independent            3  paper file            3  OK
+v1.23 M5 - SARIMA in 2016                      independent 2.402787206592638  paper file     2.402787  OK
+v1.23 gap in May 2017 (log)                    independent 0.4398280440763625  paper file     0.439828  OK
+v1.23 plain gap in May 2017 (%)                independent 88.34958266714041  paper file    88.349527  OK
+v1.23 M5 later / earlier in 2017               independent            3  paper file            3  OK
+v1.23 M5 - SARIMA in 2017                      independent 2.2850960893245564  paper file     2.285096  OK
+v1.23 gap in May 2018 (log)                    independent -0.01266450351276217  paper file    -0.012665  OK
+v1.23 plain gap in May 2018 (%)                independent 33.38805285401163  paper file     33.38804  OK
+v1.23 M5 later / earlier in 2018               independent            0  paper file            0  OK
+v1.23 M5 - SARIMA in 2018                      independent          0.0  paper file          0.0  OK
+v1.23 gap in May 2019 (log)                    independent -0.042921180788050385  paper file    -0.042921  OK
+v1.23 plain gap in May 2019 (%)                independent 27.39025442965861  paper file    27.390277  OK
+v1.23 M5 later / earlier in 2019               independent            0  paper file            0  OK
+v1.23 M5 - SARIMA in 2019                      independent          0.0  paper file          0.0  OK
+v1.23 gap in May 2020 (log)                    independent -0.13859994115042956  paper file      -0.1386  OK
+v1.23 plain gap in May 2020 (%)                independent 14.930092683519947  paper file    14.930086  OK
+v1.23 M5 later / earlier in 2020               independent            1  paper file            1  OK
+v1.23 M5 - SARIMA in 2020                      independent 3.0850460226550247  paper file     3.085046  OK
+v1.23 gap in May 2021 (log)                    independent -0.07143775144578283  paper file    -0.071438  OK
+v1.23 plain gap in May 2021 (%)                independent 22.537237380169017  paper file    22.537231  OK
+v1.23 M5 later / earlier in 2021               independent           30  paper file           30  OK
+v1.23 M5 - SARIMA in 2021                      independent 1.5885078933084218  paper file     1.588508  OK
+v1.23 gap in May 2022 (log)                    independent -0.6154320187046156  paper file    -0.615432  OK
+v1.23 plain gap in May 2022 (%)                independent -30.473306273212053  paper file   -30.473291  OK
+v1.23 M5 later / earlier in 2022               independent           40  paper file           40  OK
+v1.23 M5 - SARIMA in 2022                      independent 33.683473484977  paper file    33.683473  OK
+v1.23 gap in May 2023 (log)                    independent -0.129187763671174  paper file    -0.129188  OK
+v1.23 plain gap in May 2023 (%)                independent 10.587926474772358  paper file    10.587945  OK
+v1.23 M5 later / earlier in 2023               independent           10  paper file           10  OK
+v1.23 M5 - SARIMA in 2023                      independent -2.043435202928645  paper file    -2.043435  OK
+v1.23 gap in May 2024 (log)                    independent -0.08837648540553478  paper file    -0.088377  OK
+v1.23 plain gap in May 2024 (%)                independent 15.641970718717225  paper file    15.641957  OK
+v1.23 M5 later / earlier in 2024               independent           10  paper file           10  OK
+v1.23 M5 - SARIMA in 2024                      independent -5.558840553780631  paper file    -5.558841  OK
+v1.23 gap in May 2025 (log)                    independent -0.30839758109597704  paper file    -0.308398  OK
+v1.23 plain gap in May 2025 (%)                independent -8.07090166796135  paper file    -8.070903  OK
+v1.23 M5 later / earlier in 2025               independent           30  paper file           30  OK
+v1.23 M5 - SARIMA in 2025                      independent 36.43426345117962  paper file    36.434263  OK
+v1.23 official to WFP price, before July 2024, as printed: pairs independent          104  paper file          104  OK
+v1.23 official to WFP price, before July 2024, as printed: mean independent 0.9995343918272699  paper file 0.99953439182727  OK
+v1.23 official to WFP price, before July 2024, as printed: lowest independent 0.9030303030303031  paper file 0.9030303030303031  OK
+v1.23 official to WFP price, before July 2024, as printed: highest independent 1.3362098408104197  paper file 1.3362098408104197  OK
+v1.23 official to WFP price, from July 2024, as printed: pairs independent           36  paper file           36  OK
+v1.23 official to WFP price, from July 2024, as printed: mean independent 2.453057634038654  paper file 2.4530576340386543  OK
+v1.23 official to WFP price, from July 2024, as printed: lowest independent 2.1802325581395348  paper file 2.1802325581395348  OK
+v1.23 official to WFP price, from July 2024, as printed: highest independent 2.6149425287356323  paper file 2.614942528735632  OK
+v1.23 official to WFP price, from July 2024, divided by 2.5: pairs independent           36  paper file           36  OK
+v1.23 official to WFP price, from July 2024, divided by 2.5: mean independent 0.9812230536154617  paper file 0.9812230536154615  OK
+v1.23 official to WFP price, from July 2024, divided by 2.5: lowest independent 0.872093023255814  paper file 0.872093023255814  OK
+v1.23 official to WFP price, from July 2024, divided by 2.5: highest independent 1.0459770114942528  paper file 1.0459770114942528  OK
+v1.23 2 percent threshold: sales that differ   independent            7  paper file            7  OK
+v1.23 2 percent threshold: H1                  independent 0.32174482039568547  paper file 0.3217448307692304  OK
+v1.23 2 percent threshold: recent errors minus distribution independent 0.4702952990554326  paper file 0.4702952884615384  OK
+v1.23 trace: recalibration factor              independent 2.5557183361873292  paper file 2.555722230684579  OK
+v1.23 trace: world price                       independent 2958.14418522353  paper file 2958.14418522353  OK
+v1.23 trace: recent errors at lead 1           independent          175  paper file          175  OK
+v1.23 trace: last outcome used at lead 1       independent        24294  paper file        24294  OK
+v1.23 trace: recent errors at lead 6           independent          150  paper file          150  OK
+v1.23 trace: last outcome used at lead 6       independent        24294  paper file        24294  OK
+
+ALL MATCH (966/966)
+
+==> unit tests
+.....................................                                    [100%]
+=============================== warnings summary ===============================
+tests/test_us.py::test_no_look_ahead
+tests/test_us.py::test_no_look_ahead
+  /usr/local/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=10560) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+37 passed, 2 warnings in 61.48s (0:01:01)
+exit 0

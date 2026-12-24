@@ -17,7 +17,14 @@
    "true_mean": -1,
    "not_worse": 0.019,
    "better": 0.0,
-   "equivalent": 0.0175
+   "equivalent": 0.0175,
+   "case_1": 0.0175,
+   "case_2": 0.0,
+   "case_3": 0.0,
+   "case_4": 0.0,
+   "case_5": 0.0015,
+   "case_6": 0.684,
+   "case_7": 0.297
   },
   {
    "crops": 1,
@@ -28,7 +35,14 @@
    "true_mean": 0,
    "not_worse": 0.988,
    "better": 0.019,
-   "equivalent": 0.673
+   "equivalent": 0.673,
+   "case_1": 0.657,
+   "case_2": 0.0,
+   "case_3": 0.016,
+   "case_4": 0.019,
+   "case_5": 0.296,
+   "case_6": 0.006,
+   "case_7": 0.006
   },
   {
    "crops": 1,
@@ -39,7 +53,14 @@
    "true_mean": 1,
    "not_worse": 1.0,
    "better": 0.988,
-   "equivalent": 0.022
+   "equivalent": 0.022,
+   "case_1": 0.006,
+   "case_2": 0.016,
+   "case_3": 0.0,
+   "case_4": 0.972,
+   "case_5": 0.006,
+   "case_6": 0.0,
+   "case_7": 0.0
   },
   {
    "crops": 1,
@@ -50,7 +71,14 @@
    "true_mean": 2,
    "not_worse": 1.0,
    "better": 1.0,
-   "equivalent": 0.0
+   "equivalent": 0.0,
+   "case_1": 0.0,
+   "case_2": 0.0,
+   "case_3": 0.0,
+   "case_4": 1.0,
+   "case_5": 0.0,
+   "case_6": 0.0,
+   "case_7": 0.0
   },
   {
    "crops": 1,
@@ -61,7 +89,14 @@
    "true_mean": -1,
    "not_worse": 0.023,
    "better": 0.0,
-   "equivalent": 0.0
+   "equivalent": 0.0,
+   "case_1": 0.0,
+   "case_2": 0.0,
+   "case_3": 0.0,
+   "case_4": 0.0,
+   "case_5": 0.023,
+   "case_6": 0.169,
+   "case_7": 0.808
   },
   {
    "crops": 1,
@@ -72,7 +107,14 @@
    "true_mean": 0,
    "not_worse": 0.3685,
    "better": 0.023,
-   "equivalent": 0.0
+   "equivalent": 0.0,
+   "case_1": 0.0,
+   "case_2": 0.0,
+   "case_3": 0.0,
+   "case_4": 0.023,
+   "case_5": 0.3455,
+   "case_6": 0.0205,
+   "case_7": 0.611
   },
   {
    "crops": 1,
@@ -83,7 +125,14 @@
    "true_mean": 1,
    "not_worse": 0.9915,
    "better": 0.3685,
-   "equivalent": 0.018
+   "equivalent": 0.018,
+   "case_1": 0.018,
+   "case_2": 0.0,
+   "case_3": 0.0,
+   "case_4": 0.3685,
+   "case_5": 0.605,
+   "case_6": 0.002,
+   "case_7": 0.0065
   },
   {
    "crops": 1,
@@ -94,7 +143,14 @@
    "true_mean": 2,
    "not_worse": 1.0,
    "better": 0.9915,
-   "equivalent": 0.002
+   "equivalent": 0.002,
+   "case_1": 0.002,
+   "case_2": 0.0,
+   "case_3": 0.0,
+   "case_4": 0.9915,
+   "case_5": 0.0065,
+   "case_6": 0.0,
+   "case_7": 0.0
   },
   {
    "crops": 1,
@@ -105,7 +161,14 @@
    "true_mean": -1,
    "not_worse": 0.0215,
    "better": 0.002,
-   "equivalent": 0.0
+   "equivalent": 0.0,
+   "case_1": 0.0,
+   "case_2": 0.0,
+   "case_3": 0.0,
+   "case_4": 0.002,
+   "case_5": 0.0195,
+   "case_6": 0.0785,
+   "case_7": 0.9
   },
   {
    "crops": 1,
@@ -116,7 +179,14 @@
    "true_mean": 0,
    "not_worse": 0.166,
    "better": 0.0215,
-   "equivalent": 0.0
+   "equivalent": 0.0,
+   "case_1": 0.0,
+   "case_2": 0.0,
+   "case_3": 0.0,
+   "case_4": 0.0215,
+   "case_5": 0.1445,
+   "case_6": 0.015,
+   "case_7": 0.819
   },
   {
    "crops": 1,
@@ -127,7 +197,14 @@
    "true_mean": 1,
    "not_worse": 0.628,
    "better": 0.166,
-   "equivalent": 0.0
+   "equivalent": 0.0,
+   "case_1": 0.0,
+   "case_2": 0.0,
+   "case_3": 0.0,
+   "case_4": 0.166,
+   "case_5": 0.462,
+   "case_6": 0.003,
+   "case_7": 0.369
   },
   {
    "crops": 1,
@@ -138,7 +215,14 @@
    "true_mean": 2,
    "not_worse": 0.993,
    "better": 0.628,
-   "equivalent": 0.002
+   "equivalent": 0.002,
+   "case_1": 0.0015,
+   "case_2": 0.0,
+   "case_3": 0.0005,
+   "case_4": 0.628,
+   "case_5": 0.363,
+   "case_6": 0.0005,
+   "case_7": 0.0065
   },
   {
    "crops": 3,
@@ -149,7 +233,14 @@
    "true_mean": -1,
    "not_worse": 0.0125,
    "better": 0.0,
-   "equivalent": 0.012
+   "equivalent": 0.012,
+   "case_1": 0.012,
+   "case_2": 0.0,
+   "case_3": 0.0,
+   "case_4": 0.0,
+   "case_5": 0.0005,
+   "case_6": 0.853,
+   "case_7": 0.1345
   },
   {
    "crops": 3,
@@ -160,7 +251,14 @@
    "true_mean": 0,
    "not_worse": 1.0,
    "better": 0.0125,
-   "equivalent": 0.853
+   "equivalent": 0.853,
+   "case_1": 0.802,
+   "case_2": 0.0,
+   "case_3": 0.051,
+   "case_4": 0.0125,
+   "case_5": 0.1345,
+   "case_6": 0.0,
+   "case_7": 0.0
   },
   {
    "crops": 3,
@@ -171,7 +269,14 @@
    "true_mean": 1,
    "not_worse": 1.0,
    "better": 1.0,
-   "equivalent": 0.051
+   "equivalent": 0.051,
+   "case_1": 0.0,
+   "case_2": 0.051,
+   "case_3": 0.0,
+   "case_4": 0.949,
+   "case_5": 0.0,
+   "case_6": 0.0,
+   "case_7": 0.0
   },
   {
    "crops": 3,
@@ -182,7 +287,14 @@
    "true_mean": 2,
    "not_worse": 1.0,
    "better": 1.0,
-   "equivalent": 0.0
+   "equivalent": 0.0,
+   "case_1": 0.0,
+   "case_2": 0.0,
+   "case_3": 0.0,
+   "case_4": 1.0,
+   "case_5": 0.0,
+   "case_6": 0.0,
+   "case_7": 0.0
   },
   {
    "crops": 3,
@@ -193,7 +305,14 @@
    "true_mean": -1,
    "not_worse": 0.0235,
    "better": 0.0,
-   "equivalent": 0.0
+   "equivalent": 0.0,
+   "case_1": 0.0,
+   "case_2": 0.0,
+   "case_3": 0.0,
+   "case_4": 0.0,
+   "case_5": 0.0235,
+   "case_6": 0.341,
+   "case_7": 0.6355
   },
   {
    "crops": 3,
@@ -204,7 +323,14 @@
    "true_mean": 0,
    "not_worse": 0.5365,
    "better": 0.0235,
-   "equivalent": 0.041
+   "equivalent": 0.041,
+   "case_1": 0.041,
+   "case_2": 0.0,
+   "case_3": 0.0,
+   "case_4": 0.0235,
+   "case_5": 0.472,
+   "case_6": 0.054,
+   "case_7": 0.4095
   },
   {
    "crops": 3,
@@ -215,7 +341,14 @@
    "true_mean": 1,
    "not_worse": 1.0,
    "better": 0.5365,
-   "equivalent": 0.054
+   "equivalent": 0.054,
+   "case_1": 0.053,
+   "case_2": 0.0,
+   "case_3": 0.001,
+   "case_4": 0.5365,
+   "case_5": 0.4095,
+   "case_6": 0.0,
+   "case_7": 0.0
   },
   {
    "crops": 3,
@@ -226,7 +359,14 @@
    "true_mean": 2,
    "not_worse": 1.0,
    "better": 1.0,
-   "equivalent": 0.001
+   "equivalent": 0.001,
+   "case_1": 0.0,
+   "case_2": 0.001,
+   "case_3": 0.0,
+   "case_4": 0.999,
+   "case_5": 0.0,
+   "case_6": 0.0,
+   "case_7": 0.0
   },
   {
    "crops": 3,
@@ -237,7 +377,14 @@
    "true_mean": -1,
    "not_worse": 0.021,
    "better": 0.0005,
-   "equivalent": 0.0
+   "equivalent": 0.0,
+   "case_1": 0.0,
+   "case_2": 0.0,
+   "case_3": 0.0,
+   "case_4": 0.0005,
+   "case_5": 0.0205,
+   "case_6": 0.1995,
+   "case_7": 0.7795
   },
   {
    "crops": 3,
@@ -248,7 +395,14 @@
    "true_mean": 0,
    "not_worse": 0.2415,
    "better": 0.021,
-   "equivalent": 0.0
+   "equivalent": 0.0,
+   "case_1": 0.0,
+   "case_2": 0.0,
+   "case_3": 0.0,
+   "case_4": 0.021,
+   "case_5": 0.2205,
+   "case_6": 0.0525,
+   "case_7": 0.706
   },
   {
    "crops": 3,
@@ -259,7 +413,14 @@
    "true_mean": 1,
    "not_worse": 0.8465,
    "better": 0.2415,
-   "equivalent": 0.0055
+   "equivalent": 0.0055,
+   "case_1": 0.0055,
+   "case_2": 0.0,
+   "case_3": 0.0,
+   "case_4": 0.2415,
+   "case_5": 0.5995,
+   "case_6": 0.004,
+   "case_7": 0.1495
   },
   {
    "crops": 3,
@@ -270,7 +431,14 @@
    "true_mean": 2,
    "not_worse": 1.0,
    "better": 0.8465,
-   "equivalent": 0.004
+   "equivalent": 0.004,
+   "case_1": 0.004,
+   "case_2": 0.0,
+   "case_3": 0.0,
+   "case_4": 0.8465,
+   "case_5": 0.1495,
+   "case_6": 0.0,
+   "case_7": 0.0
   },
   {
    "crops": 3,
@@ -281,7 +449,14 @@
    "true_mean": -1,
    "not_worse": 0.0335,
    "better": 0.0,
-   "equivalent": 0.0335
+   "equivalent": 0.0335,
+   "case_1": 0.01,
+   "case_2": 0.0,
+   "case_3": 0.0235,
+   "case_4": 0.0,
+   "case_5": 0.0,
+   "case_6": 0.9665,
+   "case_7": 0.0
   },
   {
    "crops": 3,
@@ -292,7 +467,14 @@
    "true_mean": 0,
    "not_worse": 1.0,
    "better": 0.0335,
-   "equivalent": 0.99
+   "equivalent": 0.99,
+   "case_1": 0.923,
+   "case_2": 0.0235,
+   "case_3": 0.0435,
+   "case_4": 0.01,
+   "case_5": 0.0,
+   "case_6": 0.0,
+   "case_7": 0.0
   },
   {
    "crops": 3,
@@ -303,7 +485,14 @@
    "true_mean": 1,
    "not_worse": 1.0,
    "better": 1.0,
-   "equivalent": 0.0435
+   "equivalent": 0.0435,
+   "case_1": 0.0,
+   "case_2": 0.0435,
+   "case_3": 0.0,
+   "case_4": 0.9565,
+   "case_5": 0.0,
+   "case_6": 0.0,
+   "case_7": 0.0
   },
   {
    "crops": 3,
@@ -314,7 +503,14 @@
    "true_mean": 2,
    "not_worse": 1.0,
    "better": 1.0,
-   "equivalent": 0.0
+   "equivalent": 0.0,
+   "case_1": 0.0,
+   "case_2": 0.0,
+   "case_3": 0.0,
+   "case_4": 1.0,
+   "case_5": 0.0,
+   "case_6": 0.0,
+   "case_7": 0.0
   },
   {
    "crops": 3,
@@ -325,7 +521,14 @@
    "true_mean": -1,
    "not_worse": 0.0315,
    "better": 0.0,
-   "equivalent": 0.026
+   "equivalent": 0.026,
+   "case_1": 0.026,
+   "case_2": 0.0,
+   "case_3": 0.0,
+   "case_4": 0.0,
+   "case_5": 0.0055,
+   "case_6": 0.699,
+   "case_7": 0.2695
   },
   {
    "crops": 3,
@@ -336,7 +539,14 @@
    "true_mean": 0,
    "not_worse": 0.845,
    "better": 0.0315,
-   "equivalent": 0.544
+   "equivalent": 0.544,
+   "case_1": 0.5435,
+   "case_2": 0.0,
+   "case_3": 0.0005,
+   "case_4": 0.0315,
+   "case_5": 0.2695,
+   "case_6": 0.0445,
+   "case_7": 0.1105
   },
   {
    "crops": 3,
@@ -347,7 +557,14 @@
    "true_mean": 1,
    "not_worse": 1.0,
    "better": 0.845,
-   "equivalent": 0.045
+   "equivalent": 0.045,
+   "case_1": 0.0445,
+   "case_2": 0.0005,
+   "case_3": 0.0,
+   "case_4": 0.8445,
+   "case_5": 0.1105,
+   "case_6": 0.0,
+   "case_7": 0.0
   },
   {
    "crops": 3,
@@ -358,7 +575,14 @@
    "true_mean": 2,
    "not_worse": 1.0,
    "better": 1.0,
-   "equivalent": 0.0
+   "equivalent": 0.0,
+   "case_1": 0.0,
+   "case_2": 0.0,
+   "case_3": 0.0,
+   "case_4": 1.0,
+   "case_5": 0.0,
+   "case_6": 0.0,
+   "case_7": 0.0
   },
   {
    "crops": 3,
@@ -369,7 +593,14 @@
    "true_mean": -1,
    "not_worse": 0.031,
    "better": 0.0005,
-   "equivalent": 0.001
+   "equivalent": 0.001,
+   "case_1": 0.001,
+   "case_2": 0.0,
+   "case_3": 0.0,
+   "case_4": 0.0005,
+   "case_5": 0.0295,
+   "case_6": 0.414,
+   "case_7": 0.555
   },
   {
    "crops": 3,
@@ -380,7 +611,14 @@
    "true_mean": 0,
    "not_worse": 0.4965,
    "better": 0.031,
-   "equivalent": 0.037
+   "equivalent": 0.037,
+   "case_1": 0.037,
+   "case_2": 0.0,
+   "case_3": 0.0,
+   "case_4": 0.031,
+   "case_5": 0.4285,
+   "case_6": 0.042,
+   "case_7": 0.4615
   },
   {
    "crops": 3,
@@ -391,7 +629,14 @@
    "true_mean": 1,
    "not_worse": 0.987,
    "better": 0.4965,
-   "equivalent": 0.0325
+   "equivalent": 0.0325,
+   "case_1": 0.0325,
+   "case_2": 0.0,
+   "case_3": 0.0,
+   "case_4": 0.4965,
+   "case_5": 0.458,
+   "case_6": 0.0005,
+   "case_7": 0.0125
   },
   {
    "crops": 3,
@@ -402,7 +647,14 @@
    "true_mean": 2,
    "not_worse": 1.0,
    "better": 0.987,
-   "equivalent": 0.0005
+   "equivalent": 0.0005,
+   "case_1": 0.0005,
+   "case_2": 0.0,
+   "case_3": 0.0,
+   "case_4": 0.987,
+   "case_5": 0.0125,
+   "case_6": 0.0,
+   "case_7": 0.0
   }
  ]
 }

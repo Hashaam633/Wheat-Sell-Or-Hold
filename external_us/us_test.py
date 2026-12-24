@@ -19,10 +19,12 @@ Ways of giving advice from the same ensemble, as in Table 4 of the paper:
 Registered comparisons. Each harvest year 1984-2025 gives one number: the difference between two ways, averaged over the states of
 each crop and then over the three crops, in percentage points of the harvest-month price. Two one-sided tests at 5 percent must
 agree, or the statement is not made: the sign-flip test of whole harvest years used in the paper and a studentized bootstrap over
-harvest years, which allows for skewed differences (paired_tests.py). The readings use the wider of the two 90 percent intervals.
+harvest years, which allows for skewed differences (paired_tests.py). The readings use the combined 90 percent interval: from the
+smaller of the two lower ends to the larger of the two upper ends, unrounded (Section 6 of PROTOCOL.md, seven separate cases).
   PRIMARY    d = pr36 - recal: mean realized net value under rule B, gamma 2, base costs.
              Step 1, not worse by more than the margin: H0 mean(d) <= -1 point.
              Step 2, only if step 1 rejects: (a) better: H0 mean(d) <= 0; (b) equivalent: H0 mean(d) >= +1 point.
+             The other direction: the model distribution earns more: H0 mean(d) >= 0.
   SECONDARY  (Holm-adjusted together)  S1 recal - median equivalent within 1 point; S2 pr36 - pr above zero; S3 rule SF, share of
              sales below the reference price, median minus recal above zero; S4 the same when every way uses one common fallback.
 Everything else, each crop alone included, is descriptive and is reported whatever it shows.
@@ -221,18 +223,33 @@ def pick(X, rule='B', variant='base', g=GAMMA_MAIN):
     return d[d.gamma == g] if rule == 'B' else d
 
 
+def case(L, U, m=MARGIN):
+    """Row of the table in Section 6 of PROTOCOL.md for the combined interval from L to U, unrounded. Exactly one row applies. An end
+    that is exactly -m, 0 or +m does not count as above or below that value."""
+    if L > -m:
+        if U < m:
+            return 2 if L > 0 else 3 if U < 0 else 1
+        return 4 if L > 0 else 5
+    return 6 if U < 0 else 7
+
+
 def verdict(d, a, b, m=MARGIN):
-    """Reading of a comparison a - b, fixed in advance, from the wider of the two intervals."""
-    lo, hi = d['wide90']
-    if lo > -m and hi < m:
-        return f'equivalent within {m:g} point' + (f'; {a} slightly better' if lo > 0 else f'; {b} slightly better' if hi < 0 else '')
-    if lo > 0:
-        return f'{a} better'
-    if lo > -m:
-        return f'{a} not worse by more than {m:g} point'
-    if hi < 0:
-        return f'{b} better' + (f' by more than {m:g} point' if hi < -m else '')
-    return 'undecided'
+    """Reading of a comparison a - b, fixed in advance: number and text of the case."""
+    L, U = d['wide90']; c = case(L, U, m); more = f'by more than {m:g} point'
+    return f'case {c}: ' + {1: f'equivalent within {m:g} point, direction open', 2: f'equivalent within {m:g} point, {a} slightly ahead', 3: f'equivalent within {m:g} point, {b} slightly ahead',
+                            4: f'{a} ahead, {more}' + ('' if L > m else ': open'), 5: f'{a} not worse {more}, equivalence and direction open',
+                            6: f'{b} ahead, {more}' + ('' if U < -m else ': open'), 7: 'undecided'}[c]
+
+
+def left_out(X, Ns):
+    """State-seasons of the panel without a sale in the main comparison, with the reason."""
+    used = set(map(tuple, pick(X)[CASE].drop_duplicates().to_numpy())); out = []
+    for crop, N in Ns.items():
+        for u in N.states:
+            for s in range(SEASONS[0], SEASONS[1] + 1):
+                if (u, s) not in used:
+                    out.append(dict(crop=crop, state=u, season=s, reason='a sale month without a published price' if N.ratios(u, s) is None else 'a forecast is missing'))
+    return out
 
 
 def table4(X):
@@ -319,8 +336,10 @@ def analyse(X):
     med = main_[main_.way == 'median']
     J = {'state_seasons': len(med), 'states': {c: int(d.unique_id.nunique()) for c, d in med.groupby('crop')}}
     x, se = seasonal(main_, 'pr36', 'recal')
-    J['primary'] = {**PT.describe(x, se, MARGIN, both=True), 'block_ci90': PT.block_ci(x)}
+    J['primary'] = {**PT.describe(x, se, MARGIN, both=True), 'block_ci90': PT.block_ci(x), 'leave_two_out': PT.leave_out(x, se, 2)}
     J['primary']['verdict'] = verdict(J['primary'], 'recent errors', 'the model distribution')
+    L, U = J['primary']['wide90']                                       # the largest extra cost at which the model distribution breaks even
+    J['primary']['break_even_extra_cost'] = {'points': -J['primary']['mean'], 'range': [-U, -L], 'dollars_for_10000_of_grain': -100 * J['primary']['mean']}
     a, b, m = [main_[main_.way == w].set_index(CASE).k.sort_index() for w in ('pr36', 'recal', 'median')]
     J['primary']['timing'] = dict(same=int((a == b).sum()), recent_earlier=int((a < b).sum()), recent_later=int((a > b).sum()),
                                   cross_vs_median={f'{i},{j}': int(((np.sign(a - m) == i) & (np.sign(b - m) == j)).sum()) for i in (-1, 0, 1) for j in (-1, 0, 1)})
@@ -373,6 +392,7 @@ def main(folder=None, crops=None):
     J = {'all crops': analyse(X)}
     J['all crops'].update(scores=scores(Qs), screening=screening(P, Ns), calendar=calendar(Ns, X),
                           single_models={m: {c: PT.describe(*seasonal(pick(pd.concat(d)), p1, p2), MARGIN) for c, (p1, p2) in MAIN.items()} for m, d in single.items()})
+    J['all crops']['left_out'] = left_out(X, Ns)
     if len(Ns) > 1:
         J.update({crop: analyse(X[X.crop == crop]) for crop in Ns})
     pd.concat([X.assign(forecaster='ens')] + [d.assign(forecaster=m) for m in MODELS for d in single[m]], ignore_index=True).to_csv(os.path.join(out, 'us_rows.csv.gz'), index=False, compression='gzip', float_format='%.8f')
@@ -389,8 +409,11 @@ def show(J):
     for name, j in J.items():
         p, s, e = j['primary'], j['secondary'], j['primary']['p_both']
         print(f"\n=== {name}: states {j['states']}, {j['state_seasons']} state-seasons, {p['n']} harvest years")
-        print(f"{'PRIMARY' if name == 'all crops' else 'same comparison, descriptive'}: recent errors - model distribution {line(p)} points; studentized bootstrap {p['boot_t90'][0]:+.2f} to {p['boot_t90'][1]:+.2f}; block bootstrap {p['block_ci90'][0]:+.2f} to {p['block_ci90'][1]:+.2f}; years +/-/0: {p['positive']}/{p['negative']}/{p['zero']}")
-        print(f"  larger of the two p-values: not worse by more than the margin {e['above_minus_margin']:.4f}; better {e['above_zero']:.4f}; below +margin {e['below_plus_margin']:.4f}; READING: {p['verdict']}")
+        print(f"{'PRIMARY' if name == 'all crops' else 'same comparison, descriptive'}: recent errors - model distribution {line(p)} points; studentized bootstrap {p['boot_t90'][0]:+.2f} to {p['boot_t90'][1]:+.2f}; combined {p['wide90'][0]:+.3f} to {p['wide90'][1]:+.3f}; block bootstrap {p['block_ci90'][0]:+.2f} to {p['block_ci90'][1]:+.2f}; median year {p['median']:+.2f}; years +/-/0: {p['positive']}/{p['negative']}/{p['zero']}")
+        print(f"  larger of the two p-values: not worse by more than the margin {e['above_minus_margin']:.4f}; recent errors ahead {e['above_zero']:.4f}; below +margin {e['below_plus_margin']:.4f}; model distribution ahead {e['below_zero']:.4f}; READING: {p['verdict']}")
+        print(f"  mean without one year {p['leave_one_out']['min']:+.2f} to {p['leave_one_out']['max']:+.2f}, without two years {p['leave_two_out']['min']:+.2f} to {p['leave_two_out']['max']:+.2f}; largest extra cost at which the model distribution breaks even {p['break_even_extra_cost']['points']:+.2f} points ({p['break_even_extra_cost']['range'][0]:+.2f} to {p['break_even_extra_cost']['range'][1]:+.2f})")
+        if 'left_out' in j:
+            print(f"  state-seasons left out: {len(j['left_out'])}", j['left_out'][:12])
         print('  sale months:', p['timing'])
         for k in s['p']:
             print(f"  {k}: p {s['p'][k]:.4f}, Holm {s['p_holm'][k]:.4f}")

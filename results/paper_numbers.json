@@ -75107,6 +75107,4675 @@
   "negative": 2,
   "zero": 2
  },
+ "accounting": {
+  "patterns": {
+   "all the same": {
+    "cases": 41,
+    "r_minus_d": 0.0,
+    "d_minus_m": 0.0,
+    "r_minus_m": 0.0
+   },
+   "only the recent errors": {
+    "cases": 11,
+    "r_minus_d": 1.367795253846153,
+    "d_minus_m": 0.0,
+    "r_minus_m": 1.367795253846153
+   },
+   "only the distribution": {
+    "cases": 5,
+    "r_minus_d": 0.052426907692307845,
+    "d_minus_m": -0.052426907692307845,
+    "r_minus_m": 0.0
+   },
+   "both together": {
+    "cases": 1,
+    "r_minus_d": 0.0,
+    "d_minus_m": 0.2885453846153846,
+    "r_minus_m": 0.2885453846153846
+   },
+   "all three differ": {
+    "cases": 2,
+    "r_minus_d": 0.8151274923076922,
+    "d_minus_m": -0.5990935076923075,
+    "r_minus_m": 0.21603398461538467
+   }
+  },
+  "r_minus_d": {
+   "mean": 2.235349653846153,
+   "by_season": {
+    "2013": 0.0,
+    "2014": 1.6588367500000007,
+    "2015": 1.3293607499999998,
+    "2016": 0.0,
+    "2017": 0.0,
+    "2018": -0.2714754000000008,
+    "2019": 0.0,
+    "2020": 10.090553400000001,
+    "2021": 0.23006399999999871,
+    "2022": 7.274740799999999,
+    "2023": -7.463753200000004,
+    "2024": -6.553122400000002,
+    "2025": 22.764340799999996
+   },
+   "sales": {
+    "changed": 18,
+    "better": 9,
+    "worse": 9,
+    "equal": 0,
+    "later": 16,
+    "earlier": 2
+   },
+   "seasons": {
+    "better": 6,
+    "worse": 3,
+    "equal": 4
+   },
+   "mean_when_seasons_differ": 3.2288383888888874
+  },
+  "d_minus_m": {
+   "mean": -0.3629750307692307,
+   "by_season": {
+    "2013": 0.0,
+    "2014": 0.0,
+    "2015": 0.0,
+    "2016": 0.0,
+    "2017": 0.0,
+    "2018": 0.0,
+    "2019": 0.0,
+    "2020": -2.133103600000004,
+    "2021": 0.0,
+    "2022": -7.7048024,
+    "2023": 3.8310362000000024,
+    "2024": 8.790875,
+    "2025": -7.502680599999998
+   },
+   "sales": {
+    "changed": 8,
+    "better": 4,
+    "worse": 4,
+    "equal": 0,
+    "later": 0,
+    "earlier": 8
+   },
+   "seasons": {
+    "better": 2,
+    "worse": 3,
+    "equal": 8
+   },
+   "mean_when_seasons_differ": -0.94373508
+  },
+  "r_minus_m": {
+   "mean": 1.8723746230769223,
+   "by_season": {
+    "2013": 0.0,
+    "2014": 1.6588367500000007,
+    "2015": 1.3293607499999998,
+    "2016": 0.0,
+    "2017": 0.0,
+    "2018": -0.2714754000000008,
+    "2019": 0.0,
+    "2020": 7.957449799999997,
+    "2021": 0.23006399999999871,
+    "2022": -0.43006160000000015,
+    "2023": -3.632717000000001,
+    "2024": 2.237752599999998,
+    "2025": 15.261660199999998
+   },
+   "sales": {
+    "changed": 14,
+    "better": 8,
+    "worse": 6,
+    "equal": 0,
+    "later": 11,
+    "earlier": 3
+   },
+   "seasons": {
+    "better": 6,
+    "worse": 3,
+    "equal": 4
+   },
+   "mean_when_seasons_differ": 2.704541122222221
+  },
+  "2025": {
+   "contribution": {
+    "Karachi": 0.0,
+    "Lahore": 0.8129924615384614,
+    "Multan": 0.9381106769230768,
+    "Peshawar": 0.0,
+    "Quetta": 0.0
+   },
+   "difference": {
+    "Karachi": 0.0,
+    "Lahore": 52.844509999999985,
+    "Multan": 60.97719399999999,
+    "Peshawar": 0.0,
+    "Quetta": 0.0
+   },
+   "share_of_net_mean": 0.7833687832454229,
+   "share_of_absolute_changes": 0.3949656993196859
+  },
+  "influence": {
+   "d_minus_m": {
+    "mean": -0.3629750307692307,
+    "without 1": {
+     "sets": 13,
+     "lowest": -1.1257958666666665,
+     "lowest_without": [
+      2024
+     ],
+     "second_lowest": -0.7124759666666668,
+     "second_lowest_without": [
+      2023
+     ],
+     "highest": 0.24884391666666664,
+     "highest_without": [
+      2022
+     ],
+     "same_sign": 11
+    },
+    "without 2": {
+     "sets": 78,
+     "lowest": -1.5764169636363639,
+     "lowest_without": [
+      2023,
+      2024
+     ],
+     "second_lowest": -1.2281409454545453,
+     "second_lowest_without": [
+      2013,
+      2024
+     ],
+     "highest": 0.9535279636363634,
+     "highest_without": [
+      2022,
+      2025
+     ],
+     "same_sign": 59
+    }
+   },
+   "r_minus_d": {
+    "mean": 2.235349653846153,
+    "without 1": {
+     "sets": 13,
+     "lowest": 0.524600391666666,
+     "lowest_without": [
+      2025
+     ],
+     "second_lowest": 1.5807493416666656,
+     "second_lowest_without": [
+      2020
+     ],
+     "highest": 3.0436082249999994,
+     "highest_without": [
+      2023
+     ],
+     "same_sign": 13
+    },
+    "without 2": {
+     "sets": 78,
+     "lowest": -0.3450317000000008,
+     "lowest_without": [
+      2020,
+      2025
+     ],
+     "second_lowest": -0.08904873636363692,
+     "second_lowest_without": [
+      2022,
+      2025
+     ],
+     "highest": 3.916038281818181,
+     "highest_without": [
+      2023,
+      2024
+     ],
+     "same_sign": 76
+    }
+   },
+   "r_minus_m": {
+    "mean": 1.8723746230769223,
+    "without 1": {
+     "sets": 13,
+     "lowest": 0.7566008249999995,
+     "lowest_without": [
+      2025
+     ],
+     "second_lowest": 1.3652850249999995,
+     "second_lowest_without": [
+      2020
+     ],
+     "highest": 2.3311322583333327,
+     "highest_without": [
+      2023
+     ],
+     "same_sign": 13
+    },
+    "without 2": {
+     "sets": 78,
+     "lowest": 0.1019781909090905,
+     "lowest_without": [
+      2020,
+      2025
+     ],
+     "second_lowest": 0.6219506636363632,
+     "second_lowest_without": [
+      2024,
+      2025
+     ],
+     "highest": 2.582149881818181,
+     "highest_without": [
+      2022,
+      2023
+     ],
+     "same_sign": 78
+    }
+   }
+  },
+  "windows": {
+   "pr24": {
+    "mean": -0.6015931230769229,
+    "ci90": [
+     -3.5345668666666654,
+     2.3531571600000007
+    ],
+    "without_2025": -0.6354227666666666,
+    "differ": 18,
+    "later": 16,
+    "earlier": 2,
+    "2025": {
+     "Lahore": "May",
+     "Multan": "July"
+    }
+   },
+   "pr36": {
+    "mean": 2.235349653846153,
+    "ci90": [
+     -1.3837611875000009,
+     6.002647964285714
+    ],
+    "without_2025": 0.524600391666666,
+    "differ": 18,
+    "later": 16,
+    "earlier": 2,
+    "2025": {
+     "Lahore": "January",
+     "Multan": "January"
+    }
+   },
+   "pr48": {
+    "mean": 0.6360719461538458,
+    "ci90": [
+     -1.4996568400000003,
+     2.739376358333333
+    ],
+    "without_2025": 0.06385455833333313,
+    "differ": 16,
+    "later": 13,
+    "earlier": 3,
+    "2025": {
+     "Lahore": "May",
+     "Multan": "November"
+    }
+   },
+   "pr60": {
+    "mean": -0.2693019884615384,
+    "ci90": [
+     -2.3558139499999995,
+     1.8499056785714287
+    ],
+    "without_2025": -0.27544070416666666,
+    "differ": 14,
+    "later": 12,
+    "earlier": 2,
+    "2025": {
+     "Lahore": "May",
+     "Multan": "July"
+    }
+   },
+   "pr": {
+    "mean": -0.7116332807692307,
+    "ci90": [
+     -2.633259066666667,
+     1.3453000583333337
+    ],
+    "without_2025": -0.7546329374999999,
+    "differ": 11,
+    "later": 8,
+    "earlier": 3,
+    "2025": {
+     "Lahore": "May",
+     "Multan": "July"
+    }
+   },
+   "different sale months among the five windows": {
+    "1": 40,
+    "2": 16,
+    "3": 4
+   }
+  },
+  "split": {
+   "Lahore": {
+    "month": "May",
+    "common_month": "December",
+    "median": {
+     "sell_now": 1.0,
+     "best_wait": 0.9942218115693002,
+     "best_month": "December",
+     "gain_pct": -0.5778188430699771,
+     "sells": true,
+     "value_at_common_month": 0.9942218115693002,
+     "errors": null,
+     "median_error": null,
+     "p10": null,
+     "p90": null,
+     "p10_centered": null,
+     "p90_centered": null
+    },
+    "distribution": {
+     "sell_now": 1.0,
+     "best_wait": 0.9693036459581664,
+     "best_month": "June",
+     "gain_pct": -3.0696354041833573,
+     "sells": true,
+     "value_at_common_month": 0.9390974477972506,
+     "errors": null,
+     "median_error": null,
+     "p10": null,
+     "p90": null,
+     "p10_centered": null,
+     "p90_centered": null
+    },
+    "errors of 24 months": {
+     "sell_now": 1.0,
+     "best_wait": 0.979012275731842,
+     "best_month": "January",
+     "gain_pct": -2.098772426815798,
+     "sells": true,
+     "value_at_common_month": 0.9546031070037994,
+     "errors": 85.0,
+     "median_error": -0.26535596594641714,
+     "p10": -0.4943867704740676,
+     "p90": -0.13905207897451208,
+     "p10_centered": -0.22903080452765043,
+     "p90_centered": 0.12630388697190506
+    },
+    "errors of 36 months": {
+     "sell_now": 1.0,
+     "best_wait": 1.0071410804161123,
+     "best_month": "December",
+     "gain_pct": 0.7141080416112278,
+     "sells": false,
+     "value_at_common_month": 1.0071410804161123,
+     "errors": 145.0,
+     "median_error": -0.16384788753781715,
+     "p10": -0.4497073052546981,
+     "p90": 0.3078981097363793,
+     "p10_centered": -0.28585941771688095,
+     "p90_centered": 0.47174599727419647
+    },
+    "errors of 48 months": {
+     "sell_now": 1.0,
+     "best_wait": 0.984412230825433,
+     "best_month": "June",
+     "gain_pct": -1.5587769174566946,
+     "sells": true,
+     "value_at_common_month": 0.9672629910205954,
+     "errors": 205.0,
+     "median_error": -0.048861200813197364,
+     "p10": -0.42368028185197204,
+     "p90": 0.3015811282900978,
+     "p10_centered": -0.3748190810387747,
+     "p90_centered": 0.35044232910329515
+    },
+    "errors of 60 months": {
+     "sell_now": 1.0,
+     "best_wait": 0.9824653816833967,
+     "best_month": "June",
+     "gain_pct": -1.75346183166033,
+     "sells": true,
+     "value_at_common_month": 0.9670893105676831,
+     "errors": 265.0,
+     "median_error": -0.03439927483140663,
+     "p10": -0.3850202490281736,
+     "p90": 0.2939783798298661,
+     "p10_centered": -0.35062097419676697,
+     "p90_centered": 0.3283776546612727
+    },
+    "all past errors": {
+     "sell_now": 1.0,
+     "best_wait": 0.9884028393283499,
+     "best_month": "July",
+     "gain_pct": -1.1597160671650064,
+     "sells": true,
+     "value_at_common_month": 0.9798882983069404,
+     "errors": 779.0,
+     "median_error": -0.0018118958440705088,
+     "p10": -0.17982289890773825,
+     "p90": 0.1930488271786221,
+     "p10_centered": -0.17801100306366774,
+     "p90_centered": 0.1948607230226926
+    },
+    "only the 12 extra months": {
+     "sell_now": 1.0,
+     "best_wait": 0.9999026619564392,
+     "best_month": "July",
+     "gain_pct": -0.009733804356082398,
+     "sells": true,
+     "value_at_common_month": 0.914774391073443,
+     "errors": 60.0,
+     "median_error": 0.2068041435138667,
+     "p10": -0.14428351649560686,
+     "p90": 0.3702606463789931,
+     "p10_centered": -0.3510876600094736,
+     "p90_centered": 0.16345650286512642
+    }
+   },
+   "Multan": {
+    "month": "July",
+    "common_month": "January",
+    "median": {
+     "sell_now": 0.9902181330122124,
+     "best_wait": 0.9967669063275107,
+     "best_month": "January",
+     "gain_pct": 0.6613465353716652,
+     "sells": false,
+     "value_at_common_month": 0.9967669063275107,
+     "errors": null,
+     "median_error": null,
+     "p10": null,
+     "p90": null,
+     "p10_centered": null,
+     "p90_centered": null
+    },
+    "distribution": {
+     "sell_now": 0.9902181330122124,
+     "best_wait": 0.9589371309753698,
+     "best_month": "August",
+     "gain_pct": -3.1590011325773992,
+     "sells": true,
+     "value_at_common_month": 0.9299202337831306,
+     "errors": null,
+     "median_error": null,
+     "p10": null,
+     "p90": null,
+     "p10_centered": null,
+     "p90_centered": null
+    },
+    "errors of 24 months": {
+     "sell_now": 0.9902181330122124,
+     "best_wait": 0.9717385864699967,
+     "best_month": "August",
+     "gain_pct": -1.8662096689748053,
+     "sells": true,
+     "value_at_common_month": 0.9505118841674146,
+     "errors": 90.0,
+     "median_error": -0.22923279914254674,
+     "p10": -0.4537443579598968,
+     "p90": -0.11976274583827352,
+     "p10_centered": -0.2245115588173501,
+     "p90_centered": 0.10947005330427322
+    },
+    "errors of 36 months": {
+     "sell_now": 0.9902181330122124,
+     "best_wait": 1.004698767000258,
+     "best_month": "January",
+     "gain_pct": 1.4623680889377377,
+     "sells": false,
+     "value_at_common_month": 1.004698767000258,
+     "errors": 150.0,
+     "median_error": -0.16311907060588068,
+     "p10": -0.4211296655166118,
+     "p90": 0.2632912382643761,
+     "p10_centered": -0.2580105949107311,
+     "p90_centered": 0.42641030887025677
+    },
+    "errors of 48 months": {
+     "sell_now": 0.9902181330122124,
+     "best_wait": 1.0089546294885612,
+     "best_month": "January",
+     "gain_pct": 1.8921584903068833,
+     "sells": false,
+     "value_at_common_month": 1.0089546294885612,
+     "errors": 210.0,
+     "median_error": -0.0885672423701648,
+     "p10": -0.37727565705949123,
+     "p90": 0.2823085105581221,
+     "p10_centered": -0.28870841468932645,
+     "p90_centered": 0.3708757529282869
+    },
+    "errors of 60 months": {
+     "sell_now": 0.9902181330122124,
+     "best_wait": 0.9795868798641582,
+     "best_month": "January",
+     "gain_pct": -1.0736273951795106,
+     "sells": true,
+     "value_at_common_month": 0.9795868798641582,
+     "errors": 270.0,
+     "median_error": -0.05109474450633675,
+     "p10": -0.32877761020848634,
+     "p90": 0.2646240341940982,
+     "p10_centered": -0.27768286570214956,
+     "p90_centered": 0.31571877870043497
+    },
+    "all past errors": {
+     "sell_now": 0.9902181330122124,
+     "best_wait": 0.9852800477691023,
+     "best_month": "January",
+     "gain_pct": -0.49868661040256557,
+     "sells": true,
+     "value_at_common_month": 0.9852800477691023,
+     "errors": 794.0,
+     "median_error": -0.0036808622645222912,
+     "p10": -0.1797426652661592,
+     "p90": 0.17426675529063212,
+     "p10_centered": -0.1760618030016369,
+     "p90_centered": 0.17794761755515442
+    },
+    "only the 12 extra months": {
+     "sell_now": 0.9902181330122124,
+     "best_wait": 1.0153154086698952,
+     "best_month": "November",
+     "gain_pct": 2.5345199023307785,
+     "sells": false,
+     "value_at_common_month": 0.9975548466047431,
+     "errors": 60.0,
+     "median_error": 0.051223588942057495,
+     "p10": -0.18985345611317264,
+     "p90": 0.33259944656449414,
+     "p10_centered": -0.24107704505523014,
+     "p90_centered": 0.28137585762243666
+    }
+   }
+  }
+ },
+ "safety_proceeds": {
+  "own": {
+   "all": {
+    "market_seasons": 60,
+    "ways": {
+     "median": {
+      "below": 9,
+      "shortfall_all": 74.2118914592,
+      "shortfall_failed": 494.7459430613334,
+      "largest_shortfall": 913.6013055599999,
+      "below_share_equal_seasons_pct": 14.615384615384613
+     },
+     "recal": {
+      "below": 2,
+      "shortfall_all": 16.286909299333335,
+      "shortfall_failed": 488.60727898,
+      "largest_shortfall": 913.6013055599999,
+      "below_share_equal_seasons_pct": 3.4615384615384617
+     },
+     "pr36": {
+      "below": 2,
+      "shortfall_all": 16.286909299333335,
+      "shortfall_failed": 488.60727898,
+      "largest_shortfall": 913.6013055599999,
+      "below_share_equal_seasons_pct": 3.4615384615384617
+     }
+    },
+    "d_minus_m": {
+     "rupees": 49.20446735733335,
+     "rupees_equal_seasons": 45.55681157095387,
+     "points_equal_seasons": 2.075598696153847,
+     "points_ci90": [
+      -1.3987757000000005,
+      6.277777000000002
+     ],
+     "p_greater": 0.345703125,
+     "different_months": 16,
+     "better": 10,
+     "worse": 6
+    },
+    "r_minus_m": {
+     "rupees": 83.11162091940001,
+     "rupees_equal_seasons": 77.3918669057231,
+     "points_equal_seasons": 3.511149346153846,
+     "points_ci90": [
+      -0.5467230999999995,
+      8.4653469
+     ],
+     "p_greater": 0.10888671875,
+     "different_months": 21,
+     "better": 14,
+     "worse": 7
+    },
+    "r_minus_d": {
+     "rupees": 33.90715356206667,
+     "rupees_equal_seasons": 31.83505533476923,
+     "points_equal_seasons": 1.4355506499999997,
+     "points_ci90": [
+      0.14121230000000023,
+      2.817895749999999
+     ],
+     "p_greater": 0.02734375,
+     "different_months": 13,
+     "better": 10,
+     "worse": 3
+    },
+    "seasons_in_which_the_share_below_cost_differs": 3,
+    "smallest_possible_p": 0.125
+   },
+   "without 2025": {
+    "market_seasons": 55,
+    "ways": {
+     "median": {
+      "below": 4,
+      "shortfall_all": 31.36969332523637,
+      "shortfall_failed": 431.3332832220001,
+      "largest_shortfall": 913.6013055599999,
+      "below_share_equal_seasons_pct": 7.5
+     },
+     "recal": {
+      "below": 2,
+      "shortfall_all": 17.767537417454545,
+      "shortfall_failed": 488.60727898,
+      "largest_shortfall": 913.6013055599999,
+      "below_share_equal_seasons_pct": 3.75
+     },
+     "pr36": {
+      "below": 2,
+      "shortfall_all": 17.767537417454545,
+      "shortfall_failed": 488.60727898,
+      "largest_shortfall": 913.6013055599999,
+      "below_share_equal_seasons_pct": 3.75
+     }
+    },
+    "d_minus_m": {
+     "rupees": -19.681132628800004,
+     "rupees_equal_seasons": -17.892293065199997,
+     "points_equal_seasons": -0.31432591249999997,
+     "points_ci90": [
+      -1.6876534599999995,
+      1.0193555500000007
+     ],
+     "p_greater": 0.69140625,
+     "different_months": 11,
+     "better": 5,
+     "worse": 6
+    },
+    "r_minus_m": {
+     "rupees": 6.5816432698909155,
+     "rupees_equal_seasons": 6.762741225866677,
+     "points_equal_seasons": 0.879142975,
+     "points_ci90": [
+      -0.933944171428571,
+      2.7039661666666674
+     ],
+     "p_greater": 0.2177734375,
+     "different_months": 16,
+     "better": 9,
+     "worse": 7
+    },
+    "r_minus_d": {
+     "rupees": 26.26277589869091,
+     "rupees_equal_seasons": 24.65503429106667,
+     "points_equal_seasons": 1.1934688875,
+     "points_ci90": [
+      0.0,
+      2.6593995874999994
+     ],
+     "p_greater": 0.0546875,
+     "different_months": 11,
+     "better": 8,
+     "worse": 3
+    },
+    "seasons_in_which_the_share_below_cost_differs": 2,
+    "smallest_possible_p": 0.25
+   }
+  },
+  "shared": {
+   "all": {
+    "market_seasons": 60,
+    "ways": {
+     "median": {
+      "below": 9,
+      "shortfall_all": 74.2118914592,
+      "shortfall_failed": 494.7459430613334,
+      "largest_shortfall": 913.6013055599999,
+      "below_share_equal_seasons_pct": 14.615384615384613
+     },
+     "recal": {
+      "below": 7,
+      "shortfall_all": 61.96662653813334,
+      "shortfall_failed": 531.142513184,
+      "largest_shortfall": 913.6013055599999,
+      "below_share_equal_seasons_pct": 11.538461538461538
+     },
+     "pr36": {
+      "below": 7,
+      "shortfall_all": 61.96662653813334,
+      "shortfall_failed": 531.142513184,
+      "largest_shortfall": 913.6013055599999,
+      "below_share_equal_seasons_pct": 11.538461538461538
+     }
+    },
+    "d_minus_m": {
+     "rupees": -15.498468628399992,
+     "rupees_equal_seasons": -14.380926612799993,
+     "points_equal_seasons": -0.24390984230769208,
+     "points_ci90": [
+      -1.5281337583333336,
+      0.9943339142857147
+     ],
+     "p_greater": 0.65625,
+     "different_months": 10,
+     "better": 4,
+     "worse": 6
+    },
+    "r_minus_m": {
+     "rupees": 8.575742612066678,
+     "rupees_equal_seasons": 8.37756657895386,
+     "points_equal_seasons": 0.8577537461538464,
+     "points_ci90": [
+      -0.7825964571428565,
+      2.56585595
+     ],
+     "p_greater": 0.205078125,
+     "different_months": 15,
+     "better": 8,
+     "worse": 7
+    },
+    "r_minus_d": {
+     "rupees": 24.07421124046667,
+     "rupees_equal_seasons": 22.75849319175385,
+     "points_equal_seasons": 1.1016635884615384,
+     "points_ci90": [
+      0.0,
+      2.4061309833333326
+     ],
+     "p_greater": 0.0546875,
+     "different_months": 11,
+     "better": 8,
+     "worse": 3
+    },
+    "seasons_in_which_the_share_below_cost_differs": 2,
+    "smallest_possible_p": 0.25
+   },
+   "without 2025": {
+    "market_seasons": 55,
+    "ways": {
+     "median": {
+      "below": 4,
+      "shortfall_all": 31.36969332523637,
+      "shortfall_failed": 431.3332832220001,
+      "largest_shortfall": 913.6013055599999,
+      "below_share_equal_seasons_pct": 7.5
+     },
+     "recal": {
+      "below": 3,
+      "shortfall_all": 18.449410857454545,
+      "shortfall_failed": 338.2391990533333,
+      "largest_shortfall": 913.6013055599999,
+      "below_share_equal_seasons_pct": 5.833333333333333
+     },
+     "pr36": {
+      "below": 3,
+      "shortfall_all": 18.449410857454545,
+      "shortfall_failed": 338.2391990533333,
+      "largest_shortfall": 913.6013055599999,
+      "below_share_equal_seasons_pct": 5.833333333333333
+     }
+    },
+    "d_minus_m": {
+     "rupees": -20.68308337789091,
+     "rupees_equal_seasons": -19.040361631866663,
+     "points_equal_seasons": -0.40936416249999996,
+     "points_ci90": [
+      -1.7499521600000005,
+      0.9157053900000006
+     ],
+     "p_greater": 0.7265625,
+     "different_months": 9,
+     "better": 3,
+     "worse": 6
+    },
+    "r_minus_m": {
+     "rupees": 5.579692520800007,
+     "rupees_equal_seasons": 5.614672659200011,
+     "points_equal_seasons": 0.7841047250000001,
+     "points_ci90": [
+      -1.0210451666666664,
+      2.6470388399999996
+     ],
+     "p_greater": 0.25390625,
+     "different_months": 14,
+     "better": 7,
+     "worse": 7
+    },
+    "r_minus_d": {
+     "rupees": 26.26277589869091,
+     "rupees_equal_seasons": 24.65503429106667,
+     "points_equal_seasons": 1.1934688875,
+     "points_ci90": [
+      0.0,
+      2.6593995874999994
+     ],
+     "p_greater": 0.0546875,
+     "different_months": 11,
+     "better": 8,
+     "worse": 3
+    },
+    "seasons_in_which_the_share_below_cost_differs": 1,
+    "smallest_possible_p": 0.5
+   }
+  },
+  "avoided": {
+   "own": 7,
+   "shared": 2,
+   "new shortfalls": {
+    "own": 0,
+    "shared": 0
+   },
+   "also with the shared fallback": {
+    "before 2025": 1,
+    "2025": 1
+   },
+   "only with the own fallback": {
+    "before 2025": 1,
+    "2025": 4
+   }
+  }
+ },
+ "matched_scores": {
+  "all forecasts": {
+   "ways": {
+    "median": {
+     "forecasts": 8586,
+     "mean": 12.436018703341485,
+     "season_mean": 11.649421891570952,
+     "lead 1-3": 5.663466770453016,
+     "lead 4-6": 10.874851584902254,
+     "lead 7-12": 16.80922866272996
+    },
+    "recal": {
+     "forecasts": 8586,
+     "mean": 9.638524472012836,
+     "season_mean": 9.110476976359545,
+     "lead 1-3": 4.64428253957762,
+     "lead 4-6": 8.442353733793674,
+     "lead 7-12": 12.886620110749199,
+     "below_median_pct": 22.495095078756833,
+     "below_median_pct_season_mean": 21.794600099842597
+    },
+    "pr36": {
+     "forecasts": 8586,
+     "mean": 9.66506774461371,
+     "season_mean": 9.017772562023955,
+     "lead 1-3": 4.468188113745217,
+     "lead 4-6": 8.469804165628707,
+     "lead 7-12": 13.019438005275452,
+     "below_median_pct": 22.281656411333937,
+     "below_median_pct_season_mean": 22.59038563493998
+    },
+    "pr": {
+     "forecasts": 8586,
+     "mean": 10.298222631031944,
+     "season_mean": 9.599633427660127,
+     "lead 1-3": 4.615946252524599,
+     "lead 4-6": 8.95276171115524,
+     "lead 7-12": 13.985794517119935,
+     "below_median_pct": 17.190357487441922,
+     "below_median_pct_season_mean": 17.59562391155195
+    },
+    "raw": {
+     "forecasts": 8586,
+     "mean": 9.999190440640447,
+     "season_mean": 9.326965278928073,
+     "lead 1-3": 4.489790682872993,
+     "lead 4-6": 8.677656546603798,
+     "lead 7-12": 13.583348917885894,
+     "below_median_pct": 19.59492278703534,
+     "below_median_pct_season_mean": 19.93623919074744
+    }
+   },
+   "recent errors - distribution": {
+    "mean": 0.021934348832438492,
+    "median": 0.008911408354393302,
+    "sd": 0.5194473895917353,
+    "n": 13,
+    "ci90": [
+     -0.22874090680571016,
+     0.27790019481694817
+    ],
+    "p_greater": 0.4248046875,
+    "p_less": 0.5753173828125,
+    "positive": 7,
+    "negative": 6,
+    "zero": 0,
+    "by_season": {
+     "2013": 0.008911408354393302,
+     "2014": -0.18962455401654488,
+     "2015": 0.21542849883027948,
+     "2016": 0.08704423272568551,
+     "2017": -0.12334732893286793,
+     "2018": 0.22122926290858658,
+     "2019": 0.3525946781258096,
+     "2020": 0.07125583068028352,
+     "2021": -0.16515227431063906,
+     "2022": -0.11282083226849693,
+     "2023": 1.3046388915604297,
+     "2024": -0.3323899318550403,
+     "2025": -1.0526213469801782
+    },
+    "pct_of_distribution": 0.23524253921716037
+   }
+  },
+  "completed seasons": {
+   "ways": {
+    "median": {
+     "forecasts": 8521,
+     "mean": 12.48065425924527,
+     "season_mean": 12.039020446708301,
+     "lead 1-3": 5.657155052668899,
+     "lead 4-6": 10.879987006399485,
+     "lead 7-12": 16.80922866272996
+    },
+    "recal": {
+     "forecasts": 8521,
+     "mean": 9.663741017859925,
+     "season_mean": 9.324142183395729,
+     "lead 1-3": 4.616823906979132,
+     "lead 4-6": 8.438337928003063,
+     "lead 7-12": 12.886620110749199,
+     "below_median_pct": 22.57023696733419,
+     "below_median_pct_season_mean": 22.55065746694427
+    },
+    "pr36": {
+     "forecasts": 8521,
+     "mean": 9.702562292400458,
+     "season_mean": 9.34607653222817,
+     "lead 1-3": 4.476161568879565,
+     "lead 4-6": 8.473737890913679,
+     "lead 7-12": 13.019438005275452,
+     "below_median_pct": 22.2591853691235,
+     "below_median_pct_season_mean": 22.36846366696249
+    },
+    "pr": {
+     "forecasts": 8521,
+     "mean": 10.339644662992933,
+     "season_mean": 9.963596547329267,
+     "lead 1-3": 4.623583576312059,
+     "lead 4-6": 8.959628032008176,
+     "lead 7-12": 13.985794517119935,
+     "below_median_pct": 17.15462628624894,
+     "below_median_pct_season_mean": 17.23914257448159
+    },
+    "raw": {
+     "forecasts": 8521,
+     "mean": 10.038687034069303,
+     "season_mean": 9.673540234071258,
+     "lead 1-3": 4.495699645115016,
+     "lead 4-6": 8.683097999064724,
+     "lead 7-12": 13.583348917885894,
+     "below_median_pct": 19.566019332416296,
+     "below_median_pct_season_mean": 19.648444182880443
+    }
+   },
+   "recent errors - distribution": {
+    "mean": 0.021934348832438492,
+    "median": 0.008911408354393302,
+    "sd": 0.5194473895917353,
+    "n": 13,
+    "ci90": [
+     -0.22874090680571016,
+     0.27790019481694817
+    ],
+    "p_greater": 0.4248046875,
+    "p_less": 0.5753173828125,
+    "positive": 7,
+    "negative": 6,
+    "zero": 0,
+    "by_season": {
+     "2013": 0.008911408354393302,
+     "2014": -0.18962455401654488,
+     "2015": 0.21542849883027948,
+     "2016": 0.08704423272568551,
+     "2017": -0.12334732893286793,
+     "2018": 0.22122926290858658,
+     "2019": 0.3525946781258096,
+     "2020": 0.07125583068028352,
+     "2021": -0.16515227431063906,
+     "2022": -0.11282083226849693,
+     "2023": 1.3046388915604297,
+     "2024": -0.3323899318550403,
+     "2025": -1.0526213469801782
+    },
+    "pct_of_distribution": 0.23524253921716037
+   }
+  },
+  "decision grid": {
+   "ways": {
+    "median": {
+     "forecasts": 2160,
+     "mean": 7.99280147734725,
+     "season_mean": 7.635662867249725,
+     "lead 1-3": 5.455747122820218,
+     "lead 4-6": 10.706537938597998,
+     "lead 7-12": 14.897236114033461
+    },
+    "recal": {
+     "forecasts": 2160,
+     "mean": 6.144400599326632,
+     "season_mean": 5.871865373389199,
+     "lead 1-3": 4.395961105141582,
+     "lead 4-6": 7.936040662558761,
+     "lead 7-12": 11.216916805693474,
+     "below_median_pct": 23.125819942597747,
+     "below_median_pct_season_mean": 23.09946791162907
+    },
+    "pr36": {
+     "forecasts": 2160,
+     "mean": 6.053282681520147,
+     "season_mean": 5.7870978745592065,
+     "lead 1-3": 4.253278087410916,
+     "lead 4-6": 7.946977156884279,
+     "lead 7-12": 11.078536938828245,
+     "below_median_pct": 24.265819704442528,
+     "below_median_pct_season_mean": 24.209620367332295
+    },
+    "pr": {
+     "forecasts": 2160,
+     "mean": 6.546551432771511,
+     "season_mean": 6.237538265419403,
+     "lead 1-3": 4.431235822876011,
+     "lead 4-6": 8.766698129115372,
+     "lead 7-12": 12.47317391666457,
+     "below_median_pct": 18.094407182195372,
+     "below_median_pct_season_mean": 18.31045485031885
+    },
+    "raw": {
+     "forecasts": 2160,
+     "mean": 6.332919329748928,
+     "season_mean": 6.039892167493989,
+     "lead 1-3": 4.310262544815318,
+     "lead 4-6": 8.454213038680011,
+     "lead 7-12": 12.006341988559875,
+     "below_median_pct": 20.767213502082672,
+     "below_median_pct_season_mean": 20.89891509747226
+    }
+   },
+   "recent errors - distribution": {
+    "mean": -0.08476749882999243,
+    "median": -0.02604249142784809,
+    "sd": 0.26865836451009545,
+    "n": 13,
+    "ci90": [
+     -0.21753849183753027,
+     0.04639008580831489
+    ],
+    "p_greater": 0.859130859375,
+    "p_less": 0.1409912109375,
+    "positive": 6,
+    "negative": 7,
+    "zero": 0,
+    "by_season": {
+     "2013": -0.06912534600159459,
+     "2014": 0.0753133233519172,
+     "2015": -0.03869637383012314,
+     "2016": 0.015738532347283618,
+     "2017": -0.02604249142784809,
+     "2018": 0.055784343069480435,
+     "2019": 0.05266224557018884,
+     "2020": 0.11929003291568918,
+     "2021": -0.458282953263228,
+     "2022": -0.2267594810717597,
+     "2023": -0.4285448150832334,
+     "2024": -0.5695847211889937,
+     "2025": 0.3962702198223198
+    },
+    "pct_of_distribution": -1.4436212930587888
+   }
+  },
+  "own selling path": {
+   "ways": {
+    "median": {
+     "forecasts": 1141,
+     "mean": 8.9510690929389,
+     "season_mean": 8.387236300513264,
+     "lead 1-3": 5.659084938225471,
+     "lead 4-6": 11.452502607327686,
+     "lead 7-12": 15.289106585917505
+    },
+    "recal": {
+     "forecasts": 1027,
+     "mean": 6.567115718632576,
+     "season_mean": 6.718791642279802,
+     "lead 1-3": 4.135282951920689,
+     "lead 4-6": 8.114794306717188,
+     "lead 7-12": 11.359283461347228,
+     "below_median_pct": 26.63316917290828,
+     "below_median_pct_season_mean": 19.892663071044748
+    },
+    "pr36": {
+     "forecasts": 1220,
+     "mean": 6.875016885539138,
+     "season_mean": 6.106996847520888,
+     "lead 1-3": 4.590013413916784,
+     "lead 4-6": 8.697648871552497,
+     "lead 7-12": 11.426870907607121,
+     "below_median_pct": 23.193343564261692,
+     "below_median_pct_season_mean": 27.187018122439632
+    },
+    "pr": {
+     "forecasts": 1092,
+     "mean": 7.379316005254671,
+     "season_mean": 7.097666405243105,
+     "lead 1-3": 4.540036554380279,
+     "lead 4-6": 9.526308078353269,
+     "lead 7-12": 12.832098758220896,
+     "below_median_pct": 17.559389513863934,
+     "below_median_pct_season_mean": 15.375385276688135
+    },
+    "raw": {
+     "forecasts": 1120,
+     "mean": 6.896597262845096,
+     "season_mean": 6.815553708212071,
+     "lead 1-3": 4.244224240132759,
+     "lead 4-6": 8.782257335305426,
+     "lead 7-12": 12.22039282615397,
+     "below_median_pct": 22.952250829060016,
+     "below_median_pct_season_mean": 18.73898070816262
+    }
+   },
+   "recent errors - distribution": {
+    "mean": -0.6117947947589152,
+    "median": -0.14130990869388027,
+    "sd": 1.043409769965522,
+    "n": 13,
+    "ci90": [
+     -1.1315002217040504,
+     -0.06050429621411497
+    ],
+    "p_greater": 0.97265625,
+    "p_less": 0.0274658203125,
+    "positive": 5,
+    "negative": 8,
+    "zero": 0,
+    "by_season": {
+     "2013": -0.09986637867693027,
+     "2014": 0.09438630852082408,
+     "2015": 0.2898871540430097,
+     "2016": 0.13986089118009204,
+     "2017": -0.14130990869388027,
+     "2018": 0.02819546151608021,
+     "2019": 0.2319013226193949,
+     "2020": -2.77173203750921,
+     "2021": -0.4273083850970054,
+     "2022": -0.22611131023669095,
+     "2023": -0.7804528262812003,
+     "2024": -2.180772509897446,
+     "2025": -2.110010113352935
+    },
+    "pct_of_distribution": -9.105726555189358
+   }
+  },
+  "grid rows that are also in Table 2": 2160,
+  "decision months": {
+   "distribution and median act alike": {
+    "months": 430,
+    "median": 6.491056367064839,
+    "recal": 5.169766792170461,
+    "pr36": 4.99105859445155,
+    "pr": 5.28749003350259,
+    "raw": 5.146209080125465,
+    "distribution_below_median_pct": 20.355539994976912,
+    "recent_below_median_pct": 23.108685055088596,
+    "recent_minus_distribution": -0.1787081977189111
+   },
+   "distribution and median act differently": {
+    "months": 50,
+    "median": 11.913552732344044,
+    "recal": 8.825824350789228,
+    "pr36": 9.097750332207301,
+    "pr": 10.065373760937817,
+    "raw": 9.672670326231215,
+    "distribution_below_median_pct": 25.917779951331887,
+    "recent_below_median_pct": 23.63528716746378,
+    "recent_minus_distribution": 0.27192598141807445
+   },
+   "recent errors and distribution act alike": {
+    "months": 401,
+    "median": 6.199325900749618,
+    "recal": 4.9787875320541835,
+    "pr36": 4.787679244543961,
+    "pr": 5.043182437009164,
+    "raw": 4.919452074836837,
+    "distribution_below_median_pct": 19.68824333864828,
+    "recent_below_median_pct": 22.7709702442803,
+    "recent_minus_distribution": -0.1911082875102238
+   },
+   "recent errors and distribution act differently": {
+    "months": 79,
+    "median": 11.403825167778313,
+    "recal": 8.453128326823187,
+    "pr36": 8.62257386281523,
+    "pr": 9.551560065978855,
+    "raw": 9.162065047543534,
+    "distribution_below_median_pct": 25.87462362446915,
+    "recent_below_median_pct": 24.388757842601382,
+    "recent_minus_distribution": 0.1694455359920465
+   },
+   "best gain within 1 percent": {
+    "months": 209,
+    "median": 6.519472367546014,
+    "recal": 5.035114828743676,
+    "pr36": 5.033860501787245,
+    "pr": 5.395029200662342,
+    "raw": 5.225832226121925,
+    "distribution_below_median_pct": 22.768062430810833,
+    "recent_below_median_pct": 22.78730213129142,
+    "recent_minus_distribution": -0.00125432695643033
+   },
+   "best gain between 1 and 3 percent": {
+    "months": 182,
+    "median": 7.04849601245769,
+    "recal": 5.60971454203933,
+    "pr36": 5.457673340935191,
+    "pr": 5.82131484759595,
+    "raw": 5.70011161139864,
+    "distribution_below_median_pct": 20.412602459807328,
+    "recent_below_median_pct": 22.569675413178057,
+    "recent_minus_distribution": -0.15204120110413913
+   },
+   "best gain beyond 3 percent": {
+    "months": 89,
+    "median": 8.330740172704122,
+    "recal": 6.640268452968236,
+    "pr36": 6.243475497761711,
+    "pr": 6.627516823057439,
+    "raw": 6.369485081252535,
+    "distribution_below_median_pct": 20.291975078934264,
+    "recent_below_median_pct": 25.05497268755765,
+    "recent_minus_distribution": -0.39679295520652597
+   }
+  },
+  "reading": {
+   "all": 22.495095078756833,
+   "grid": 23.125819942597747,
+   "less than half as large on the grid": false
+  }
+ },
+ "switch_errors": {
+  "recalibrated ensemble": {
+   "act alike": {
+    "months": 430,
+    "median": 0.0004285374425289524,
+    "p90": 0.016235060433563167,
+    "largest": 0.1695292805675933,
+    "wrong actions of the approximation": 0
+   },
+   "act differently": {
+    "months": 50,
+    "median": 0.0034059547392748662,
+    "p90": 0.028734076358567968,
+    "largest": 0.2005674396814025,
+    "wrong actions of the approximation": 0
+   },
+   "first month in which the two sales part": {
+    "months": 8,
+    "median": 0.005608183074049845,
+    "p90": 0.08483148302426842,
+    "largest": 0.2005674396814025
+   },
+   "sales": {
+    "number": 60,
+    "median and distribution differ": 8,
+    "approximation changes the sale month": 0,
+    "approximation finds the same changes": 60
+   },
+   "distribution minus median, mean value in points": {
+    "exact": -0.36297504248695545,
+    "approx": -0.36297504248695545
+   }
+  },
+  "24 forecasters": {
+   "act alike": {
+    "months": 10455,
+    "median": 0.0005387965640332379,
+    "p90": 0.0348276288649279,
+    "largest": 641.846192671806,
+    "wrong actions of the approximation": 7
+   },
+   "act differently": {
+    "months": 1065,
+    "median": 0.006801137405698307,
+    "p90": 0.4861326409603652,
+    "largest": 14.349516795889228,
+    "wrong actions of the approximation": 8
+   },
+   "first month in which the two sales part": {
+    "months": 290,
+    "median": 0.005872925967411943,
+    "p90": 0.35866542148866176,
+    "largest": 14.349516795889228
+   },
+   "sales": {
+    "number": 1440,
+    "median and distribution differ": 290,
+    "approximation changes the sale month": 8,
+    "approximation finds the same changes": 1435
+   },
+   "distribution minus median, mean value in points": {
+    "exact": -0.2669407943755591,
+    "approx": -0.30615261858711457
+   }
+  }
+ },
+ "guarantee_parts": {
+  "apr": {
+   "city_harvests": 26,
+   "harvests": 13,
+   "shortfalls": 8,
+   "frequency": 0.3076923076923077,
+   "brier_constant": 0.21301775147928995,
+   "actual_size": 190.75,
+   "actual_payment": 58.69230769230769,
+   "distribution": {
+    "mean_chance": 0.42153846153846153,
+    "brier": 0.09988461538461538,
+    "mean_chance_when_it_fell_short": 0.85,
+    "mean_chance_otherwise": 0.23111111111111113,
+    "shortfalls_with_a_size": 8,
+    "mean_size": 126.62141384292968,
+    "actual_size_of_these": 190.75,
+    "size_rmse": 171.40639428823883,
+    "mean_payment": 46.18652553846154,
+    "payment_rmse": 124.29137001561764,
+    "largest_harvest": 2024,
+    "share_of_squared_error_pct": 89.28419153788732,
+    "payment_rmse_without_it": 42.34815552538299
+   },
+   "recent errors": {
+    "mean_chance": 0.40576923076923077,
+    "brier": 0.09798846153846154,
+    "mean_chance_when_it_fell_short": 0.8500000000000001,
+    "mean_chance_otherwise": 0.20833333333333334,
+    "shortfalls_with_a_size": 8,
+    "mean_size": 122.99746326880938,
+    "actual_size_of_these": 190.75,
+    "size_rmse": 183.07685428115985,
+    "mean_payment": 38.67528592307692,
+    "payment_rmse": 126.61806333683421,
+    "largest_harvest": 2024,
+    "share_of_squared_error_pct": 95.97989334044323,
+    "payment_rmse_without_it": 26.423814237968937
+   },
+   "size_rmse_of_the_actual_mean": 230.63949683434535,
+   "payment_rmse_of_zero": 166.0214443980054
+  },
+  "aug": {
+   "city_harvests": 26,
+   "harvests": 13,
+   "shortfalls": 8,
+   "frequency": 0.3076923076923077,
+   "brier_constant": 0.21301775147928995,
+   "actual_size": 190.75,
+   "actual_payment": 58.69230769230769,
+   "distribution": {
+    "mean_chance": 0.4734615384615383,
+    "brier": 0.3199269230769231,
+    "mean_chance_when_it_fell_short": 0.52,
+    "mean_chance_otherwise": 0.4527777777777778,
+    "shortfalls_with_a_size": 8,
+    "mean_size": 195.57027715340215,
+    "actual_size_of_these": 190.75,
+    "size_rmse": 157.77488313522878,
+    "mean_payment": 168.41242,
+    "payment_rmse": 327.0462006360214,
+    "largest_harvest": 2023,
+    "share_of_squared_error_pct": 41.31154195574388,
+    "payment_rmse_without_it": 260.77533437000227
+   },
+   "recent errors": {
+    "mean_chance": 0.4588461538461539,
+    "brier": 0.33357307692307686,
+    "mean_chance_when_it_fell_short": 0.49750000000000005,
+    "mean_chance_otherwise": 0.44166666666666665,
+    "shortfalls_with_a_size": 7,
+    "mean_size": 127.53453679357884,
+    "actual_size_of_these": 156.05714285714288,
+    "size_rmse": 259.63552842585,
+    "mean_payment": 148.61888368846155,
+    "payment_rmse": 308.3286694456158,
+    "largest_harvest": 2023,
+    "share_of_squared_error_pct": 44.24594579081679,
+    "payment_rmse_without_it": 239.62558625599465
+   },
+   "size_rmse_of_the_actual_mean": 230.63949683434535,
+   "payment_rmse_of_zero": 166.0214443980054
+  },
+  "nov": {
+   "city_harvests": 26,
+   "harvests": 13,
+   "shortfalls": 8,
+   "frequency": 0.3076923076923077,
+   "brier_constant": 0.21301775147928995,
+   "actual_size": 190.75,
+   "actual_payment": 58.69230769230769,
+   "distribution": {
+    "mean_chance": 0.5196153846153846,
+    "brier": 0.27657307692307687,
+    "mean_chance_when_it_fell_short": 0.66625,
+    "mean_chance_otherwise": 0.45444444444444443,
+    "shortfalls_with_a_size": 8,
+    "mean_size": 195.1015806949165,
+    "actual_size_of_these": 190.75,
+    "size_rmse": 144.39462428962975,
+    "mean_payment": 133.30672999999996,
+    "payment_rmse": 250.48365886159146,
+    "largest_harvest": 2023,
+    "share_of_squared_error_pct": 40.58815495661716,
+    "payment_rmse_without_it": 200.95414629554833
+   },
+   "recent errors": {
+    "mean_chance": 0.5142307692307693,
+    "brier": 0.28787307692307695,
+    "mean_chance_when_it_fell_short": 0.66875,
+    "mean_chance_otherwise": 0.44555555555555554,
+    "shortfalls_with_a_size": 8,
+    "mean_size": 141.09676242771144,
+    "actual_size_of_these": 190.75,
+    "size_rmse": 229.17445423415748,
+    "mean_payment": 117.6705481923077,
+    "payment_rmse": 240.85841789681294,
+    "largest_harvest": 2024,
+    "share_of_squared_error_pct": 40.35652847374068,
+    "payment_rmse_without_it": 193.6084638663956
+   },
+   "size_rmse_of_the_actual_mean": 230.63949683434535,
+   "payment_rmse_of_zero": 166.0214443980054
+  }
+ },
+ "gap_by_harvest": {
+  "mean_gain": 5.7460322446647165,
+  "mean_gain_without_2022_and_2025": 0.4164256585895174,
+  "changed_sales": 23,
+  "changed_sales_in_2022_and_2025": 7,
+  "rank correlation of gap and gain, all": -0.21733170491288817,
+  "rank correlation of size of the gap and gain, all": 0.6354889093022426,
+  "rank correlation of gap and gain, without 2022 and 2025": 0.2870166899742693,
+  "rank correlation of size of the gap and gain, without 2022 and 2025": 0.4692495090055514,
+  "gap below -10 percent": {
+   "seasons": [
+    2020,
+    2022,
+    2023,
+    2025
+   ],
+   "mean_gain": 17.789836938970748,
+   "better": 3,
+   "worse": 1,
+   "m5_later": 8,
+   "m5_earlier": 1
+  },
+  "gap within 10 percent": {
+   "seasons": [
+    2013,
+    2014,
+    2018,
+    2019,
+    2021,
+    2024
+   ],
+   "mean_gain": -0.3322294220328388,
+   "better": 3,
+   "worse": 1,
+   "m5_later": 4,
+   "m5_earlier": 2
+  },
+  "gap above +10 percent": {
+   "seasons": [
+    2015,
+    2016,
+    2017
+   ],
+   "mean_gain": 1.8441493189851172,
+   "better": 3,
+   "worse": 0,
+   "m5_later": 0,
+   "m5_earlier": 8
+  },
+  "rows": [
+   {
+    "season": 2013,
+    "markets": 4,
+    "gap_log": -0.033271,
+    "lowest_gap_log": -0.086504,
+    "highest_gap_log": 0.013268,
+    "different_months": 1,
+    "m5_later": 0,
+    "m5_earlier": 1,
+    "gain": 0.564092,
+    "gain_mean_value": 0.463612,
+    "gap_pct": -3.272337,
+    "plain_gap_pct": 3.909979,
+    "plain_gap_punjab_pct": -0.64682
+   },
+   {
+    "season": 2014,
+    "markets": 4,
+    "gap_log": -0.018655,
+    "lowest_gap_log": -0.039622,
+    "highest_gap_log": -0.002548,
+    "different_months": 1,
+    "m5_later": 0,
+    "m5_earlier": 1,
+    "gain": 1.412864,
+    "gain_mean_value": 1.434148,
+    "gap_pct": -1.848232,
+    "plain_gap_pct": 6.399042,
+    "plain_gap_punjab_pct": 0.237046
+   },
+   {
+    "season": 2015,
+    "markets": 4,
+    "gap_log": 0.273981,
+    "lowest_gap_log": 0.241512,
+    "highest_gap_log": 0.295365,
+    "different_months": 2,
+    "m5_later": 0,
+    "m5_earlier": 2,
+    "gain": 0.844565,
+    "gain_mean_value": 0.872424,
+    "gap_pct": 31.518948,
+    "plain_gap_pct": 45.203348,
+    "plain_gap_punjab_pct": 39.972562
+   },
+   {
+    "season": 2016,
+    "markets": 4,
+    "gap_log": 0.364471,
+    "lowest_gap_log": 0.315753,
+    "highest_gap_log": 0.397954,
+    "different_months": 3,
+    "m5_later": 0,
+    "m5_earlier": 3,
+    "gain": 2.402787,
+    "gain_mean_value": 2.375432,
+    "gap_pct": 43.975182,
+    "plain_gap_pct": 65.78093,
+    "plain_gap_punjab_pct": 60.578738
+   },
+   {
+    "season": 2017,
+    "markets": 4,
+    "gap_log": 0.439828,
+    "lowest_gap_log": 0.409413,
+    "highest_gap_log": 0.478731,
+    "different_months": 3,
+    "m5_later": 0,
+    "m5_earlier": 3,
+    "gain": 2.285096,
+    "gain_mean_value": 2.256678,
+    "gap_pct": 55.243979,
+    "plain_gap_pct": 88.349527,
+    "plain_gap_punjab_pct": 80.505389
+   },
+   {
+    "season": 2018,
+    "markets": 5,
+    "gap_log": -0.012665,
+    "lowest_gap_log": -0.269936,
+    "highest_gap_log": 0.111849,
+    "different_months": 0,
+    "m5_later": 0,
+    "m5_earlier": 0,
+    "gain": 0.0,
+    "gain_mean_value": 0.0,
+    "gap_pct": -1.258474,
+    "plain_gap_pct": 33.38804,
+    "plain_gap_punjab_pct": 25.754291
+   },
+   {
+    "season": 2019,
+    "markets": 5,
+    "gap_log": -0.042921,
+    "lowest_gap_log": -0.290271,
+    "highest_gap_log": 0.058078,
+    "different_months": 0,
+    "m5_later": 0,
+    "m5_earlier": 0,
+    "gain": 0.0,
+    "gain_mean_value": 0.0,
+    "gap_pct": -4.201293,
+    "plain_gap_pct": 27.390277,
+    "plain_gap_punjab_pct": 18.896009
+   },
+   {
+    "season": 2020,
+    "markets": 5,
+    "gap_log": -0.1386,
+    "lowest_gap_log": -0.223632,
+    "highest_gap_log": -0.072692,
+    "different_months": 1,
+    "m5_later": 0,
+    "m5_earlier": 1,
+    "gain": 3.085046,
+    "gain_mean_value": 3.1157,
+    "gap_pct": -12.942381,
+    "plain_gap_pct": 14.930086,
+    "plain_gap_punjab_pct": 5.929634
+   },
+   {
+    "season": 2021,
+    "markets": 5,
+    "gap_log": -0.071438,
+    "lowest_gap_log": -0.139866,
+    "highest_gap_log": 0.024748,
+    "different_months": 3,
+    "m5_later": 3,
+    "m5_earlier": 0,
+    "gain": 1.588508,
+    "gain_mean_value": 1.732958,
+    "gap_pct": -6.894581,
+    "plain_gap_pct": 22.537231,
+    "plain_gap_punjab_pct": 13.886633
+   },
+   {
+    "season": 2022,
+    "markets": 5,
+    "gap_log": -0.615432,
+    "lowest_gap_log": -0.752441,
+    "highest_gap_log": -0.549786,
+    "different_months": 4,
+    "m5_later": 4,
+    "m5_earlier": 0,
+    "gain": 33.683473,
+    "gain_mean_value": 31.554262,
+    "gap_pct": -45.95925,
+    "plain_gap_pct": -30.473291,
+    "plain_gap_punjab_pct": -34.908843
+   },
+   {
+    "season": 2023,
+    "markets": 5,
+    "gap_log": -0.129188,
+    "lowest_gap_log": -0.200407,
+    "highest_gap_log": -0.049722,
+    "different_months": 1,
+    "m5_later": 1,
+    "m5_earlier": 0,
+    "gain": -2.043435,
+    "gain_mean_value": -1.839564,
+    "gap_pct": -12.119091,
+    "plain_gap_pct": 10.587945,
+    "plain_gap_punjab_pct": -1.459112
+   },
+   {
+    "season": 2024,
+    "markets": 5,
+    "gap_log": -0.088377,
+    "lowest_gap_log": -0.121633,
+    "highest_gap_log": -0.062963,
+    "different_months": 1,
+    "m5_later": 1,
+    "m5_earlier": 0,
+    "gain": -5.558841,
+    "gain_mean_value": -5.039785,
+    "gap_pct": -8.458393,
+    "plain_gap_pct": 15.641957,
+    "plain_gap_punjab_pct": 9.90888
+   },
+   {
+    "season": 2025,
+    "markets": 5,
+    "gap_log": -0.308398,
+    "lowest_gap_log": -0.419699,
+    "highest_gap_log": -0.250652,
+    "different_months": 3,
+    "m5_later": 3,
+    "m5_earlier": 0,
+    "gain": 36.434263,
+    "gain_mean_value": 31.152434,
+    "gap_pct": -26.537683,
+    "plain_gap_pct": -8.070903,
+    "plain_gap_punjab_pct": -10.751854
+   }
+  ]
+ },
+ "unit_check": {
+  "ratio of the official to the WFP price": {
+   "before July 2024, as printed": {
+    "pairs": 104,
+    "mean": 0.99953439182727,
+    "lowest": 0.9030303030303031,
+    "highest": 1.3362098408104197
+   },
+   "from July 2024, as printed": {
+    "pairs": 36,
+    "mean": 2.4530576340386543,
+    "lowest": 2.1802325581395348,
+    "highest": 2.614942528735632
+   },
+   "from July 2024, divided by 2.5": {
+    "pairs": 36,
+    "mean": 0.9812230536154615,
+    "lowest": 0.872093023255814,
+    "highest": 1.0459770114942528
+   }
+  },
+  "refits": {
+   "as used": {
+    "training rows, April 2025": 38850,
+    "largest change of a quantile (log points x 100)": 0.0,
+    "median change of a median forecast (log points x 100)": 0.0,
+    "changed sale months": {
+     "raw": 0,
+     "recal": 0,
+     "pr": 0,
+     "pr36": 0,
+     "median": 0
+    },
+    "H1, points": -0.36297503076922943,
+    "recent errors - distribution, points": 2.2353496538461517
+   },
+   "without the row": {
+    "training rows, April 2025": 38130,
+    "largest change of a quantile (log points x 100)": 19.012257615524003,
+    "median change of a median forecast (log points x 100)": 0.933227074501063,
+    "changed sale months": {
+     "raw": 1,
+     "recal": 0,
+     "pr": 0,
+     "pr36": 0,
+     "median": 0
+    },
+    "H1, points": -0.36297503076922943,
+    "recent errors - distribution, points": 2.2353496538461517
+   },
+   "as printed": {
+    "training rows, April 2025": 38850,
+    "largest change of a quantile (log points x 100)": 20.0048913349973,
+    "median change of a median forecast (log points x 100)": 1.3032768144978324,
+    "changed sale months": {
+     "raw": 1,
+     "recal": 0,
+     "pr": 0,
+     "pr36": 0,
+     "median": 1
+    },
+    "H1, points": -1.0061346307692287,
+    "recent errors - distribution, points": 2.2353496538461517
+   }
+  },
+  "values of the row": 70
+ },
+ "screen_payoff": {
+  "first season": 2016,
+  "24 forecasters": {
+   "sales": 1152,
+   "decision months": 9216,
+   "flagged": 6230,
+   "flagged_pct": 67.59982638888889,
+   "months in which median and distribution differ": 920,
+   "of these flagged": 861,
+   "months on the way to the sale": 4351,
+   "flagged on the way": 2733,
+   "sale month differs from the distribution": 25,
+   "median differs from the distribution": 229,
+   "screen minus distribution, points": -0.06026570984958979,
+   "median minus distribution, points": 0.34611336973776147,
+   "largest loss": -25.700757278612162,
+   "largest gain": 20.582856300297525,
+   "by season": {
+    "2016": -0.000514103097357226,
+    "2017": 0.029691495874874702,
+    "2018": 0.008757124368679406,
+    "2019": 0.0,
+    "2020": 0.3459179143687143,
+    "2021": 0.0,
+    "2022": -0.026348592747648114,
+    "2023": 0.1431987805158036,
+    "2024": -1.1033597177789645,
+    "2025": 0.0
+   }
+  },
+  "recalibrated ensemble": {
+   "sales": 48,
+   "decision months": 384,
+   "flagged": 313,
+   "flagged_pct": 81.51041666666666,
+   "months in which median and distribution differ": 49,
+   "of these flagged": 49,
+   "months on the way to the sale": 127,
+   "flagged on the way": 103,
+   "sale month differs from the distribution": 0,
+   "median differs from the distribution": 8,
+   "screen minus distribution, points": 0.0,
+   "median minus distribution, points": 0.4718675552330409,
+   "largest loss": 0.0,
+   "largest gain": 0.0,
+   "by season": {
+    "2016": 0.0,
+    "2017": 0.0,
+    "2018": 0.0,
+    "2019": 0.0,
+    "2020": 0.0,
+    "2021": 0.0,
+    "2022": 0.0,
+    "2023": 0.0,
+    "2024": 0.0,
+    "2025": 0.0
+   },
+   "ci90": [
+    0.0,
+    0.0
+   ]
+  },
+  "milliseconds per decision month": {
+   "median": 0.006681627257254519,
+   "distribution": 0.08828791970486212
+  }
+ },
+ "decision_trace": {
+  "trace": {
+   "market": "Multan",
+   "origin": "2024-07",
+   "local_price": 3149.6,
+   "may_price": 3199.6,
+   "world_price_month": "2024-06",
+   "world_price_rs": 2958.14418522353,
+   "policy_rate_of_may_pct": 22.0,
+   "policy_rate_at_origin_pct": 19.5,
+   "support_price": 3900.0,
+   "punjab_buys": "no",
+   "last_refit": "2024-04",
+   "recalibration_factor": 2.555722230684579,
+   "recent_errors": {
+    "lead 1": {
+     "errors": 175,
+     "first_origin": "2021-08",
+     "last_origin": "2024-06",
+     "last_outcome": "2024-07"
+    },
+    "lead 6": {
+     "errors": 150,
+     "first_origin": "2021-08",
+     "last_origin": "2024-01",
+     "last_outcome": "2024-07"
+    }
+   },
+   "sell_now": 2990.01806072429,
+   "best_by_median": {
+    "month": "January",
+    "median_price": 3685.7921206216206,
+    "low80": 2510.2327066209405,
+    "high80": 5507.745975691524,
+    "actual_price": 2949.6,
+    "median_value": 3002.7627255608204,
+    "distribution_value": 2896.894371546245,
+    "recent_value": 2815.0207845579744
+   },
+   "best_by_distribution": {
+    "month": "August",
+    "median_price": 3229.881536795853,
+    "low80": 2640.1228776709536,
+    "high80": 4043.1151058030664,
+    "actual_price": 2899.6,
+    "median_value": 2988.1087178784446,
+    "distribution_value": 2984.9063977734536,
+    "recent_value": 2981.993593932201
+   },
+   "best_by_recent_errors": {
+    "month": "August",
+    "median_price": 3229.881536795853,
+    "low80": 2640.1228776709536,
+    "high80": 4043.1151058030664,
+    "actual_price": 2899.6,
+    "median_value": 2988.1087178784446,
+    "distribution_value": 2984.9063977734536,
+    "recent_value": 2981.993593932201
+   },
+   "sales": {
+    "median": {
+     "month": "January",
+     "price": 2949.6,
+     "net_value": 2389.918708261795
+    },
+    "recal": {
+     "month": "July",
+     "price": 3149.6,
+     "net_value": 2990.01806072429
+    },
+    "pr36": {
+     "month": "July",
+     "price": 3149.6,
+     "net_value": 2990.01806072429
+    }
+   },
+   "decided one month before the sale": {
+    "point": {
+     "month": "January",
+     "net_value": 2389.918694816
+    },
+    "prob": {
+     "month": "July",
+     "net_value": 2990.018073016
+    }
+   }
+  },
+  "flat_tails": [
+   {
+    "way": "raw",
+    "market": "Lahore",
+    "season": 2020,
+    "extended": "May",
+    "flat": "June",
+    "difference": 12.84563841600872
+   },
+   {
+    "way": "raw",
+    "market": "Lahore",
+    "season": 2022,
+    "extended": "December",
+    "flat": "January",
+    "difference": 27.12577541192318
+   },
+   {
+    "way": "recal",
+    "market": "Lahore",
+    "season": 2020,
+    "extended": "May",
+    "flat": "June",
+    "difference": 12.84563841600872
+   },
+   {
+    "way": "pr36",
+    "market": "Peshawar",
+    "season": 2024,
+    "extended": "July",
+    "flat": "January",
+    "difference": -18.134069852033907
+   }
+  ],
+  "thresholds": {
+   "0 percent": {
+    "distribution and median differ": 8,
+    "H1": -0.3629750307692326,
+    "H1 ci90": [
+     -2.4772266571428605,
+     1.758175
+    ],
+    "recent errors and distribution differ": 18,
+    "recent - distribution": 2.235349653846154,
+    "recent - distribution ci90": [
+     -1.3837611875000029,
+     6.0026479642857185
+    ],
+    "mean months of storage": {
+     "median": 2.7666666666666666,
+     "pr36": 3.2,
+     "recal": 2.2
+    }
+   },
+   "0.25 percent": {
+    "distribution and median differ": 11,
+    "H1": -1.0607199192307677,
+    "H1 ci90": [
+     -3.631575499999993,
+     1.4923028500000015
+    ],
+    "recent errors and distribution differ": 18,
+    "recent - distribution": 2.8633695346153827,
+    "recent - distribution ci90": [
+     -1.223923899999999,
+     6.798356466666664
+    ],
+    "mean months of storage": {
+     "median": 2.6166666666666667,
+     "pr36": 3.1166666666666667,
+     "recal": 1.8833333333333333
+    }
+   },
+   "0.5 percent": {
+    "distribution and median differ": 8,
+    "H1": -0.048951061538463576,
+    "H1 ci90": [
+     -1.2908516400000025,
+     1.163578879999997
+    ],
+    "recent errors and distribution differ": 19,
+    "recent - distribution": 2.697348619230769,
+    "recent - distribution ci90": [
+     -0.45726065833333723,
+     5.802212371428573
+    ],
+    "mean months of storage": {
+     "median": 2.1666666666666665,
+     "pr36": 2.65,
+     "recal": 1.65
+    }
+   },
+   "1 percent": {
+    "distribution and median differ": 10,
+    "H1": -0.034270338461541226,
+    "H1 ci90": [
+     -0.768178033333335,
+     0.7935832799999958
+    ],
+    "recent errors and distribution differ": 18,
+    "recent - distribution": 1.6501525923076945,
+    "recent - distribution ci90": [
+     -0.40630404000000053,
+     3.7476394714285743
+    ],
+    "mean months of storage": {
+     "median": 1.7,
+     "pr36": 2.2,
+     "recal": 1.35
+    }
+   },
+   "2 percent": {
+    "distribution and median differ": 7,
+    "H1": 0.3217448307692304,
+    "H1 ci90": [
+     -0.4640534400000007,
+     1.274611759999999
+    ],
+    "recent errors and distribution differ": 16,
+    "recent - distribution": 0.4702952884615384,
+    "recent - distribution ci90": [
+     -0.797317775000001,
+     1.7181428374999967
+    ],
+    "mean months of storage": {
+     "median": 1.2166666666666666,
+     "pr36": 1.5833333333333333,
+     "recal": 0.9833333333333333
+    }
+   }
+  }
+ },
+ "three_way_cases": [
+  {
+   "season": 2014,
+   "pattern": "only the recent errors",
+   "median": "January",
+   "distribution": "January",
+   "recent_errors": "December",
+   "k_median": 8,
+   "k_distribution": 8,
+   "k_recent_errors": 7,
+   "r_minus_d": 6.635347,
+   "contribution_r_minus_d": 0.127603,
+   "d_minus_m": 0.0,
+   "contribution_d_minus_m": 0.0,
+   "r_minus_m": 6.635347,
+   "contribution_r_minus_m": 0.127603,
+   "market": "Peshawar"
+  },
+  {
+   "season": 2015,
+   "pattern": "only the recent errors",
+   "median": "August",
+   "distribution": "August",
+   "recent_errors": "May",
+   "k_median": 3,
+   "k_distribution": 3,
+   "k_recent_errors": 0,
+   "r_minus_d": 5.317443,
+   "contribution_r_minus_d": 0.102259,
+   "d_minus_m": 0.0,
+   "contribution_d_minus_m": 0.0,
+   "r_minus_m": 5.317443,
+   "contribution_r_minus_m": 0.102259,
+   "market": "Multan"
+  },
+  {
+   "season": 2018,
+   "pattern": "only the recent errors",
+   "median": "November",
+   "distribution": "November",
+   "recent_errors": "December",
+   "k_median": 6,
+   "k_distribution": 6,
+   "k_recent_errors": 7,
+   "r_minus_d": -1.357377,
+   "contribution_r_minus_d": -0.020883,
+   "d_minus_m": 0.0,
+   "contribution_d_minus_m": 0.0,
+   "r_minus_m": -1.357377,
+   "contribution_r_minus_m": -0.020883,
+   "market": "Multan"
+  },
+  {
+   "season": 2020,
+   "pattern": "only the recent errors",
+   "median": "May",
+   "distribution": "May",
+   "recent_errors": "January",
+   "k_median": 0,
+   "k_distribution": 0,
+   "k_recent_errors": 8,
+   "r_minus_d": 14.360752,
+   "contribution_r_minus_d": 0.220935,
+   "d_minus_m": 0.0,
+   "contribution_d_minus_m": 0.0,
+   "r_minus_m": 14.360752,
+   "contribution_r_minus_m": 0.220935,
+   "market": "Karachi"
+  },
+  {
+   "season": 2020,
+   "pattern": "only the distribution",
+   "median": "June",
+   "distribution": "May",
+   "recent_errors": "June",
+   "k_median": 1,
+   "k_distribution": 0,
+   "k_recent_errors": 1,
+   "r_minus_d": 12.845638,
+   "contribution_r_minus_d": 0.197625,
+   "d_minus_m": -12.845638,
+   "contribution_d_minus_m": -0.197625,
+   "r_minus_m": 0.0,
+   "contribution_r_minus_m": 0.0,
+   "market": "Lahore"
+  },
+  {
+   "season": 2020,
+   "pattern": "only the distribution",
+   "median": "January",
+   "distribution": "December",
+   "recent_errors": "January",
+   "k_median": 8,
+   "k_distribution": 7,
+   "k_recent_errors": 8,
+   "r_minus_d": -2.18012,
+   "contribution_r_minus_d": -0.03354,
+   "d_minus_m": 2.18012,
+   "contribution_d_minus_m": 0.03354,
+   "r_minus_m": 0.0,
+   "contribution_r_minus_m": 0.0,
+   "market": "Multan"
+  },
+  {
+   "season": 2020,
+   "pattern": "only the recent errors",
+   "median": "May",
+   "distribution": "May",
+   "recent_errors": "July",
+   "k_median": 0,
+   "k_distribution": 0,
+   "k_recent_errors": 2,
+   "r_minus_d": 25.426497,
+   "contribution_r_minus_d": 0.391177,
+   "d_minus_m": 0.0,
+   "contribution_d_minus_m": 0.0,
+   "r_minus_m": 25.426497,
+   "contribution_r_minus_m": 0.391177,
+   "market": "Peshawar"
+  },
+  {
+   "season": 2021,
+   "pattern": "only the recent errors",
+   "median": "November",
+   "distribution": "November",
+   "recent_errors": "January",
+   "k_median": 6,
+   "k_distribution": 6,
+   "k_recent_errors": 8,
+   "r_minus_d": -1.116362,
+   "contribution_r_minus_d": -0.017175,
+   "d_minus_m": 0.0,
+   "contribution_d_minus_m": 0.0,
+   "r_minus_m": -1.116362,
+   "contribution_r_minus_m": -0.017175,
+   "market": "Multan"
+  },
+  {
+   "season": 2021,
+   "pattern": "only the recent errors",
+   "median": "November",
+   "distribution": "November",
+   "recent_errors": "January",
+   "k_median": 6,
+   "k_distribution": 6,
+   "k_recent_errors": 8,
+   "r_minus_d": 2.266682,
+   "contribution_r_minus_d": 0.034872,
+   "d_minus_m": 0.0,
+   "contribution_d_minus_m": 0.0,
+   "r_minus_m": 2.266682,
+   "contribution_r_minus_m": 0.034872,
+   "market": "Peshawar"
+  },
+  {
+   "season": 2022,
+   "pattern": "only the distribution",
+   "median": "January",
+   "distribution": "October",
+   "recent_errors": "January",
+   "k_median": 8,
+   "k_distribution": 5,
+   "k_recent_errors": 8,
+   "r_minus_d": 38.524012,
+   "contribution_r_minus_d": 0.592677,
+   "d_minus_m": -38.524012,
+   "contribution_d_minus_m": -0.592677,
+   "r_minus_m": 0.0,
+   "contribution_r_minus_m": 0.0,
+   "market": "Lahore"
+  },
+  {
+   "season": 2022,
+   "pattern": "only the recent errors",
+   "median": "October",
+   "distribution": "October",
+   "recent_errors": "November",
+   "k_median": 5,
+   "k_distribution": 5,
+   "k_recent_errors": 6,
+   "r_minus_d": -2.150308,
+   "contribution_r_minus_d": -0.033082,
+   "d_minus_m": 0.0,
+   "contribution_d_minus_m": 0.0,
+   "r_minus_m": -2.150308,
+   "contribution_r_minus_m": -0.033082,
+   "market": "Peshawar"
+  },
+  {
+   "season": 2023,
+   "pattern": "only the recent errors",
+   "median": "July",
+   "distribution": "July",
+   "recent_errors": "September",
+   "k_median": 2,
+   "k_distribution": 2,
+   "k_recent_errors": 4,
+   "r_minus_d": -8.742003,
+   "contribution_r_minus_d": -0.134492,
+   "d_minus_m": 0.0,
+   "contribution_d_minus_m": 0.0,
+   "r_minus_m": -8.742003,
+   "contribution_r_minus_m": -0.134492,
+   "market": "Karachi"
+  },
+  {
+   "season": 2023,
+   "pattern": "all three differ",
+   "median": "July",
+   "distribution": "June",
+   "recent_errors": "January",
+   "k_median": 2,
+   "k_distribution": 1,
+   "k_recent_errors": 8,
+   "r_minus_d": -7.993907,
+   "contribution_r_minus_d": -0.122983,
+   "d_minus_m": -1.427675,
+   "contribution_d_minus_m": -0.021964,
+   "r_minus_m": -9.421582,
+   "contribution_r_minus_m": -0.144947,
+   "market": "Peshawar"
+  },
+  {
+   "season": 2023,
+   "pattern": "only the distribution",
+   "median": "January",
+   "distribution": "May",
+   "recent_errors": "January",
+   "k_median": 8,
+   "k_distribution": 0,
+   "k_recent_errors": 8,
+   "r_minus_d": -20.582856,
+   "contribution_r_minus_d": -0.316659,
+   "d_minus_m": 20.582856,
+   "contribution_d_minus_m": 0.316659,
+   "r_minus_m": 0.0,
+   "contribution_r_minus_m": 0.0,
+   "market": "Quetta"
+  },
+  {
+   "season": 2024,
+   "pattern": "only the distribution",
+   "median": "January",
+   "distribution": "May",
+   "recent_errors": "January",
+   "k_median": 8,
+   "k_distribution": 0,
+   "k_recent_errors": 8,
+   "r_minus_d": -25.198925,
+   "contribution_r_minus_d": -0.387676,
+   "d_minus_m": 25.198925,
+   "contribution_d_minus_m": 0.387676,
+   "r_minus_m": 0.0,
+   "contribution_r_minus_m": 0.0,
+   "market": "Lahore"
+  },
+  {
+   "season": 2024,
+   "pattern": "both together",
+   "median": "January",
+   "distribution": "July",
+   "recent_errors": "July",
+   "k_median": 8,
+   "k_distribution": 2,
+   "k_recent_errors": 2,
+   "r_minus_d": 0.0,
+   "contribution_r_minus_d": 0.0,
+   "d_minus_m": 18.75545,
+   "contribution_d_minus_m": 0.288545,
+   "r_minus_m": 18.75545,
+   "contribution_r_minus_m": 0.288545,
+   "market": "Multan"
+  },
+  {
+   "season": 2024,
+   "pattern": "only the recent errors",
+   "median": "May",
+   "distribution": "May",
+   "recent_errors": "July",
+   "k_median": 0,
+   "k_distribution": 0,
+   "k_recent_errors": 2,
+   "r_minus_d": -7.566687,
+   "contribution_r_minus_d": -0.116411,
+   "d_minus_m": 0.0,
+   "contribution_d_minus_m": 0.0,
+   "r_minus_m": -7.566687,
+   "contribution_r_minus_m": -0.116411,
+   "market": "Peshawar"
+  },
+  {
+   "season": 2025,
+   "pattern": "only the recent errors",
+   "median": "May",
+   "distribution": "May",
+   "recent_errors": "January",
+   "k_median": 0,
+   "k_distribution": 0,
+   "k_recent_errors": 8,
+   "r_minus_d": 52.84451,
+   "contribution_r_minus_d": 0.812992,
+   "d_minus_m": 0.0,
+   "contribution_d_minus_m": 0.0,
+   "r_minus_m": 52.84451,
+   "contribution_r_minus_m": 0.812992,
+   "market": "Lahore"
+  },
+  {
+   "season": 2025,
+   "pattern": "all three differ",
+   "median": "November",
+   "distribution": "May",
+   "recent_errors": "January",
+   "k_median": 6,
+   "k_distribution": 0,
+   "k_recent_errors": 8,
+   "r_minus_d": 60.977194,
+   "contribution_r_minus_d": 0.938111,
+   "d_minus_m": -37.513403,
+   "contribution_d_minus_m": -0.577129,
+   "r_minus_m": 23.463791,
+   "contribution_r_minus_m": 0.360981,
+   "market": "Multan"
+  }
+ ],
+ "window_split": [
+  {
+   "market": "Lahore",
+   "month": "May",
+   "description": "median",
+   "sell_now": 1.0,
+   "best_wait": 0.994222,
+   "best_month": "December",
+   "gain_pct": -0.577819,
+   "sells": true,
+   "value_at_common_month": 0.994222,
+   "common_month": "December",
+   "errors": null,
+   "median_error": null,
+   "p10": null,
+   "p90": null,
+   "p10_centered": null,
+   "p90_centered": null
+  },
+  {
+   "market": "Lahore",
+   "month": "May",
+   "description": "distribution",
+   "sell_now": 1.0,
+   "best_wait": 0.969304,
+   "best_month": "June",
+   "gain_pct": -3.069635,
+   "sells": true,
+   "value_at_common_month": 0.939097,
+   "common_month": "December",
+   "errors": null,
+   "median_error": null,
+   "p10": null,
+   "p90": null,
+   "p10_centered": null,
+   "p90_centered": null
+  },
+  {
+   "market": "Lahore",
+   "month": "May",
+   "description": "errors of 24 months",
+   "sell_now": 1.0,
+   "best_wait": 0.979012,
+   "best_month": "January",
+   "gain_pct": -2.098772,
+   "sells": true,
+   "value_at_common_month": 0.954603,
+   "common_month": "December",
+   "errors": 85.0,
+   "median_error": -0.265356,
+   "p10": -0.494387,
+   "p90": -0.139052,
+   "p10_centered": -0.229031,
+   "p90_centered": 0.126304
+  },
+  {
+   "market": "Lahore",
+   "month": "May",
+   "description": "errors of 36 months",
+   "sell_now": 1.0,
+   "best_wait": 1.007141,
+   "best_month": "December",
+   "gain_pct": 0.714108,
+   "sells": false,
+   "value_at_common_month": 1.007141,
+   "common_month": "December",
+   "errors": 145.0,
+   "median_error": -0.163848,
+   "p10": -0.449707,
+   "p90": 0.307898,
+   "p10_centered": -0.285859,
+   "p90_centered": 0.471746
+  },
+  {
+   "market": "Lahore",
+   "month": "May",
+   "description": "errors of 48 months",
+   "sell_now": 1.0,
+   "best_wait": 0.984412,
+   "best_month": "June",
+   "gain_pct": -1.558777,
+   "sells": true,
+   "value_at_common_month": 0.967263,
+   "common_month": "December",
+   "errors": 205.0,
+   "median_error": -0.048861,
+   "p10": -0.42368,
+   "p90": 0.301581,
+   "p10_centered": -0.374819,
+   "p90_centered": 0.350442
+  },
+  {
+   "market": "Lahore",
+   "month": "May",
+   "description": "errors of 60 months",
+   "sell_now": 1.0,
+   "best_wait": 0.982465,
+   "best_month": "June",
+   "gain_pct": -1.753462,
+   "sells": true,
+   "value_at_common_month": 0.967089,
+   "common_month": "December",
+   "errors": 265.0,
+   "median_error": -0.034399,
+   "p10": -0.38502,
+   "p90": 0.293978,
+   "p10_centered": -0.350621,
+   "p90_centered": 0.328378
+  },
+  {
+   "market": "Lahore",
+   "month": "May",
+   "description": "all past errors",
+   "sell_now": 1.0,
+   "best_wait": 0.988403,
+   "best_month": "July",
+   "gain_pct": -1.159716,
+   "sells": true,
+   "value_at_common_month": 0.979888,
+   "common_month": "December",
+   "errors": 779.0,
+   "median_error": -0.001812,
+   "p10": -0.179823,
+   "p90": 0.193049,
+   "p10_centered": -0.178011,
+   "p90_centered": 0.194861
+  },
+  {
+   "market": "Lahore",
+   "month": "May",
+   "description": "only the 12 extra months",
+   "sell_now": 1.0,
+   "best_wait": 0.999903,
+   "best_month": "July",
+   "gain_pct": -0.009734,
+   "sells": true,
+   "value_at_common_month": 0.914774,
+   "common_month": "December",
+   "errors": 60.0,
+   "median_error": 0.206804,
+   "p10": -0.144284,
+   "p90": 0.370261,
+   "p10_centered": -0.351088,
+   "p90_centered": 0.163457
+  },
+  {
+   "market": "Multan",
+   "month": "July",
+   "description": "median",
+   "sell_now": 0.990218,
+   "best_wait": 0.996767,
+   "best_month": "January",
+   "gain_pct": 0.661347,
+   "sells": false,
+   "value_at_common_month": 0.996767,
+   "common_month": "January",
+   "errors": null,
+   "median_error": null,
+   "p10": null,
+   "p90": null,
+   "p10_centered": null,
+   "p90_centered": null
+  },
+  {
+   "market": "Multan",
+   "month": "July",
+   "description": "distribution",
+   "sell_now": 0.990218,
+   "best_wait": 0.958937,
+   "best_month": "August",
+   "gain_pct": -3.159001,
+   "sells": true,
+   "value_at_common_month": 0.92992,
+   "common_month": "January",
+   "errors": null,
+   "median_error": null,
+   "p10": null,
+   "p90": null,
+   "p10_centered": null,
+   "p90_centered": null
+  },
+  {
+   "market": "Multan",
+   "month": "July",
+   "description": "errors of 24 months",
+   "sell_now": 0.990218,
+   "best_wait": 0.971739,
+   "best_month": "August",
+   "gain_pct": -1.86621,
+   "sells": true,
+   "value_at_common_month": 0.950512,
+   "common_month": "January",
+   "errors": 90.0,
+   "median_error": -0.229233,
+   "p10": -0.453744,
+   "p90": -0.119763,
+   "p10_centered": -0.224512,
+   "p90_centered": 0.10947
+  },
+  {
+   "market": "Multan",
+   "month": "July",
+   "description": "errors of 36 months",
+   "sell_now": 0.990218,
+   "best_wait": 1.004699,
+   "best_month": "January",
+   "gain_pct": 1.462368,
+   "sells": false,
+   "value_at_common_month": 1.004699,
+   "common_month": "January",
+   "errors": 150.0,
+   "median_error": -0.163119,
+   "p10": -0.42113,
+   "p90": 0.263291,
+   "p10_centered": -0.258011,
+   "p90_centered": 0.42641
+  },
+  {
+   "market": "Multan",
+   "month": "July",
+   "description": "errors of 48 months",
+   "sell_now": 0.990218,
+   "best_wait": 1.008955,
+   "best_month": "January",
+   "gain_pct": 1.892158,
+   "sells": false,
+   "value_at_common_month": 1.008955,
+   "common_month": "January",
+   "errors": 210.0,
+   "median_error": -0.088567,
+   "p10": -0.377276,
+   "p90": 0.282309,
+   "p10_centered": -0.288708,
+   "p90_centered": 0.370876
+  },
+  {
+   "market": "Multan",
+   "month": "July",
+   "description": "errors of 60 months",
+   "sell_now": 0.990218,
+   "best_wait": 0.979587,
+   "best_month": "January",
+   "gain_pct": -1.073627,
+   "sells": true,
+   "value_at_common_month": 0.979587,
+   "common_month": "January",
+   "errors": 270.0,
+   "median_error": -0.051095,
+   "p10": -0.328778,
+   "p90": 0.264624,
+   "p10_centered": -0.277683,
+   "p90_centered": 0.315719
+  },
+  {
+   "market": "Multan",
+   "month": "July",
+   "description": "all past errors",
+   "sell_now": 0.990218,
+   "best_wait": 0.98528,
+   "best_month": "January",
+   "gain_pct": -0.498687,
+   "sells": true,
+   "value_at_common_month": 0.98528,
+   "common_month": "January",
+   "errors": 794.0,
+   "median_error": -0.003681,
+   "p10": -0.179743,
+   "p90": 0.174267,
+   "p10_centered": -0.176062,
+   "p90_centered": 0.177948
+  },
+  {
+   "market": "Multan",
+   "month": "July",
+   "description": "only the 12 extra months",
+   "sell_now": 0.990218,
+   "best_wait": 1.015315,
+   "best_month": "November",
+   "gain_pct": 2.53452,
+   "sells": false,
+   "value_at_common_month": 0.997555,
+   "common_month": "January",
+   "errors": 60.0,
+   "median_error": 0.051224,
+   "p10": -0.189853,
+   "p90": 0.332599,
+   "p10_centered": -0.241077,
+   "p90_centered": 0.281376
+  }
+ ],
+ "safety_cases": [
+  {
+   "season": 2015,
+   "market": "Multan",
+   "may_price": 1240.0,
+   "cost": 1249.0,
+   "median_month": "August",
+   "median_value": 1174.0637,
+   "median_shortfall": 74.9363,
+   "median_shortfall_pct_of_cost": 5.9997,
+   "distribution_own_month": "January",
+   "distribution_own_value": 1185.3867,
+   "distribution_own_shortfall": 63.6133,
+   "distribution_own_shortfall_pct_of_cost": 5.0931,
+   "recent_own_month": "January",
+   "recent_own_value": 1185.3867,
+   "recent_own_shortfall": 63.6133,
+   "recent_own_shortfall_pct_of_cost": 5.0931,
+   "distribution_shared_month": "August",
+   "distribution_shared_value": 1174.0637,
+   "distribution_shared_shortfall": 74.9363,
+   "distribution_shared_shortfall_pct_of_cost": 5.9997,
+   "recent_shared_month": "August",
+   "recent_shared_value": 1174.0637,
+   "recent_shared_shortfall": 74.9363,
+   "recent_shared_shortfall_pct_of_cost": 5.9997
+  },
+  {
+   "season": 2016,
+   "market": "Multan",
+   "may_price": 1200.0,
+   "cost": 1226.18,
+   "median_month": "May",
+   "median_value": 1200.0,
+   "median_shortfall": 26.18,
+   "median_shortfall_pct_of_cost": 2.1351,
+   "distribution_own_month": "July",
+   "distribution_own_value": 1243.7843,
+   "distribution_own_shortfall": 0.0,
+   "distribution_own_shortfall_pct_of_cost": 0.0,
+   "recent_own_month": "July",
+   "recent_own_value": 1243.7843,
+   "recent_own_shortfall": 0.0,
+   "recent_own_shortfall_pct_of_cost": 0.0,
+   "distribution_shared_month": "May",
+   "distribution_shared_value": 1200.0,
+   "distribution_shared_shortfall": 26.18,
+   "distribution_shared_shortfall_pct_of_cost": 2.1351,
+   "recent_shared_month": "May",
+   "recent_shared_value": 1200.0,
+   "recent_shared_shortfall": 26.18,
+   "recent_shared_shortfall_pct_of_cost": 2.1351
+  },
+  {
+   "season": 2024,
+   "market": "Lahore",
+   "may_price": 3466.4,
+   "cost": 3303.52,
+   "median_month": "January",
+   "median_value": 2592.9045,
+   "median_shortfall": 710.6155,
+   "median_shortfall_pct_of_cost": 21.5109,
+   "distribution_own_month": "May",
+   "distribution_own_value": 3466.4,
+   "distribution_own_shortfall": 0.0,
+   "distribution_own_shortfall_pct_of_cost": 0.0,
+   "recent_own_month": "May",
+   "recent_own_value": 3466.4,
+   "recent_own_shortfall": 0.0,
+   "recent_own_shortfall_pct_of_cost": 0.0,
+   "distribution_shared_month": "May",
+   "distribution_shared_value": 3466.4,
+   "distribution_shared_shortfall": 0.0,
+   "distribution_shared_shortfall_pct_of_cost": 0.0,
+   "recent_shared_month": "May",
+   "recent_shared_value": 3466.4,
+   "recent_shared_shortfall": 0.0,
+   "recent_shared_shortfall_pct_of_cost": 0.0
+  },
+  {
+   "season": 2024,
+   "market": "Multan",
+   "may_price": 3199.6,
+   "cost": 3303.52,
+   "median_month": "January",
+   "median_value": 2389.9187,
+   "median_shortfall": 913.6013,
+   "median_shortfall_pct_of_cost": 27.6554,
+   "distribution_own_month": "January",
+   "distribution_own_value": 2389.9187,
+   "distribution_own_shortfall": 913.6013,
+   "distribution_own_shortfall_pct_of_cost": 27.6554,
+   "recent_own_month": "January",
+   "recent_own_value": 2389.9187,
+   "recent_own_shortfall": 913.6013,
+   "recent_own_shortfall_pct_of_cost": 27.6554,
+   "distribution_shared_month": "January",
+   "distribution_shared_value": 2389.9187,
+   "distribution_shared_shortfall": 913.6013,
+   "distribution_shared_shortfall_pct_of_cost": 27.6554,
+   "recent_shared_month": "January",
+   "recent_shared_value": 2389.9187,
+   "recent_shared_shortfall": 913.6013,
+   "recent_shared_shortfall_pct_of_cost": 27.6554
+  },
+  {
+   "season": 2025,
+   "market": "Karachi",
+   "may_price": 2580.0,
+   "cost": 3303.52,
+   "median_month": "May",
+   "median_value": 2580.0,
+   "median_shortfall": 723.52,
+   "median_shortfall_pct_of_cost": 21.9015,
+   "distribution_own_month": "September",
+   "distribution_own_value": 3359.2195,
+   "distribution_own_shortfall": 0.0,
+   "distribution_own_shortfall_pct_of_cost": 0.0,
+   "recent_own_month": "September",
+   "recent_own_value": 3359.2195,
+   "recent_own_shortfall": 0.0,
+   "recent_own_shortfall_pct_of_cost": 0.0,
+   "distribution_shared_month": "May",
+   "distribution_shared_value": 2580.0,
+   "distribution_shared_shortfall": 723.52,
+   "distribution_shared_shortfall_pct_of_cost": 21.9015,
+   "recent_shared_month": "May",
+   "recent_shared_value": 2580.0,
+   "recent_shared_shortfall": 723.52,
+   "recent_shared_shortfall_pct_of_cost": 21.9015
+  },
+  {
+   "season": 2025,
+   "market": "Lahore",
+   "may_price": 2624.0,
+   "cost": 3303.52,
+   "median_month": "May",
+   "median_value": 2624.0,
+   "median_shortfall": 679.52,
+   "median_shortfall_pct_of_cost": 20.5696,
+   "distribution_own_month": "September",
+   "distribution_own_value": 3402.3498,
+   "distribution_own_shortfall": 0.0,
+   "distribution_own_shortfall_pct_of_cost": 0.0,
+   "recent_own_month": "September",
+   "recent_own_value": 3402.3498,
+   "recent_own_shortfall": 0.0,
+   "recent_own_shortfall_pct_of_cost": 0.0,
+   "distribution_shared_month": "May",
+   "distribution_shared_value": 2624.0,
+   "distribution_shared_shortfall": 679.52,
+   "distribution_shared_shortfall_pct_of_cost": 20.5696,
+   "recent_shared_month": "May",
+   "recent_shared_value": 2624.0,
+   "recent_shared_shortfall": 679.52,
+   "recent_shared_shortfall_pct_of_cost": 20.5696
+  },
+  {
+   "season": 2025,
+   "market": "Multan",
+   "may_price": 2384.8,
+   "cost": 3303.52,
+   "median_month": "November",
+   "median_value": 3279.4196,
+   "median_shortfall": 24.1004,
+   "median_shortfall_pct_of_cost": 0.7295,
+   "distribution_own_month": "September",
+   "distribution_own_value": 3487.0811,
+   "distribution_own_shortfall": 0.0,
+   "distribution_own_shortfall_pct_of_cost": 0.0,
+   "recent_own_month": "September",
+   "recent_own_value": 3487.0811,
+   "recent_own_shortfall": 0.0,
+   "recent_own_shortfall_pct_of_cost": 0.0,
+   "distribution_shared_month": "September",
+   "distribution_shared_value": 3487.0811,
+   "distribution_shared_shortfall": 0.0,
+   "distribution_shared_shortfall_pct_of_cost": 0.0,
+   "recent_shared_month": "September",
+   "recent_shared_value": 3487.0811,
+   "recent_shared_shortfall": 0.0,
+   "recent_shared_shortfall_pct_of_cost": 0.0
+  },
+  {
+   "season": 2025,
+   "market": "Peshawar",
+   "may_price": 2726.8,
+   "cost": 3303.52,
+   "median_month": "May",
+   "median_value": 2726.8,
+   "median_shortfall": 576.72,
+   "median_shortfall_pct_of_cost": 17.4577,
+   "distribution_own_month": "October",
+   "distribution_own_value": 4051.5765,
+   "distribution_own_shortfall": 0.0,
+   "distribution_own_shortfall_pct_of_cost": 0.0,
+   "recent_own_month": "January",
+   "recent_own_value": 4609.7148,
+   "recent_own_shortfall": 0.0,
+   "recent_own_shortfall_pct_of_cost": 0.0,
+   "distribution_shared_month": "May",
+   "distribution_shared_value": 2726.8,
+   "distribution_shared_shortfall": 576.72,
+   "distribution_shared_shortfall_pct_of_cost": 17.4577,
+   "recent_shared_month": "May",
+   "recent_shared_value": 2726.8,
+   "recent_shared_shortfall": 576.72,
+   "recent_shared_shortfall_pct_of_cost": 17.4577
+  },
+  {
+   "season": 2025,
+   "market": "Quetta",
+   "may_price": 2580.0,
+   "cost": 3303.52,
+   "median_month": "May",
+   "median_value": 2580.0,
+   "median_shortfall": 723.52,
+   "median_shortfall_pct_of_cost": 21.9015,
+   "distribution_own_month": "September",
+   "distribution_own_value": 3524.7231,
+   "distribution_own_shortfall": 0.0,
+   "distribution_own_shortfall_pct_of_cost": 0.0,
+   "recent_own_month": "October",
+   "recent_own_value": 3556.5612,
+   "recent_own_shortfall": 0.0,
+   "recent_own_shortfall_pct_of_cost": 0.0,
+   "distribution_shared_month": "May",
+   "distribution_shared_value": 2580.0,
+   "distribution_shared_shortfall": 723.52,
+   "distribution_shared_shortfall_pct_of_cost": 21.9015,
+   "recent_shared_month": "May",
+   "recent_shared_value": 2580.0,
+   "recent_shared_shortfall": 723.52,
+   "recent_shared_shortfall_pct_of_cost": 21.9015
+  }
+ ],
+ "switch_errors_months": [
+  {
+   "season": 2015,
+   "market": "Lahore",
+   "month": "June",
+   "best_wait": 6,
+   "best_gain": -0.254,
+   "exact_gap": 0.26258,
+   "error": 0.0034,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2016,
+   "market": "Multan",
+   "month": "June",
+   "best_wait": 1,
+   "best_gain": -0.01628,
+   "exact_gap": 0.13927,
+   "error": 0.00011,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2016,
+   "market": "Multan",
+   "month": "October",
+   "best_wait": 1,
+   "best_gain": -0.07657,
+   "exact_gap": 0.1134,
+   "error": 2e-05,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2016,
+   "market": "Peshawar",
+   "month": "July",
+   "best_wait": 5,
+   "best_gain": 0.02243,
+   "exact_gap": -0.24453,
+   "error": 0.00247,
+   "sell_median": true,
+   "sell_exact": false,
+   "sell_approx": false
+  },
+  {
+   "season": 2017,
+   "market": "Lahore",
+   "month": "June",
+   "best_wait": 4,
+   "best_gain": 0.00411,
+   "exact_gap": -0.12771,
+   "error": 0.00021,
+   "sell_median": true,
+   "sell_exact": false,
+   "sell_approx": false
+  },
+  {
+   "season": 2017,
+   "market": "Multan",
+   "month": "October",
+   "best_wait": 1,
+   "best_gain": -0.02983,
+   "exact_gap": 0.04229,
+   "error": 2e-05,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2019,
+   "market": "Lahore",
+   "month": "November",
+   "best_wait": 1,
+   "best_gain": 0.02347,
+   "exact_gap": -0.02394,
+   "error": 0.0,
+   "sell_median": true,
+   "sell_exact": false,
+   "sell_approx": false
+  },
+  {
+   "season": 2019,
+   "market": "Peshawar",
+   "month": "August",
+   "best_wait": 4,
+   "best_gain": -0.08013,
+   "exact_gap": 0.08956,
+   "error": 0.00041,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2019,
+   "market": "Peshawar",
+   "month": "September",
+   "best_wait": 2,
+   "best_gain": -0.15973,
+   "exact_gap": 0.34946,
+   "error": 0.0003,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2019,
+   "market": "Peshawar",
+   "month": "November",
+   "best_wait": 1,
+   "best_gain": -0.18343,
+   "exact_gap": 0.323,
+   "error": 0.00026,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2020,
+   "market": "Karachi",
+   "month": "July",
+   "best_wait": 1,
+   "best_gain": -0.05007,
+   "exact_gap": -0.00344,
+   "error": 1e-05,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2020,
+   "market": "Karachi",
+   "month": "November",
+   "best_wait": 2,
+   "best_gain": -0.20199,
+   "exact_gap": 0.23493,
+   "error": 0.00051,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2020,
+   "market": "Lahore",
+   "month": "May",
+   "best_wait": 8,
+   "best_gain": -0.03013,
+   "exact_gap": 0.55697,
+   "error": 0.00022,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2020,
+   "market": "Lahore",
+   "month": "November",
+   "best_wait": 2,
+   "best_gain": -1.16061,
+   "exact_gap": 1.69158,
+   "error": 0.00744,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2020,
+   "market": "Multan",
+   "month": "December",
+   "best_wait": 1,
+   "best_gain": -0.40915,
+   "exact_gap": 1.2105,
+   "error": 0.00343,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2020,
+   "market": "Peshawar",
+   "month": "August",
+   "best_wait": 5,
+   "best_gain": -0.04561,
+   "exact_gap": 0.44783,
+   "error": 0.00206,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2020,
+   "market": "Peshawar",
+   "month": "September",
+   "best_wait": 2,
+   "best_gain": -0.70097,
+   "exact_gap": 0.93356,
+   "error": 0.0022,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2020,
+   "market": "Peshawar",
+   "month": "October",
+   "best_wait": 3,
+   "best_gain": -0.41125,
+   "exact_gap": 0.81317,
+   "error": 0.00146,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2020,
+   "market": "Peshawar",
+   "month": "November",
+   "best_wait": 2,
+   "best_gain": -0.25471,
+   "exact_gap": 1.02584,
+   "error": 0.0031,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2020,
+   "market": "Quetta",
+   "month": "June",
+   "best_wait": 7,
+   "best_gain": -1.09231,
+   "exact_gap": 1.22684,
+   "error": 0.0281,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2020,
+   "market": "Quetta",
+   "month": "December",
+   "best_wait": 1,
+   "best_gain": -0.09159,
+   "exact_gap": 0.56027,
+   "error": 0.00374,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2021,
+   "market": "Quetta",
+   "month": "June",
+   "best_wait": 7,
+   "best_gain": -0.02811,
+   "exact_gap": 0.1357,
+   "error": 0.05232,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2021,
+   "market": "Quetta",
+   "month": "August",
+   "best_wait": 1,
+   "best_gain": 0.36153,
+   "exact_gap": -0.5867,
+   "error": 0.00254,
+   "sell_median": true,
+   "sell_exact": false,
+   "sell_approx": false
+  },
+  {
+   "season": 2022,
+   "market": "Lahore",
+   "month": "October",
+   "best_wait": 3,
+   "best_gain": -0.25764,
+   "exact_gap": 0.87576,
+   "error": 0.00158,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2022,
+   "market": "Lahore",
+   "month": "December",
+   "best_wait": 1,
+   "best_gain": -0.59699,
+   "exact_gap": 1.04517,
+   "error": 0.00271,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2022,
+   "market": "Peshawar",
+   "month": "December",
+   "best_wait": 1,
+   "best_gain": -0.4661,
+   "exact_gap": 0.99709,
+   "error": 0.00339,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2023,
+   "market": "Peshawar",
+   "month": "June",
+   "best_wait": 1,
+   "best_gain": -1.00508,
+   "exact_gap": 1.2347,
+   "error": 0.00423,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2023,
+   "market": "Peshawar",
+   "month": "August",
+   "best_wait": 1,
+   "best_gain": -0.32581,
+   "exact_gap": 0.3956,
+   "error": 0.00702,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2023,
+   "market": "Peshawar",
+   "month": "September",
+   "best_wait": 4,
+   "best_gain": -0.68414,
+   "exact_gap": 2.3696,
+   "error": 0.05054,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2023,
+   "market": "Peshawar",
+   "month": "October",
+   "best_wait": 3,
+   "best_gain": -0.48106,
+   "exact_gap": 2.63633,
+   "error": 0.00848,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2023,
+   "market": "Quetta",
+   "month": "May",
+   "best_wait": 8,
+   "best_gain": -1.87562,
+   "exact_gap": 3.96585,
+   "error": 0.20057,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2024,
+   "market": "Lahore",
+   "month": "May",
+   "best_wait": 2,
+   "best_gain": -0.29621,
+   "exact_gap": 1.17178,
+   "error": 0.00698,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2024,
+   "market": "Multan",
+   "month": "July",
+   "best_wait": 1,
+   "best_gain": -0.1711,
+   "exact_gap": 0.10723,
+   "error": 0.03523,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2025,
+   "market": "Karachi",
+   "month": "June",
+   "best_wait": 1,
+   "best_gain": -1.19988,
+   "exact_gap": 1.3577,
+   "error": 0.00062,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2025,
+   "market": "Karachi",
+   "month": "August",
+   "best_wait": 2,
+   "best_gain": -0.2581,
+   "exact_gap": 0.55698,
+   "error": 0.01767,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2025,
+   "market": "Lahore",
+   "month": "July",
+   "best_wait": 1,
+   "best_gain": -2.6138,
+   "exact_gap": 0.95126,
+   "error": 0.00066,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2025,
+   "market": "Lahore",
+   "month": "October",
+   "best_wait": 1,
+   "best_gain": -1.56933,
+   "exact_gap": 1.61889,
+   "error": 0.00947,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2025,
+   "market": "Lahore",
+   "month": "November",
+   "best_wait": 1,
+   "best_gain": -1.49605,
+   "exact_gap": 1.97034,
+   "error": 0.00618,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2025,
+   "market": "Multan",
+   "month": "May",
+   "best_wait": 1,
+   "best_gain": -1.63629,
+   "exact_gap": 2.56486,
+   "error": 0.03447,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2025,
+   "market": "Multan",
+   "month": "June",
+   "best_wait": 1,
+   "best_gain": -1.44987,
+   "exact_gap": 2.41278,
+   "error": 0.02802,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2025,
+   "market": "Multan",
+   "month": "July",
+   "best_wait": 1,
+   "best_gain": -3.20997,
+   "exact_gap": 1.89158,
+   "error": 0.00128,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2025,
+   "market": "Multan",
+   "month": "August",
+   "best_wait": 1,
+   "best_gain": -2.80179,
+   "exact_gap": 0.75442,
+   "error": 0.01382,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2025,
+   "market": "Multan",
+   "month": "September",
+   "best_wait": 1,
+   "best_gain": -0.6393,
+   "exact_gap": 1.78118,
+   "error": 0.00849,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2025,
+   "market": "Multan",
+   "month": "October",
+   "best_wait": 1,
+   "best_gain": -2.2245,
+   "exact_gap": 3.01311,
+   "error": 0.00497,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2025,
+   "market": "Multan",
+   "month": "December",
+   "best_wait": 1,
+   "best_gain": -0.18541,
+   "exact_gap": 1.13655,
+   "error": 0.00443,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2025,
+   "market": "Peshawar",
+   "month": "December",
+   "best_wait": 1,
+   "best_gain": -2.1632,
+   "exact_gap": 2.30144,
+   "error": 0.01318,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2025,
+   "market": "Quetta",
+   "month": "June",
+   "best_wait": 1,
+   "best_gain": -1.70542,
+   "exact_gap": 1.82549,
+   "error": 0.00702,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2025,
+   "market": "Quetta",
+   "month": "August",
+   "best_wait": 1,
+   "best_gain": -1.43006,
+   "exact_gap": 1.53911,
+   "error": 0.00341,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2025,
+   "market": "Quetta",
+   "month": "November",
+   "best_wait": 1,
+   "best_gain": -1.56241,
+   "exact_gap": 1.6665,
+   "error": 0.00569,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  },
+  {
+   "season": 2025,
+   "market": "Quetta",
+   "month": "December",
+   "best_wait": 1,
+   "best_gain": -0.77187,
+   "exact_gap": 1.96687,
+   "error": 0.00307,
+   "sell_median": false,
+   "sell_exact": true,
+   "sell_approx": true
+  }
+ ],
+ "bridge": {
+  "eleven models (paper)": {
+   "below_cost": {
+    "median": 9,
+    "pr": 4,
+    "pr36": 2,
+    "raw": 3,
+    "recal": 2
+   },
+   "pr36 - recal": {
+    "same_month": 42,
+    "mean": {
+     "mean": 2.235349653846154,
+     "sd": 7.698997128594163,
+     "ci90": [
+      -1.3837611875000029,
+      6.0026479642857185
+     ],
+     "p_greater": 0.16796875,
+     "positive": 6,
+     "negative": 3,
+     "zero": 4,
+     "by_season": {
+      "2013": 0.0,
+      "2014": 1.6588367499999919,
+      "2015": 1.3293607499999922,
+      "2016": 0.0,
+      "2017": 0.0,
+      "2018": -0.27147540000001413,
+      "2019": 0.0,
+      "2020": 10.090553400000005,
+      "2021": 0.23006400000001292,
+      "2022": 7.274740800000018,
+      "2023": -7.463753199999999,
+      "2024": -6.553122400000007,
+      "2025": 22.7643408
+     }
+    },
+    "ce": {
+     "mean": 1.5799910681920721,
+     "sd": 6.59207829033639,
+     "ci90": [
+      -1.6308556745005973,
+      4.8869600456408575
+     ],
+     "p_greater": 0.208984375,
+     "positive": 6,
+     "negative": 3,
+     "zero": 4,
+     "by_season": {
+      "2013": 0.0,
+      "2014": 1.7438566436041611,
+      "2015": 1.3845788951549167,
+      "2016": 0.0,
+      "2017": 0.0,
+      "2018": -0.26506197541019105,
+      "2019": 0.0,
+      "2020": 10.802516076738328,
+      "2021": 0.22928206729601186,
+      "2022": 5.111080179465176,
+      "2023": -7.889216397092795,
+      "2024": -7.523476679500433,
+      "2025": 16.946325076241763
+     }
+    }
+   },
+   "recal - median": {
+    "same_month": 52,
+    "mean": {
+     "mean": -0.3629750307692326,
+     "sd": 4.187758822447334,
+     "ci90": [
+      -2.4772266571428605,
+      1.758175
+     ],
+     "p_greater": 0.625,
+     "positive": 2,
+     "negative": 3,
+     "zero": 8,
+     "by_season": {
+      "2013": 0.0,
+      "2014": 0.0,
+      "2015": 0.0,
+      "2016": 0.0,
+      "2017": 0.0,
+      "2018": 0.0,
+      "2019": 0.0,
+      "2020": -2.1331036000000125,
+      "2021": 0.0,
+      "2022": -7.70480240000002,
+      "2023": 3.8310362,
+      "2024": 8.790875,
+      "2025": -7.502680599999991
+     }
+    },
+    "ce": {
+     "mean": 0.09011466533846474,
+     "sd": 4.0812366152003205,
+     "ci90": [
+      -1.889336190850185,
+      2.104433914851808
+     ],
+     "p_greater": 0.5,
+     "positive": 2,
+     "negative": 3,
+     "zero": 8,
+     "by_season": {
+      "2013": 0.0,
+      "2014": 0.0,
+      "2015": 0.0,
+      "2016": 0.0,
+      "2017": 0.0,
+      "2018": 0.0,
+      "2019": 0.0,
+      "2020": -2.4001805997766468,
+      "2021": 0.0,
+      "2022": -5.565200352839369,
+      "2023": 4.38551882001876,
+      "2024": 10.522169574259038,
+      "2025": -5.770816792261741
+     }
+    }
+   },
+   "pr36 - median": {
+    "same_month": 46,
+    "mean": {
+     "mean": 1.8723746230769212,
+     "sd": 4.775796112388969,
+     "ci90": [
+      -0.32898004166666794,
+      4.205271237500003
+     ],
+     "p_greater": 0.11328125,
+     "positive": 6,
+     "negative": 3,
+     "zero": 4,
+     "by_season": {
+      "2013": 0.0,
+      "2014": 1.6588367499999919,
+      "2015": 1.3293607499999922,
+      "2016": 0.0,
+      "2017": 0.0,
+      "2018": -0.27147540000001413,
+      "2019": 0.0,
+      "2020": 7.957449799999992,
+      "2021": 0.23006400000001292,
+      "2022": -0.43006160000000193,
+      "2023": -3.6327169999999995,
+      "2024": 2.237752599999993,
+      "2025": 15.261660200000009
+     }
+    },
+    "ce": {
+     "mean": 1.670105733530537,
+     "sd": 3.934739927085004,
+     "ci90": [
+      -0.20734555292228762,
+      3.632365977619841
+     ],
+     "p_greater": 0.091796875,
+     "positive": 6,
+     "negative": 3,
+     "zero": 4,
+     "by_season": {
+      "2013": 0.0,
+      "2014": 1.7438566436041611,
+      "2015": 1.3845788951549167,
+      "2016": 0.0,
+      "2017": 0.0,
+      "2018": -0.26506197541019105,
+      "2019": 0.0,
+      "2020": 8.402335476961682,
+      "2021": 0.22928206729601186,
+      "2022": -0.45412017337419286,
+      "2023": -3.5036975770740355,
+      "2024": 2.998692894758605,
+      "2025": 11.175508283980022
+     }
+    }
+   },
+   "pr36 - pr": {
+    "same_month": 47,
+    "mean": {
+     "mean": 2.9469829346153826,
+     "sd": 6.6709496790142,
+     "ci90": [
+      0.1991490214285676,
+      6.154703737499997
+     ],
+     "p_greater": 0.01953125,
+     "positive": 7,
+     "negative": 1,
+     "zero": 5,
+     "by_season": {
+      "2013": 0.0,
+      "2014": 1.6588367499999919,
+      "2015": 0.0,
+      "2016": 0.0,
+      "2017": 0.0,
+      "2018": 0.16526799999998332,
+      "2019": 0.962362799999994,
+      "2020": 10.526577400000008,
+      "2021": 0.23006400000001292,
+      "2022": -0.43006160000000193,
+      "2023": 0.0,
+      "2024": 2.237752599999993,
+      "2025": 22.959978199999995
+     }
+    },
+    "ce": {
+     "mean": 2.5995279473950177,
+     "sd": 5.331902028256413,
+     "ci90": [
+      0.20770272925770428,
+      5.224692411636863
+     ],
+     "p_greater": 0.01953125,
+     "positive": 7,
+     "negative": 1,
+     "zero": 5,
+     "by_season": {
+      "2013": 0.0,
+      "2014": 1.7438566436041611,
+      "2015": 0.0,
+      "2016": 0.0,
+      "2017": 0.0,
+      "2018": 0.16418263457396165,
+      "2019": 0.9266903087880678,
+      "2020": 11.04177342954381,
+      "2021": 0.22928206729601186,
+      "2022": -0.45412017337419286,
+      "2023": 0.0,
+      "2024": 2.998692894758605,
+      "2025": 17.143505510944806
+     }
+    }
+   }
+  },
+  "seven price-only models": {
+   "below_cost": {
+    "median": 9,
+    "pr": 3,
+    "pr36": 2,
+    "raw": 6,
+    "recal": 2
+   },
+   "pr36 - recal": {
+    "same_month": 47,
+    "mean": {
+     "mean": 1.607634946153849,
+     "sd": 4.642787423401622,
+     "ci90": [
+      -0.3501030399999962,
+      3.822027650000013
+     ],
+     "p_greater": 0.2109375,
+     "positive": 3,
+     "negative": 4,
+     "zero": 6,
+     "by_season": {
+      "2013": 0.0,
+      "2014": 0.0,
+      "2015": 0.0,
+      "2016": 0.0,
+      "2017": -0.04974350000000527,
+      "2018": -0.27147540000001413,
+      "2019": 0.0,
+      "2020": 7.957449799999992,
+      "2021": -1.829449799999992,
+      "2022": 15.013538600000047,
+      "2023": 0.0,
+      "2024": 0.27457200000000626,
+      "2025": -0.1956373999999954
+     }
+    },
+    "ce": {
+     "mean": 1.5577082754669012,
+     "sd": 4.317487435781404,
+     "ci90": [
+      -0.3755376318832451,
+      3.6469453493208803
+     ],
+     "p_greater": 0.1875,
+     "positive": 3,
+     "negative": 4,
+     "zero": 6,
+     "by_season": {
+      "2013": 0.0,
+      "2014": 0.0,
+      "2015": 0.0,
+      "2016": 0.0,
+      "2017": -0.05004068660822725,
+      "2018": -0.26506197541019105,
+      "2019": 0.0,
+      "2020": 8.880487107063672,
+      "2021": -2.2031851046912436,
+      "2022": 13.051225675469837,
+      "2023": 0.0,
+      "2024": 1.033962999948912,
+      "2025": -0.1971804347030428
+     }
+    }
+   },
+   "recal - median": {
+    "same_month": 54,
+    "mean": {
+     "mean": -0.12642573846154137,
+     "sd": 0.547793965500408,
+     "ci90": [
+      -0.3900300000000077,
+      0.0978186999999977
+     ],
+     "p_greater": 0.71875,
+     "positive": 2,
+     "negative": 3,
+     "zero": 8,
+     "by_season": {
+      "2013": 0.0,
+      "2014": 0.0,
+      "2015": 0.501008000000013,
+      "2016": 0.0,
+      "2017": 0.0,
+      "2018": 0.0,
+      "2019": 0.0,
+      "2020": 0.0,
+      "2021": -0.22327239999999904,
+      "2022": 0.0,
+      "2023": -1.842335600000041,
+      "2024": -0.27457200000000626,
+      "2025": 0.1956373999999954
+     }
+    },
+    "ce": {
+     "mean": -0.19401412807117097,
+     "sd": 0.6316785761811493,
+     "ci90": [
+      -0.5006521093210429,
+      0.0963457982002069
+     ],
+     "p_greater": 0.84375,
+     "positive": 2,
+     "negative": 3,
+     "zero": 8,
+     "by_season": {
+      "2013": 0.0,
+      "2014": 0.0,
+      "2015": 0.4947001222898706,
+      "2016": 0.0,
+      "2017": 0.0,
+      "2018": 0.0,
+      "2019": 0.0,
+      "2020": 0.0,
+      "2021": -0.2101515659918789,
+      "2022": 0.0,
+      "2023": -1.969949655977345,
+      "2024": -1.033962999948912,
+      "2025": 0.1971804347030428
+     }
+    }
+   },
+   "pr36 - median": {
+    "same_month": 47,
+    "mean": {
+     "mean": 1.4812092076923078,
+     "sd": 4.7270555538560055,
+     "ci90": [
+      -0.5564368285714332,
+      3.820207483333339
+     ],
+     "p_greater": 0.21875,
+     "positive": 3,
+     "negative": 4,
+     "zero": 6,
+     "by_season": {
+      "2013": 0.0,
+      "2014": 0.0,
+      "2015": 0.501008000000013,
+      "2016": 0.0,
+      "2017": -0.04974350000000527,
+      "2018": -0.27147540000001413,
+      "2019": 0.0,
+      "2020": 7.957449799999992,
+      "2021": -2.052722199999991,
+      "2022": 15.013538600000047,
+      "2023": -1.842335600000041,
+      "2024": 0.0,
+      "2025": 0.0
+     }
+    },
+    "ce": {
+     "mean": 1.3636941473957302,
+     "sd": 4.425723350450719,
+     "ci90": [
+      -0.6333324304669564,
+      3.6027683534191817
+     ],
+     "p_greater": 0.21875,
+     "positive": 3,
+     "negative": 4,
+     "zero": 6,
+     "by_season": {
+      "2013": 0.0,
+      "2014": 0.0,
+      "2015": 0.4947001222898706,
+      "2016": 0.0,
+      "2017": -0.05004068660822725,
+      "2018": -0.26506197541019105,
+      "2019": 0.0,
+      "2020": 8.880487107063672,
+      "2021": -2.4133366706831225,
+      "2022": 13.051225675469837,
+      "2023": -1.969949655977345,
+      "2024": 0.0,
+      "2025": 0.0
+     }
+    }
+   },
+   "pr36 - pr": {
+    "same_month": 48,
+    "mean": {
+     "mean": 1.4946328230769246,
+     "sd": 4.699660559156834,
+     "ci90": [
+      -0.4987168857142876,
+      3.7832521666666707
+     ],
+     "p_greater": 0.25,
+     "positive": 2,
+     "negative": 4,
+     "zero": 7,
+     "by_season": {
+      "2013": 0.0,
+      "2014": 0.0,
+      "2015": 0.0,
+      "2016": -1.3900930000000074,
+      "2017": -0.04974350000000527,
+      "2018": -0.27147540000001413,
+      "2019": 0.0,
+      "2020": 7.957449799999992,
+      "2021": -1.829449799999992,
+      "2022": 15.013538600000047,
+      "2023": 0.0,
+      "2024": 0.0,
+      "2025": 0.0
+     }
+    },
+    "ce": {
+     "mean": 1.3817952154598316,
+     "sd": 4.39133074098848,
+     "ci90": [
+      -0.559762042135353,
+      3.6111084678538865
+     ],
+     "p_greater": 0.25,
+     "positive": 2,
+     "negative": 4,
+     "zero": 7,
+     "by_season": {
+      "2013": 0.0,
+      "2014": 0.0,
+      "2015": 0.0,
+      "2016": -1.450087214846036,
+      "2017": -0.05004068660822725,
+      "2018": -0.26506197541019105,
+      "2019": 0.0,
+      "2020": 8.880487107063672,
+      "2021": -2.2031851046912436,
+      "2022": 13.051225675469837,
+      "2023": 0.0,
+      "2024": 0.0,
+      "2025": 0.0
+     }
+    }
+   }
+  }
+ },
+ "us_power": {
+  "pakistan": {
+   "mean": 1.607634946153849,
+   "sd": 4.642787423401622,
+   "n": 13,
+   "zero_seasons": 6
+  },
+  "n_years": 42,
+  "margin": 1.0,
+  "rows": [
+   {
+    "crops": 1,
+    "shared": 1.0,
+    "spread": 0.5,
+    "sd_of_yearly_number": 2.225263429268365,
+    "half_width": 0.7181671969847944,
+    "true_mean": -1,
+    "not_worse": 0.019,
+    "better": 0.0,
+    "equivalent": 0.0175,
+    "case_1": 0.0175,
+    "case_2": 0.0,
+    "case_3": 0.0,
+    "case_4": 0.0,
+    "case_5": 0.0015,
+    "case_6": 0.684,
+    "case_7": 0.297
+   },
+   {
+    "crops": 1,
+    "shared": 1.0,
+    "spread": 0.5,
+    "sd_of_yearly_number": 2.225263429268365,
+    "half_width": 0.7181671969847944,
+    "true_mean": 0,
+    "not_worse": 0.988,
+    "better": 0.019,
+    "equivalent": 0.673,
+    "case_1": 0.657,
+    "case_2": 0.0,
+    "case_3": 0.016,
+    "case_4": 0.019,
+    "case_5": 0.296,
+    "case_6": 0.006,
+    "case_7": 0.006
+   },
+   {
+    "crops": 1,
+    "shared": 1.0,
+    "spread": 0.5,
+    "sd_of_yearly_number": 2.225263429268365,
+    "half_width": 0.7181671969847944,
+    "true_mean": 1,
+    "not_worse": 1.0,
+    "better": 0.988,
+    "equivalent": 0.022,
+    "case_1": 0.006,
+    "case_2": 0.016,
+    "case_3": 0.0,
+    "case_4": 0.972,
+    "case_5": 0.006,
+    "case_6": 0.0,
+    "case_7": 0.0
+   },
+   {
+    "crops": 1,
+    "shared": 1.0,
+    "spread": 0.5,
+    "sd_of_yearly_number": 2.225263429268365,
+    "half_width": 0.7181671969847944,
+    "true_mean": 2,
+    "not_worse": 1.0,
+    "better": 1.0,
+    "equivalent": 0.0,
+    "case_1": 0.0,
+    "case_2": 0.0,
+    "case_3": 0.0,
+    "case_4": 1.0,
+    "case_5": 0.0,
+    "case_6": 0.0,
+    "case_7": 0.0
+   },
+   {
+    "crops": 1,
+    "shared": 1.0,
+    "spread": 1.0,
+    "sd_of_yearly_number": 4.475121084187178,
+    "half_width": 1.4297506087706306,
+    "true_mean": -1,
+    "not_worse": 0.023,
+    "better": 0.0,
+    "equivalent": 0.0,
+    "case_1": 0.0,
+    "case_2": 0.0,
+    "case_3": 0.0,
+    "case_4": 0.0,
+    "case_5": 0.023,
+    "case_6": 0.169,
+    "case_7": 0.808
+   },
+   {
+    "crops": 1,
+    "shared": 1.0,
+    "spread": 1.0,
+    "sd_of_yearly_number": 4.475121084187178,
+    "half_width": 1.4297506087706306,
+    "true_mean": 0,
+    "not_worse": 0.3685,
+    "better": 0.023,
+    "equivalent": 0.0,
+    "case_1": 0.0,
+    "case_2": 0.0,
+    "case_3": 0.0,
+    "case_4": 0.023,
+    "case_5": 0.3455,
+    "case_6": 0.0205,
+    "case_7": 0.611
+   },
+   {
+    "crops": 1,
+    "shared": 1.0,
+    "spread": 1.0,
+    "sd_of_yearly_number": 4.475121084187178,
+    "half_width": 1.4297506087706306,
+    "true_mean": 1,
+    "not_worse": 0.9915,
+    "better": 0.3685,
+    "equivalent": 0.018,
+    "case_1": 0.018,
+    "case_2": 0.0,
+    "case_3": 0.0,
+    "case_4": 0.3685,
+    "case_5": 0.605,
+    "case_6": 0.002,
+    "case_7": 0.0065
+   },
+   {
+    "crops": 1,
+    "shared": 1.0,
+    "spread": 1.0,
+    "sd_of_yearly_number": 4.475121084187178,
+    "half_width": 1.4297506087706306,
+    "true_mean": 2,
+    "not_worse": 1.0,
+    "better": 0.9915,
+    "equivalent": 0.002,
+    "case_1": 0.002,
+    "case_2": 0.0,
+    "case_3": 0.0,
+    "case_4": 0.9915,
+    "case_5": 0.0065,
+    "case_6": 0.0,
+    "case_7": 0.0
+   },
+   {
+    "crops": 1,
+    "shared": 1.0,
+    "spread": 1.5,
+    "sd_of_yearly_number": 6.708017652209553,
+    "half_width": 2.1522777018492514,
+    "true_mean": -1,
+    "not_worse": 0.0215,
+    "better": 0.002,
+    "equivalent": 0.0,
+    "case_1": 0.0,
+    "case_2": 0.0,
+    "case_3": 0.0,
+    "case_4": 0.002,
+    "case_5": 0.0195,
+    "case_6": 0.0785,
+    "case_7": 0.9
+   },
+   {
+    "crops": 1,
+    "shared": 1.0,
+    "spread": 1.5,
+    "sd_of_yearly_number": 6.708017652209553,
+    "half_width": 2.1522777018492514,
+    "true_mean": 0,
+    "not_worse": 0.166,
+    "better": 0.0215,
+    "equivalent": 0.0,
+    "case_1": 0.0,
+    "case_2": 0.0,
+    "case_3": 0.0,
+    "case_4": 0.0215,
+    "case_5": 0.1445,
+    "case_6": 0.015,
+    "case_7": 0.819
+   },
+   {
+    "crops": 1,
+    "shared": 1.0,
+    "spread": 1.5,
+    "sd_of_yearly_number": 6.708017652209553,
+    "half_width": 2.1522777018492514,
+    "true_mean": 1,
+    "not_worse": 0.628,
+    "better": 0.166,
+    "equivalent": 0.0,
+    "case_1": 0.0,
+    "case_2": 0.0,
+    "case_3": 0.0,
+    "case_4": 0.166,
+    "case_5": 0.462,
+    "case_6": 0.003,
+    "case_7": 0.369
+   },
+   {
+    "crops": 1,
+    "shared": 1.0,
+    "spread": 1.5,
+    "sd_of_yearly_number": 6.708017652209553,
+    "half_width": 2.1522777018492514,
+    "true_mean": 2,
+    "not_worse": 0.993,
+    "better": 0.628,
+    "equivalent": 0.002,
+    "case_1": 0.0015,
+    "case_2": 0.0,
+    "case_3": 0.0005,
+    "case_4": 0.628,
+    "case_5": 0.363,
+    "case_6": 0.0005,
+    "case_7": 0.0065
+   },
+   {
+    "crops": 3,
+    "shared": 0.5,
+    "spread": 0.5,
+    "sd_of_yearly_number": 1.8012428019321043,
+    "half_width": 0.550114205162293,
+    "true_mean": -1,
+    "not_worse": 0.0125,
+    "better": 0.0,
+    "equivalent": 0.012,
+    "case_1": 0.012,
+    "case_2": 0.0,
+    "case_3": 0.0,
+    "case_4": 0.0,
+    "case_5": 0.0005,
+    "case_6": 0.853,
+    "case_7": 0.1345
+   },
+   {
+    "crops": 3,
+    "shared": 0.5,
+    "spread": 0.5,
+    "sd_of_yearly_number": 1.8012428019321043,
+    "half_width": 0.550114205162293,
+    "true_mean": 0,
+    "not_worse": 1.0,
+    "better": 0.0125,
+    "equivalent": 0.853,
+    "case_1": 0.802,
+    "case_2": 0.0,
+    "case_3": 0.051,
+    "case_4": 0.0125,
+    "case_5": 0.1345,
+    "case_6": 0.0,
+    "case_7": 0.0
+   },
+   {
+    "crops": 3,
+    "shared": 0.5,
+    "spread": 0.5,
+    "sd_of_yearly_number": 1.8012428019321043,
+    "half_width": 0.550114205162293,
+    "true_mean": 1,
+    "not_worse": 1.0,
+    "better": 1.0,
+    "equivalent": 0.051,
+    "case_1": 0.0,
+    "case_2": 0.051,
+    "case_3": 0.0,
+    "case_4": 0.949,
+    "case_5": 0.0,
+    "case_6": 0.0,
+    "case_7": 0.0
+   },
+   {
+    "crops": 3,
+    "shared": 0.5,
+    "spread": 0.5,
+    "sd_of_yearly_number": 1.8012428019321043,
+    "half_width": 0.550114205162293,
+    "true_mean": 2,
+    "not_worse": 1.0,
+    "better": 1.0,
+    "equivalent": 0.0,
+    "case_1": 0.0,
+    "case_2": 0.0,
+    "case_3": 0.0,
+    "case_4": 1.0,
+    "case_5": 0.0,
+    "case_6": 0.0,
+    "case_7": 0.0
+   },
+   {
+    "crops": 3,
+    "shared": 0.5,
+    "spread": 1.0,
+    "sd_of_yearly_number": 3.6480868697021096,
+    "half_width": 1.1087054905968339,
+    "true_mean": -1,
+    "not_worse": 0.0235,
+    "better": 0.0,
+    "equivalent": 0.0,
+    "case_1": 0.0,
+    "case_2": 0.0,
+    "case_3": 0.0,
+    "case_4": 0.0,
+    "case_5": 0.0235,
+    "case_6": 0.341,
+    "case_7": 0.6355
+   },
+   {
+    "crops": 3,
+    "shared": 0.5,
+    "spread": 1.0,
+    "sd_of_yearly_number": 3.6480868697021096,
+    "half_width": 1.1087054905968339,
+    "true_mean": 0,
+    "not_worse": 0.5365,
+    "better": 0.0235,
+    "equivalent": 0.041,
+    "case_1": 0.041,
+    "case_2": 0.0,
+    "case_3": 0.0,
+    "case_4": 0.0235,
+    "case_5": 0.472,
+    "case_6": 0.054,
+    "case_7": 0.4095
+   },
+   {
+    "crops": 3,
+    "shared": 0.5,
+    "spread": 1.0,
+    "sd_of_yearly_number": 3.6480868697021096,
+    "half_width": 1.1087054905968339,
+    "true_mean": 1,
+    "not_worse": 1.0,
+    "better": 0.5365,
+    "equivalent": 0.054,
+    "case_1": 0.053,
+    "case_2": 0.0,
+    "case_3": 0.001,
+    "case_4": 0.5365,
+    "case_5": 0.4095,
+    "case_6": 0.0,
+    "case_7": 0.0
+   },
+   {
+    "crops": 3,
+    "shared": 0.5,
+    "spread": 1.0,
+    "sd_of_yearly_number": 3.6480868697021096,
+    "half_width": 1.1087054905968339,
+    "true_mean": 2,
+    "not_worse": 1.0,
+    "better": 1.0,
+    "equivalent": 0.001,
+    "case_1": 0.0,
+    "case_2": 0.001,
+    "case_3": 0.0,
+    "case_4": 0.999,
+    "case_5": 0.0,
+    "case_6": 0.0,
+    "case_7": 0.0
+   },
+   {
+    "crops": 3,
+    "shared": 0.5,
+    "spread": 1.5,
+    "sd_of_yearly_number": 5.466518366605577,
+    "half_width": 1.6600168532407789,
+    "true_mean": -1,
+    "not_worse": 0.021,
+    "better": 0.0005,
+    "equivalent": 0.0,
+    "case_1": 0.0,
+    "case_2": 0.0,
+    "case_3": 0.0,
+    "case_4": 0.0005,
+    "case_5": 0.0205,
+    "case_6": 0.1995,
+    "case_7": 0.7795
+   },
+   {
+    "crops": 3,
+    "shared": 0.5,
+    "spread": 1.5,
+    "sd_of_yearly_number": 5.466518366605577,
+    "half_width": 1.6600168532407789,
+    "true_mean": 0,
+    "not_worse": 0.2415,
+    "better": 0.021,
+    "equivalent": 0.0,
+    "case_1": 0.0,
+    "case_2": 0.0,
+    "case_3": 0.0,
+    "case_4": 0.021,
+    "case_5": 0.2205,
+    "case_6": 0.0525,
+    "case_7": 0.706
+   },
+   {
+    "crops": 3,
+    "shared": 0.5,
+    "spread": 1.5,
+    "sd_of_yearly_number": 5.466518366605577,
+    "half_width": 1.6600168532407789,
+    "true_mean": 1,
+    "not_worse": 0.8465,
+    "better": 0.2415,
+    "equivalent": 0.0055,
+    "case_1": 0.0055,
+    "case_2": 0.0,
+    "case_3": 0.0,
+    "case_4": 0.2415,
+    "case_5": 0.5995,
+    "case_6": 0.004,
+    "case_7": 0.1495
+   },
+   {
+    "crops": 3,
+    "shared": 0.5,
+    "spread": 1.5,
+    "sd_of_yearly_number": 5.466518366605577,
+    "half_width": 1.6600168532407789,
+    "true_mean": 2,
+    "not_worse": 1.0,
+    "better": 0.8465,
+    "equivalent": 0.004,
+    "case_1": 0.004,
+    "case_2": 0.0,
+    "case_3": 0.0,
+    "case_4": 0.8465,
+    "case_5": 0.1495,
+    "case_6": 0.0,
+    "case_7": 0.0
+   },
+   {
+    "crops": 3,
+    "shared": 0.0,
+    "spread": 0.5,
+    "sd_of_yearly_number": 1.2872746914200548,
+    "half_width": 0.3572358545392181,
+    "true_mean": -1,
+    "not_worse": 0.0335,
+    "better": 0.0,
+    "equivalent": 0.0335,
+    "case_1": 0.01,
+    "case_2": 0.0,
+    "case_3": 0.0235,
+    "case_4": 0.0,
+    "case_5": 0.0,
+    "case_6": 0.9665,
+    "case_7": 0.0
+   },
+   {
+    "crops": 3,
+    "shared": 0.0,
+    "spread": 0.5,
+    "sd_of_yearly_number": 1.2872746914200548,
+    "half_width": 0.3572358545392181,
+    "true_mean": 0,
+    "not_worse": 1.0,
+    "better": 0.0335,
+    "equivalent": 0.99,
+    "case_1": 0.923,
+    "case_2": 0.0235,
+    "case_3": 0.0435,
+    "case_4": 0.01,
+    "case_5": 0.0,
+    "case_6": 0.0,
+    "case_7": 0.0
+   },
+   {
+    "crops": 3,
+    "shared": 0.0,
+    "spread": 0.5,
+    "sd_of_yearly_number": 1.2872746914200548,
+    "half_width": 0.3572358545392181,
+    "true_mean": 1,
+    "not_worse": 1.0,
+    "better": 1.0,
+    "equivalent": 0.0435,
+    "case_1": 0.0,
+    "case_2": 0.0435,
+    "case_3": 0.0,
+    "case_4": 0.9565,
+    "case_5": 0.0,
+    "case_6": 0.0,
+    "case_7": 0.0
+   },
+   {
+    "crops": 3,
+    "shared": 0.0,
+    "spread": 0.5,
+    "sd_of_yearly_number": 1.2872746914200548,
+    "half_width": 0.3572358545392181,
+    "true_mean": 2,
+    "not_worse": 1.0,
+    "better": 1.0,
+    "equivalent": 0.0,
+    "case_1": 0.0,
+    "case_2": 0.0,
+    "case_3": 0.0,
+    "case_4": 1.0,
+    "case_5": 0.0,
+    "case_6": 0.0,
+    "case_7": 0.0
+   },
+   {
+    "crops": 3,
+    "shared": 0.0,
+    "spread": 1.0,
+    "sd_of_yearly_number": 2.5796538890316856,
+    "half_width": 0.7170097183936289,
+    "true_mean": -1,
+    "not_worse": 0.0315,
+    "better": 0.0,
+    "equivalent": 0.026,
+    "case_1": 0.026,
+    "case_2": 0.0,
+    "case_3": 0.0,
+    "case_4": 0.0,
+    "case_5": 0.0055,
+    "case_6": 0.699,
+    "case_7": 0.2695
+   },
+   {
+    "crops": 3,
+    "shared": 0.0,
+    "spread": 1.0,
+    "sd_of_yearly_number": 2.5796538890316856,
+    "half_width": 0.7170097183936289,
+    "true_mean": 0,
+    "not_worse": 0.845,
+    "better": 0.0315,
+    "equivalent": 0.544,
+    "case_1": 0.5435,
+    "case_2": 0.0,
+    "case_3": 0.0005,
+    "case_4": 0.0315,
+    "case_5": 0.2695,
+    "case_6": 0.0445,
+    "case_7": 0.1105
+   },
+   {
+    "crops": 3,
+    "shared": 0.0,
+    "spread": 1.0,
+    "sd_of_yearly_number": 2.5796538890316856,
+    "half_width": 0.7170097183936289,
+    "true_mean": 1,
+    "not_worse": 1.0,
+    "better": 0.845,
+    "equivalent": 0.045,
+    "case_1": 0.0445,
+    "case_2": 0.0005,
+    "case_3": 0.0,
+    "case_4": 0.8445,
+    "case_5": 0.1105,
+    "case_6": 0.0,
+    "case_7": 0.0
+   },
+   {
+    "crops": 3,
+    "shared": 0.0,
+    "spread": 1.0,
+    "sd_of_yearly_number": 2.5796538890316856,
+    "half_width": 0.7170097183936289,
+    "true_mean": 2,
+    "not_worse": 1.0,
+    "better": 1.0,
+    "equivalent": 0.0,
+    "case_1": 0.0,
+    "case_2": 0.0,
+    "case_3": 0.0,
+    "case_4": 1.0,
+    "case_5": 0.0,
+    "case_6": 0.0,
+    "case_7": 0.0
+   },
+   {
+    "crops": 3,
+    "shared": 0.0,
+    "spread": 1.5,
+    "sd_of_yearly_number": 3.866192174000205,
+    "half_width": 1.0743990492126174,
+    "true_mean": -1,
+    "not_worse": 0.031,
+    "better": 0.0005,
+    "equivalent": 0.001,
+    "case_1": 0.001,
+    "case_2": 0.0,
+    "case_3": 0.0,
+    "case_4": 0.0005,
+    "case_5": 0.0295,
+    "case_6": 0.414,
+    "case_7": 0.555
+   },
+   {
+    "crops": 3,
+    "shared": 0.0,
+    "spread": 1.5,
+    "sd_of_yearly_number": 3.866192174000205,
+    "half_width": 1.0743990492126174,
+    "true_mean": 0,
+    "not_worse": 0.4965,
+    "better": 0.031,
+    "equivalent": 0.037,
+    "case_1": 0.037,
+    "case_2": 0.0,
+    "case_3": 0.0,
+    "case_4": 0.031,
+    "case_5": 0.4285,
+    "case_6": 0.042,
+    "case_7": 0.4615
+   },
+   {
+    "crops": 3,
+    "shared": 0.0,
+    "spread": 1.5,
+    "sd_of_yearly_number": 3.866192174000205,
+    "half_width": 1.0743990492126174,
+    "true_mean": 1,
+    "not_worse": 0.987,
+    "better": 0.4965,
+    "equivalent": 0.0325,
+    "case_1": 0.0325,
+    "case_2": 0.0,
+    "case_3": 0.0,
+    "case_4": 0.4965,
+    "case_5": 0.458,
+    "case_6": 0.0005,
+    "case_7": 0.0125
+   },
+   {
+    "crops": 3,
+    "shared": 0.0,
+    "spread": 1.5,
+    "sd_of_yearly_number": 3.866192174000205,
+    "half_width": 1.0743990492126174,
+    "true_mean": 2,
+    "not_worse": 1.0,
+    "better": 0.987,
+    "equivalent": 0.0005,
+    "case_1": 0.0005,
+    "case_2": 0.0,
+    "case_3": 0.0,
+    "case_4": 0.987,
+    "case_5": 0.0125,
+    "case_6": 0.0,
+    "case_7": 0.0
+   }
+  ]
+ },
  "prospective_2026_status": {
   "ecm|point": {
    "sold": 2,

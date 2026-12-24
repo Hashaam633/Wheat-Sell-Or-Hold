@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Rerun the analysis from the panels in data/derived to the numbers in results/paper_numbers.json.
 #
-#   bash run_all.sh                    full run (about 66 minutes on 2 CPU cores)
+#   bash run_all.sh                    full run (about 65 minutes on 2 CPU cores)
 #   SKIP_FORECASTS=1 bash run_all.sh   keep the stored local forecasts (saves about 8 minutes)
 #   REBUILD_PANELS=1 bash run_all.sh   first rebuild the panels from the raw files (download them first, see data/README.md)
 #
@@ -55,13 +55,17 @@ step season_table.py               # every season-level difference behind H1 and
 step point_risk.py                 # the median with a spread from its own past errors (exploratory, v1.18)
 step risk_information.py           # six ways of turning the recalibrated ensemble's forecasts into advice: rule B and the safety-first rule (exploratory, v1.21)
 step risk_pair.py                  # recent errors against the model's distribution, directly; windows, risk aversion, one-month lag (exploratory, v1.22)
+step decision_accounting.py      # whose advice changed the sale; influence of one and two harvests; the split of the error windows in 2025 (exploratory, v1.23)
 step safety_first_audit.py         # the two steps of the safety-first rule: safe months and the fallback; other costs (exploratory, v1.22)
+step safety_proceeds.py          # protection and proceeds under both fallbacks, with and without 2025; every sale below cost (exploratory, v1.23)
 step risk_scores.py                # the descriptions of risk compared by proper scores, over all forecasts and at the cost of production (exploratory, v1.22)
 step second_chain.py               # the main comparison and these scores computed a second time by a program that shares no code with the others (v1.22)
+step matched_scores.py           # forecast scores on the forecasts that a sale could use (exploratory, v1.23)
 step fixed_storage.py              # a storage cost that does not move with the wheat price (exploratory, v1.18)
 step decile_scores.py              # foundation models scored on the deciles that every model issues (v1.18)
 step mutation_test.py              # look-ahead audit: random data after each origin change no forecast or decision (v1.18)
 step data_audit.py                 # repeated, filled and corrected prices; the ensemble without the Lahore-Multan average (exploratory, v1.22)
+step unit_check.py               # the wholesale row of 2024-25: a second record, and the models refitted without it (exploratory, v1.23)
 step forecast_audit.py             # misses by side and lead, cut tails, payoffs of zero or less, foundation models on a common window (exploratory, v1.22)
 if [ "${OPENBLAS_CORETYPE:-}" = "SkylakeX" ]; then
   echo; echo "==> kernel_check.py (Haswell kernels)"; OPENBLAS_CORETYPE=Haswell python kernel_check.py   # results/other_kernel_forecasts.csv.gz (v1.22)
@@ -69,16 +73,21 @@ if [ "${OPENBLAS_CORETYPE:-}" = "SkylakeX" ]; then
   OPENBLAS_CORETYPE=Haswell python convergence_check.py other   # results/convergence.json
 fi
 step theory_checks.py              # errors of Equation 7, what followed the switches, near ties, the other kernels (exploratory, v1.22)
+step switch_errors.py            # the error of Equation 7 in the months in which the advice differs (exploratory, v1.23)
+step screen_payoff.py            # what the screen would lose (exploratory, v1.23)
 step worked_decisions.py           # two decisions written out in rupees (v1.22)
+step decision_trace.py           # one decision from its inputs to the sale; the threshold grid; the sales that cut tails change (v1.23)
 step placebo_world_price.py        # placebo world prices with scrambled timing (exploratory; about 20 minutes)
 step gap_predictive_test.py        # does the price gap predict price changes? all 16 series (exploratory)
 step world_price_checks.py         # concentration of the world-price gain, placebo ranks, resampled pull coefficients (exploratory, v1.22)
 step risk_sensitivity.py           # more risk aversion and utility over net value (exploratory, v1.9)
 step diagnostics.py                # M5 world-price coefficient, recalibration path, floor decisions, repeated prices (v1.9)
+step gap_by_harvest.py           # the gap to the world price in every harvest next to what M5 did and earned (exploratory, v1.23)
 step recalibration_variants.py     # recalibration per horizon, faster, with forgetting, symmetric (exploratory, v1.12)
 step support_price_value.py        # what the support price is worth, valued with the forecasts (exploratory, v1.10)
 step guarantee_payment_errors.py   # how well the forecasts predicted the support price's payment, in rupees (exploratory, v1.21)
 step guarantee_diagnostics.py      # bias, absolute error and concentration of those errors; a payment forecast from recent errors (exploratory, v1.22)
+step guarantee_parts.py          # the payment in three parts: chance, size, expected payment (exploratory, v1.23)
 step support_price_design.py       # choosing the level; a guarantee set from the forecast (exploratory, v1.11)
 step guarantee_exposure.py         # the guarantee's loss ratios and value per rupee at constant exposure, with season-bootstrap ranges (exploratory, v1.13-v1.14)
 step floor_access.py               # sell-or-hold with access to the support price at harvest (exploratory, v1.11)
@@ -86,7 +95,7 @@ step cash_credit_farmgate.py       # cash needs with or without credit; farm-gat
 step prospective_2026.py evaluate  # scores the registered 2026/2027 forecasts once new prices are in the panel (pending until then)
 step prospective_2027.py evaluate  # second addendum: the trade-aware M5's 2027 forecasts and the 2027 season (pending until then)
 step make_figures_v3.py            # figures/fig2-fig9 (fig2 is in the main text; the others are in the supplement or older)
-step make_figures_v122.py          # figures of the main text in draft v1.22 (1, 3, 4, 5, 6)
+step make_figures_v123.py          # figures of the main text in draft v1.23 (1, 3, 4, 5, 6) and the gap figure of the supplement
 step make_paper_numbers.py         # results/paper_numbers.json (every number in the paper)
 step verify_numbers.py             # independent recomputation of key numbers
 echo; echo "==> unit tests"; (cd .. && python -m pytest -q tests)   # tests/test_core.py (v1.18)

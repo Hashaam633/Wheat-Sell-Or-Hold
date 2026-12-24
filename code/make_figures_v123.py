@@ -1,12 +1,13 @@
 """
-Main-text figures 1, 3, 4, 5 and 6 of draft v1.22 (figure 2 comes from make_figures_v3.py). Data: results of the scripts named in each part.
+Main-text figures 1, 3, 4, 5 and 6 of draft v1.23 (figure 2 comes from make_figures_v3.py) and one supplement figure. Data: results of the scripts named in each part.
   fig1_prices.png              prices, support price and world price; the policy events of 2024-2026 by date
   fig3_value_by_season.png     calibration and value (a); the 13 season differences of the two main comparisons (b)
-  fig4_sixty_market_seasons.png the same 60 market-seasons: sale month (rule B) and shortfall below cost (rule SF), three ways of advice
+  fig4_sixty_market_seasons.png the same 60 market-seasons: sale month and value (rule B) and shortfall below cost (rule SF), three ways of advice
   fig5_m5_by_season.png        M5 and its ablations minus SARIMA, with the share of two harvests
   fig6_guarantee_value.png     what a price guarantee was worth in the forecasts, and the hypothetical shortfall
+  figs_gap_by_harvest.png      supplement: the gap to the world price in May and what M5 did and earned, by harvest (v1.23)
 The values drawn in each of the six main-text figures are also written as tables to results/figure_data/ (csv, one per panel).
-Usage: python code/make_figures_v122.py [output folder]
+Usage: python code/make_figures_v123.py [output folder]
 """
 import json
 import os
@@ -112,7 +113,7 @@ def figure4():
             pos[(f'wfp_wheat_{m}', s)] = x; x += 1
         mid[s] = x - len(ms) / 2 - 0.5; x += 0.9
     ways = {'median': ('Median alone', C['ink2'], 'o', 30), 'recal': ('Recalibrated distribution', C['orange'], 's', 17), 'pr36': ('Recent errors', C['blue'], '^', 20)}
-    fig, (a, b) = plt.subplots(2, 1, figsize=(W, 4.7), sharex=True, gridspec_kw={'height_ratios': [1.45, 1]})
+    fig, (a, v, b) = plt.subplots(3, 1, figsize=(W, 6.2), sharex=True, gridspec_kw={'height_ratios': [1.4, 1.05, 0.95]})
     K = W0.pivot(index=['unique_id', 'season'], columns='way', values='k_B')
     for key, r in K.iterrows():
         k = r[['median', 'recal', 'pr36']].to_numpy(float); px = pos[key]
@@ -127,6 +128,17 @@ def figure4():
     for w in ('recal', 'pr36'):
         a.scatter([], [], s=ways[w][3], marker=ways[w][2], color=ways[w][1], label=ways[w][0])
     a.legend(fontsize=7.5, loc='lower center', bbox_to_anchor=(0.5, 1.09), ncol=4, handletextpad=0.2, columnspacing=1.2)
+    # value of the changed sales: recent errors minus distribution, by whose advice left the month of the other two (decision_accounting.py)
+    T3 = pd.read_csv(B + 'three_way_cases.csv'); T3['unique_id'] = 'wfp_wheat_' + T3.market; J3 = json.load(open(B + 'decision_accounting.json'))['r_minus_d']
+    kinds = {'only the recent errors': (C['blue'], '', 'Only the recent errors chose another month'), 'only the distribution': (C['orange'], '////', 'Only the distribution did'), 'all three differ': (C['aqua'], 'xxxx', 'All three months differ')}
+    for kind, (col, ha, lab) in kinds.items():
+        d = T3[T3.pattern == kind]; v.bar([pos[(q.unique_id, q.season)] for q in d.itertuples()], d.r_minus_d, width=0.8, facecolor='white' if ha else col, edgecolor=col, hatch=ha, linewidth=0.8, label=lab, zorder=3)
+    two = T3[(T3.season == 2025) & (T3.r_minus_d > 1)]; assert sorted(two.market) == ['Lahore', 'Multan']
+    for q, (dx, ha_) in zip(two.sort_values('market').itertuples(), ((-0.7, 'right'), (0.7, 'left'))):
+        v.text(pos[(q.unique_id, q.season)] + dx, q.r_minus_d - 1, f'{q.market}\n{q.r_minus_d:+.1f}', ha=ha_, va='top', fontsize=7.5, color=C['ink'])
+    q1, q2 = J3['sales'], J3['seasons']
+    v.text(0.012, 0.95, f"{q1['changed']} of 60 sales differ: {q1['better']} better, {q1['worse']} worse with recent errors\n13 harvests: {q2['better']} better, {q2['worse']} worse, {q2['equal']} equal", transform=v.transAxes, fontsize=7.5, va='top', color=C['ink2'])
+    v.axhline(0, color=C['light'], lw=0.8); v.set_ylim(-28, 70); v.set_ylabel('Recent errors minus\ndistribution (points)'); title(v, 'b', 'Monthly rule: what the changed sales earned'); v.legend(fontsize=7.5, loc='upper left', bbox_to_anchor=(0.0, 0.80), handletextpad=0.5, labelspacing=0.3)
     R = {w: X[X.way == w].set_index(['unique_id', 'season']) for w in ways}
     for key, px in pos.items():
         d = {w: 100 * max(R[w].loc[key].b - R[w].loc[key].V, 0) for w in ways}; fb = {w: bool(R[w].loc[key].any_fallback) for w in ways}
@@ -136,14 +148,15 @@ def figure4():
         for (w, (lab, col, mk, sz)), dx in zip(ways.items(), (0, -0.0, 0.0)):
             b.scatter([px + dx], [d[w]], s=sz if w != 'median' else 34, marker=mk, facecolors='white' if fb[w] else col, edgecolors=col, linewidths=1.0, zorder={'median': 3, 'recal': 4, 'pr36': 5}[w])
     b.scatter([], [], s=24, marker='D', facecolors='white', edgecolors=C['grey'], label='Hollow: the rule needed its fallback'); b.scatter([], [], s=24, marker='D', color=C['grey'], label='Filled: it did not')
-    b.set_ylabel('Shortfall below cost\n(% of the May price)'); b.set_ylim(-1.8, None); title(b, 'b', 'Safety-first rule: sales below the cost of production'); b.legend(fontsize=7.5, loc='upper left', handletextpad=0.2)
-    for ax in (a, b):
+    b.set_ylabel('Shortfall below cost\n(% of the May price)'); b.set_ylim(-1.8, None); title(b, 'c', 'Safety-first rule: sales below the cost of production'); b.legend(fontsize=7.5, loc='upper left', handletextpad=0.2)
+    for ax in (a, v, b):
         ax.grid(axis='x', visible=False)
         for i, s in enumerate(seasons):
             if i % 2 == 0:
                 q = [v for (u, t), v in pos.items() if t == s]; ax.axvspan(min(q) - 0.95, max(q) + 0.95, color='#f4f3ef', lw=0, zorder=0)
-    b.set_xticks([mid[s] for s in seasons]); b.set_xticklabels([str(s) for s in seasons]); b.tick_params(axis='x', length=0); b.set_xlim(-1, x - 0.4)
-    data('figure4_sixty_market_seasons', pd.DataFrame([dict(market=u_.replace('wfp_wheat_', ''), season=s_, **{f'sale_month_{w}': MONTHS[int(K.loc[(u_, s_), w])] for w in ways},
+    b.set_xticks([mid[s] for s in seasons]); b.set_xticklabels([str(s) for s in seasons]); [ax.tick_params(axis='x', length=0) for ax in (a, v, b)]; b.set_xlim(-1, x + 1.6)
+    kind_of = {(q.unique_id, q.season): (q.pattern, q.r_minus_d) for q in T3.itertuples()}
+    data('figure4_sixty_market_seasons', pd.DataFrame([dict(market=u_.replace('wfp_wheat_', ''), season=s_, whose_month_differs=kind_of.get((u_, s_), ('none', 0.0))[0], recent_errors_minus_distribution_pp=kind_of.get((u_, s_), ('none', 0.0))[1], **{f'sale_month_{w}': MONTHS[int(K.loc[(u_, s_), w])] for w in ways},
                                                             **{f'shortfall_pct_{w}': 100 * max(R[w].loc[(u_, s_)].b - R[w].loc[(u_, s_)].V, 0) for w in ways}, **{f'fallback_{w}': bool(R[w].loc[(u_, s_)].any_fallback) for w in ways}) for u_, s_ in pos]))
     fig.tight_layout(); fig.savefig(OUT + 'fig4_sixty_market_seasons.png'); return fig
 
@@ -184,7 +197,23 @@ def figure6():
     fig.tight_layout(rect=(0, 0, 1, 0.91)); fig.savefig(OUT + 'fig6_guarantee_value.png'); return fig
 
 
-FIGURES = {'fig1_prices': figure1, 'fig3_value_by_season': figure3, 'fig4_sixty_market_seasons': figure4, 'fig5_m5_by_season': figure5, 'fig6_guarantee_value': figure6}
+def figure_gap():
+    G = pd.read_csv(B + 'gap_by_harvest.csv'); x = np.arange(len(G)); col = [C['orange'] if y in (2022, 2025) else C['blue'] for y in G.season]
+    fig, (a, b, c) = plt.subplots(3, 1, figsize=(W * 0.86, 4.6), sharex=True, gridspec_kw={'height_ratios': [1, 0.75, 1]})
+    a.bar(x, G.gap_pct, width=0.62, color=col, zorder=3); a.set_ylabel('Percent'); title(a, 'a', 'Gap to the world price in May, relative to its average up to then')
+    b.bar(x, G.m5_later, width=0.62, color=col, zorder=3); b.bar(x, -G.m5_earlier, width=0.62, facecolor='white', edgecolor=col, hatch='////', linewidth=0.8, zorder=3)
+    b.set_yticks([-3, 0, 3]); b.set_yticklabels(['3 earlier', '0', '3 later']); b.set_ylim(-4, 5); b.set_ylabel('Markets'); title(b, 'b', 'Markets in which M5 sold later or earlier than SARIMA')
+    c.bar(x, G.gain, width=0.62, color=col, zorder=3); c.set_ylabel('Points'); title(c, 'c', 'M5 minus SARIMA, seasonal CE')
+    for ax in (a, b, c):
+        ax.axhline(0, color=C['grey'], lw=0.8, zorder=4); ax.grid(axis='x', visible=False); ax.tick_params(axis='x', length=0)
+    for ax, v, dy in ((a, G.gap_pct, 3), (c, G.gain, 2)):
+        for i, z in enumerate(v):
+            ax.text(i, z + (dy if z >= 0 else -dy), (f'{z:+.0f}' if abs(z) >= 9.5 else f'{z:+.1f}' if abs(z) > 0.05 else '0').replace('-', '−'), ha='center', va='bottom' if z >= 0 else 'top', fontsize=7, color=C['ink2'])
+    a.set_ylim(-62, 72); c.set_ylim(-13, 46); c.set_xticks(x); c.set_xticklabels([str(y) for y in G.season]); c.set_xlabel('Harvest')
+    data('figureS_gap_by_harvest', G[['season', 'markets', 'gap_pct', 'plain_gap_pct', 'different_months', 'm5_later', 'm5_earlier', 'gain']]); fig.tight_layout(); fig.savefig(OUT + 'figs_gap_by_harvest.png'); return fig
+
+
+FIGURES = {'fig1_prices': figure1, 'fig3_value_by_season': figure3, 'fig4_sixty_market_seasons': figure4, 'fig5_m5_by_season': figure5, 'fig6_guarantee_value': figure6, 'figs_gap_by_harvest': figure_gap}
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); plt.rcParams.update(STYLE)
     for n, f in FIGURES.items():
