@@ -33,13 +33,15 @@ QC, QL, KEY, ROW = DV.QC, DV.QL, ['unique_id', 'season'], ['model', 'unique_id',
 NETS = ['deepar', 'tft']
 WAYS = ['median', 'raw', 'recal', 'pr', 'pr36']
 SPREAD, LAM = DV.COSTS['base']
+LOWEST = 0.01                                    # lowest forecast price a refitted network may issue, as a share of the price of the origin month
 
 
 def as_log_ratios(N, price):
-    """Forecast prices to sorted log ratios to the price of the origin month, as in score_benchmark.load()."""
+    """Forecast prices to sorted log ratios to the price of the origin month, as in score_benchmark.load(). The networks forecast in rupees,
+    so a low quantile can be zero or less, which no price can be: ratios below LOWEST are set to it (docs/analysis_spec_v1.24.md, part 6)."""
     N = N[N.unique_id.isin(DV.PRIMARY)].copy(); N['o'] = pd.PeriodIndex(N.origin, freq='M')
     p0 = np.array([price[(u, o)] for u, o in zip(N.unique_id, N.o)])
-    N[QC] = np.sort(np.log(N[QC].to_numpy(float) / p0[:, None]), axis=1)
+    N[QC] = np.sort(np.log(np.maximum(N[QC].to_numpy(float) / p0[:, None], LOWEST)), axis=1)
     return N[ROW + QC]
 
 

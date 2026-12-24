@@ -73,3 +73,13 @@ before comparing Pakistan with the United States.
   and the script it comes from, and its unrounded value.
 - Unit tests listed apart: those that use made-up inputs and those that read the stored results.
 - The number of markets per harvest next to the season differences.
+
+## 6. Added on December 24, 2026, 23:55, after the first attempt to evaluate part 4 had stopped and before any of its results were seen
+
+- The networks forecast in rupees, and in 11 of the 14,400 refitted forecasts DeepAR's lowest or two lowest quantiles are below zero, so their
+  logarithm does not exist. A price cannot be zero or less: refitted quantiles below 1 percent of the price of the origin month are set to that
+  1 percent (`LOWEST` in `code/deep_refits.py`). The same rule now holds for the co-authors' runs of `docs/analysis_spec_v1.23.md`, part 1, none
+  of which has come back yet.
+- The rule cannot change a sale here: all 11 are forecasts made in April 2025 for January 2026 or later, and the last decision is taken in
+  December 2025. The program counts such rows and says how many could matter.
+- None of the stored forecasts of the five markets needs the rule, so no result of the paper changes.

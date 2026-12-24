@@ -1,7 +1,8 @@
 """
 Unit tests of the decision and scoring core (added in v1.18). Run from the repository root:  python -m pytest -q tests
 The look-ahead audit on the real data is code/mutation_test.py and code/leakage_test.py; the floor mixture is tested in
-code/test_mix_floor.py.
+code/test_mix_floor.py. Tests marked stored_results read files in results/ (python -m pytest -q tests -m stored_results); all others
+use made-up inputs only (-m "not stored_results").
 """
 import itertools
 import os
@@ -19,6 +20,7 @@ from paths import RESULTS                      # noqa: E402
 rng = np.random.default_rng(7)
 
 
+@pytest.mark.stored_results
 def test_stored_decision_quantiles_are_sorted():
     D = pd.read_csv(RESULTS + 'decision_quantiles.csv.gz')
     Q = D[DV.QC].to_numpy()
@@ -211,6 +213,7 @@ def test_safety_first_fallbacks():
     assert run('point', 'median') == 0 and run('prob', 'median') == 0
 
 
+@pytest.mark.stored_results
 def test_the_second_program_agrees_with_the_first():
     """second_chain.py shares no code with the main scripts; its stored result says that every sale is the same."""
     import json
@@ -283,3 +286,37 @@ def test_score_of_a_single_number_is_its_absolute_error():
     import matched_scores as MS
     d = pd.DataFrame({c: [0.1, -0.3] for c in DV.QC}); d['y'] = [0.25, 0.05]
     assert np.allclose(MS.quantile_score(d, 'median'), 100 * np.array([0.15, 0.35]))
+
+
+# ---- v1.24: the waiting threshold, the model sets, the map of headline numbers
+def test_a_threshold_can_only_bring_a_sale_forward():
+    import threshold_trace as TT
+    r_ = np.random.default_rng(11); moved = 0
+    for _ in range(200):
+        R = np.exp(np.r_[0.0, np.cumsum(r_.normal(0.01, 0.06, 8))]); dist = {km: np.exp(r_.normal(0.02, 0.10, (8 - km, 100))) for km in range(8)}
+        p = TT.gains(R, dist, 0.18); k = [TT.sale(p, t) for t in TT.GRID]
+        assert k[0] == DV.decide(R, {'prob': dist}, 2, 0.18, TT.LAM, 'prob', 'B', 8)[1]     # without a threshold it is rule B
+        assert all(a >= b for a, b in zip(k, k[1:])); moved += k[0] > k[-1]
+    assert moved > 20                                  # the cases include sales that a threshold moves
+
+
+def test_more_model_sets_wait_for_the_registration(tmp_path):
+    import model_sets as MS
+    p = tmp_path / 'registration.txt'; assert not MS.registered(str(p))
+    p.write_text('to be filled in'); assert not MS.registered(str(p))
+    p.write_text('https://osf.io/abcde, 2027-01-01 10:00'); assert MS.registered(str(p))
+    assert len(MS.ELEVEN) == 11 and len(MS.SEVEN) == 7 and set(MS.SEVEN) | set(sum(MS.FAMILIES.values(), [])) == set(MS.ELEVEN)
+
+
+def test_a_refitted_forecast_below_zero_becomes_one_percent_of_the_price():
+    import deep_refits as DR
+    u, o = DV.PRIMARY[0], '2025-04'; q = np.linspace(-150.0, 3450.0, 19); N = pd.DataFrame([[u, o, 9, 'deepar', *q]], columns=['unique_id', 'origin', 'h', 'model'] + DV.QC)
+    x = np.exp(DR.as_log_ratios(N, {(u, pd.Period(o, 'M')): 3000.0})[DV.QC].to_numpy(float)[0])
+    assert np.allclose(x, np.maximum(q / 3000.0, 0.01)) and (np.diff(x) >= 0).all() and x[0] == pytest.approx(0.01)
+
+
+@pytest.mark.stored_results
+def test_headline_numbers_round_to_what_is_printed():
+    import headline_numbers as HN
+    for printed, form, _, _, file, path, _ in HN.ROWS:
+        assert form(HN.entry(file, path)) == printed, (printed, file, path)

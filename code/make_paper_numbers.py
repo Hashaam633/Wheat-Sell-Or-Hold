@@ -462,6 +462,10 @@ for k_ in ('three_way_cases', 'window_split', 'safety_cases', 'switch_errors_mon
 N['gap_by_harvest']['rows'] = recs(pd.read_csv(B + 'gap_by_harvest.csv'))
 N['screen_payoff']['milliseconds per decision month'] = json.load(open(B + 'screen_timing.json'))          # measured once and kept (differs from run to run)
 N['bridge'] = json.load(open(B + '../external_us/results/bridge_pakistan.json'))              # seven price-only models in Pakistan, run before the U.S. protocol was written
+# ---------------------------------------------------------------- v1.24: checks after the review of v1.23 (docs/analysis_spec_v1.24.md)
+for k_ in ('threshold_trace', 'model_sets', 'unit_check_networks'):
+    N[k_] = json.load(open(B + k_ + '.json'))
+N['model_sets']['sales'] = recs(pd.read_csv(B + 'model_sets_sales.csv'))
 N['us_power'] = json.load(open(B + '../external_us/results/us_power.json'))                   # planning calculation of the U.S. protocol, no U.S. data
 # status of the registered 2026 decisions at the registration cutoff, by forecaster and form (sold before the cutoff or still open)
 _st = json.load(open(B + 'prospective_2026_registration.json'))['status']

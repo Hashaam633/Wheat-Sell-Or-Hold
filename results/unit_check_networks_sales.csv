@@ -1,0 +1,1801 @@
+way,unique_id,season,k_B,V_B,case,seed
+recal,wfp_wheat_Karachi,2013,0,1.00000000,as used,1
+pr36,wfp_wheat_Karachi,2013,0,1.00000000,as used,1
+median,wfp_wheat_Karachi,2013,0,1.00000000,as used,1
+recal,wfp_wheat_Karachi,2014,0,1.00000000,as used,1
+pr36,wfp_wheat_Karachi,2014,0,1.00000000,as used,1
+median,wfp_wheat_Karachi,2014,0,1.00000000,as used,1
+recal,wfp_wheat_Karachi,2015,0,1.00000000,as used,1
+pr36,wfp_wheat_Karachi,2015,0,1.00000000,as used,1
+median,wfp_wheat_Karachi,2015,0,1.00000000,as used,1
+recal,wfp_wheat_Karachi,2016,0,1.00000000,as used,1
+pr36,wfp_wheat_Karachi,2016,0,1.00000000,as used,1
+median,wfp_wheat_Karachi,2016,0,1.00000000,as used,1
+recal,wfp_wheat_Karachi,2017,0,1.00000000,as used,1
+pr36,wfp_wheat_Karachi,2017,0,1.00000000,as used,1
+median,wfp_wheat_Karachi,2017,0,1.00000000,as used,1
+recal,wfp_wheat_Karachi,2018,0,1.00000000,as used,1
+pr36,wfp_wheat_Karachi,2018,0,1.00000000,as used,1
+median,wfp_wheat_Karachi,2018,0,1.00000000,as used,1
+recal,wfp_wheat_Karachi,2019,0,1.00000000,as used,1
+pr36,wfp_wheat_Karachi,2019,0,1.00000000,as used,1
+median,wfp_wheat_Karachi,2019,0,1.00000000,as used,1
+recal,wfp_wheat_Karachi,2020,0,1.00000000,as used,1
+pr36,wfp_wheat_Karachi,2020,8,1.14360752,as used,1
+median,wfp_wheat_Karachi,2020,0,1.00000000,as used,1
+recal,wfp_wheat_Karachi,2021,8,1.02341985,as used,1
+pr36,wfp_wheat_Karachi,2021,8,1.02341985,as used,1
+median,wfp_wheat_Karachi,2021,8,1.02341985,as used,1
+recal,wfp_wheat_Karachi,2022,5,1.27504007,as used,1
+pr36,wfp_wheat_Karachi,2022,5,1.27504007,as used,1
+median,wfp_wheat_Karachi,2022,5,1.27504007,as used,1
+recal,wfp_wheat_Karachi,2023,2,1.04212919,as used,1
+pr36,wfp_wheat_Karachi,2023,4,0.95470916,as used,1
+median,wfp_wheat_Karachi,2023,2,1.04212919,as used,1
+recal,wfp_wheat_Karachi,2024,0,1.00000000,as used,1
+pr36,wfp_wheat_Karachi,2024,0,1.00000000,as used,1
+median,wfp_wheat_Karachi,2024,0,1.00000000,as used,1
+recal,wfp_wheat_Karachi,2025,0,1.00000000,as used,1
+pr36,wfp_wheat_Karachi,2025,0,1.00000000,as used,1
+median,wfp_wheat_Karachi,2025,0,1.00000000,as used,1
+recal,wfp_wheat_Lahore,2013,7,1.16471532,as used,1
+pr36,wfp_wheat_Lahore,2013,7,1.16471532,as used,1
+median,wfp_wheat_Lahore,2013,7,1.16471532,as used,1
+recal,wfp_wheat_Lahore,2014,7,0.95295439,as used,1
+pr36,wfp_wheat_Lahore,2014,7,0.95295439,as used,1
+median,wfp_wheat_Lahore,2014,7,0.95295439,as used,1
+recal,wfp_wheat_Lahore,2015,0,1.00000000,as used,1
+pr36,wfp_wheat_Lahore,2015,0,1.00000000,as used,1
+median,wfp_wheat_Lahore,2015,0,1.00000000,as used,1
+recal,wfp_wheat_Lahore,2016,0,1.00000000,as used,1
+pr36,wfp_wheat_Lahore,2016,0,1.00000000,as used,1
+median,wfp_wheat_Lahore,2016,0,1.00000000,as used,1
+recal,wfp_wheat_Lahore,2017,0,1.00000000,as used,1
+pr36,wfp_wheat_Lahore,2017,0,1.00000000,as used,1
+median,wfp_wheat_Lahore,2017,0,1.00000000,as used,1
+recal,wfp_wheat_Lahore,2018,0,1.00000000,as used,1
+pr36,wfp_wheat_Lahore,2018,0,1.00000000,as used,1
+median,wfp_wheat_Lahore,2018,0,1.00000000,as used,1
+recal,wfp_wheat_Lahore,2019,0,1.00000000,as used,1
+pr36,wfp_wheat_Lahore,2019,0,1.00000000,as used,1
+median,wfp_wheat_Lahore,2019,0,1.00000000,as used,1
+recal,wfp_wheat_Lahore,2020,0,1.00000000,as used,1
+pr36,wfp_wheat_Lahore,2020,1,1.12845638,as used,1
+median,wfp_wheat_Lahore,2020,1,1.12845638,as used,1
+recal,wfp_wheat_Lahore,2021,8,1.12759808,as used,1
+pr36,wfp_wheat_Lahore,2021,8,1.12759808,as used,1
+median,wfp_wheat_Lahore,2021,8,1.12759808,as used,1
+recal,wfp_wheat_Lahore,2022,5,1.25471844,as used,1
+pr36,wfp_wheat_Lahore,2022,8,1.63995856,as used,1
+median,wfp_wheat_Lahore,2022,8,1.63995856,as used,1
+recal,wfp_wheat_Lahore,2023,8,0.94860729,as used,1
+pr36,wfp_wheat_Lahore,2023,8,0.94860729,as used,1
+median,wfp_wheat_Lahore,2023,8,0.94860729,as used,1
+recal,wfp_wheat_Lahore,2024,0,1.00000000,as used,1
+pr36,wfp_wheat_Lahore,2024,8,0.74801075,as used,1
+median,wfp_wheat_Lahore,2024,8,0.74801075,as used,1
+recal,wfp_wheat_Lahore,2025,0,1.00000000,as used,1
+pr36,wfp_wheat_Lahore,2025,7,1.41805374,as used,1
+median,wfp_wheat_Lahore,2025,6,1.37336205,as used,1
+recal,wfp_wheat_Multan,2013,8,1.10612645,as used,1
+pr36,wfp_wheat_Multan,2013,8,1.10612645,as used,1
+median,wfp_wheat_Multan,2013,8,1.10612645,as used,1
+recal,wfp_wheat_Multan,2014,8,0.92859264,as used,1
+pr36,wfp_wheat_Multan,2014,8,0.92859264,as used,1
+median,wfp_wheat_Multan,2014,8,0.92859264,as used,1
+recal,wfp_wheat_Multan,2015,3,0.94682557,as used,1
+pr36,wfp_wheat_Multan,2015,0,1.00000000,as used,1
+median,wfp_wheat_Multan,2015,3,0.94682557,as used,1
+recal,wfp_wheat_Multan,2016,0,1.00000000,as used,1
+pr36,wfp_wheat_Multan,2016,0,1.00000000,as used,1
+median,wfp_wheat_Multan,2016,0,1.00000000,as used,1
+recal,wfp_wheat_Multan,2017,0,1.00000000,as used,1
+pr36,wfp_wheat_Multan,2017,0,1.00000000,as used,1
+median,wfp_wheat_Multan,2017,0,1.00000000,as used,1
+recal,wfp_wheat_Multan,2018,6,1.02183717,as used,1
+pr36,wfp_wheat_Multan,2018,7,1.00826340,as used,1
+median,wfp_wheat_Multan,2018,6,1.02183717,as used,1
+recal,wfp_wheat_Multan,2019,1,1.04811814,as used,1
+pr36,wfp_wheat_Multan,2019,1,1.04811814,as used,1
+median,wfp_wheat_Multan,2019,1,1.04811814,as used,1
+recal,wfp_wheat_Multan,2020,7,1.44839222,as used,1
+pr36,wfp_wheat_Multan,2020,8,1.42659102,as used,1
+median,wfp_wheat_Multan,2020,8,1.42659102,as used,1
+recal,wfp_wheat_Multan,2021,6,1.09885356,as used,1
+pr36,wfp_wheat_Multan,2021,8,1.08768994,as used,1
+median,wfp_wheat_Multan,2021,6,1.09885356,as used,1
+recal,wfp_wheat_Multan,2022,5,1.25532333,as used,1
+pr36,wfp_wheat_Multan,2022,5,1.25532333,as used,1
+median,wfp_wheat_Multan,2022,5,1.25532333,as used,1
+recal,wfp_wheat_Multan,2023,8,0.97745909,as used,1
+pr36,wfp_wheat_Multan,2023,8,0.97745909,as used,1
+median,wfp_wheat_Multan,2023,8,0.97745909,as used,1
+recal,wfp_wheat_Multan,2024,2,0.93449746,as used,1
+pr36,wfp_wheat_Multan,2024,2,0.93449746,as used,1
+median,wfp_wheat_Multan,2024,8,0.74694296,as used,1
+recal,wfp_wheat_Multan,2025,0,1.00000000,as used,1
+pr36,wfp_wheat_Multan,2025,8,1.60977194,as used,1
+median,wfp_wheat_Multan,2025,6,1.37513403,as used,1
+recal,wfp_wheat_Peshawar,2013,8,1.12572121,as used,1
+pr36,wfp_wheat_Peshawar,2013,8,1.12572121,as used,1
+median,wfp_wheat_Peshawar,2013,8,1.12572121,as used,1
+recal,wfp_wheat_Peshawar,2014,8,0.89529565,as used,1
+pr36,wfp_wheat_Peshawar,2014,7,0.96164912,as used,1
+median,wfp_wheat_Peshawar,2014,8,0.89529565,as used,1
+recal,wfp_wheat_Peshawar,2015,0,1.00000000,as used,1
+pr36,wfp_wheat_Peshawar,2015,0,1.00000000,as used,1
+median,wfp_wheat_Peshawar,2015,0,1.00000000,as used,1
+recal,wfp_wheat_Peshawar,2016,0,1.00000000,as used,1
+pr36,wfp_wheat_Peshawar,2016,0,1.00000000,as used,1
+median,wfp_wheat_Peshawar,2016,0,1.00000000,as used,1
+recal,wfp_wheat_Peshawar,2017,0,1.00000000,as used,1
+pr36,wfp_wheat_Peshawar,2017,0,1.00000000,as used,1
+median,wfp_wheat_Peshawar,2017,0,1.00000000,as used,1
+recal,wfp_wheat_Peshawar,2018,0,1.00000000,as used,1
+pr36,wfp_wheat_Peshawar,2018,0,1.00000000,as used,1
+median,wfp_wheat_Peshawar,2018,0,1.00000000,as used,1
+recal,wfp_wheat_Peshawar,2019,0,1.00000000,as used,1
+pr36,wfp_wheat_Peshawar,2019,0,1.00000000,as used,1
+median,wfp_wheat_Peshawar,2019,0,1.00000000,as used,1
+recal,wfp_wheat_Peshawar,2020,0,1.00000000,as used,1
+pr36,wfp_wheat_Peshawar,2020,2,1.25426497,as used,1
+median,wfp_wheat_Peshawar,2020,0,1.00000000,as used,1
+recal,wfp_wheat_Peshawar,2021,6,1.06697030,as used,1
+pr36,wfp_wheat_Peshawar,2021,8,1.08963712,as used,1
+median,wfp_wheat_Peshawar,2021,6,1.06697030,as used,1
+recal,wfp_wheat_Peshawar,2022,5,1.22237007,as used,1
+pr36,wfp_wheat_Peshawar,2022,6,1.20086699,as used,1
+median,wfp_wheat_Peshawar,2022,5,1.22237007,as used,1
+recal,wfp_wheat_Peshawar,2023,1,0.91034799,as used,1
+pr36,wfp_wheat_Peshawar,2023,8,0.83040892,as used,1
+median,wfp_wheat_Peshawar,2023,2,0.92462474,as used,1
+recal,wfp_wheat_Peshawar,2024,0,1.00000000,as used,1
+pr36,wfp_wheat_Peshawar,2024,2,0.92433313,as used,1
+median,wfp_wheat_Peshawar,2024,0,1.00000000,as used,1
+recal,wfp_wheat_Peshawar,2025,0,1.00000000,as used,1
+pr36,wfp_wheat_Peshawar,2025,0,1.00000000,as used,1
+median,wfp_wheat_Peshawar,2025,0,1.00000000,as used,1
+recal,wfp_wheat_Quetta,2018,0,1.00000000,as used,1
+pr36,wfp_wheat_Quetta,2018,0,1.00000000,as used,1
+median,wfp_wheat_Quetta,2018,0,1.00000000,as used,1
+recal,wfp_wheat_Quetta,2019,0,1.00000000,as used,1
+pr36,wfp_wheat_Quetta,2019,0,1.00000000,as used,1
+median,wfp_wheat_Quetta,2019,0,1.00000000,as used,1
+recal,wfp_wheat_Quetta,2020,0,1.00000000,as used,1
+pr36,wfp_wheat_Quetta,2020,0,1.00000000,as used,1
+median,wfp_wheat_Quetta,2020,0,1.00000000,as used,1
+recal,wfp_wheat_Quetta,2021,0,1.00000000,as used,1
+pr36,wfp_wheat_Quetta,2021,0,1.00000000,as used,1
+median,wfp_wheat_Quetta,2021,0,1.00000000,as used,1
+recal,wfp_wheat_Quetta,2022,0,1.00000000,as used,1
+pr36,wfp_wheat_Quetta,2022,0,1.00000000,as used,1
+median,wfp_wheat_Quetta,2022,0,1.00000000,as used,1
+recal,wfp_wheat_Quetta,2023,0,1.00000000,as used,1
+pr36,wfp_wheat_Quetta,2023,8,0.79417144,as used,1
+median,wfp_wheat_Quetta,2023,8,0.79417144,as used,1
+recal,wfp_wheat_Quetta,2024,0,1.00000000,as used,1
+pr36,wfp_wheat_Quetta,2024,0,1.00000000,as used,1
+median,wfp_wheat_Quetta,2024,0,1.00000000,as used,1
+recal,wfp_wheat_Quetta,2025,0,1.00000000,as used,1
+pr36,wfp_wheat_Quetta,2025,0,1.00000000,as used,1
+median,wfp_wheat_Quetta,2025,0,1.00000000,as used,1
+recal,wfp_wheat_Karachi,2013,0,1.00000000,as used,2
+pr36,wfp_wheat_Karachi,2013,0,1.00000000,as used,2
+median,wfp_wheat_Karachi,2013,0,1.00000000,as used,2
+recal,wfp_wheat_Karachi,2014,0,1.00000000,as used,2
+pr36,wfp_wheat_Karachi,2014,0,1.00000000,as used,2
+median,wfp_wheat_Karachi,2014,0,1.00000000,as used,2
+recal,wfp_wheat_Karachi,2015,0,1.00000000,as used,2
+pr36,wfp_wheat_Karachi,2015,0,1.00000000,as used,2
+median,wfp_wheat_Karachi,2015,0,1.00000000,as used,2
+recal,wfp_wheat_Karachi,2016,0,1.00000000,as used,2
+pr36,wfp_wheat_Karachi,2016,0,1.00000000,as used,2
+median,wfp_wheat_Karachi,2016,0,1.00000000,as used,2
+recal,wfp_wheat_Karachi,2017,0,1.00000000,as used,2
+pr36,wfp_wheat_Karachi,2017,0,1.00000000,as used,2
+median,wfp_wheat_Karachi,2017,0,1.00000000,as used,2
+recal,wfp_wheat_Karachi,2018,0,1.00000000,as used,2
+pr36,wfp_wheat_Karachi,2018,0,1.00000000,as used,2
+median,wfp_wheat_Karachi,2018,0,1.00000000,as used,2
+recal,wfp_wheat_Karachi,2019,0,1.00000000,as used,2
+pr36,wfp_wheat_Karachi,2019,0,1.00000000,as used,2
+median,wfp_wheat_Karachi,2019,0,1.00000000,as used,2
+recal,wfp_wheat_Karachi,2020,0,1.00000000,as used,2
+pr36,wfp_wheat_Karachi,2020,8,1.14360752,as used,2
+median,wfp_wheat_Karachi,2020,0,1.00000000,as used,2
+recal,wfp_wheat_Karachi,2021,8,1.02341985,as used,2
+pr36,wfp_wheat_Karachi,2021,8,1.02341985,as used,2
+median,wfp_wheat_Karachi,2021,8,1.02341985,as used,2
+recal,wfp_wheat_Karachi,2022,5,1.27504007,as used,2
+pr36,wfp_wheat_Karachi,2022,5,1.27504007,as used,2
+median,wfp_wheat_Karachi,2022,5,1.27504007,as used,2
+recal,wfp_wheat_Karachi,2023,2,1.04212919,as used,2
+pr36,wfp_wheat_Karachi,2023,4,0.95470916,as used,2
+median,wfp_wheat_Karachi,2023,2,1.04212919,as used,2
+recal,wfp_wheat_Karachi,2024,0,1.00000000,as used,2
+pr36,wfp_wheat_Karachi,2024,0,1.00000000,as used,2
+median,wfp_wheat_Karachi,2024,0,1.00000000,as used,2
+recal,wfp_wheat_Karachi,2025,0,1.00000000,as used,2
+pr36,wfp_wheat_Karachi,2025,0,1.00000000,as used,2
+median,wfp_wheat_Karachi,2025,0,1.00000000,as used,2
+recal,wfp_wheat_Lahore,2013,7,1.16471532,as used,2
+pr36,wfp_wheat_Lahore,2013,7,1.16471532,as used,2
+median,wfp_wheat_Lahore,2013,7,1.16471532,as used,2
+recal,wfp_wheat_Lahore,2014,7,0.95295439,as used,2
+pr36,wfp_wheat_Lahore,2014,7,0.95295439,as used,2
+median,wfp_wheat_Lahore,2014,7,0.95295439,as used,2
+recal,wfp_wheat_Lahore,2015,0,1.00000000,as used,2
+pr36,wfp_wheat_Lahore,2015,0,1.00000000,as used,2
+median,wfp_wheat_Lahore,2015,0,1.00000000,as used,2
+recal,wfp_wheat_Lahore,2016,0,1.00000000,as used,2
+pr36,wfp_wheat_Lahore,2016,0,1.00000000,as used,2
+median,wfp_wheat_Lahore,2016,0,1.00000000,as used,2
+recal,wfp_wheat_Lahore,2017,0,1.00000000,as used,2
+pr36,wfp_wheat_Lahore,2017,0,1.00000000,as used,2
+median,wfp_wheat_Lahore,2017,0,1.00000000,as used,2
+recal,wfp_wheat_Lahore,2018,0,1.00000000,as used,2
+pr36,wfp_wheat_Lahore,2018,0,1.00000000,as used,2
+median,wfp_wheat_Lahore,2018,0,1.00000000,as used,2
+recal,wfp_wheat_Lahore,2019,0,1.00000000,as used,2
+pr36,wfp_wheat_Lahore,2019,0,1.00000000,as used,2
+median,wfp_wheat_Lahore,2019,0,1.00000000,as used,2
+recal,wfp_wheat_Lahore,2020,0,1.00000000,as used,2
+pr36,wfp_wheat_Lahore,2020,1,1.12845638,as used,2
+median,wfp_wheat_Lahore,2020,1,1.12845638,as used,2
+recal,wfp_wheat_Lahore,2021,8,1.12759808,as used,2
+pr36,wfp_wheat_Lahore,2021,8,1.12759808,as used,2
+median,wfp_wheat_Lahore,2021,8,1.12759808,as used,2
+recal,wfp_wheat_Lahore,2022,5,1.25471844,as used,2
+pr36,wfp_wheat_Lahore,2022,8,1.63995856,as used,2
+median,wfp_wheat_Lahore,2022,8,1.63995856,as used,2
+recal,wfp_wheat_Lahore,2023,8,0.94860729,as used,2
+pr36,wfp_wheat_Lahore,2023,8,0.94860729,as used,2
+median,wfp_wheat_Lahore,2023,8,0.94860729,as used,2
+recal,wfp_wheat_Lahore,2024,0,1.00000000,as used,2
+pr36,wfp_wheat_Lahore,2024,8,0.74801075,as used,2
+median,wfp_wheat_Lahore,2024,8,0.74801075,as used,2
+recal,wfp_wheat_Lahore,2025,0,1.00000000,as used,2
+pr36,wfp_wheat_Lahore,2025,7,1.41805374,as used,2
+median,wfp_wheat_Lahore,2025,5,1.32565774,as used,2
+recal,wfp_wheat_Multan,2013,8,1.10612645,as used,2
+pr36,wfp_wheat_Multan,2013,8,1.10612645,as used,2
+median,wfp_wheat_Multan,2013,8,1.10612645,as used,2
+recal,wfp_wheat_Multan,2014,8,0.92859264,as used,2
+pr36,wfp_wheat_Multan,2014,8,0.92859264,as used,2
+median,wfp_wheat_Multan,2014,8,0.92859264,as used,2
+recal,wfp_wheat_Multan,2015,3,0.94682557,as used,2
+pr36,wfp_wheat_Multan,2015,0,1.00000000,as used,2
+median,wfp_wheat_Multan,2015,3,0.94682557,as used,2
+recal,wfp_wheat_Multan,2016,0,1.00000000,as used,2
+pr36,wfp_wheat_Multan,2016,0,1.00000000,as used,2
+median,wfp_wheat_Multan,2016,0,1.00000000,as used,2
+recal,wfp_wheat_Multan,2017,0,1.00000000,as used,2
+pr36,wfp_wheat_Multan,2017,0,1.00000000,as used,2
+median,wfp_wheat_Multan,2017,0,1.00000000,as used,2
+recal,wfp_wheat_Multan,2018,6,1.02183717,as used,2
+pr36,wfp_wheat_Multan,2018,7,1.00826340,as used,2
+median,wfp_wheat_Multan,2018,6,1.02183717,as used,2
+recal,wfp_wheat_Multan,2019,1,1.04811814,as used,2
+pr36,wfp_wheat_Multan,2019,1,1.04811814,as used,2
+median,wfp_wheat_Multan,2019,1,1.04811814,as used,2
+recal,wfp_wheat_Multan,2020,7,1.44839222,as used,2
+pr36,wfp_wheat_Multan,2020,8,1.42659102,as used,2
+median,wfp_wheat_Multan,2020,8,1.42659102,as used,2
+recal,wfp_wheat_Multan,2021,6,1.09885356,as used,2
+pr36,wfp_wheat_Multan,2021,8,1.08768994,as used,2
+median,wfp_wheat_Multan,2021,6,1.09885356,as used,2
+recal,wfp_wheat_Multan,2022,5,1.25532333,as used,2
+pr36,wfp_wheat_Multan,2022,5,1.25532333,as used,2
+median,wfp_wheat_Multan,2022,5,1.25532333,as used,2
+recal,wfp_wheat_Multan,2023,8,0.97745909,as used,2
+pr36,wfp_wheat_Multan,2023,8,0.97745909,as used,2
+median,wfp_wheat_Multan,2023,8,0.97745909,as used,2
+recal,wfp_wheat_Multan,2024,2,0.93449746,as used,2
+pr36,wfp_wheat_Multan,2024,2,0.93449746,as used,2
+median,wfp_wheat_Multan,2024,8,0.74694296,as used,2
+recal,wfp_wheat_Multan,2025,0,1.00000000,as used,2
+pr36,wfp_wheat_Multan,2025,6,1.37513403,as used,2
+median,wfp_wheat_Multan,2025,6,1.37513403,as used,2
+recal,wfp_wheat_Peshawar,2013,8,1.12572121,as used,2
+pr36,wfp_wheat_Peshawar,2013,8,1.12572121,as used,2
+median,wfp_wheat_Peshawar,2013,8,1.12572121,as used,2
+recal,wfp_wheat_Peshawar,2014,8,0.89529565,as used,2
+pr36,wfp_wheat_Peshawar,2014,7,0.96164912,as used,2
+median,wfp_wheat_Peshawar,2014,8,0.89529565,as used,2
+recal,wfp_wheat_Peshawar,2015,0,1.00000000,as used,2
+pr36,wfp_wheat_Peshawar,2015,0,1.00000000,as used,2
+median,wfp_wheat_Peshawar,2015,0,1.00000000,as used,2
+recal,wfp_wheat_Peshawar,2016,0,1.00000000,as used,2
+pr36,wfp_wheat_Peshawar,2016,0,1.00000000,as used,2
+median,wfp_wheat_Peshawar,2016,0,1.00000000,as used,2
+recal,wfp_wheat_Peshawar,2017,0,1.00000000,as used,2
+pr36,wfp_wheat_Peshawar,2017,0,1.00000000,as used,2
+median,wfp_wheat_Peshawar,2017,0,1.00000000,as used,2
+recal,wfp_wheat_Peshawar,2018,0,1.00000000,as used,2
+pr36,wfp_wheat_Peshawar,2018,0,1.00000000,as used,2
+median,wfp_wheat_Peshawar,2018,0,1.00000000,as used,2
+recal,wfp_wheat_Peshawar,2019,0,1.00000000,as used,2
+pr36,wfp_wheat_Peshawar,2019,0,1.00000000,as used,2
+median,wfp_wheat_Peshawar,2019,0,1.00000000,as used,2
+recal,wfp_wheat_Peshawar,2020,0,1.00000000,as used,2
+pr36,wfp_wheat_Peshawar,2020,2,1.25426497,as used,2
+median,wfp_wheat_Peshawar,2020,0,1.00000000,as used,2
+recal,wfp_wheat_Peshawar,2021,6,1.06697030,as used,2
+pr36,wfp_wheat_Peshawar,2021,8,1.08963712,as used,2
+median,wfp_wheat_Peshawar,2021,6,1.06697030,as used,2
+recal,wfp_wheat_Peshawar,2022,5,1.22237007,as used,2
+pr36,wfp_wheat_Peshawar,2022,6,1.20086699,as used,2
+median,wfp_wheat_Peshawar,2022,5,1.22237007,as used,2
+recal,wfp_wheat_Peshawar,2023,1,0.91034799,as used,2
+pr36,wfp_wheat_Peshawar,2023,8,0.83040892,as used,2
+median,wfp_wheat_Peshawar,2023,2,0.92462474,as used,2
+recal,wfp_wheat_Peshawar,2024,0,1.00000000,as used,2
+pr36,wfp_wheat_Peshawar,2024,2,0.92433313,as used,2
+median,wfp_wheat_Peshawar,2024,0,1.00000000,as used,2
+recal,wfp_wheat_Peshawar,2025,0,1.00000000,as used,2
+pr36,wfp_wheat_Peshawar,2025,0,1.00000000,as used,2
+median,wfp_wheat_Peshawar,2025,0,1.00000000,as used,2
+recal,wfp_wheat_Quetta,2018,0,1.00000000,as used,2
+pr36,wfp_wheat_Quetta,2018,0,1.00000000,as used,2
+median,wfp_wheat_Quetta,2018,0,1.00000000,as used,2
+recal,wfp_wheat_Quetta,2019,0,1.00000000,as used,2
+pr36,wfp_wheat_Quetta,2019,0,1.00000000,as used,2
+median,wfp_wheat_Quetta,2019,0,1.00000000,as used,2
+recal,wfp_wheat_Quetta,2020,0,1.00000000,as used,2
+pr36,wfp_wheat_Quetta,2020,0,1.00000000,as used,2
+median,wfp_wheat_Quetta,2020,0,1.00000000,as used,2
+recal,wfp_wheat_Quetta,2021,0,1.00000000,as used,2
+pr36,wfp_wheat_Quetta,2021,0,1.00000000,as used,2
+median,wfp_wheat_Quetta,2021,0,1.00000000,as used,2
+recal,wfp_wheat_Quetta,2022,0,1.00000000,as used,2
+pr36,wfp_wheat_Quetta,2022,0,1.00000000,as used,2
+median,wfp_wheat_Quetta,2022,0,1.00000000,as used,2
+recal,wfp_wheat_Quetta,2023,0,1.00000000,as used,2
+pr36,wfp_wheat_Quetta,2023,8,0.79417144,as used,2
+median,wfp_wheat_Quetta,2023,8,0.79417144,as used,2
+recal,wfp_wheat_Quetta,2024,0,1.00000000,as used,2
+pr36,wfp_wheat_Quetta,2024,0,1.00000000,as used,2
+median,wfp_wheat_Quetta,2024,0,1.00000000,as used,2
+recal,wfp_wheat_Quetta,2025,0,1.00000000,as used,2
+pr36,wfp_wheat_Quetta,2025,0,1.00000000,as used,2
+median,wfp_wheat_Quetta,2025,0,1.00000000,as used,2
+recal,wfp_wheat_Karachi,2013,0,1.00000000,as used,3
+pr36,wfp_wheat_Karachi,2013,0,1.00000000,as used,3
+median,wfp_wheat_Karachi,2013,0,1.00000000,as used,3
+recal,wfp_wheat_Karachi,2014,0,1.00000000,as used,3
+pr36,wfp_wheat_Karachi,2014,0,1.00000000,as used,3
+median,wfp_wheat_Karachi,2014,0,1.00000000,as used,3
+recal,wfp_wheat_Karachi,2015,0,1.00000000,as used,3
+pr36,wfp_wheat_Karachi,2015,0,1.00000000,as used,3
+median,wfp_wheat_Karachi,2015,0,1.00000000,as used,3
+recal,wfp_wheat_Karachi,2016,0,1.00000000,as used,3
+pr36,wfp_wheat_Karachi,2016,0,1.00000000,as used,3
+median,wfp_wheat_Karachi,2016,0,1.00000000,as used,3
+recal,wfp_wheat_Karachi,2017,0,1.00000000,as used,3
+pr36,wfp_wheat_Karachi,2017,0,1.00000000,as used,3
+median,wfp_wheat_Karachi,2017,0,1.00000000,as used,3
+recal,wfp_wheat_Karachi,2018,0,1.00000000,as used,3
+pr36,wfp_wheat_Karachi,2018,0,1.00000000,as used,3
+median,wfp_wheat_Karachi,2018,0,1.00000000,as used,3
+recal,wfp_wheat_Karachi,2019,0,1.00000000,as used,3
+pr36,wfp_wheat_Karachi,2019,0,1.00000000,as used,3
+median,wfp_wheat_Karachi,2019,0,1.00000000,as used,3
+recal,wfp_wheat_Karachi,2020,0,1.00000000,as used,3
+pr36,wfp_wheat_Karachi,2020,8,1.14360752,as used,3
+median,wfp_wheat_Karachi,2020,0,1.00000000,as used,3
+recal,wfp_wheat_Karachi,2021,8,1.02341985,as used,3
+pr36,wfp_wheat_Karachi,2021,8,1.02341985,as used,3
+median,wfp_wheat_Karachi,2021,8,1.02341985,as used,3
+recal,wfp_wheat_Karachi,2022,5,1.27504007,as used,3
+pr36,wfp_wheat_Karachi,2022,5,1.27504007,as used,3
+median,wfp_wheat_Karachi,2022,5,1.27504007,as used,3
+recal,wfp_wheat_Karachi,2023,2,1.04212919,as used,3
+pr36,wfp_wheat_Karachi,2023,4,0.95470916,as used,3
+median,wfp_wheat_Karachi,2023,2,1.04212919,as used,3
+recal,wfp_wheat_Karachi,2024,0,1.00000000,as used,3
+pr36,wfp_wheat_Karachi,2024,0,1.00000000,as used,3
+median,wfp_wheat_Karachi,2024,0,1.00000000,as used,3
+recal,wfp_wheat_Karachi,2025,0,1.00000000,as used,3
+pr36,wfp_wheat_Karachi,2025,0,1.00000000,as used,3
+median,wfp_wheat_Karachi,2025,0,1.00000000,as used,3
+recal,wfp_wheat_Lahore,2013,7,1.16471532,as used,3
+pr36,wfp_wheat_Lahore,2013,7,1.16471532,as used,3
+median,wfp_wheat_Lahore,2013,7,1.16471532,as used,3
+recal,wfp_wheat_Lahore,2014,7,0.95295439,as used,3
+pr36,wfp_wheat_Lahore,2014,7,0.95295439,as used,3
+median,wfp_wheat_Lahore,2014,7,0.95295439,as used,3
+recal,wfp_wheat_Lahore,2015,0,1.00000000,as used,3
+pr36,wfp_wheat_Lahore,2015,0,1.00000000,as used,3
+median,wfp_wheat_Lahore,2015,0,1.00000000,as used,3
+recal,wfp_wheat_Lahore,2016,0,1.00000000,as used,3
+pr36,wfp_wheat_Lahore,2016,0,1.00000000,as used,3
+median,wfp_wheat_Lahore,2016,0,1.00000000,as used,3
+recal,wfp_wheat_Lahore,2017,0,1.00000000,as used,3
+pr36,wfp_wheat_Lahore,2017,0,1.00000000,as used,3
+median,wfp_wheat_Lahore,2017,0,1.00000000,as used,3
+recal,wfp_wheat_Lahore,2018,0,1.00000000,as used,3
+pr36,wfp_wheat_Lahore,2018,0,1.00000000,as used,3
+median,wfp_wheat_Lahore,2018,0,1.00000000,as used,3
+recal,wfp_wheat_Lahore,2019,0,1.00000000,as used,3
+pr36,wfp_wheat_Lahore,2019,0,1.00000000,as used,3
+median,wfp_wheat_Lahore,2019,0,1.00000000,as used,3
+recal,wfp_wheat_Lahore,2020,0,1.00000000,as used,3
+pr36,wfp_wheat_Lahore,2020,1,1.12845638,as used,3
+median,wfp_wheat_Lahore,2020,1,1.12845638,as used,3
+recal,wfp_wheat_Lahore,2021,8,1.12759808,as used,3
+pr36,wfp_wheat_Lahore,2021,8,1.12759808,as used,3
+median,wfp_wheat_Lahore,2021,8,1.12759808,as used,3
+recal,wfp_wheat_Lahore,2022,5,1.25471844,as used,3
+pr36,wfp_wheat_Lahore,2022,8,1.63995856,as used,3
+median,wfp_wheat_Lahore,2022,8,1.63995856,as used,3
+recal,wfp_wheat_Lahore,2023,8,0.94860729,as used,3
+pr36,wfp_wheat_Lahore,2023,8,0.94860729,as used,3
+median,wfp_wheat_Lahore,2023,8,0.94860729,as used,3
+recal,wfp_wheat_Lahore,2024,0,1.00000000,as used,3
+pr36,wfp_wheat_Lahore,2024,8,0.74801075,as used,3
+median,wfp_wheat_Lahore,2024,8,0.74801075,as used,3
+recal,wfp_wheat_Lahore,2025,0,1.00000000,as used,3
+pr36,wfp_wheat_Lahore,2025,7,1.41805374,as used,3
+median,wfp_wheat_Lahore,2025,0,1.00000000,as used,3
+recal,wfp_wheat_Multan,2013,8,1.10612645,as used,3
+pr36,wfp_wheat_Multan,2013,8,1.10612645,as used,3
+median,wfp_wheat_Multan,2013,8,1.10612645,as used,3
+recal,wfp_wheat_Multan,2014,8,0.92859264,as used,3
+pr36,wfp_wheat_Multan,2014,8,0.92859264,as used,3
+median,wfp_wheat_Multan,2014,8,0.92859264,as used,3
+recal,wfp_wheat_Multan,2015,3,0.94682557,as used,3
+pr36,wfp_wheat_Multan,2015,0,1.00000000,as used,3
+median,wfp_wheat_Multan,2015,3,0.94682557,as used,3
+recal,wfp_wheat_Multan,2016,0,1.00000000,as used,3
+pr36,wfp_wheat_Multan,2016,0,1.00000000,as used,3
+median,wfp_wheat_Multan,2016,0,1.00000000,as used,3
+recal,wfp_wheat_Multan,2017,0,1.00000000,as used,3
+pr36,wfp_wheat_Multan,2017,0,1.00000000,as used,3
+median,wfp_wheat_Multan,2017,0,1.00000000,as used,3
+recal,wfp_wheat_Multan,2018,6,1.02183717,as used,3
+pr36,wfp_wheat_Multan,2018,7,1.00826340,as used,3
+median,wfp_wheat_Multan,2018,6,1.02183717,as used,3
+recal,wfp_wheat_Multan,2019,1,1.04811814,as used,3
+pr36,wfp_wheat_Multan,2019,1,1.04811814,as used,3
+median,wfp_wheat_Multan,2019,1,1.04811814,as used,3
+recal,wfp_wheat_Multan,2020,7,1.44839222,as used,3
+pr36,wfp_wheat_Multan,2020,8,1.42659102,as used,3
+median,wfp_wheat_Multan,2020,8,1.42659102,as used,3
+recal,wfp_wheat_Multan,2021,6,1.09885356,as used,3
+pr36,wfp_wheat_Multan,2021,8,1.08768994,as used,3
+median,wfp_wheat_Multan,2021,6,1.09885356,as used,3
+recal,wfp_wheat_Multan,2022,5,1.25532333,as used,3
+pr36,wfp_wheat_Multan,2022,5,1.25532333,as used,3
+median,wfp_wheat_Multan,2022,5,1.25532333,as used,3
+recal,wfp_wheat_Multan,2023,8,0.97745909,as used,3
+pr36,wfp_wheat_Multan,2023,8,0.97745909,as used,3
+median,wfp_wheat_Multan,2023,8,0.97745909,as used,3
+recal,wfp_wheat_Multan,2024,2,0.93449746,as used,3
+pr36,wfp_wheat_Multan,2024,2,0.93449746,as used,3
+median,wfp_wheat_Multan,2024,8,0.74694296,as used,3
+recal,wfp_wheat_Multan,2025,0,1.00000000,as used,3
+pr36,wfp_wheat_Multan,2025,6,1.37513403,as used,3
+median,wfp_wheat_Multan,2025,6,1.37513403,as used,3
+recal,wfp_wheat_Peshawar,2013,8,1.12572121,as used,3
+pr36,wfp_wheat_Peshawar,2013,8,1.12572121,as used,3
+median,wfp_wheat_Peshawar,2013,8,1.12572121,as used,3
+recal,wfp_wheat_Peshawar,2014,8,0.89529565,as used,3
+pr36,wfp_wheat_Peshawar,2014,7,0.96164912,as used,3
+median,wfp_wheat_Peshawar,2014,8,0.89529565,as used,3
+recal,wfp_wheat_Peshawar,2015,0,1.00000000,as used,3
+pr36,wfp_wheat_Peshawar,2015,0,1.00000000,as used,3
+median,wfp_wheat_Peshawar,2015,0,1.00000000,as used,3
+recal,wfp_wheat_Peshawar,2016,0,1.00000000,as used,3
+pr36,wfp_wheat_Peshawar,2016,0,1.00000000,as used,3
+median,wfp_wheat_Peshawar,2016,0,1.00000000,as used,3
+recal,wfp_wheat_Peshawar,2017,0,1.00000000,as used,3
+pr36,wfp_wheat_Peshawar,2017,0,1.00000000,as used,3
+median,wfp_wheat_Peshawar,2017,0,1.00000000,as used,3
+recal,wfp_wheat_Peshawar,2018,0,1.00000000,as used,3
+pr36,wfp_wheat_Peshawar,2018,0,1.00000000,as used,3
+median,wfp_wheat_Peshawar,2018,0,1.00000000,as used,3
+recal,wfp_wheat_Peshawar,2019,0,1.00000000,as used,3
+pr36,wfp_wheat_Peshawar,2019,0,1.00000000,as used,3
+median,wfp_wheat_Peshawar,2019,0,1.00000000,as used,3
+recal,wfp_wheat_Peshawar,2020,0,1.00000000,as used,3
+pr36,wfp_wheat_Peshawar,2020,2,1.25426497,as used,3
+median,wfp_wheat_Peshawar,2020,0,1.00000000,as used,3
+recal,wfp_wheat_Peshawar,2021,6,1.06697030,as used,3
+pr36,wfp_wheat_Peshawar,2021,8,1.08963712,as used,3
+median,wfp_wheat_Peshawar,2021,6,1.06697030,as used,3
+recal,wfp_wheat_Peshawar,2022,5,1.22237007,as used,3
+pr36,wfp_wheat_Peshawar,2022,6,1.20086699,as used,3
+median,wfp_wheat_Peshawar,2022,5,1.22237007,as used,3
+recal,wfp_wheat_Peshawar,2023,1,0.91034799,as used,3
+pr36,wfp_wheat_Peshawar,2023,8,0.83040892,as used,3
+median,wfp_wheat_Peshawar,2023,2,0.92462474,as used,3
+recal,wfp_wheat_Peshawar,2024,0,1.00000000,as used,3
+pr36,wfp_wheat_Peshawar,2024,2,0.92433313,as used,3
+median,wfp_wheat_Peshawar,2024,0,1.00000000,as used,3
+recal,wfp_wheat_Peshawar,2025,0,1.00000000,as used,3
+pr36,wfp_wheat_Peshawar,2025,0,1.00000000,as used,3
+median,wfp_wheat_Peshawar,2025,0,1.00000000,as used,3
+recal,wfp_wheat_Quetta,2018,0,1.00000000,as used,3
+pr36,wfp_wheat_Quetta,2018,0,1.00000000,as used,3
+median,wfp_wheat_Quetta,2018,0,1.00000000,as used,3
+recal,wfp_wheat_Quetta,2019,0,1.00000000,as used,3
+pr36,wfp_wheat_Quetta,2019,0,1.00000000,as used,3
+median,wfp_wheat_Quetta,2019,0,1.00000000,as used,3
+recal,wfp_wheat_Quetta,2020,0,1.00000000,as used,3
+pr36,wfp_wheat_Quetta,2020,0,1.00000000,as used,3
+median,wfp_wheat_Quetta,2020,0,1.00000000,as used,3
+recal,wfp_wheat_Quetta,2021,0,1.00000000,as used,3
+pr36,wfp_wheat_Quetta,2021,0,1.00000000,as used,3
+median,wfp_wheat_Quetta,2021,0,1.00000000,as used,3
+recal,wfp_wheat_Quetta,2022,0,1.00000000,as used,3
+pr36,wfp_wheat_Quetta,2022,0,1.00000000,as used,3
+median,wfp_wheat_Quetta,2022,0,1.00000000,as used,3
+recal,wfp_wheat_Quetta,2023,0,1.00000000,as used,3
+pr36,wfp_wheat_Quetta,2023,8,0.79417144,as used,3
+median,wfp_wheat_Quetta,2023,8,0.79417144,as used,3
+recal,wfp_wheat_Quetta,2024,0,1.00000000,as used,3
+pr36,wfp_wheat_Quetta,2024,0,1.00000000,as used,3
+median,wfp_wheat_Quetta,2024,0,1.00000000,as used,3
+recal,wfp_wheat_Quetta,2025,0,1.00000000,as used,3
+pr36,wfp_wheat_Quetta,2025,0,1.00000000,as used,3
+median,wfp_wheat_Quetta,2025,0,1.00000000,as used,3
+recal,wfp_wheat_Karachi,2013,0,1.00000000,as used,4
+pr36,wfp_wheat_Karachi,2013,0,1.00000000,as used,4
+median,wfp_wheat_Karachi,2013,0,1.00000000,as used,4
+recal,wfp_wheat_Karachi,2014,0,1.00000000,as used,4
+pr36,wfp_wheat_Karachi,2014,0,1.00000000,as used,4
+median,wfp_wheat_Karachi,2014,0,1.00000000,as used,4
+recal,wfp_wheat_Karachi,2015,0,1.00000000,as used,4
+pr36,wfp_wheat_Karachi,2015,0,1.00000000,as used,4
+median,wfp_wheat_Karachi,2015,0,1.00000000,as used,4
+recal,wfp_wheat_Karachi,2016,0,1.00000000,as used,4
+pr36,wfp_wheat_Karachi,2016,0,1.00000000,as used,4
+median,wfp_wheat_Karachi,2016,0,1.00000000,as used,4
+recal,wfp_wheat_Karachi,2017,0,1.00000000,as used,4
+pr36,wfp_wheat_Karachi,2017,0,1.00000000,as used,4
+median,wfp_wheat_Karachi,2017,0,1.00000000,as used,4
+recal,wfp_wheat_Karachi,2018,0,1.00000000,as used,4
+pr36,wfp_wheat_Karachi,2018,0,1.00000000,as used,4
+median,wfp_wheat_Karachi,2018,0,1.00000000,as used,4
+recal,wfp_wheat_Karachi,2019,0,1.00000000,as used,4
+pr36,wfp_wheat_Karachi,2019,0,1.00000000,as used,4
+median,wfp_wheat_Karachi,2019,0,1.00000000,as used,4
+recal,wfp_wheat_Karachi,2020,0,1.00000000,as used,4
+pr36,wfp_wheat_Karachi,2020,8,1.14360752,as used,4
+median,wfp_wheat_Karachi,2020,0,1.00000000,as used,4
+recal,wfp_wheat_Karachi,2021,8,1.02341985,as used,4
+pr36,wfp_wheat_Karachi,2021,8,1.02341985,as used,4
+median,wfp_wheat_Karachi,2021,8,1.02341985,as used,4
+recal,wfp_wheat_Karachi,2022,5,1.27504007,as used,4
+pr36,wfp_wheat_Karachi,2022,5,1.27504007,as used,4
+median,wfp_wheat_Karachi,2022,5,1.27504007,as used,4
+recal,wfp_wheat_Karachi,2023,2,1.04212919,as used,4
+pr36,wfp_wheat_Karachi,2023,4,0.95470916,as used,4
+median,wfp_wheat_Karachi,2023,2,1.04212919,as used,4
+recal,wfp_wheat_Karachi,2024,0,1.00000000,as used,4
+pr36,wfp_wheat_Karachi,2024,0,1.00000000,as used,4
+median,wfp_wheat_Karachi,2024,0,1.00000000,as used,4
+recal,wfp_wheat_Karachi,2025,0,1.00000000,as used,4
+pr36,wfp_wheat_Karachi,2025,0,1.00000000,as used,4
+median,wfp_wheat_Karachi,2025,0,1.00000000,as used,4
+recal,wfp_wheat_Lahore,2013,7,1.16471532,as used,4
+pr36,wfp_wheat_Lahore,2013,7,1.16471532,as used,4
+median,wfp_wheat_Lahore,2013,7,1.16471532,as used,4
+recal,wfp_wheat_Lahore,2014,7,0.95295439,as used,4
+pr36,wfp_wheat_Lahore,2014,7,0.95295439,as used,4
+median,wfp_wheat_Lahore,2014,7,0.95295439,as used,4
+recal,wfp_wheat_Lahore,2015,0,1.00000000,as used,4
+pr36,wfp_wheat_Lahore,2015,0,1.00000000,as used,4
+median,wfp_wheat_Lahore,2015,0,1.00000000,as used,4
+recal,wfp_wheat_Lahore,2016,0,1.00000000,as used,4
+pr36,wfp_wheat_Lahore,2016,0,1.00000000,as used,4
+median,wfp_wheat_Lahore,2016,0,1.00000000,as used,4
+recal,wfp_wheat_Lahore,2017,0,1.00000000,as used,4
+pr36,wfp_wheat_Lahore,2017,0,1.00000000,as used,4
+median,wfp_wheat_Lahore,2017,0,1.00000000,as used,4
+recal,wfp_wheat_Lahore,2018,0,1.00000000,as used,4
+pr36,wfp_wheat_Lahore,2018,0,1.00000000,as used,4
+median,wfp_wheat_Lahore,2018,0,1.00000000,as used,4
+recal,wfp_wheat_Lahore,2019,0,1.00000000,as used,4
+pr36,wfp_wheat_Lahore,2019,0,1.00000000,as used,4
+median,wfp_wheat_Lahore,2019,0,1.00000000,as used,4
+recal,wfp_wheat_Lahore,2020,0,1.00000000,as used,4
+pr36,wfp_wheat_Lahore,2020,1,1.12845638,as used,4
+median,wfp_wheat_Lahore,2020,1,1.12845638,as used,4
+recal,wfp_wheat_Lahore,2021,8,1.12759808,as used,4
+pr36,wfp_wheat_Lahore,2021,8,1.12759808,as used,4
+median,wfp_wheat_Lahore,2021,8,1.12759808,as used,4
+recal,wfp_wheat_Lahore,2022,5,1.25471844,as used,4
+pr36,wfp_wheat_Lahore,2022,8,1.63995856,as used,4
+median,wfp_wheat_Lahore,2022,8,1.63995856,as used,4
+recal,wfp_wheat_Lahore,2023,8,0.94860729,as used,4
+pr36,wfp_wheat_Lahore,2023,8,0.94860729,as used,4
+median,wfp_wheat_Lahore,2023,8,0.94860729,as used,4
+recal,wfp_wheat_Lahore,2024,0,1.00000000,as used,4
+pr36,wfp_wheat_Lahore,2024,8,0.74801075,as used,4
+median,wfp_wheat_Lahore,2024,8,0.74801075,as used,4
+recal,wfp_wheat_Lahore,2025,0,1.00000000,as used,4
+pr36,wfp_wheat_Lahore,2025,7,1.41805374,as used,4
+median,wfp_wheat_Lahore,2025,7,1.41805374,as used,4
+recal,wfp_wheat_Multan,2013,8,1.10612645,as used,4
+pr36,wfp_wheat_Multan,2013,8,1.10612645,as used,4
+median,wfp_wheat_Multan,2013,8,1.10612645,as used,4
+recal,wfp_wheat_Multan,2014,8,0.92859264,as used,4
+pr36,wfp_wheat_Multan,2014,8,0.92859264,as used,4
+median,wfp_wheat_Multan,2014,8,0.92859264,as used,4
+recal,wfp_wheat_Multan,2015,3,0.94682557,as used,4
+pr36,wfp_wheat_Multan,2015,0,1.00000000,as used,4
+median,wfp_wheat_Multan,2015,3,0.94682557,as used,4
+recal,wfp_wheat_Multan,2016,0,1.00000000,as used,4
+pr36,wfp_wheat_Multan,2016,0,1.00000000,as used,4
+median,wfp_wheat_Multan,2016,0,1.00000000,as used,4
+recal,wfp_wheat_Multan,2017,0,1.00000000,as used,4
+pr36,wfp_wheat_Multan,2017,0,1.00000000,as used,4
+median,wfp_wheat_Multan,2017,0,1.00000000,as used,4
+recal,wfp_wheat_Multan,2018,6,1.02183717,as used,4
+pr36,wfp_wheat_Multan,2018,7,1.00826340,as used,4
+median,wfp_wheat_Multan,2018,6,1.02183717,as used,4
+recal,wfp_wheat_Multan,2019,1,1.04811814,as used,4
+pr36,wfp_wheat_Multan,2019,1,1.04811814,as used,4
+median,wfp_wheat_Multan,2019,1,1.04811814,as used,4
+recal,wfp_wheat_Multan,2020,7,1.44839222,as used,4
+pr36,wfp_wheat_Multan,2020,8,1.42659102,as used,4
+median,wfp_wheat_Multan,2020,8,1.42659102,as used,4
+recal,wfp_wheat_Multan,2021,6,1.09885356,as used,4
+pr36,wfp_wheat_Multan,2021,8,1.08768994,as used,4
+median,wfp_wheat_Multan,2021,6,1.09885356,as used,4
+recal,wfp_wheat_Multan,2022,5,1.25532333,as used,4
+pr36,wfp_wheat_Multan,2022,5,1.25532333,as used,4
+median,wfp_wheat_Multan,2022,5,1.25532333,as used,4
+recal,wfp_wheat_Multan,2023,8,0.97745909,as used,4
+pr36,wfp_wheat_Multan,2023,8,0.97745909,as used,4
+median,wfp_wheat_Multan,2023,8,0.97745909,as used,4
+recal,wfp_wheat_Multan,2024,2,0.93449746,as used,4
+pr36,wfp_wheat_Multan,2024,2,0.93449746,as used,4
+median,wfp_wheat_Multan,2024,8,0.74694296,as used,4
+recal,wfp_wheat_Multan,2025,0,1.00000000,as used,4
+pr36,wfp_wheat_Multan,2025,8,1.60977194,as used,4
+median,wfp_wheat_Multan,2025,6,1.37513403,as used,4
+recal,wfp_wheat_Peshawar,2013,8,1.12572121,as used,4
+pr36,wfp_wheat_Peshawar,2013,8,1.12572121,as used,4
+median,wfp_wheat_Peshawar,2013,8,1.12572121,as used,4
+recal,wfp_wheat_Peshawar,2014,8,0.89529565,as used,4
+pr36,wfp_wheat_Peshawar,2014,7,0.96164912,as used,4
+median,wfp_wheat_Peshawar,2014,8,0.89529565,as used,4
+recal,wfp_wheat_Peshawar,2015,0,1.00000000,as used,4
+pr36,wfp_wheat_Peshawar,2015,0,1.00000000,as used,4
+median,wfp_wheat_Peshawar,2015,0,1.00000000,as used,4
+recal,wfp_wheat_Peshawar,2016,0,1.00000000,as used,4
+pr36,wfp_wheat_Peshawar,2016,0,1.00000000,as used,4
+median,wfp_wheat_Peshawar,2016,0,1.00000000,as used,4
+recal,wfp_wheat_Peshawar,2017,0,1.00000000,as used,4
+pr36,wfp_wheat_Peshawar,2017,0,1.00000000,as used,4
+median,wfp_wheat_Peshawar,2017,0,1.00000000,as used,4
+recal,wfp_wheat_Peshawar,2018,0,1.00000000,as used,4
+pr36,wfp_wheat_Peshawar,2018,0,1.00000000,as used,4
+median,wfp_wheat_Peshawar,2018,0,1.00000000,as used,4
+recal,wfp_wheat_Peshawar,2019,0,1.00000000,as used,4
+pr36,wfp_wheat_Peshawar,2019,0,1.00000000,as used,4
+median,wfp_wheat_Peshawar,2019,0,1.00000000,as used,4
+recal,wfp_wheat_Peshawar,2020,0,1.00000000,as used,4
+pr36,wfp_wheat_Peshawar,2020,2,1.25426497,as used,4
+median,wfp_wheat_Peshawar,2020,0,1.00000000,as used,4
+recal,wfp_wheat_Peshawar,2021,6,1.06697030,as used,4
+pr36,wfp_wheat_Peshawar,2021,8,1.08963712,as used,4
+median,wfp_wheat_Peshawar,2021,6,1.06697030,as used,4
+recal,wfp_wheat_Peshawar,2022,5,1.22237007,as used,4
+pr36,wfp_wheat_Peshawar,2022,6,1.20086699,as used,4
+median,wfp_wheat_Peshawar,2022,5,1.22237007,as used,4
+recal,wfp_wheat_Peshawar,2023,1,0.91034799,as used,4
+pr36,wfp_wheat_Peshawar,2023,8,0.83040892,as used,4
+median,wfp_wheat_Peshawar,2023,2,0.92462474,as used,4
+recal,wfp_wheat_Peshawar,2024,0,1.00000000,as used,4
+pr36,wfp_wheat_Peshawar,2024,2,0.92433313,as used,4
+median,wfp_wheat_Peshawar,2024,0,1.00000000,as used,4
+recal,wfp_wheat_Peshawar,2025,0,1.00000000,as used,4
+pr36,wfp_wheat_Peshawar,2025,0,1.00000000,as used,4
+median,wfp_wheat_Peshawar,2025,0,1.00000000,as used,4
+recal,wfp_wheat_Quetta,2018,0,1.00000000,as used,4
+pr36,wfp_wheat_Quetta,2018,0,1.00000000,as used,4
+median,wfp_wheat_Quetta,2018,0,1.00000000,as used,4
+recal,wfp_wheat_Quetta,2019,0,1.00000000,as used,4
+pr36,wfp_wheat_Quetta,2019,0,1.00000000,as used,4
+median,wfp_wheat_Quetta,2019,0,1.00000000,as used,4
+recal,wfp_wheat_Quetta,2020,0,1.00000000,as used,4
+pr36,wfp_wheat_Quetta,2020,0,1.00000000,as used,4
+median,wfp_wheat_Quetta,2020,0,1.00000000,as used,4
+recal,wfp_wheat_Quetta,2021,0,1.00000000,as used,4
+pr36,wfp_wheat_Quetta,2021,0,1.00000000,as used,4
+median,wfp_wheat_Quetta,2021,0,1.00000000,as used,4
+recal,wfp_wheat_Quetta,2022,0,1.00000000,as used,4
+pr36,wfp_wheat_Quetta,2022,0,1.00000000,as used,4
+median,wfp_wheat_Quetta,2022,0,1.00000000,as used,4
+recal,wfp_wheat_Quetta,2023,0,1.00000000,as used,4
+pr36,wfp_wheat_Quetta,2023,8,0.79417144,as used,4
+median,wfp_wheat_Quetta,2023,8,0.79417144,as used,4
+recal,wfp_wheat_Quetta,2024,0,1.00000000,as used,4
+pr36,wfp_wheat_Quetta,2024,0,1.00000000,as used,4
+median,wfp_wheat_Quetta,2024,0,1.00000000,as used,4
+recal,wfp_wheat_Quetta,2025,0,1.00000000,as used,4
+pr36,wfp_wheat_Quetta,2025,0,1.00000000,as used,4
+median,wfp_wheat_Quetta,2025,0,1.00000000,as used,4
+recal,wfp_wheat_Karachi,2013,0,1.00000000,as used,5
+pr36,wfp_wheat_Karachi,2013,0,1.00000000,as used,5
+median,wfp_wheat_Karachi,2013,0,1.00000000,as used,5
+recal,wfp_wheat_Karachi,2014,0,1.00000000,as used,5
+pr36,wfp_wheat_Karachi,2014,0,1.00000000,as used,5
+median,wfp_wheat_Karachi,2014,0,1.00000000,as used,5
+recal,wfp_wheat_Karachi,2015,0,1.00000000,as used,5
+pr36,wfp_wheat_Karachi,2015,0,1.00000000,as used,5
+median,wfp_wheat_Karachi,2015,0,1.00000000,as used,5
+recal,wfp_wheat_Karachi,2016,0,1.00000000,as used,5
+pr36,wfp_wheat_Karachi,2016,0,1.00000000,as used,5
+median,wfp_wheat_Karachi,2016,0,1.00000000,as used,5
+recal,wfp_wheat_Karachi,2017,0,1.00000000,as used,5
+pr36,wfp_wheat_Karachi,2017,0,1.00000000,as used,5
+median,wfp_wheat_Karachi,2017,0,1.00000000,as used,5
+recal,wfp_wheat_Karachi,2018,0,1.00000000,as used,5
+pr36,wfp_wheat_Karachi,2018,0,1.00000000,as used,5
+median,wfp_wheat_Karachi,2018,0,1.00000000,as used,5
+recal,wfp_wheat_Karachi,2019,0,1.00000000,as used,5
+pr36,wfp_wheat_Karachi,2019,0,1.00000000,as used,5
+median,wfp_wheat_Karachi,2019,0,1.00000000,as used,5
+recal,wfp_wheat_Karachi,2020,0,1.00000000,as used,5
+pr36,wfp_wheat_Karachi,2020,8,1.14360752,as used,5
+median,wfp_wheat_Karachi,2020,0,1.00000000,as used,5
+recal,wfp_wheat_Karachi,2021,8,1.02341985,as used,5
+pr36,wfp_wheat_Karachi,2021,8,1.02341985,as used,5
+median,wfp_wheat_Karachi,2021,8,1.02341985,as used,5
+recal,wfp_wheat_Karachi,2022,5,1.27504007,as used,5
+pr36,wfp_wheat_Karachi,2022,5,1.27504007,as used,5
+median,wfp_wheat_Karachi,2022,5,1.27504007,as used,5
+recal,wfp_wheat_Karachi,2023,2,1.04212919,as used,5
+pr36,wfp_wheat_Karachi,2023,4,0.95470916,as used,5
+median,wfp_wheat_Karachi,2023,2,1.04212919,as used,5
+recal,wfp_wheat_Karachi,2024,0,1.00000000,as used,5
+pr36,wfp_wheat_Karachi,2024,0,1.00000000,as used,5
+median,wfp_wheat_Karachi,2024,0,1.00000000,as used,5
+recal,wfp_wheat_Karachi,2025,0,1.00000000,as used,5
+pr36,wfp_wheat_Karachi,2025,0,1.00000000,as used,5
+median,wfp_wheat_Karachi,2025,0,1.00000000,as used,5
+recal,wfp_wheat_Lahore,2013,7,1.16471532,as used,5
+pr36,wfp_wheat_Lahore,2013,7,1.16471532,as used,5
+median,wfp_wheat_Lahore,2013,7,1.16471532,as used,5
+recal,wfp_wheat_Lahore,2014,7,0.95295439,as used,5
+pr36,wfp_wheat_Lahore,2014,7,0.95295439,as used,5
+median,wfp_wheat_Lahore,2014,7,0.95295439,as used,5
+recal,wfp_wheat_Lahore,2015,0,1.00000000,as used,5
+pr36,wfp_wheat_Lahore,2015,0,1.00000000,as used,5
+median,wfp_wheat_Lahore,2015,0,1.00000000,as used,5
+recal,wfp_wheat_Lahore,2016,0,1.00000000,as used,5
+pr36,wfp_wheat_Lahore,2016,0,1.00000000,as used,5
+median,wfp_wheat_Lahore,2016,0,1.00000000,as used,5
+recal,wfp_wheat_Lahore,2017,0,1.00000000,as used,5
+pr36,wfp_wheat_Lahore,2017,0,1.00000000,as used,5
+median,wfp_wheat_Lahore,2017,0,1.00000000,as used,5
+recal,wfp_wheat_Lahore,2018,0,1.00000000,as used,5
+pr36,wfp_wheat_Lahore,2018,0,1.00000000,as used,5
+median,wfp_wheat_Lahore,2018,0,1.00000000,as used,5
+recal,wfp_wheat_Lahore,2019,0,1.00000000,as used,5
+pr36,wfp_wheat_Lahore,2019,0,1.00000000,as used,5
+median,wfp_wheat_Lahore,2019,0,1.00000000,as used,5
+recal,wfp_wheat_Lahore,2020,0,1.00000000,as used,5
+pr36,wfp_wheat_Lahore,2020,1,1.12845638,as used,5
+median,wfp_wheat_Lahore,2020,1,1.12845638,as used,5
+recal,wfp_wheat_Lahore,2021,8,1.12759808,as used,5
+pr36,wfp_wheat_Lahore,2021,8,1.12759808,as used,5
+median,wfp_wheat_Lahore,2021,8,1.12759808,as used,5
+recal,wfp_wheat_Lahore,2022,5,1.25471844,as used,5
+pr36,wfp_wheat_Lahore,2022,8,1.63995856,as used,5
+median,wfp_wheat_Lahore,2022,8,1.63995856,as used,5
+recal,wfp_wheat_Lahore,2023,8,0.94860729,as used,5
+pr36,wfp_wheat_Lahore,2023,8,0.94860729,as used,5
+median,wfp_wheat_Lahore,2023,8,0.94860729,as used,5
+recal,wfp_wheat_Lahore,2024,0,1.00000000,as used,5
+pr36,wfp_wheat_Lahore,2024,8,0.74801075,as used,5
+median,wfp_wheat_Lahore,2024,8,0.74801075,as used,5
+recal,wfp_wheat_Lahore,2025,0,1.00000000,as used,5
+pr36,wfp_wheat_Lahore,2025,7,1.41805374,as used,5
+median,wfp_wheat_Lahore,2025,5,1.32565774,as used,5
+recal,wfp_wheat_Multan,2013,8,1.10612645,as used,5
+pr36,wfp_wheat_Multan,2013,8,1.10612645,as used,5
+median,wfp_wheat_Multan,2013,8,1.10612645,as used,5
+recal,wfp_wheat_Multan,2014,8,0.92859264,as used,5
+pr36,wfp_wheat_Multan,2014,8,0.92859264,as used,5
+median,wfp_wheat_Multan,2014,8,0.92859264,as used,5
+recal,wfp_wheat_Multan,2015,3,0.94682557,as used,5
+pr36,wfp_wheat_Multan,2015,0,1.00000000,as used,5
+median,wfp_wheat_Multan,2015,3,0.94682557,as used,5
+recal,wfp_wheat_Multan,2016,0,1.00000000,as used,5
+pr36,wfp_wheat_Multan,2016,0,1.00000000,as used,5
+median,wfp_wheat_Multan,2016,0,1.00000000,as used,5
+recal,wfp_wheat_Multan,2017,0,1.00000000,as used,5
+pr36,wfp_wheat_Multan,2017,0,1.00000000,as used,5
+median,wfp_wheat_Multan,2017,0,1.00000000,as used,5
+recal,wfp_wheat_Multan,2018,6,1.02183717,as used,5
+pr36,wfp_wheat_Multan,2018,7,1.00826340,as used,5
+median,wfp_wheat_Multan,2018,6,1.02183717,as used,5
+recal,wfp_wheat_Multan,2019,1,1.04811814,as used,5
+pr36,wfp_wheat_Multan,2019,1,1.04811814,as used,5
+median,wfp_wheat_Multan,2019,1,1.04811814,as used,5
+recal,wfp_wheat_Multan,2020,7,1.44839222,as used,5
+pr36,wfp_wheat_Multan,2020,8,1.42659102,as used,5
+median,wfp_wheat_Multan,2020,8,1.42659102,as used,5
+recal,wfp_wheat_Multan,2021,6,1.09885356,as used,5
+pr36,wfp_wheat_Multan,2021,8,1.08768994,as used,5
+median,wfp_wheat_Multan,2021,6,1.09885356,as used,5
+recal,wfp_wheat_Multan,2022,5,1.25532333,as used,5
+pr36,wfp_wheat_Multan,2022,5,1.25532333,as used,5
+median,wfp_wheat_Multan,2022,5,1.25532333,as used,5
+recal,wfp_wheat_Multan,2023,8,0.97745909,as used,5
+pr36,wfp_wheat_Multan,2023,8,0.97745909,as used,5
+median,wfp_wheat_Multan,2023,8,0.97745909,as used,5
+recal,wfp_wheat_Multan,2024,2,0.93449746,as used,5
+pr36,wfp_wheat_Multan,2024,2,0.93449746,as used,5
+median,wfp_wheat_Multan,2024,8,0.74694296,as used,5
+recal,wfp_wheat_Multan,2025,0,1.00000000,as used,5
+pr36,wfp_wheat_Multan,2025,6,1.37513403,as used,5
+median,wfp_wheat_Multan,2025,5,1.39340594,as used,5
+recal,wfp_wheat_Peshawar,2013,8,1.12572121,as used,5
+pr36,wfp_wheat_Peshawar,2013,8,1.12572121,as used,5
+median,wfp_wheat_Peshawar,2013,8,1.12572121,as used,5
+recal,wfp_wheat_Peshawar,2014,8,0.89529565,as used,5
+pr36,wfp_wheat_Peshawar,2014,7,0.96164912,as used,5
+median,wfp_wheat_Peshawar,2014,8,0.89529565,as used,5
+recal,wfp_wheat_Peshawar,2015,0,1.00000000,as used,5
+pr36,wfp_wheat_Peshawar,2015,0,1.00000000,as used,5
+median,wfp_wheat_Peshawar,2015,0,1.00000000,as used,5
+recal,wfp_wheat_Peshawar,2016,0,1.00000000,as used,5
+pr36,wfp_wheat_Peshawar,2016,0,1.00000000,as used,5
+median,wfp_wheat_Peshawar,2016,0,1.00000000,as used,5
+recal,wfp_wheat_Peshawar,2017,0,1.00000000,as used,5
+pr36,wfp_wheat_Peshawar,2017,0,1.00000000,as used,5
+median,wfp_wheat_Peshawar,2017,0,1.00000000,as used,5
+recal,wfp_wheat_Peshawar,2018,0,1.00000000,as used,5
+pr36,wfp_wheat_Peshawar,2018,0,1.00000000,as used,5
+median,wfp_wheat_Peshawar,2018,0,1.00000000,as used,5
+recal,wfp_wheat_Peshawar,2019,0,1.00000000,as used,5
+pr36,wfp_wheat_Peshawar,2019,0,1.00000000,as used,5
+median,wfp_wheat_Peshawar,2019,0,1.00000000,as used,5
+recal,wfp_wheat_Peshawar,2020,0,1.00000000,as used,5
+pr36,wfp_wheat_Peshawar,2020,2,1.25426497,as used,5
+median,wfp_wheat_Peshawar,2020,0,1.00000000,as used,5
+recal,wfp_wheat_Peshawar,2021,6,1.06697030,as used,5
+pr36,wfp_wheat_Peshawar,2021,8,1.08963712,as used,5
+median,wfp_wheat_Peshawar,2021,6,1.06697030,as used,5
+recal,wfp_wheat_Peshawar,2022,5,1.22237007,as used,5
+pr36,wfp_wheat_Peshawar,2022,6,1.20086699,as used,5
+median,wfp_wheat_Peshawar,2022,5,1.22237007,as used,5
+recal,wfp_wheat_Peshawar,2023,1,0.91034799,as used,5
+pr36,wfp_wheat_Peshawar,2023,8,0.83040892,as used,5
+median,wfp_wheat_Peshawar,2023,2,0.92462474,as used,5
+recal,wfp_wheat_Peshawar,2024,0,1.00000000,as used,5
+pr36,wfp_wheat_Peshawar,2024,2,0.92433313,as used,5
+median,wfp_wheat_Peshawar,2024,0,1.00000000,as used,5
+recal,wfp_wheat_Peshawar,2025,0,1.00000000,as used,5
+pr36,wfp_wheat_Peshawar,2025,5,1.48583558,as used,5
+median,wfp_wheat_Peshawar,2025,0,1.00000000,as used,5
+recal,wfp_wheat_Quetta,2018,0,1.00000000,as used,5
+pr36,wfp_wheat_Quetta,2018,0,1.00000000,as used,5
+median,wfp_wheat_Quetta,2018,0,1.00000000,as used,5
+recal,wfp_wheat_Quetta,2019,0,1.00000000,as used,5
+pr36,wfp_wheat_Quetta,2019,0,1.00000000,as used,5
+median,wfp_wheat_Quetta,2019,0,1.00000000,as used,5
+recal,wfp_wheat_Quetta,2020,0,1.00000000,as used,5
+pr36,wfp_wheat_Quetta,2020,0,1.00000000,as used,5
+median,wfp_wheat_Quetta,2020,0,1.00000000,as used,5
+recal,wfp_wheat_Quetta,2021,0,1.00000000,as used,5
+pr36,wfp_wheat_Quetta,2021,0,1.00000000,as used,5
+median,wfp_wheat_Quetta,2021,0,1.00000000,as used,5
+recal,wfp_wheat_Quetta,2022,0,1.00000000,as used,5
+pr36,wfp_wheat_Quetta,2022,0,1.00000000,as used,5
+median,wfp_wheat_Quetta,2022,0,1.00000000,as used,5
+recal,wfp_wheat_Quetta,2023,0,1.00000000,as used,5
+pr36,wfp_wheat_Quetta,2023,8,0.79417144,as used,5
+median,wfp_wheat_Quetta,2023,8,0.79417144,as used,5
+recal,wfp_wheat_Quetta,2024,0,1.00000000,as used,5
+pr36,wfp_wheat_Quetta,2024,0,1.00000000,as used,5
+median,wfp_wheat_Quetta,2024,0,1.00000000,as used,5
+recal,wfp_wheat_Quetta,2025,0,1.00000000,as used,5
+pr36,wfp_wheat_Quetta,2025,0,1.00000000,as used,5
+median,wfp_wheat_Quetta,2025,0,1.00000000,as used,5
+recal,wfp_wheat_Karachi,2013,0,1.00000000,without the row,1
+pr36,wfp_wheat_Karachi,2013,0,1.00000000,without the row,1
+median,wfp_wheat_Karachi,2013,0,1.00000000,without the row,1
+recal,wfp_wheat_Karachi,2014,0,1.00000000,without the row,1
+pr36,wfp_wheat_Karachi,2014,0,1.00000000,without the row,1
+median,wfp_wheat_Karachi,2014,0,1.00000000,without the row,1
+recal,wfp_wheat_Karachi,2015,0,1.00000000,without the row,1
+pr36,wfp_wheat_Karachi,2015,0,1.00000000,without the row,1
+median,wfp_wheat_Karachi,2015,0,1.00000000,without the row,1
+recal,wfp_wheat_Karachi,2016,0,1.00000000,without the row,1
+pr36,wfp_wheat_Karachi,2016,0,1.00000000,without the row,1
+median,wfp_wheat_Karachi,2016,0,1.00000000,without the row,1
+recal,wfp_wheat_Karachi,2017,0,1.00000000,without the row,1
+pr36,wfp_wheat_Karachi,2017,0,1.00000000,without the row,1
+median,wfp_wheat_Karachi,2017,0,1.00000000,without the row,1
+recal,wfp_wheat_Karachi,2018,0,1.00000000,without the row,1
+pr36,wfp_wheat_Karachi,2018,0,1.00000000,without the row,1
+median,wfp_wheat_Karachi,2018,0,1.00000000,without the row,1
+recal,wfp_wheat_Karachi,2019,0,1.00000000,without the row,1
+pr36,wfp_wheat_Karachi,2019,0,1.00000000,without the row,1
+median,wfp_wheat_Karachi,2019,0,1.00000000,without the row,1
+recal,wfp_wheat_Karachi,2020,0,1.00000000,without the row,1
+pr36,wfp_wheat_Karachi,2020,8,1.14360752,without the row,1
+median,wfp_wheat_Karachi,2020,0,1.00000000,without the row,1
+recal,wfp_wheat_Karachi,2021,8,1.02341985,without the row,1
+pr36,wfp_wheat_Karachi,2021,8,1.02341985,without the row,1
+median,wfp_wheat_Karachi,2021,8,1.02341985,without the row,1
+recal,wfp_wheat_Karachi,2022,5,1.27504007,without the row,1
+pr36,wfp_wheat_Karachi,2022,5,1.27504007,without the row,1
+median,wfp_wheat_Karachi,2022,5,1.27504007,without the row,1
+recal,wfp_wheat_Karachi,2023,2,1.04212919,without the row,1
+pr36,wfp_wheat_Karachi,2023,4,0.95470916,without the row,1
+median,wfp_wheat_Karachi,2023,2,1.04212919,without the row,1
+recal,wfp_wheat_Karachi,2024,0,1.00000000,without the row,1
+pr36,wfp_wheat_Karachi,2024,0,1.00000000,without the row,1
+median,wfp_wheat_Karachi,2024,0,1.00000000,without the row,1
+recal,wfp_wheat_Karachi,2025,0,1.00000000,without the row,1
+pr36,wfp_wheat_Karachi,2025,0,1.00000000,without the row,1
+median,wfp_wheat_Karachi,2025,0,1.00000000,without the row,1
+recal,wfp_wheat_Lahore,2013,7,1.16471532,without the row,1
+pr36,wfp_wheat_Lahore,2013,7,1.16471532,without the row,1
+median,wfp_wheat_Lahore,2013,7,1.16471532,without the row,1
+recal,wfp_wheat_Lahore,2014,7,0.95295439,without the row,1
+pr36,wfp_wheat_Lahore,2014,7,0.95295439,without the row,1
+median,wfp_wheat_Lahore,2014,7,0.95295439,without the row,1
+recal,wfp_wheat_Lahore,2015,0,1.00000000,without the row,1
+pr36,wfp_wheat_Lahore,2015,0,1.00000000,without the row,1
+median,wfp_wheat_Lahore,2015,0,1.00000000,without the row,1
+recal,wfp_wheat_Lahore,2016,0,1.00000000,without the row,1
+pr36,wfp_wheat_Lahore,2016,0,1.00000000,without the row,1
+median,wfp_wheat_Lahore,2016,0,1.00000000,without the row,1
+recal,wfp_wheat_Lahore,2017,0,1.00000000,without the row,1
+pr36,wfp_wheat_Lahore,2017,0,1.00000000,without the row,1
+median,wfp_wheat_Lahore,2017,0,1.00000000,without the row,1
+recal,wfp_wheat_Lahore,2018,0,1.00000000,without the row,1
+pr36,wfp_wheat_Lahore,2018,0,1.00000000,without the row,1
+median,wfp_wheat_Lahore,2018,0,1.00000000,without the row,1
+recal,wfp_wheat_Lahore,2019,0,1.00000000,without the row,1
+pr36,wfp_wheat_Lahore,2019,0,1.00000000,without the row,1
+median,wfp_wheat_Lahore,2019,0,1.00000000,without the row,1
+recal,wfp_wheat_Lahore,2020,0,1.00000000,without the row,1
+pr36,wfp_wheat_Lahore,2020,1,1.12845638,without the row,1
+median,wfp_wheat_Lahore,2020,1,1.12845638,without the row,1
+recal,wfp_wheat_Lahore,2021,8,1.12759808,without the row,1
+pr36,wfp_wheat_Lahore,2021,8,1.12759808,without the row,1
+median,wfp_wheat_Lahore,2021,8,1.12759808,without the row,1
+recal,wfp_wheat_Lahore,2022,5,1.25471844,without the row,1
+pr36,wfp_wheat_Lahore,2022,8,1.63995856,without the row,1
+median,wfp_wheat_Lahore,2022,8,1.63995856,without the row,1
+recal,wfp_wheat_Lahore,2023,8,0.94860729,without the row,1
+pr36,wfp_wheat_Lahore,2023,8,0.94860729,without the row,1
+median,wfp_wheat_Lahore,2023,8,0.94860729,without the row,1
+recal,wfp_wheat_Lahore,2024,0,1.00000000,without the row,1
+pr36,wfp_wheat_Lahore,2024,8,0.74801075,without the row,1
+median,wfp_wheat_Lahore,2024,8,0.74801075,without the row,1
+recal,wfp_wheat_Lahore,2025,0,1.00000000,without the row,1
+pr36,wfp_wheat_Lahore,2025,7,1.41805374,without the row,1
+median,wfp_wheat_Lahore,2025,5,1.32565774,without the row,1
+recal,wfp_wheat_Multan,2013,8,1.10612645,without the row,1
+pr36,wfp_wheat_Multan,2013,8,1.10612645,without the row,1
+median,wfp_wheat_Multan,2013,8,1.10612645,without the row,1
+recal,wfp_wheat_Multan,2014,8,0.92859264,without the row,1
+pr36,wfp_wheat_Multan,2014,8,0.92859264,without the row,1
+median,wfp_wheat_Multan,2014,8,0.92859264,without the row,1
+recal,wfp_wheat_Multan,2015,3,0.94682557,without the row,1
+pr36,wfp_wheat_Multan,2015,0,1.00000000,without the row,1
+median,wfp_wheat_Multan,2015,3,0.94682557,without the row,1
+recal,wfp_wheat_Multan,2016,0,1.00000000,without the row,1
+pr36,wfp_wheat_Multan,2016,0,1.00000000,without the row,1
+median,wfp_wheat_Multan,2016,0,1.00000000,without the row,1
+recal,wfp_wheat_Multan,2017,0,1.00000000,without the row,1
+pr36,wfp_wheat_Multan,2017,0,1.00000000,without the row,1
+median,wfp_wheat_Multan,2017,0,1.00000000,without the row,1
+recal,wfp_wheat_Multan,2018,6,1.02183717,without the row,1
+pr36,wfp_wheat_Multan,2018,7,1.00826340,without the row,1
+median,wfp_wheat_Multan,2018,6,1.02183717,without the row,1
+recal,wfp_wheat_Multan,2019,1,1.04811814,without the row,1
+pr36,wfp_wheat_Multan,2019,1,1.04811814,without the row,1
+median,wfp_wheat_Multan,2019,1,1.04811814,without the row,1
+recal,wfp_wheat_Multan,2020,7,1.44839222,without the row,1
+pr36,wfp_wheat_Multan,2020,8,1.42659102,without the row,1
+median,wfp_wheat_Multan,2020,8,1.42659102,without the row,1
+recal,wfp_wheat_Multan,2021,6,1.09885356,without the row,1
+pr36,wfp_wheat_Multan,2021,8,1.08768994,without the row,1
+median,wfp_wheat_Multan,2021,6,1.09885356,without the row,1
+recal,wfp_wheat_Multan,2022,5,1.25532333,without the row,1
+pr36,wfp_wheat_Multan,2022,5,1.25532333,without the row,1
+median,wfp_wheat_Multan,2022,5,1.25532333,without the row,1
+recal,wfp_wheat_Multan,2023,8,0.97745909,without the row,1
+pr36,wfp_wheat_Multan,2023,8,0.97745909,without the row,1
+median,wfp_wheat_Multan,2023,8,0.97745909,without the row,1
+recal,wfp_wheat_Multan,2024,2,0.93449746,without the row,1
+pr36,wfp_wheat_Multan,2024,2,0.93449746,without the row,1
+median,wfp_wheat_Multan,2024,8,0.74694296,without the row,1
+recal,wfp_wheat_Multan,2025,0,1.00000000,without the row,1
+pr36,wfp_wheat_Multan,2025,6,1.37513403,without the row,1
+median,wfp_wheat_Multan,2025,6,1.37513403,without the row,1
+recal,wfp_wheat_Peshawar,2013,8,1.12572121,without the row,1
+pr36,wfp_wheat_Peshawar,2013,8,1.12572121,without the row,1
+median,wfp_wheat_Peshawar,2013,8,1.12572121,without the row,1
+recal,wfp_wheat_Peshawar,2014,8,0.89529565,without the row,1
+pr36,wfp_wheat_Peshawar,2014,7,0.96164912,without the row,1
+median,wfp_wheat_Peshawar,2014,8,0.89529565,without the row,1
+recal,wfp_wheat_Peshawar,2015,0,1.00000000,without the row,1
+pr36,wfp_wheat_Peshawar,2015,0,1.00000000,without the row,1
+median,wfp_wheat_Peshawar,2015,0,1.00000000,without the row,1
+recal,wfp_wheat_Peshawar,2016,0,1.00000000,without the row,1
+pr36,wfp_wheat_Peshawar,2016,0,1.00000000,without the row,1
+median,wfp_wheat_Peshawar,2016,0,1.00000000,without the row,1
+recal,wfp_wheat_Peshawar,2017,0,1.00000000,without the row,1
+pr36,wfp_wheat_Peshawar,2017,0,1.00000000,without the row,1
+median,wfp_wheat_Peshawar,2017,0,1.00000000,without the row,1
+recal,wfp_wheat_Peshawar,2018,0,1.00000000,without the row,1
+pr36,wfp_wheat_Peshawar,2018,0,1.00000000,without the row,1
+median,wfp_wheat_Peshawar,2018,0,1.00000000,without the row,1
+recal,wfp_wheat_Peshawar,2019,0,1.00000000,without the row,1
+pr36,wfp_wheat_Peshawar,2019,0,1.00000000,without the row,1
+median,wfp_wheat_Peshawar,2019,0,1.00000000,without the row,1
+recal,wfp_wheat_Peshawar,2020,0,1.00000000,without the row,1
+pr36,wfp_wheat_Peshawar,2020,2,1.25426497,without the row,1
+median,wfp_wheat_Peshawar,2020,0,1.00000000,without the row,1
+recal,wfp_wheat_Peshawar,2021,6,1.06697030,without the row,1
+pr36,wfp_wheat_Peshawar,2021,8,1.08963712,without the row,1
+median,wfp_wheat_Peshawar,2021,6,1.06697030,without the row,1
+recal,wfp_wheat_Peshawar,2022,5,1.22237007,without the row,1
+pr36,wfp_wheat_Peshawar,2022,6,1.20086699,without the row,1
+median,wfp_wheat_Peshawar,2022,5,1.22237007,without the row,1
+recal,wfp_wheat_Peshawar,2023,1,0.91034799,without the row,1
+pr36,wfp_wheat_Peshawar,2023,8,0.83040892,without the row,1
+median,wfp_wheat_Peshawar,2023,2,0.92462474,without the row,1
+recal,wfp_wheat_Peshawar,2024,0,1.00000000,without the row,1
+pr36,wfp_wheat_Peshawar,2024,2,0.92433313,without the row,1
+median,wfp_wheat_Peshawar,2024,0,1.00000000,without the row,1
+recal,wfp_wheat_Peshawar,2025,0,1.00000000,without the row,1
+pr36,wfp_wheat_Peshawar,2025,0,1.00000000,without the row,1
+median,wfp_wheat_Peshawar,2025,0,1.00000000,without the row,1
+recal,wfp_wheat_Quetta,2018,0,1.00000000,without the row,1
+pr36,wfp_wheat_Quetta,2018,0,1.00000000,without the row,1
+median,wfp_wheat_Quetta,2018,0,1.00000000,without the row,1
+recal,wfp_wheat_Quetta,2019,0,1.00000000,without the row,1
+pr36,wfp_wheat_Quetta,2019,0,1.00000000,without the row,1
+median,wfp_wheat_Quetta,2019,0,1.00000000,without the row,1
+recal,wfp_wheat_Quetta,2020,0,1.00000000,without the row,1
+pr36,wfp_wheat_Quetta,2020,0,1.00000000,without the row,1
+median,wfp_wheat_Quetta,2020,0,1.00000000,without the row,1
+recal,wfp_wheat_Quetta,2021,0,1.00000000,without the row,1
+pr36,wfp_wheat_Quetta,2021,0,1.00000000,without the row,1
+median,wfp_wheat_Quetta,2021,0,1.00000000,without the row,1
+recal,wfp_wheat_Quetta,2022,0,1.00000000,without the row,1
+pr36,wfp_wheat_Quetta,2022,0,1.00000000,without the row,1
+median,wfp_wheat_Quetta,2022,0,1.00000000,without the row,1
+recal,wfp_wheat_Quetta,2023,0,1.00000000,without the row,1
+pr36,wfp_wheat_Quetta,2023,8,0.79417144,without the row,1
+median,wfp_wheat_Quetta,2023,8,0.79417144,without the row,1
+recal,wfp_wheat_Quetta,2024,0,1.00000000,without the row,1
+pr36,wfp_wheat_Quetta,2024,0,1.00000000,without the row,1
+median,wfp_wheat_Quetta,2024,0,1.00000000,without the row,1
+recal,wfp_wheat_Quetta,2025,0,1.00000000,without the row,1
+pr36,wfp_wheat_Quetta,2025,0,1.00000000,without the row,1
+median,wfp_wheat_Quetta,2025,0,1.00000000,without the row,1
+recal,wfp_wheat_Karachi,2013,0,1.00000000,without the row,2
+pr36,wfp_wheat_Karachi,2013,0,1.00000000,without the row,2
+median,wfp_wheat_Karachi,2013,0,1.00000000,without the row,2
+recal,wfp_wheat_Karachi,2014,0,1.00000000,without the row,2
+pr36,wfp_wheat_Karachi,2014,0,1.00000000,without the row,2
+median,wfp_wheat_Karachi,2014,0,1.00000000,without the row,2
+recal,wfp_wheat_Karachi,2015,0,1.00000000,without the row,2
+pr36,wfp_wheat_Karachi,2015,0,1.00000000,without the row,2
+median,wfp_wheat_Karachi,2015,0,1.00000000,without the row,2
+recal,wfp_wheat_Karachi,2016,0,1.00000000,without the row,2
+pr36,wfp_wheat_Karachi,2016,0,1.00000000,without the row,2
+median,wfp_wheat_Karachi,2016,0,1.00000000,without the row,2
+recal,wfp_wheat_Karachi,2017,0,1.00000000,without the row,2
+pr36,wfp_wheat_Karachi,2017,0,1.00000000,without the row,2
+median,wfp_wheat_Karachi,2017,0,1.00000000,without the row,2
+recal,wfp_wheat_Karachi,2018,0,1.00000000,without the row,2
+pr36,wfp_wheat_Karachi,2018,0,1.00000000,without the row,2
+median,wfp_wheat_Karachi,2018,0,1.00000000,without the row,2
+recal,wfp_wheat_Karachi,2019,0,1.00000000,without the row,2
+pr36,wfp_wheat_Karachi,2019,0,1.00000000,without the row,2
+median,wfp_wheat_Karachi,2019,0,1.00000000,without the row,2
+recal,wfp_wheat_Karachi,2020,0,1.00000000,without the row,2
+pr36,wfp_wheat_Karachi,2020,8,1.14360752,without the row,2
+median,wfp_wheat_Karachi,2020,0,1.00000000,without the row,2
+recal,wfp_wheat_Karachi,2021,8,1.02341985,without the row,2
+pr36,wfp_wheat_Karachi,2021,8,1.02341985,without the row,2
+median,wfp_wheat_Karachi,2021,8,1.02341985,without the row,2
+recal,wfp_wheat_Karachi,2022,5,1.27504007,without the row,2
+pr36,wfp_wheat_Karachi,2022,5,1.27504007,without the row,2
+median,wfp_wheat_Karachi,2022,5,1.27504007,without the row,2
+recal,wfp_wheat_Karachi,2023,2,1.04212919,without the row,2
+pr36,wfp_wheat_Karachi,2023,4,0.95470916,without the row,2
+median,wfp_wheat_Karachi,2023,2,1.04212919,without the row,2
+recal,wfp_wheat_Karachi,2024,0,1.00000000,without the row,2
+pr36,wfp_wheat_Karachi,2024,0,1.00000000,without the row,2
+median,wfp_wheat_Karachi,2024,0,1.00000000,without the row,2
+recal,wfp_wheat_Karachi,2025,0,1.00000000,without the row,2
+pr36,wfp_wheat_Karachi,2025,5,1.40722577,without the row,2
+median,wfp_wheat_Karachi,2025,0,1.00000000,without the row,2
+recal,wfp_wheat_Lahore,2013,7,1.16471532,without the row,2
+pr36,wfp_wheat_Lahore,2013,7,1.16471532,without the row,2
+median,wfp_wheat_Lahore,2013,7,1.16471532,without the row,2
+recal,wfp_wheat_Lahore,2014,7,0.95295439,without the row,2
+pr36,wfp_wheat_Lahore,2014,7,0.95295439,without the row,2
+median,wfp_wheat_Lahore,2014,7,0.95295439,without the row,2
+recal,wfp_wheat_Lahore,2015,0,1.00000000,without the row,2
+pr36,wfp_wheat_Lahore,2015,0,1.00000000,without the row,2
+median,wfp_wheat_Lahore,2015,0,1.00000000,without the row,2
+recal,wfp_wheat_Lahore,2016,0,1.00000000,without the row,2
+pr36,wfp_wheat_Lahore,2016,0,1.00000000,without the row,2
+median,wfp_wheat_Lahore,2016,0,1.00000000,without the row,2
+recal,wfp_wheat_Lahore,2017,0,1.00000000,without the row,2
+pr36,wfp_wheat_Lahore,2017,0,1.00000000,without the row,2
+median,wfp_wheat_Lahore,2017,0,1.00000000,without the row,2
+recal,wfp_wheat_Lahore,2018,0,1.00000000,without the row,2
+pr36,wfp_wheat_Lahore,2018,0,1.00000000,without the row,2
+median,wfp_wheat_Lahore,2018,0,1.00000000,without the row,2
+recal,wfp_wheat_Lahore,2019,0,1.00000000,without the row,2
+pr36,wfp_wheat_Lahore,2019,0,1.00000000,without the row,2
+median,wfp_wheat_Lahore,2019,0,1.00000000,without the row,2
+recal,wfp_wheat_Lahore,2020,0,1.00000000,without the row,2
+pr36,wfp_wheat_Lahore,2020,1,1.12845638,without the row,2
+median,wfp_wheat_Lahore,2020,1,1.12845638,without the row,2
+recal,wfp_wheat_Lahore,2021,8,1.12759808,without the row,2
+pr36,wfp_wheat_Lahore,2021,8,1.12759808,without the row,2
+median,wfp_wheat_Lahore,2021,8,1.12759808,without the row,2
+recal,wfp_wheat_Lahore,2022,5,1.25471844,without the row,2
+pr36,wfp_wheat_Lahore,2022,8,1.63995856,without the row,2
+median,wfp_wheat_Lahore,2022,8,1.63995856,without the row,2
+recal,wfp_wheat_Lahore,2023,8,0.94860729,without the row,2
+pr36,wfp_wheat_Lahore,2023,8,0.94860729,without the row,2
+median,wfp_wheat_Lahore,2023,8,0.94860729,without the row,2
+recal,wfp_wheat_Lahore,2024,0,1.00000000,without the row,2
+pr36,wfp_wheat_Lahore,2024,8,0.74801075,without the row,2
+median,wfp_wheat_Lahore,2024,8,0.74801075,without the row,2
+recal,wfp_wheat_Lahore,2025,0,1.00000000,without the row,2
+pr36,wfp_wheat_Lahore,2025,7,1.41805374,without the row,2
+median,wfp_wheat_Lahore,2025,5,1.32565774,without the row,2
+recal,wfp_wheat_Multan,2013,8,1.10612645,without the row,2
+pr36,wfp_wheat_Multan,2013,8,1.10612645,without the row,2
+median,wfp_wheat_Multan,2013,8,1.10612645,without the row,2
+recal,wfp_wheat_Multan,2014,8,0.92859264,without the row,2
+pr36,wfp_wheat_Multan,2014,8,0.92859264,without the row,2
+median,wfp_wheat_Multan,2014,8,0.92859264,without the row,2
+recal,wfp_wheat_Multan,2015,3,0.94682557,without the row,2
+pr36,wfp_wheat_Multan,2015,0,1.00000000,without the row,2
+median,wfp_wheat_Multan,2015,3,0.94682557,without the row,2
+recal,wfp_wheat_Multan,2016,0,1.00000000,without the row,2
+pr36,wfp_wheat_Multan,2016,0,1.00000000,without the row,2
+median,wfp_wheat_Multan,2016,0,1.00000000,without the row,2
+recal,wfp_wheat_Multan,2017,0,1.00000000,without the row,2
+pr36,wfp_wheat_Multan,2017,0,1.00000000,without the row,2
+median,wfp_wheat_Multan,2017,0,1.00000000,without the row,2
+recal,wfp_wheat_Multan,2018,6,1.02183717,without the row,2
+pr36,wfp_wheat_Multan,2018,7,1.00826340,without the row,2
+median,wfp_wheat_Multan,2018,6,1.02183717,without the row,2
+recal,wfp_wheat_Multan,2019,1,1.04811814,without the row,2
+pr36,wfp_wheat_Multan,2019,1,1.04811814,without the row,2
+median,wfp_wheat_Multan,2019,1,1.04811814,without the row,2
+recal,wfp_wheat_Multan,2020,7,1.44839222,without the row,2
+pr36,wfp_wheat_Multan,2020,8,1.42659102,without the row,2
+median,wfp_wheat_Multan,2020,8,1.42659102,without the row,2
+recal,wfp_wheat_Multan,2021,6,1.09885356,without the row,2
+pr36,wfp_wheat_Multan,2021,8,1.08768994,without the row,2
+median,wfp_wheat_Multan,2021,6,1.09885356,without the row,2
+recal,wfp_wheat_Multan,2022,5,1.25532333,without the row,2
+pr36,wfp_wheat_Multan,2022,5,1.25532333,without the row,2
+median,wfp_wheat_Multan,2022,5,1.25532333,without the row,2
+recal,wfp_wheat_Multan,2023,8,0.97745909,without the row,2
+pr36,wfp_wheat_Multan,2023,8,0.97745909,without the row,2
+median,wfp_wheat_Multan,2023,8,0.97745909,without the row,2
+recal,wfp_wheat_Multan,2024,2,0.93449746,without the row,2
+pr36,wfp_wheat_Multan,2024,2,0.93449746,without the row,2
+median,wfp_wheat_Multan,2024,8,0.74694296,without the row,2
+recal,wfp_wheat_Multan,2025,0,1.00000000,without the row,2
+pr36,wfp_wheat_Multan,2025,6,1.37513403,without the row,2
+median,wfp_wheat_Multan,2025,6,1.37513403,without the row,2
+recal,wfp_wheat_Peshawar,2013,8,1.12572121,without the row,2
+pr36,wfp_wheat_Peshawar,2013,8,1.12572121,without the row,2
+median,wfp_wheat_Peshawar,2013,8,1.12572121,without the row,2
+recal,wfp_wheat_Peshawar,2014,8,0.89529565,without the row,2
+pr36,wfp_wheat_Peshawar,2014,7,0.96164912,without the row,2
+median,wfp_wheat_Peshawar,2014,8,0.89529565,without the row,2
+recal,wfp_wheat_Peshawar,2015,0,1.00000000,without the row,2
+pr36,wfp_wheat_Peshawar,2015,0,1.00000000,without the row,2
+median,wfp_wheat_Peshawar,2015,0,1.00000000,without the row,2
+recal,wfp_wheat_Peshawar,2016,0,1.00000000,without the row,2
+pr36,wfp_wheat_Peshawar,2016,0,1.00000000,without the row,2
+median,wfp_wheat_Peshawar,2016,0,1.00000000,without the row,2
+recal,wfp_wheat_Peshawar,2017,0,1.00000000,without the row,2
+pr36,wfp_wheat_Peshawar,2017,0,1.00000000,without the row,2
+median,wfp_wheat_Peshawar,2017,0,1.00000000,without the row,2
+recal,wfp_wheat_Peshawar,2018,0,1.00000000,without the row,2
+pr36,wfp_wheat_Peshawar,2018,0,1.00000000,without the row,2
+median,wfp_wheat_Peshawar,2018,0,1.00000000,without the row,2
+recal,wfp_wheat_Peshawar,2019,0,1.00000000,without the row,2
+pr36,wfp_wheat_Peshawar,2019,0,1.00000000,without the row,2
+median,wfp_wheat_Peshawar,2019,0,1.00000000,without the row,2
+recal,wfp_wheat_Peshawar,2020,0,1.00000000,without the row,2
+pr36,wfp_wheat_Peshawar,2020,2,1.25426497,without the row,2
+median,wfp_wheat_Peshawar,2020,0,1.00000000,without the row,2
+recal,wfp_wheat_Peshawar,2021,6,1.06697030,without the row,2
+pr36,wfp_wheat_Peshawar,2021,8,1.08963712,without the row,2
+median,wfp_wheat_Peshawar,2021,6,1.06697030,without the row,2
+recal,wfp_wheat_Peshawar,2022,5,1.22237007,without the row,2
+pr36,wfp_wheat_Peshawar,2022,6,1.20086699,without the row,2
+median,wfp_wheat_Peshawar,2022,5,1.22237007,without the row,2
+recal,wfp_wheat_Peshawar,2023,1,0.91034799,without the row,2
+pr36,wfp_wheat_Peshawar,2023,8,0.83040892,without the row,2
+median,wfp_wheat_Peshawar,2023,2,0.92462474,without the row,2
+recal,wfp_wheat_Peshawar,2024,0,1.00000000,without the row,2
+pr36,wfp_wheat_Peshawar,2024,2,0.92433313,without the row,2
+median,wfp_wheat_Peshawar,2024,0,1.00000000,without the row,2
+recal,wfp_wheat_Peshawar,2025,0,1.00000000,without the row,2
+pr36,wfp_wheat_Peshawar,2025,6,1.52160676,without the row,2
+median,wfp_wheat_Peshawar,2025,5,1.48583558,without the row,2
+recal,wfp_wheat_Quetta,2018,0,1.00000000,without the row,2
+pr36,wfp_wheat_Quetta,2018,0,1.00000000,without the row,2
+median,wfp_wheat_Quetta,2018,0,1.00000000,without the row,2
+recal,wfp_wheat_Quetta,2019,0,1.00000000,without the row,2
+pr36,wfp_wheat_Quetta,2019,0,1.00000000,without the row,2
+median,wfp_wheat_Quetta,2019,0,1.00000000,without the row,2
+recal,wfp_wheat_Quetta,2020,0,1.00000000,without the row,2
+pr36,wfp_wheat_Quetta,2020,0,1.00000000,without the row,2
+median,wfp_wheat_Quetta,2020,0,1.00000000,without the row,2
+recal,wfp_wheat_Quetta,2021,0,1.00000000,without the row,2
+pr36,wfp_wheat_Quetta,2021,0,1.00000000,without the row,2
+median,wfp_wheat_Quetta,2021,0,1.00000000,without the row,2
+recal,wfp_wheat_Quetta,2022,0,1.00000000,without the row,2
+pr36,wfp_wheat_Quetta,2022,0,1.00000000,without the row,2
+median,wfp_wheat_Quetta,2022,0,1.00000000,without the row,2
+recal,wfp_wheat_Quetta,2023,0,1.00000000,without the row,2
+pr36,wfp_wheat_Quetta,2023,8,0.79417144,without the row,2
+median,wfp_wheat_Quetta,2023,8,0.79417144,without the row,2
+recal,wfp_wheat_Quetta,2024,0,1.00000000,without the row,2
+pr36,wfp_wheat_Quetta,2024,0,1.00000000,without the row,2
+median,wfp_wheat_Quetta,2024,0,1.00000000,without the row,2
+recal,wfp_wheat_Quetta,2025,0,1.00000000,without the row,2
+pr36,wfp_wheat_Quetta,2025,0,1.00000000,without the row,2
+median,wfp_wheat_Quetta,2025,0,1.00000000,without the row,2
+recal,wfp_wheat_Karachi,2013,0,1.00000000,without the row,3
+pr36,wfp_wheat_Karachi,2013,0,1.00000000,without the row,3
+median,wfp_wheat_Karachi,2013,0,1.00000000,without the row,3
+recal,wfp_wheat_Karachi,2014,0,1.00000000,without the row,3
+pr36,wfp_wheat_Karachi,2014,0,1.00000000,without the row,3
+median,wfp_wheat_Karachi,2014,0,1.00000000,without the row,3
+recal,wfp_wheat_Karachi,2015,0,1.00000000,without the row,3
+pr36,wfp_wheat_Karachi,2015,0,1.00000000,without the row,3
+median,wfp_wheat_Karachi,2015,0,1.00000000,without the row,3
+recal,wfp_wheat_Karachi,2016,0,1.00000000,without the row,3
+pr36,wfp_wheat_Karachi,2016,0,1.00000000,without the row,3
+median,wfp_wheat_Karachi,2016,0,1.00000000,without the row,3
+recal,wfp_wheat_Karachi,2017,0,1.00000000,without the row,3
+pr36,wfp_wheat_Karachi,2017,0,1.00000000,without the row,3
+median,wfp_wheat_Karachi,2017,0,1.00000000,without the row,3
+recal,wfp_wheat_Karachi,2018,0,1.00000000,without the row,3
+pr36,wfp_wheat_Karachi,2018,0,1.00000000,without the row,3
+median,wfp_wheat_Karachi,2018,0,1.00000000,without the row,3
+recal,wfp_wheat_Karachi,2019,0,1.00000000,without the row,3
+pr36,wfp_wheat_Karachi,2019,0,1.00000000,without the row,3
+median,wfp_wheat_Karachi,2019,0,1.00000000,without the row,3
+recal,wfp_wheat_Karachi,2020,0,1.00000000,without the row,3
+pr36,wfp_wheat_Karachi,2020,8,1.14360752,without the row,3
+median,wfp_wheat_Karachi,2020,0,1.00000000,without the row,3
+recal,wfp_wheat_Karachi,2021,8,1.02341985,without the row,3
+pr36,wfp_wheat_Karachi,2021,8,1.02341985,without the row,3
+median,wfp_wheat_Karachi,2021,8,1.02341985,without the row,3
+recal,wfp_wheat_Karachi,2022,5,1.27504007,without the row,3
+pr36,wfp_wheat_Karachi,2022,5,1.27504007,without the row,3
+median,wfp_wheat_Karachi,2022,5,1.27504007,without the row,3
+recal,wfp_wheat_Karachi,2023,2,1.04212919,without the row,3
+pr36,wfp_wheat_Karachi,2023,4,0.95470916,without the row,3
+median,wfp_wheat_Karachi,2023,2,1.04212919,without the row,3
+recal,wfp_wheat_Karachi,2024,0,1.00000000,without the row,3
+pr36,wfp_wheat_Karachi,2024,0,1.00000000,without the row,3
+median,wfp_wheat_Karachi,2024,0,1.00000000,without the row,3
+recal,wfp_wheat_Karachi,2025,0,1.00000000,without the row,3
+pr36,wfp_wheat_Karachi,2025,0,1.00000000,without the row,3
+median,wfp_wheat_Karachi,2025,0,1.00000000,without the row,3
+recal,wfp_wheat_Lahore,2013,7,1.16471532,without the row,3
+pr36,wfp_wheat_Lahore,2013,7,1.16471532,without the row,3
+median,wfp_wheat_Lahore,2013,7,1.16471532,without the row,3
+recal,wfp_wheat_Lahore,2014,7,0.95295439,without the row,3
+pr36,wfp_wheat_Lahore,2014,7,0.95295439,without the row,3
+median,wfp_wheat_Lahore,2014,7,0.95295439,without the row,3
+recal,wfp_wheat_Lahore,2015,0,1.00000000,without the row,3
+pr36,wfp_wheat_Lahore,2015,0,1.00000000,without the row,3
+median,wfp_wheat_Lahore,2015,0,1.00000000,without the row,3
+recal,wfp_wheat_Lahore,2016,0,1.00000000,without the row,3
+pr36,wfp_wheat_Lahore,2016,0,1.00000000,without the row,3
+median,wfp_wheat_Lahore,2016,0,1.00000000,without the row,3
+recal,wfp_wheat_Lahore,2017,0,1.00000000,without the row,3
+pr36,wfp_wheat_Lahore,2017,0,1.00000000,without the row,3
+median,wfp_wheat_Lahore,2017,0,1.00000000,without the row,3
+recal,wfp_wheat_Lahore,2018,0,1.00000000,without the row,3
+pr36,wfp_wheat_Lahore,2018,0,1.00000000,without the row,3
+median,wfp_wheat_Lahore,2018,0,1.00000000,without the row,3
+recal,wfp_wheat_Lahore,2019,0,1.00000000,without the row,3
+pr36,wfp_wheat_Lahore,2019,0,1.00000000,without the row,3
+median,wfp_wheat_Lahore,2019,0,1.00000000,without the row,3
+recal,wfp_wheat_Lahore,2020,0,1.00000000,without the row,3
+pr36,wfp_wheat_Lahore,2020,1,1.12845638,without the row,3
+median,wfp_wheat_Lahore,2020,1,1.12845638,without the row,3
+recal,wfp_wheat_Lahore,2021,8,1.12759808,without the row,3
+pr36,wfp_wheat_Lahore,2021,8,1.12759808,without the row,3
+median,wfp_wheat_Lahore,2021,8,1.12759808,without the row,3
+recal,wfp_wheat_Lahore,2022,5,1.25471844,without the row,3
+pr36,wfp_wheat_Lahore,2022,8,1.63995856,without the row,3
+median,wfp_wheat_Lahore,2022,8,1.63995856,without the row,3
+recal,wfp_wheat_Lahore,2023,8,0.94860729,without the row,3
+pr36,wfp_wheat_Lahore,2023,8,0.94860729,without the row,3
+median,wfp_wheat_Lahore,2023,8,0.94860729,without the row,3
+recal,wfp_wheat_Lahore,2024,0,1.00000000,without the row,3
+pr36,wfp_wheat_Lahore,2024,8,0.74801075,without the row,3
+median,wfp_wheat_Lahore,2024,8,0.74801075,without the row,3
+recal,wfp_wheat_Lahore,2025,0,1.00000000,without the row,3
+pr36,wfp_wheat_Lahore,2025,7,1.41805374,without the row,3
+median,wfp_wheat_Lahore,2025,5,1.32565774,without the row,3
+recal,wfp_wheat_Multan,2013,8,1.10612645,without the row,3
+pr36,wfp_wheat_Multan,2013,8,1.10612645,without the row,3
+median,wfp_wheat_Multan,2013,8,1.10612645,without the row,3
+recal,wfp_wheat_Multan,2014,8,0.92859264,without the row,3
+pr36,wfp_wheat_Multan,2014,8,0.92859264,without the row,3
+median,wfp_wheat_Multan,2014,8,0.92859264,without the row,3
+recal,wfp_wheat_Multan,2015,3,0.94682557,without the row,3
+pr36,wfp_wheat_Multan,2015,0,1.00000000,without the row,3
+median,wfp_wheat_Multan,2015,3,0.94682557,without the row,3
+recal,wfp_wheat_Multan,2016,0,1.00000000,without the row,3
+pr36,wfp_wheat_Multan,2016,0,1.00000000,without the row,3
+median,wfp_wheat_Multan,2016,0,1.00000000,without the row,3
+recal,wfp_wheat_Multan,2017,0,1.00000000,without the row,3
+pr36,wfp_wheat_Multan,2017,0,1.00000000,without the row,3
+median,wfp_wheat_Multan,2017,0,1.00000000,without the row,3
+recal,wfp_wheat_Multan,2018,6,1.02183717,without the row,3
+pr36,wfp_wheat_Multan,2018,7,1.00826340,without the row,3
+median,wfp_wheat_Multan,2018,6,1.02183717,without the row,3
+recal,wfp_wheat_Multan,2019,1,1.04811814,without the row,3
+pr36,wfp_wheat_Multan,2019,1,1.04811814,without the row,3
+median,wfp_wheat_Multan,2019,1,1.04811814,without the row,3
+recal,wfp_wheat_Multan,2020,7,1.44839222,without the row,3
+pr36,wfp_wheat_Multan,2020,8,1.42659102,without the row,3
+median,wfp_wheat_Multan,2020,8,1.42659102,without the row,3
+recal,wfp_wheat_Multan,2021,6,1.09885356,without the row,3
+pr36,wfp_wheat_Multan,2021,8,1.08768994,without the row,3
+median,wfp_wheat_Multan,2021,6,1.09885356,without the row,3
+recal,wfp_wheat_Multan,2022,5,1.25532333,without the row,3
+pr36,wfp_wheat_Multan,2022,5,1.25532333,without the row,3
+median,wfp_wheat_Multan,2022,5,1.25532333,without the row,3
+recal,wfp_wheat_Multan,2023,8,0.97745909,without the row,3
+pr36,wfp_wheat_Multan,2023,8,0.97745909,without the row,3
+median,wfp_wheat_Multan,2023,8,0.97745909,without the row,3
+recal,wfp_wheat_Multan,2024,2,0.93449746,without the row,3
+pr36,wfp_wheat_Multan,2024,2,0.93449746,without the row,3
+median,wfp_wheat_Multan,2024,8,0.74694296,without the row,3
+recal,wfp_wheat_Multan,2025,0,1.00000000,without the row,3
+pr36,wfp_wheat_Multan,2025,8,1.60977194,without the row,3
+median,wfp_wheat_Multan,2025,6,1.37513403,without the row,3
+recal,wfp_wheat_Peshawar,2013,8,1.12572121,without the row,3
+pr36,wfp_wheat_Peshawar,2013,8,1.12572121,without the row,3
+median,wfp_wheat_Peshawar,2013,8,1.12572121,without the row,3
+recal,wfp_wheat_Peshawar,2014,8,0.89529565,without the row,3
+pr36,wfp_wheat_Peshawar,2014,7,0.96164912,without the row,3
+median,wfp_wheat_Peshawar,2014,8,0.89529565,without the row,3
+recal,wfp_wheat_Peshawar,2015,0,1.00000000,without the row,3
+pr36,wfp_wheat_Peshawar,2015,0,1.00000000,without the row,3
+median,wfp_wheat_Peshawar,2015,0,1.00000000,without the row,3
+recal,wfp_wheat_Peshawar,2016,0,1.00000000,without the row,3
+pr36,wfp_wheat_Peshawar,2016,0,1.00000000,without the row,3
+median,wfp_wheat_Peshawar,2016,0,1.00000000,without the row,3
+recal,wfp_wheat_Peshawar,2017,0,1.00000000,without the row,3
+pr36,wfp_wheat_Peshawar,2017,0,1.00000000,without the row,3
+median,wfp_wheat_Peshawar,2017,0,1.00000000,without the row,3
+recal,wfp_wheat_Peshawar,2018,0,1.00000000,without the row,3
+pr36,wfp_wheat_Peshawar,2018,0,1.00000000,without the row,3
+median,wfp_wheat_Peshawar,2018,0,1.00000000,without the row,3
+recal,wfp_wheat_Peshawar,2019,0,1.00000000,without the row,3
+pr36,wfp_wheat_Peshawar,2019,0,1.00000000,without the row,3
+median,wfp_wheat_Peshawar,2019,0,1.00000000,without the row,3
+recal,wfp_wheat_Peshawar,2020,0,1.00000000,without the row,3
+pr36,wfp_wheat_Peshawar,2020,2,1.25426497,without the row,3
+median,wfp_wheat_Peshawar,2020,0,1.00000000,without the row,3
+recal,wfp_wheat_Peshawar,2021,6,1.06697030,without the row,3
+pr36,wfp_wheat_Peshawar,2021,8,1.08963712,without the row,3
+median,wfp_wheat_Peshawar,2021,6,1.06697030,without the row,3
+recal,wfp_wheat_Peshawar,2022,5,1.22237007,without the row,3
+pr36,wfp_wheat_Peshawar,2022,6,1.20086699,without the row,3
+median,wfp_wheat_Peshawar,2022,5,1.22237007,without the row,3
+recal,wfp_wheat_Peshawar,2023,1,0.91034799,without the row,3
+pr36,wfp_wheat_Peshawar,2023,8,0.83040892,without the row,3
+median,wfp_wheat_Peshawar,2023,2,0.92462474,without the row,3
+recal,wfp_wheat_Peshawar,2024,0,1.00000000,without the row,3
+pr36,wfp_wheat_Peshawar,2024,2,0.92433313,without the row,3
+median,wfp_wheat_Peshawar,2024,0,1.00000000,without the row,3
+recal,wfp_wheat_Peshawar,2025,0,1.00000000,without the row,3
+pr36,wfp_wheat_Peshawar,2025,7,1.52589055,without the row,3
+median,wfp_wheat_Peshawar,2025,0,1.00000000,without the row,3
+recal,wfp_wheat_Quetta,2018,0,1.00000000,without the row,3
+pr36,wfp_wheat_Quetta,2018,0,1.00000000,without the row,3
+median,wfp_wheat_Quetta,2018,0,1.00000000,without the row,3
+recal,wfp_wheat_Quetta,2019,0,1.00000000,without the row,3
+pr36,wfp_wheat_Quetta,2019,0,1.00000000,without the row,3
+median,wfp_wheat_Quetta,2019,0,1.00000000,without the row,3
+recal,wfp_wheat_Quetta,2020,0,1.00000000,without the row,3
+pr36,wfp_wheat_Quetta,2020,0,1.00000000,without the row,3
+median,wfp_wheat_Quetta,2020,0,1.00000000,without the row,3
+recal,wfp_wheat_Quetta,2021,0,1.00000000,without the row,3
+pr36,wfp_wheat_Quetta,2021,0,1.00000000,without the row,3
+median,wfp_wheat_Quetta,2021,0,1.00000000,without the row,3
+recal,wfp_wheat_Quetta,2022,0,1.00000000,without the row,3
+pr36,wfp_wheat_Quetta,2022,0,1.00000000,without the row,3
+median,wfp_wheat_Quetta,2022,0,1.00000000,without the row,3
+recal,wfp_wheat_Quetta,2023,0,1.00000000,without the row,3
+pr36,wfp_wheat_Quetta,2023,8,0.79417144,without the row,3
+median,wfp_wheat_Quetta,2023,8,0.79417144,without the row,3
+recal,wfp_wheat_Quetta,2024,0,1.00000000,without the row,3
+pr36,wfp_wheat_Quetta,2024,0,1.00000000,without the row,3
+median,wfp_wheat_Quetta,2024,0,1.00000000,without the row,3
+recal,wfp_wheat_Quetta,2025,0,1.00000000,without the row,3
+pr36,wfp_wheat_Quetta,2025,0,1.00000000,without the row,3
+median,wfp_wheat_Quetta,2025,0,1.00000000,without the row,3
+recal,wfp_wheat_Karachi,2013,0,1.00000000,without the row,4
+pr36,wfp_wheat_Karachi,2013,0,1.00000000,without the row,4
+median,wfp_wheat_Karachi,2013,0,1.00000000,without the row,4
+recal,wfp_wheat_Karachi,2014,0,1.00000000,without the row,4
+pr36,wfp_wheat_Karachi,2014,0,1.00000000,without the row,4
+median,wfp_wheat_Karachi,2014,0,1.00000000,without the row,4
+recal,wfp_wheat_Karachi,2015,0,1.00000000,without the row,4
+pr36,wfp_wheat_Karachi,2015,0,1.00000000,without the row,4
+median,wfp_wheat_Karachi,2015,0,1.00000000,without the row,4
+recal,wfp_wheat_Karachi,2016,0,1.00000000,without the row,4
+pr36,wfp_wheat_Karachi,2016,0,1.00000000,without the row,4
+median,wfp_wheat_Karachi,2016,0,1.00000000,without the row,4
+recal,wfp_wheat_Karachi,2017,0,1.00000000,without the row,4
+pr36,wfp_wheat_Karachi,2017,0,1.00000000,without the row,4
+median,wfp_wheat_Karachi,2017,0,1.00000000,without the row,4
+recal,wfp_wheat_Karachi,2018,0,1.00000000,without the row,4
+pr36,wfp_wheat_Karachi,2018,0,1.00000000,without the row,4
+median,wfp_wheat_Karachi,2018,0,1.00000000,without the row,4
+recal,wfp_wheat_Karachi,2019,0,1.00000000,without the row,4
+pr36,wfp_wheat_Karachi,2019,0,1.00000000,without the row,4
+median,wfp_wheat_Karachi,2019,0,1.00000000,without the row,4
+recal,wfp_wheat_Karachi,2020,0,1.00000000,without the row,4
+pr36,wfp_wheat_Karachi,2020,8,1.14360752,without the row,4
+median,wfp_wheat_Karachi,2020,0,1.00000000,without the row,4
+recal,wfp_wheat_Karachi,2021,8,1.02341985,without the row,4
+pr36,wfp_wheat_Karachi,2021,8,1.02341985,without the row,4
+median,wfp_wheat_Karachi,2021,8,1.02341985,without the row,4
+recal,wfp_wheat_Karachi,2022,5,1.27504007,without the row,4
+pr36,wfp_wheat_Karachi,2022,5,1.27504007,without the row,4
+median,wfp_wheat_Karachi,2022,5,1.27504007,without the row,4
+recal,wfp_wheat_Karachi,2023,2,1.04212919,without the row,4
+pr36,wfp_wheat_Karachi,2023,4,0.95470916,without the row,4
+median,wfp_wheat_Karachi,2023,2,1.04212919,without the row,4
+recal,wfp_wheat_Karachi,2024,0,1.00000000,without the row,4
+pr36,wfp_wheat_Karachi,2024,0,1.00000000,without the row,4
+median,wfp_wheat_Karachi,2024,0,1.00000000,without the row,4
+recal,wfp_wheat_Karachi,2025,0,1.00000000,without the row,4
+pr36,wfp_wheat_Karachi,2025,6,1.34051749,without the row,4
+median,wfp_wheat_Karachi,2025,5,1.40722577,without the row,4
+recal,wfp_wheat_Lahore,2013,7,1.16471532,without the row,4
+pr36,wfp_wheat_Lahore,2013,7,1.16471532,without the row,4
+median,wfp_wheat_Lahore,2013,7,1.16471532,without the row,4
+recal,wfp_wheat_Lahore,2014,7,0.95295439,without the row,4
+pr36,wfp_wheat_Lahore,2014,7,0.95295439,without the row,4
+median,wfp_wheat_Lahore,2014,7,0.95295439,without the row,4
+recal,wfp_wheat_Lahore,2015,0,1.00000000,without the row,4
+pr36,wfp_wheat_Lahore,2015,0,1.00000000,without the row,4
+median,wfp_wheat_Lahore,2015,0,1.00000000,without the row,4
+recal,wfp_wheat_Lahore,2016,0,1.00000000,without the row,4
+pr36,wfp_wheat_Lahore,2016,0,1.00000000,without the row,4
+median,wfp_wheat_Lahore,2016,0,1.00000000,without the row,4
+recal,wfp_wheat_Lahore,2017,0,1.00000000,without the row,4
+pr36,wfp_wheat_Lahore,2017,0,1.00000000,without the row,4
+median,wfp_wheat_Lahore,2017,0,1.00000000,without the row,4
+recal,wfp_wheat_Lahore,2018,0,1.00000000,without the row,4
+pr36,wfp_wheat_Lahore,2018,0,1.00000000,without the row,4
+median,wfp_wheat_Lahore,2018,0,1.00000000,without the row,4
+recal,wfp_wheat_Lahore,2019,0,1.00000000,without the row,4
+pr36,wfp_wheat_Lahore,2019,0,1.00000000,without the row,4
+median,wfp_wheat_Lahore,2019,0,1.00000000,without the row,4
+recal,wfp_wheat_Lahore,2020,0,1.00000000,without the row,4
+pr36,wfp_wheat_Lahore,2020,1,1.12845638,without the row,4
+median,wfp_wheat_Lahore,2020,1,1.12845638,without the row,4
+recal,wfp_wheat_Lahore,2021,8,1.12759808,without the row,4
+pr36,wfp_wheat_Lahore,2021,8,1.12759808,without the row,4
+median,wfp_wheat_Lahore,2021,8,1.12759808,without the row,4
+recal,wfp_wheat_Lahore,2022,5,1.25471844,without the row,4
+pr36,wfp_wheat_Lahore,2022,8,1.63995856,without the row,4
+median,wfp_wheat_Lahore,2022,8,1.63995856,without the row,4
+recal,wfp_wheat_Lahore,2023,8,0.94860729,without the row,4
+pr36,wfp_wheat_Lahore,2023,8,0.94860729,without the row,4
+median,wfp_wheat_Lahore,2023,8,0.94860729,without the row,4
+recal,wfp_wheat_Lahore,2024,0,1.00000000,without the row,4
+pr36,wfp_wheat_Lahore,2024,8,0.74801075,without the row,4
+median,wfp_wheat_Lahore,2024,8,0.74801075,without the row,4
+recal,wfp_wheat_Lahore,2025,0,1.00000000,without the row,4
+pr36,wfp_wheat_Lahore,2025,7,1.41805374,without the row,4
+median,wfp_wheat_Lahore,2025,5,1.32565774,without the row,4
+recal,wfp_wheat_Multan,2013,8,1.10612645,without the row,4
+pr36,wfp_wheat_Multan,2013,8,1.10612645,without the row,4
+median,wfp_wheat_Multan,2013,8,1.10612645,without the row,4
+recal,wfp_wheat_Multan,2014,8,0.92859264,without the row,4
+pr36,wfp_wheat_Multan,2014,8,0.92859264,without the row,4
+median,wfp_wheat_Multan,2014,8,0.92859264,without the row,4
+recal,wfp_wheat_Multan,2015,3,0.94682557,without the row,4
+pr36,wfp_wheat_Multan,2015,0,1.00000000,without the row,4
+median,wfp_wheat_Multan,2015,3,0.94682557,without the row,4
+recal,wfp_wheat_Multan,2016,0,1.00000000,without the row,4
+pr36,wfp_wheat_Multan,2016,0,1.00000000,without the row,4
+median,wfp_wheat_Multan,2016,0,1.00000000,without the row,4
+recal,wfp_wheat_Multan,2017,0,1.00000000,without the row,4
+pr36,wfp_wheat_Multan,2017,0,1.00000000,without the row,4
+median,wfp_wheat_Multan,2017,0,1.00000000,without the row,4
+recal,wfp_wheat_Multan,2018,6,1.02183717,without the row,4
+pr36,wfp_wheat_Multan,2018,7,1.00826340,without the row,4
+median,wfp_wheat_Multan,2018,6,1.02183717,without the row,4
+recal,wfp_wheat_Multan,2019,1,1.04811814,without the row,4
+pr36,wfp_wheat_Multan,2019,1,1.04811814,without the row,4
+median,wfp_wheat_Multan,2019,1,1.04811814,without the row,4
+recal,wfp_wheat_Multan,2020,7,1.44839222,without the row,4
+pr36,wfp_wheat_Multan,2020,8,1.42659102,without the row,4
+median,wfp_wheat_Multan,2020,8,1.42659102,without the row,4
+recal,wfp_wheat_Multan,2021,6,1.09885356,without the row,4
+pr36,wfp_wheat_Multan,2021,8,1.08768994,without the row,4
+median,wfp_wheat_Multan,2021,6,1.09885356,without the row,4
+recal,wfp_wheat_Multan,2022,5,1.25532333,without the row,4
+pr36,wfp_wheat_Multan,2022,5,1.25532333,without the row,4
+median,wfp_wheat_Multan,2022,5,1.25532333,without the row,4
+recal,wfp_wheat_Multan,2023,8,0.97745909,without the row,4
+pr36,wfp_wheat_Multan,2023,8,0.97745909,without the row,4
+median,wfp_wheat_Multan,2023,8,0.97745909,without the row,4
+recal,wfp_wheat_Multan,2024,2,0.93449746,without the row,4
+pr36,wfp_wheat_Multan,2024,2,0.93449746,without the row,4
+median,wfp_wheat_Multan,2024,8,0.74694296,without the row,4
+recal,wfp_wheat_Multan,2025,0,1.00000000,without the row,4
+pr36,wfp_wheat_Multan,2025,6,1.37513403,without the row,4
+median,wfp_wheat_Multan,2025,6,1.37513403,without the row,4
+recal,wfp_wheat_Peshawar,2013,8,1.12572121,without the row,4
+pr36,wfp_wheat_Peshawar,2013,8,1.12572121,without the row,4
+median,wfp_wheat_Peshawar,2013,8,1.12572121,without the row,4
+recal,wfp_wheat_Peshawar,2014,8,0.89529565,without the row,4
+pr36,wfp_wheat_Peshawar,2014,7,0.96164912,without the row,4
+median,wfp_wheat_Peshawar,2014,8,0.89529565,without the row,4
+recal,wfp_wheat_Peshawar,2015,0,1.00000000,without the row,4
+pr36,wfp_wheat_Peshawar,2015,0,1.00000000,without the row,4
+median,wfp_wheat_Peshawar,2015,0,1.00000000,without the row,4
+recal,wfp_wheat_Peshawar,2016,0,1.00000000,without the row,4
+pr36,wfp_wheat_Peshawar,2016,0,1.00000000,without the row,4
+median,wfp_wheat_Peshawar,2016,0,1.00000000,without the row,4
+recal,wfp_wheat_Peshawar,2017,0,1.00000000,without the row,4
+pr36,wfp_wheat_Peshawar,2017,0,1.00000000,without the row,4
+median,wfp_wheat_Peshawar,2017,0,1.00000000,without the row,4
+recal,wfp_wheat_Peshawar,2018,0,1.00000000,without the row,4
+pr36,wfp_wheat_Peshawar,2018,0,1.00000000,without the row,4
+median,wfp_wheat_Peshawar,2018,0,1.00000000,without the row,4
+recal,wfp_wheat_Peshawar,2019,0,1.00000000,without the row,4
+pr36,wfp_wheat_Peshawar,2019,0,1.00000000,without the row,4
+median,wfp_wheat_Peshawar,2019,0,1.00000000,without the row,4
+recal,wfp_wheat_Peshawar,2020,0,1.00000000,without the row,4
+pr36,wfp_wheat_Peshawar,2020,2,1.25426497,without the row,4
+median,wfp_wheat_Peshawar,2020,0,1.00000000,without the row,4
+recal,wfp_wheat_Peshawar,2021,6,1.06697030,without the row,4
+pr36,wfp_wheat_Peshawar,2021,8,1.08963712,without the row,4
+median,wfp_wheat_Peshawar,2021,6,1.06697030,without the row,4
+recal,wfp_wheat_Peshawar,2022,5,1.22237007,without the row,4
+pr36,wfp_wheat_Peshawar,2022,6,1.20086699,without the row,4
+median,wfp_wheat_Peshawar,2022,5,1.22237007,without the row,4
+recal,wfp_wheat_Peshawar,2023,1,0.91034799,without the row,4
+pr36,wfp_wheat_Peshawar,2023,8,0.83040892,without the row,4
+median,wfp_wheat_Peshawar,2023,2,0.92462474,without the row,4
+recal,wfp_wheat_Peshawar,2024,0,1.00000000,without the row,4
+pr36,wfp_wheat_Peshawar,2024,2,0.92433313,without the row,4
+median,wfp_wheat_Peshawar,2024,0,1.00000000,without the row,4
+recal,wfp_wheat_Peshawar,2025,0,1.00000000,without the row,4
+pr36,wfp_wheat_Peshawar,2025,5,1.48583558,without the row,4
+median,wfp_wheat_Peshawar,2025,5,1.48583558,without the row,4
+recal,wfp_wheat_Quetta,2018,0,1.00000000,without the row,4
+pr36,wfp_wheat_Quetta,2018,0,1.00000000,without the row,4
+median,wfp_wheat_Quetta,2018,0,1.00000000,without the row,4
+recal,wfp_wheat_Quetta,2019,0,1.00000000,without the row,4
+pr36,wfp_wheat_Quetta,2019,0,1.00000000,without the row,4
+median,wfp_wheat_Quetta,2019,0,1.00000000,without the row,4
+recal,wfp_wheat_Quetta,2020,0,1.00000000,without the row,4
+pr36,wfp_wheat_Quetta,2020,0,1.00000000,without the row,4
+median,wfp_wheat_Quetta,2020,0,1.00000000,without the row,4
+recal,wfp_wheat_Quetta,2021,0,1.00000000,without the row,4
+pr36,wfp_wheat_Quetta,2021,0,1.00000000,without the row,4
+median,wfp_wheat_Quetta,2021,0,1.00000000,without the row,4
+recal,wfp_wheat_Quetta,2022,0,1.00000000,without the row,4
+pr36,wfp_wheat_Quetta,2022,0,1.00000000,without the row,4
+median,wfp_wheat_Quetta,2022,0,1.00000000,without the row,4
+recal,wfp_wheat_Quetta,2023,0,1.00000000,without the row,4
+pr36,wfp_wheat_Quetta,2023,8,0.79417144,without the row,4
+median,wfp_wheat_Quetta,2023,8,0.79417144,without the row,4
+recal,wfp_wheat_Quetta,2024,0,1.00000000,without the row,4
+pr36,wfp_wheat_Quetta,2024,0,1.00000000,without the row,4
+median,wfp_wheat_Quetta,2024,0,1.00000000,without the row,4
+recal,wfp_wheat_Quetta,2025,0,1.00000000,without the row,4
+pr36,wfp_wheat_Quetta,2025,0,1.00000000,without the row,4
+median,wfp_wheat_Quetta,2025,0,1.00000000,without the row,4
+recal,wfp_wheat_Karachi,2013,0,1.00000000,without the row,5
+pr36,wfp_wheat_Karachi,2013,0,1.00000000,without the row,5
+median,wfp_wheat_Karachi,2013,0,1.00000000,without the row,5
+recal,wfp_wheat_Karachi,2014,0,1.00000000,without the row,5
+pr36,wfp_wheat_Karachi,2014,0,1.00000000,without the row,5
+median,wfp_wheat_Karachi,2014,0,1.00000000,without the row,5
+recal,wfp_wheat_Karachi,2015,0,1.00000000,without the row,5
+pr36,wfp_wheat_Karachi,2015,0,1.00000000,without the row,5
+median,wfp_wheat_Karachi,2015,0,1.00000000,without the row,5
+recal,wfp_wheat_Karachi,2016,0,1.00000000,without the row,5
+pr36,wfp_wheat_Karachi,2016,0,1.00000000,without the row,5
+median,wfp_wheat_Karachi,2016,0,1.00000000,without the row,5
+recal,wfp_wheat_Karachi,2017,0,1.00000000,without the row,5
+pr36,wfp_wheat_Karachi,2017,0,1.00000000,without the row,5
+median,wfp_wheat_Karachi,2017,0,1.00000000,without the row,5
+recal,wfp_wheat_Karachi,2018,0,1.00000000,without the row,5
+pr36,wfp_wheat_Karachi,2018,0,1.00000000,without the row,5
+median,wfp_wheat_Karachi,2018,0,1.00000000,without the row,5
+recal,wfp_wheat_Karachi,2019,0,1.00000000,without the row,5
+pr36,wfp_wheat_Karachi,2019,0,1.00000000,without the row,5
+median,wfp_wheat_Karachi,2019,0,1.00000000,without the row,5
+recal,wfp_wheat_Karachi,2020,0,1.00000000,without the row,5
+pr36,wfp_wheat_Karachi,2020,8,1.14360752,without the row,5
+median,wfp_wheat_Karachi,2020,0,1.00000000,without the row,5
+recal,wfp_wheat_Karachi,2021,8,1.02341985,without the row,5
+pr36,wfp_wheat_Karachi,2021,8,1.02341985,without the row,5
+median,wfp_wheat_Karachi,2021,8,1.02341985,without the row,5
+recal,wfp_wheat_Karachi,2022,5,1.27504007,without the row,5
+pr36,wfp_wheat_Karachi,2022,5,1.27504007,without the row,5
+median,wfp_wheat_Karachi,2022,5,1.27504007,without the row,5
+recal,wfp_wheat_Karachi,2023,2,1.04212919,without the row,5
+pr36,wfp_wheat_Karachi,2023,4,0.95470916,without the row,5
+median,wfp_wheat_Karachi,2023,2,1.04212919,without the row,5
+recal,wfp_wheat_Karachi,2024,0,1.00000000,without the row,5
+pr36,wfp_wheat_Karachi,2024,0,1.00000000,without the row,5
+median,wfp_wheat_Karachi,2024,0,1.00000000,without the row,5
+recal,wfp_wheat_Karachi,2025,0,1.00000000,without the row,5
+pr36,wfp_wheat_Karachi,2025,0,1.00000000,without the row,5
+median,wfp_wheat_Karachi,2025,0,1.00000000,without the row,5
+recal,wfp_wheat_Lahore,2013,7,1.16471532,without the row,5
+pr36,wfp_wheat_Lahore,2013,7,1.16471532,without the row,5
+median,wfp_wheat_Lahore,2013,7,1.16471532,without the row,5
+recal,wfp_wheat_Lahore,2014,7,0.95295439,without the row,5
+pr36,wfp_wheat_Lahore,2014,7,0.95295439,without the row,5
+median,wfp_wheat_Lahore,2014,7,0.95295439,without the row,5
+recal,wfp_wheat_Lahore,2015,0,1.00000000,without the row,5
+pr36,wfp_wheat_Lahore,2015,0,1.00000000,without the row,5
+median,wfp_wheat_Lahore,2015,0,1.00000000,without the row,5
+recal,wfp_wheat_Lahore,2016,0,1.00000000,without the row,5
+pr36,wfp_wheat_Lahore,2016,0,1.00000000,without the row,5
+median,wfp_wheat_Lahore,2016,0,1.00000000,without the row,5
+recal,wfp_wheat_Lahore,2017,0,1.00000000,without the row,5
+pr36,wfp_wheat_Lahore,2017,0,1.00000000,without the row,5
+median,wfp_wheat_Lahore,2017,0,1.00000000,without the row,5
+recal,wfp_wheat_Lahore,2018,0,1.00000000,without the row,5
+pr36,wfp_wheat_Lahore,2018,0,1.00000000,without the row,5
+median,wfp_wheat_Lahore,2018,0,1.00000000,without the row,5
+recal,wfp_wheat_Lahore,2019,0,1.00000000,without the row,5
+pr36,wfp_wheat_Lahore,2019,0,1.00000000,without the row,5
+median,wfp_wheat_Lahore,2019,0,1.00000000,without the row,5
+recal,wfp_wheat_Lahore,2020,0,1.00000000,without the row,5
+pr36,wfp_wheat_Lahore,2020,1,1.12845638,without the row,5
+median,wfp_wheat_Lahore,2020,1,1.12845638,without the row,5
+recal,wfp_wheat_Lahore,2021,8,1.12759808,without the row,5
+pr36,wfp_wheat_Lahore,2021,8,1.12759808,without the row,5
+median,wfp_wheat_Lahore,2021,8,1.12759808,without the row,5
+recal,wfp_wheat_Lahore,2022,5,1.25471844,without the row,5
+pr36,wfp_wheat_Lahore,2022,8,1.63995856,without the row,5
+median,wfp_wheat_Lahore,2022,8,1.63995856,without the row,5
+recal,wfp_wheat_Lahore,2023,8,0.94860729,without the row,5
+pr36,wfp_wheat_Lahore,2023,8,0.94860729,without the row,5
+median,wfp_wheat_Lahore,2023,8,0.94860729,without the row,5
+recal,wfp_wheat_Lahore,2024,0,1.00000000,without the row,5
+pr36,wfp_wheat_Lahore,2024,8,0.74801075,without the row,5
+median,wfp_wheat_Lahore,2024,8,0.74801075,without the row,5
+recal,wfp_wheat_Lahore,2025,0,1.00000000,without the row,5
+pr36,wfp_wheat_Lahore,2025,7,1.41805374,without the row,5
+median,wfp_wheat_Lahore,2025,7,1.41805374,without the row,5
+recal,wfp_wheat_Multan,2013,8,1.10612645,without the row,5
+pr36,wfp_wheat_Multan,2013,8,1.10612645,without the row,5
+median,wfp_wheat_Multan,2013,8,1.10612645,without the row,5
+recal,wfp_wheat_Multan,2014,8,0.92859264,without the row,5
+pr36,wfp_wheat_Multan,2014,8,0.92859264,without the row,5
+median,wfp_wheat_Multan,2014,8,0.92859264,without the row,5
+recal,wfp_wheat_Multan,2015,3,0.94682557,without the row,5
+pr36,wfp_wheat_Multan,2015,0,1.00000000,without the row,5
+median,wfp_wheat_Multan,2015,3,0.94682557,without the row,5
+recal,wfp_wheat_Multan,2016,0,1.00000000,without the row,5
+pr36,wfp_wheat_Multan,2016,0,1.00000000,without the row,5
+median,wfp_wheat_Multan,2016,0,1.00000000,without the row,5
+recal,wfp_wheat_Multan,2017,0,1.00000000,without the row,5
+pr36,wfp_wheat_Multan,2017,0,1.00000000,without the row,5
+median,wfp_wheat_Multan,2017,0,1.00000000,without the row,5
+recal,wfp_wheat_Multan,2018,6,1.02183717,without the row,5
+pr36,wfp_wheat_Multan,2018,7,1.00826340,without the row,5
+median,wfp_wheat_Multan,2018,6,1.02183717,without the row,5
+recal,wfp_wheat_Multan,2019,1,1.04811814,without the row,5
+pr36,wfp_wheat_Multan,2019,1,1.04811814,without the row,5
+median,wfp_wheat_Multan,2019,1,1.04811814,without the row,5
+recal,wfp_wheat_Multan,2020,7,1.44839222,without the row,5
+pr36,wfp_wheat_Multan,2020,8,1.42659102,without the row,5
+median,wfp_wheat_Multan,2020,8,1.42659102,without the row,5
+recal,wfp_wheat_Multan,2021,6,1.09885356,without the row,5
+pr36,wfp_wheat_Multan,2021,8,1.08768994,without the row,5
+median,wfp_wheat_Multan,2021,6,1.09885356,without the row,5
+recal,wfp_wheat_Multan,2022,5,1.25532333,without the row,5
+pr36,wfp_wheat_Multan,2022,5,1.25532333,without the row,5
+median,wfp_wheat_Multan,2022,5,1.25532333,without the row,5
+recal,wfp_wheat_Multan,2023,8,0.97745909,without the row,5
+pr36,wfp_wheat_Multan,2023,8,0.97745909,without the row,5
+median,wfp_wheat_Multan,2023,8,0.97745909,without the row,5
+recal,wfp_wheat_Multan,2024,2,0.93449746,without the row,5
+pr36,wfp_wheat_Multan,2024,2,0.93449746,without the row,5
+median,wfp_wheat_Multan,2024,8,0.74694296,without the row,5
+recal,wfp_wheat_Multan,2025,0,1.00000000,without the row,5
+pr36,wfp_wheat_Multan,2025,8,1.60977194,without the row,5
+median,wfp_wheat_Multan,2025,6,1.37513403,without the row,5
+recal,wfp_wheat_Peshawar,2013,8,1.12572121,without the row,5
+pr36,wfp_wheat_Peshawar,2013,8,1.12572121,without the row,5
+median,wfp_wheat_Peshawar,2013,8,1.12572121,without the row,5
+recal,wfp_wheat_Peshawar,2014,8,0.89529565,without the row,5
+pr36,wfp_wheat_Peshawar,2014,7,0.96164912,without the row,5
+median,wfp_wheat_Peshawar,2014,8,0.89529565,without the row,5
+recal,wfp_wheat_Peshawar,2015,0,1.00000000,without the row,5
+pr36,wfp_wheat_Peshawar,2015,0,1.00000000,without the row,5
+median,wfp_wheat_Peshawar,2015,0,1.00000000,without the row,5
+recal,wfp_wheat_Peshawar,2016,0,1.00000000,without the row,5
+pr36,wfp_wheat_Peshawar,2016,0,1.00000000,without the row,5
+median,wfp_wheat_Peshawar,2016,0,1.00000000,without the row,5
+recal,wfp_wheat_Peshawar,2017,0,1.00000000,without the row,5
+pr36,wfp_wheat_Peshawar,2017,0,1.00000000,without the row,5
+median,wfp_wheat_Peshawar,2017,0,1.00000000,without the row,5
+recal,wfp_wheat_Peshawar,2018,0,1.00000000,without the row,5
+pr36,wfp_wheat_Peshawar,2018,0,1.00000000,without the row,5
+median,wfp_wheat_Peshawar,2018,0,1.00000000,without the row,5
+recal,wfp_wheat_Peshawar,2019,0,1.00000000,without the row,5
+pr36,wfp_wheat_Peshawar,2019,0,1.00000000,without the row,5
+median,wfp_wheat_Peshawar,2019,0,1.00000000,without the row,5
+recal,wfp_wheat_Peshawar,2020,0,1.00000000,without the row,5
+pr36,wfp_wheat_Peshawar,2020,2,1.25426497,without the row,5
+median,wfp_wheat_Peshawar,2020,0,1.00000000,without the row,5
+recal,wfp_wheat_Peshawar,2021,6,1.06697030,without the row,5
+pr36,wfp_wheat_Peshawar,2021,8,1.08963712,without the row,5
+median,wfp_wheat_Peshawar,2021,6,1.06697030,without the row,5
+recal,wfp_wheat_Peshawar,2022,5,1.22237007,without the row,5
+pr36,wfp_wheat_Peshawar,2022,6,1.20086699,without the row,5
+median,wfp_wheat_Peshawar,2022,5,1.22237007,without the row,5
+recal,wfp_wheat_Peshawar,2023,1,0.91034799,without the row,5
+pr36,wfp_wheat_Peshawar,2023,8,0.83040892,without the row,5
+median,wfp_wheat_Peshawar,2023,2,0.92462474,without the row,5
+recal,wfp_wheat_Peshawar,2024,0,1.00000000,without the row,5
+pr36,wfp_wheat_Peshawar,2024,2,0.92433313,without the row,5
+median,wfp_wheat_Peshawar,2024,0,1.00000000,without the row,5
+recal,wfp_wheat_Peshawar,2025,0,1.00000000,without the row,5
+pr36,wfp_wheat_Peshawar,2025,8,1.69052180,without the row,5
+median,wfp_wheat_Peshawar,2025,0,1.00000000,without the row,5
+recal,wfp_wheat_Quetta,2018,0,1.00000000,without the row,5
+pr36,wfp_wheat_Quetta,2018,0,1.00000000,without the row,5
+median,wfp_wheat_Quetta,2018,0,1.00000000,without the row,5
+recal,wfp_wheat_Quetta,2019,0,1.00000000,without the row,5
+pr36,wfp_wheat_Quetta,2019,0,1.00000000,without the row,5
+median,wfp_wheat_Quetta,2019,0,1.00000000,without the row,5
+recal,wfp_wheat_Quetta,2020,0,1.00000000,without the row,5
+pr36,wfp_wheat_Quetta,2020,0,1.00000000,without the row,5
+median,wfp_wheat_Quetta,2020,0,1.00000000,without the row,5
+recal,wfp_wheat_Quetta,2021,0,1.00000000,without the row,5
+pr36,wfp_wheat_Quetta,2021,0,1.00000000,without the row,5
+median,wfp_wheat_Quetta,2021,0,1.00000000,without the row,5
+recal,wfp_wheat_Quetta,2022,0,1.00000000,without the row,5
+pr36,wfp_wheat_Quetta,2022,0,1.00000000,without the row,5
+median,wfp_wheat_Quetta,2022,0,1.00000000,without the row,5
+recal,wfp_wheat_Quetta,2023,0,1.00000000,without the row,5
+pr36,wfp_wheat_Quetta,2023,8,0.79417144,without the row,5
+median,wfp_wheat_Quetta,2023,8,0.79417144,without the row,5
+recal,wfp_wheat_Quetta,2024,0,1.00000000,without the row,5
+pr36,wfp_wheat_Quetta,2024,0,1.00000000,without the row,5
+median,wfp_wheat_Quetta,2024,0,1.00000000,without the row,5
+recal,wfp_wheat_Quetta,2025,0,1.00000000,without the row,5
+pr36,wfp_wheat_Quetta,2025,0,1.00000000,without the row,5
+median,wfp_wheat_Quetta,2025,0,1.00000000,without the row,5
