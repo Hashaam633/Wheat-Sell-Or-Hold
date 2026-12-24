@@ -6,7 +6,7 @@
 #
 # It may be started again at any time. Everything it installs or makes is in one folder, wheat_rerun in the home folder.
 set -u -o pipefail
-COMMIT="${COMMIT:-a0ff63a9f6f4a2592a85b4c13b978fd7535f35fe}"
+COMMIT="${COMMIT:-c57add1a7dbdf1168805157b55020d0e42b8a441}"
 REPO="${REPO:-https://github.com/Hashaam633/Wheat-Sell-Or-Hold.git}"
 DIR="${DIR:-$HOME/wheat_rerun}"
 TOOLS="$DIR/tools"

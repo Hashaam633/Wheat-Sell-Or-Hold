@@ -2,7 +2,7 @@
 
 Third addendum to the registered analysis plan for *When Does Probabilistic Forecasting Pay? Evidence From Wheat Sell-or-Hold Decisions in Pakistan*
 
-Muhammad Hashaam, Hamza Chaudhary, Haroon Bilal, Daniyal Adeeb, Jawad Hassan. Department of Artificial Intelligence, University of Management and Technology, Lahore, Pakistan. Version 2, December 23, 2026.
+Muhammad Hashaam, Hamza Chaudhary, Haroon Bilal, Daniyal Adeeb, Jawad Hassan. Department of Artificial Intelligence, University of Management and Technology, Lahore, Pakistan. Version 2, December 23, 2026 (commit numbers updated December 24, 2026).
 
 ## 1. Summary
 
@@ -12,7 +12,7 @@ This addendum registers a test of that comparison in another setting, before any
 
 The test is not a forecast of future prices. The harvests are in the past. What is fixed in advance is the question, the data, the rules, the code and how the result will be read.
 
-**Version 2.** Version 1 (also December 23, 2026) was never registered. It is kept in the public code repository (commit 9f1ba4b). After an outside review of the draft we made the reading of the result exact (Section 6), listed the technical settings and the numbers we will report (Sections 3 and 6), and added a log (Section 9). No question, rule, model, state, year, cost, margin or test changed, and no U.S. price had been opened.
+**Version 2.** Version 1 (also December 23, 2026) was never registered. It is kept in the public code repository (commit 6ec7188). After an outside review of the draft we made the reading of the result exact (Section 6), listed the technical settings and the numbers we will report (Sections 3 and 6), and added a log (Section 9). No question, rule, model, state, year, cost, margin or test changed, and no U.S. price had been opened.
 
 ## 2. What we know when registering
 
