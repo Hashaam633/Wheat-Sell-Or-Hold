@@ -1,7 +1,7 @@
 # Outside test on U.S. wheat, corn and soybean prices
 
 `PROTOCOL.md` is the plan. It was written, and the code below was finished and tested on made-up prices, before any U.S. price was
-downloaded. Status: prepared, not yet registered (see `LOG.md`). `run_us.sh` stops until `registration.txt` holds the OSF link.
+downloaded. Status: registered on December 25, 2026 (https://osf.io/wr69y, embargoed), not yet run (see `LOG.md`). `run_us.sh` stops until `registration.txt` holds the OSF link.
 
 | File | What it does |
 | --- | --- |

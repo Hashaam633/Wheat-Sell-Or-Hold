@@ -39,7 +39,7 @@ does not plan anything in advance: it says which additions were made when the re
 
 `external_us/PROTOCOL.md` lists what we know when registering. It was finished on December 23 and has not been registered yet. Section 2 now also
 says what the Pakistani data showed after that date (one paragraph). The other 20 files that the registration lists with their checksums, and all
-other parts of the protocol, are unchanged, except for a note that the repository is private at present.
+other parts of the protocol, are unchanged.
 
 ## 4. A tie in one list
 
