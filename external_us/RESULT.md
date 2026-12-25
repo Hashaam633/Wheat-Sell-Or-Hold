@@ -10,10 +10,11 @@ The simple method (the median forecast with the spread of its own recent errors)
 
 ## 2. What was done, and when (Pakistan time, UTC+5)
 
-- The protocol and the code were filed on December 25, 2026, before 20:39, and approved by email before 20:50.
+- The protocol and the code were registered on December 25, 2026, at 20:38, and approved by email before 20:50.
 - The first price file was saved at 21:30. The Quick Stats site refused the authors’ usual connection, so the three files were exported through a virtual private network (VPN). They are the site’s own exports. The interest rate was downloaded from FRED at 21:44.
 - The test ran once, from 21:45 to 00:22 on December 26. No model failed to fit and no program stopped.
 - A second program, which shares no code with the registered one and was written before any result was known, found the same month and value for all 19,412 sales that it compared.
+- On December 26 the main numbers of this report were added to the registration as an update.
 - The filed PDF is version 2c and the filed code archive version 2d. They differ only in the words of the protocol that say whether the code repository is public. The PDF counts as the registered text. The repository is private while the paper is under review and will be public when the paper is published.
 
 ## 3. The main test
