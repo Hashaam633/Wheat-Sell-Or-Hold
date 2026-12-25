@@ -12,7 +12,7 @@ This addendum registers a test of that comparison in another setting, before any
 
 The test is not a forecast of future prices. The harvests are in the past. What is fixed in advance is the question, the data, the rules, the code and how the result will be read.
 
-**Version 2.** Version 1 (also December 23, 2026) was never registered. It is kept in the public code repository (commit 6ec7188). After an outside review of the draft we made the reading of the result exact (Section 6), listed the technical settings and the numbers we will report (Sections 3 and 6), and added a log (Section 9). No question, rule, model, state, year, cost, margin or test changed, and no U.S. price had been opened. On December 25, 2026, the paragraph “Learned after December 23” was added to Section 2; nothing else changed, and still no U.S. price had been opened.
+**Version 2.** Version 1 (also December 23, 2026) was never registered. It is kept in our code repository (commit 6ec7188), which is private at present. After an outside review of the draft we made the reading of the result exact (Section 6), listed the technical settings and the numbers we will report (Sections 3 and 6), and added a log (Section 9). No question, rule, model, state, year, cost, margin or test changed, and no U.S. price had been opened. On December 25, 2026, we added the paragraph “Learned after December 23” to Section 2 and the note that the repository is private; nothing else changed, and still no U.S. price had been opened.
 
 ## 2. What we know when registering
 
