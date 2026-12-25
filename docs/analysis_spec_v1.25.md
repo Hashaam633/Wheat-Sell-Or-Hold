@@ -35,7 +35,13 @@ does not plan anything in advance: it says which additions were made when the re
 - **Rule for the text.** Where a statement of the paper rests on a p-value that lies on the other side of 0.05 on the Mac, the statement is
   changed: it gives the values and no longer calls them significant. The stored results stay those of the reference computer.
 
-## 3. A tie in one list
+## 3. The protocol of the U.S. test
+
+`external_us/PROTOCOL.md` lists what we know when registering. It was finished on December 23 and has not been registered yet. Section 2 now also
+says what the Pakistani data showed after that date (one paragraph). The other 20 files that the registration lists with their checksums, and all
+other parts of the protocol, are unchanged.
+
+## 4. A tie in one list
 
 `code/guarantee_diagnostics.py` lists the three harvests with the largest squared errors. For the forecast of no payment, 2016 and 2017 tie
 exactly for the third place, and the two computers listed different ones. The later harvest now comes first in a tie. This

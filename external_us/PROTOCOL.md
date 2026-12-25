@@ -2,7 +2,7 @@
 
 Third addendum to the registered analysis plan for *When Does Probabilistic Forecasting Pay? Evidence From Wheat Sell-or-Hold Decisions in Pakistan*
 
-Muhammad Hashaam, Hamza Chaudhary, Haroon Bilal, Daniyal Adeeb, Jawad Hassan. Department of Artificial Intelligence, University of Management and Technology, Lahore, Pakistan. Version 2, December 23, 2026 (commit numbers updated December 24, 2026).
+Muhammad Hashaam, Hamza Chaudhary, Haroon Bilal, Daniyal Adeeb, Jawad Hassan. Department of Artificial Intelligence, University of Management and Technology, Lahore, Pakistan. Version 2, December 23, 2026 (commit numbers updated December 24, 2026; one paragraph added to Section 2 on December 25, 2026).
 
 ## 1. Summary
 
@@ -12,7 +12,7 @@ This addendum registers a test of that comparison in another setting, before any
 
 The test is not a forecast of future prices. The harvests are in the past. What is fixed in advance is the question, the data, the rules, the code and how the result will be read.
 
-**Version 2.** Version 1 (also December 23, 2026) was never registered. It is kept in the public code repository (commit 6ec7188). After an outside review of the draft we made the reading of the result exact (Section 6), listed the technical settings and the numbers we will report (Sections 3 and 6), and added a log (Section 9). No question, rule, model, state, year, cost, margin or test changed, and no U.S. price had been opened.
+**Version 2.** Version 1 (also December 23, 2026) was never registered. It is kept in the public code repository (commit 6ec7188). After an outside review of the draft we made the reading of the result exact (Section 6), listed the technical settings and the numbers we will report (Sections 3 and 6), and added a log (Section 9). No question, rule, model, state, year, cost, margin or test changed, and no U.S. price had been opened. On December 25, 2026, the paragraph “Learned after December 23” was added to Section 2; nothing else changed, and still no U.S. price had been opened.
 
 ## 2. What we know when registering
 
@@ -26,6 +26,8 @@ The test is not a forecast of future prices. The harvests are in the past. What 
 | Recent errors − all past errors | +2.95 (+0.20 to +6.15) | Exploratory |
 
 With the safety-first rule, sales below the cost of production fell from 9 of 60 with the median to 2 with either way of describing risk. When all methods use the same fallback in months in which no sale is safe, the fall is only from 9 to 7, and without 2025 from 4 to 3. With the seven models used in this test, instead of the paper’s eleven, the first difference in Pakistan is +1.61 (−0.35 to +3.82).
+
+**Learned after December 23, while this document waited for its registration** (from the Pakistani data only, for drafts v1.24 and v1.25 of the paper). DeepAR and the transformer, two of the paper’s eleven models, were trained again in 15 runs, with other random starts, without one training series or as larger networks. The first difference stayed positive in all 15 runs (+1.15 to +5.05). Its interval includes zero in 14 of them and lies just above zero in one (+0.02 to +10.64). Recent errors − median alone, which the table does not list, is +1.87 (−0.33 to +4.21) in the paper and +1.30 to +3.57 in these runs, with an interval above zero in ten. If waiting must promise more than a threshold of 0.25 to 2 percent, the first difference lies between +0.47 and +2.86, and every interval includes zero. With the safety-first rule and its own fallback the recent errors brought in Rs32 more per 40 kg than the distribution (Rs3 to Rs60). All these runs use the same 13 harvests. The two networks are not part of the test registered here, and none of its choices was changed because of these results.
 
 **About the U.S. data.** We have not opened a table of state prices, and we have made no forecast and no decision with U.S. data. We know: the number of months with a published value for each state and crop, from the row counter of the USDA database; the usual harvest dates; the general history of U.S. grain prices, such as the price peaks of 1996, 2008, 2012 and 2022; and a few national monthly wheat prices (some months of 2016 and one of 2024) that appeared in search results while we looked for the documentation. The code was tested on made-up prices only.
 

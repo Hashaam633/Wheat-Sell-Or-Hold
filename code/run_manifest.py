@@ -1,9 +1,10 @@
 """
 Added in v1.22: records how a full run was made, so that a reader can tell what was rebuilt and from what.
 
-Writes docs/run_manifest_v1.24.json: the commit, the commands, the processor and the matrix routines (OpenBLAS kernels) actually in
+Writes docs/run_manifest_v1.25.json: the commit, the commands, the processor and the matrix routines (OpenBLAS kernels) actually in
 use, the versions of Python and of the packages in requirements.txt, the fixed random seeds, and SHA-256 checksums of every input
-file (data/, the stored GPU forecasts in results/colab_raw/ and the notebook) and of every result and figure.
+file (data/, the stored GPU forecasts in results/colab_raw/ and results/deep_refits/, the numbers of the Apple computer and the notebook) and of
+every result and figure.
 Usage, from the repository root after bash run_all.sh:  python code/run_manifest.py [minutes the run took] [a note on the run]
 """
 import datetime
@@ -71,7 +72,7 @@ if __name__ == '__main__':
              commands=['OPENBLAS_CORETYPE=SkylakeX bash run_all.sh', 'python code/run_manifest.py'], minutes=float(sys.argv[1]) if len(sys.argv) > 1 else None, note=sys.argv[2] if len(sys.argv) > 2 else None,
              python=platform.python_version(), system=platform.platform(), cpu=cpu, cores=os.cpu_count(), avx512=' avx512f' in flags, openblas_coretype=os.environ.get('OPENBLAS_CORETYPE'), blas=blas(),
              packages={p: metadata.version(p) for p in pk}, seeds=seeds(),
-             recomputed='every file in results/ and figures/ except the stored GPU forecasts in results/colab_raw/ (DeepAR, temporal fusion transformer, Chronos-Bolt, Chronos-2, TimesFM 2.5), the registration files results/prospective_*_registration.json, the archives of earlier drafts, the computing time in results/screen_timing.json, which is measured once, and the stored refits of the two networks in results/network_row_refits.csv.gz (code/unit_check_networks.py --train)',
-             inputs={**tree('data'), **tree('results/colab_raw'), **tree('colab')}, outputs={**tree('results', ('results/colab_raw', 'results/archive_')), **tree('figures')})
-    json.dump(M, open(os.path.join(ROOT, 'docs', 'run_manifest_v1.24.json'), 'w'), indent=1)
+             recomputed='every file in results/ and figures/ except the stored GPU forecasts in results/colab_raw/ (DeepAR, temporal fusion transformer, Chronos-Bolt, Chronos-2, TimesFM 2.5) and in results/deep_refits/ (15 new trainings of the first two), the registration files results/prospective_*_registration.json, the archives of earlier drafts, the computing time in results/screen_timing.json, which is measured once, and the stored refits of the two networks in results/network_row_refits.csv.gz (code/unit_check_networks.py --train)',
+             inputs={**tree('data'), **tree('results/colab_raw'), **tree('results/deep_refits'), **tree('docs/rerun_apple_m1', ('docs/rerun_apple_m1/differences.csv', 'docs/rerun_apple_m1/README.md')), **tree('colab')}, outputs={**tree('results', ('results/colab_raw', 'results/deep_refits/', 'results/archive_')), **tree('figures')})
+    json.dump(M, open(os.path.join(ROOT, 'docs', 'run_manifest_v1.25.json'), 'w'), indent=1)
     print(len(M['inputs']), 'inputs,', len(M['outputs']), 'outputs; commit', M['commit'], '; kernels', M['blas'])

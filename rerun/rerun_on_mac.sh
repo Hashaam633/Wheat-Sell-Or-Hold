@@ -30,7 +30,8 @@ cd "$DIR/repo" || stop "the folder $DIR/repo is missing."
 [ -d .git ] || git init --quiet
 git fetch --quiet --depth 1 "$REPO" "$COMMIT" || stop "the download failed. Check the internet connection and start again."
 git checkout --quiet --force --detach FETCH_HEAD || stop "the code could not be unpacked."
-echo "code version $(git rev-parse --short HEAD)"
+VERSION=$(git rev-parse --short HEAD); ZIP="wheat_rerun_report_$VERSION.zip"      # the file name says which version ran
+echo "code version $VERSION"
 
 say "Step 3 of 5: Python and its libraries"
 [ -x .venv/bin/python ] || uv venv --quiet --python 3.13 .venv || stop "Python could not be installed."
@@ -64,9 +65,9 @@ if [ "$CODE" = 0 ]; then
 else
   { echo "The analysis stopped with an error (code $CODE). The last lines were:"; tail -15 "$DIR/rerun_log.txt"; } | tee "$DIR/rerun_summary.txt"
 fi
-cd "$DIR" && rm -f wheat_rerun_report.zip
-zip -q wheat_rerun_report.zip rerun_log.txt rerun_summary.txt rerun_report.json paper_numbers.json risk_information_rows.csv.gz safety_first_audit_rows.csv rerun_differences_by_field.csv 2>/dev/null
-[ -f wheat_rerun_report.zip ] || stop "the report could not be packed. Please send the file $DIR/rerun_log.txt to Hashaam."
-printf '\nDONE. Please send this file to Hashaam:\n    %s/wheat_rerun_report.zip\n' "$DIR"
-[ "$(uname)" = Darwin ] && open -R wheat_rerun_report.zip
+cd "$DIR" && rm -f "$ZIP"
+zip -q "$ZIP" rerun_log.txt rerun_summary.txt rerun_report.json paper_numbers.json risk_information_rows.csv.gz safety_first_audit_rows.csv rerun_differences_by_field.csv 2>/dev/null
+[ -f "$ZIP" ] || stop "the report could not be packed. Please send the file $DIR/rerun_log.txt to Hashaam."
+printf '\nDONE. Please send this file to Hashaam:\n    %s/%s\n' "$DIR" "$ZIP"
+[ "$(uname)" = Darwin ] && open -R "$ZIP"
 exit 0
