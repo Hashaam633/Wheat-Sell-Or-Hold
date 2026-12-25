@@ -315,6 +315,15 @@ def test_a_refitted_forecast_below_zero_becomes_one_percent_of_the_price():
     assert np.allclose(x, np.maximum(q / 3000.0, 0.01)) and (np.diff(x) >= 0).all() and x[0] == pytest.approx(0.01)
 
 
+def test_a_list_sorted_by_a_score_is_compared_model_by_model():
+    import rerun_differences as RD
+    ref = {'mcs_all': [{'model': 'msar', 'mcs_pvalue': 0.043}, {'model': 'ens', 'mcs_pvalue': 0.145}], 'cash': [{'model': 'm5', 'p_m5s': 0.043}, {'model': 'm5', 'p_m5s': 0.60}]}
+    mac = {'mcs_all': [{'model': 'ens', 'mcs_pvalue': 0.160}, {'model': 'msar', 'mcs_pvalue': 0.040}], 'cash': [{'model': 'm5', 'p_m5s': 0.061}, {'model': 'm5', 'p_m5s': 0.60}]}
+    A = dict(RD.leaves(ref)); assert len(RD.sides(A, dict(RD.leaves(mac)))[0]) == 3               # by position two of the three are false alarms
+    moved = []; crossed, total = RD.sides(A, dict(RD.leaves(RD.align(ref, mac, moved))))
+    assert moved == ['mcs_all'] and total == 4 and crossed == [(('cash', '0', 'p_m5s'), 0.043, 0.061)]
+
+
 @pytest.mark.stored_results
 def test_headline_numbers_round_to_what_is_printed():
     import headline_numbers as HN

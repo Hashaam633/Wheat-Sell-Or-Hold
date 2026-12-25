@@ -3,9 +3,11 @@ Compare the results of a finished run (bash run_all.sh) on another computer with
 (added in v1.23; defined in docs/analysis_spec_v1.23.md, part 2, before such a run was made).
 
 The stored results are read from git (the commit that is checked out), so the folder must be a git clone.
-Outputs: results/rerun_report.json and the same as text on the screen.
+Outputs: results/rerun_report.json and the same as text on the screen; since v1.25 also results/rerun_differences_by_field.csv, every number
+that is not identical, and the p-values that lie on the other side of 0.05. Lists sorted by a score are compared model by model.
 Usage  : python code/compare_run.py
 """
+import csv
 import gzip
 import io
 import json
@@ -20,6 +22,7 @@ import time
 import numpy as np
 import pandas as pd
 
+import rerun_differences as RD
 from paths import RESULTS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -81,7 +84,7 @@ def computer():
 def main():
     head = git('rev-parse', 'HEAD').decode().strip(); path = lambda f: os.path.join(RESULTS, f)
     ref = lambda f: git('show', f'HEAD:results/{f}'); new = lambda f: open(path(f), 'rb').read()
-    A, B = dict(leaves(json.loads(ref('paper_numbers.json')))), dict(leaves(json.loads(new('paper_numbers.json'))))
+    J0, moved = json.loads(ref('paper_numbers.json')), []; J1 = RD.align(J0, json.loads(new('paper_numbers.json')), moved); A, B = dict(leaves(J0)), dict(leaves(J1))
     R = {'commit': head, 'date': time.strftime('%Y-%m-%d %H:%M'), 'computer': computer(), 'main': {}}
     print(f"Computer: {R['computer']['processor']}, {R['computer']['system']}; matrix routines: {R['computer']['matrix_routines']}\n")
 
@@ -108,6 +111,15 @@ def main():
     rel = np.array([0.0 if A[k] == B[k] or (math.isnan(A[k]) and math.isnan(B[k])) else abs(A[k] - B[k]) / max(abs(A[k]), abs(B[k]), 1e-12) for k in common])
     R['numbers'] = dict(compared=len(common), identical=int((rel == 0).sum()), within_0_1_percent=int((rel <= 1e-3).sum()), within_1_percent=int((rel <= 1e-2).sum()), only_in_one=len(other))
     print(f"\nNumbers in results/paper_numbers.json: {len(common):,} compared; {R['numbers']['identical']:,} identical, {R['numbers']['within_0_1_percent']:,} within 0.1 percent, {R['numbers']['within_1_percent']:,} within 1 percent; {len(other)} only in one of the two")
+
+    with open(path('rerun_differences_by_field.csv'), 'w', newline='', encoding='utf-8') as f:
+        w = csv.writer(f, lineterminator='\n'); w.writerow(['entry', 'stored', 'here', 'absolute_difference', 'relative_difference'])
+        for k, r in zip(common, rel):
+            if r > 0:
+                w.writerow([k.lstrip('/'), repr(A[k]), repr(B[k]), f'{abs(A[k] - B[k]):.6g}', f'{r:.6g}'])
+    cross, total = RD.sides(dict(RD.leaves(J0)), dict(RD.leaves(J1)))
+    R['only in one'] = other; R['lists in another order'] = moved; R['p-values'] = dict(total=total, on_another_side_of_0_05=[['/'.join(k), a, b] for k, a, b in cross])
+    print(f'p-values on the other side of 0.05: {len(cross)} of {total:,}; lists in another order: {len(moved)}; every difference is in results/rerun_differences_by_field.csv')
 
     files = [f for f in git('ls-files', 'results', 'figures').decode().split('\n') if re.search(r'\.(csv|gz|json)$', f)]; same = 0
     for f in files:

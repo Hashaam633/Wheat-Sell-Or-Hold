@@ -97,11 +97,15 @@
    "9, 7, 7"
   ]
  },
+ "lists in another order": [
+  "mcs_all",
+  "stepm_all"
+ ],
  "entries on one side only": {
   "list of models whose sales differ from an archived draft": 12,
   "exact tie between two harvests": 10
  },
- "words or flags that differ": 49,
+ "words or flags that differ": 43,
  "by model": {
   "snaive": {
    "numbers": 78,
@@ -158,9 +162,9 @@
  },
  "p-values": {
   "total": 3872,
-  "on another side of 0.05": 27,
-  "no longer below": 16,
-  "now below": 11,
+  "on another side of 0.05": 25,
+  "no longer below": 15,
+  "now below": 10,
   "which": [
    {
     "field": "cash_credit/cash/0/p_m5s",
@@ -201,11 +205,6 @@
     "field": "cash_credit/cash/8/p_m5s",
     "stored": 0.048828125,
     "mac": 0.0615234375
-   },
-   {
-    "field": "mcs_all/5/mcs_pvalue",
-    "stored": 0.0426,
-    "mac": 0.1604
    },
    {
     "field": "partial_tests/69/p_one_sided",
@@ -271,11 +270,6 @@
     "field": "ablation/72/p_one_sided",
     "stored": 0.0625,
     "mac": 0.03125
-   },
-   {
-    "field": "mcs_all/6/mcs_pvalue",
-    "stored": 0.145,
-    "mac": 0.0404
    },
    {
     "field": "partial_tests/3/p_one_sided",
@@ -509,6 +503,46 @@
    "p gap m5 mac": 0.349609375
   }
  ],
+ "cash needs, harvests in which M5 differs": {
+  "base": {
+   "2018": [
+    -0.6323319787587933,
+    -0.49014218546611366
+   ]
+  },
+  "cash25_Jul_nocredit": {
+   "2021": [
+    4.578404196287411,
+    2.7299662517213275
+   ]
+  },
+  "cash25_Jul_credit+10": {
+   "2021": [
+    5.2469051447050274,
+    2.8336896312099347
+   ]
+  },
+  "cash25_Jul_credit+25": {
+   "2014": [
+    -0.10066143736878752,
+    -2.1943219248870216
+   ],
+   "2021": [
+    3.119676240414848,
+    0.4131076155031721
+   ],
+   "2025": [
+    51.44694892331152,
+    46.7800900453234
+   ]
+  },
+  "cash25_Jul_credit+50": {
+   "2025": [
+    18.578521979284133,
+    18.982256246441697
+   ]
+  }
+ },
  "error windows, recent errors minus distribution": {
   "pr24": {
    "stored": {
@@ -587,6 +621,101 @@
     "ci90": [
      -2.6332590666666675,
      1.3453000583333363
+    ]
+   }
+  }
+ },
+ "apple": {
+  "h1_same_month": 52,
+  "h1": {
+   "mean": -0.3629750307692326,
+   "ci90": [
+    -2.4772266571428605,
+    1.758175
+   ],
+   "p_greater": 0.625,
+   "positive": 2,
+   "negative": 3,
+   "zero": 8
+  },
+  "h1_ce": {
+   "mean": 0.09011466533846474,
+   "ci90": [
+    -1.889336190850185,
+    2.104433914851808
+   ],
+   "p_greater": 0.5,
+   "positive": 2,
+   "negative": 3,
+   "zero": 8
+  },
+  "pr36 - recal": {
+   "mean": 2.235349653846154,
+   "ci90": [
+    -1.3837611875000029,
+    6.0026479642857185
+   ],
+   "p_greater": 0.16796875,
+   "positive": 6,
+   "negative": 3,
+   "zero": 4
+  },
+  "pr36_recal_same_month": 42,
+  "below_cost": {
+   "median": 9,
+   "pr": 4,
+   "pr36": 2,
+   "raw": 3,
+   "recal": 2
+  },
+  "m5 - sarima": {
+   "mean": 5.75697,
+   "ci90": [
+    -0.220981,
+    12.375204
+   ],
+   "p_greater": 0.073486,
+   "positive": 10,
+   "negative": 2,
+   "zero": 1
+  },
+  "scores": {
+   "median": 0.12419453526807436,
+   "recal": 0.09621460483286749,
+   "pr36": 0.09650189961208527
+  }
+ },
+ "error windows and risk aversion": {
+  "combinations": 20,
+  "interval without zero, stored": [
+   "gamma 0|pr36 - recal",
+   "gamma 1|pr36 - recal"
+  ],
+  "interval without zero, mac": [
+   "gamma 0|pr36 - recal",
+   "gamma 1|pr36 - recal",
+   "gamma 1|pr48 - recal"
+  ],
+  "mac": {
+   "gamma 0|pr36 - recal": {
+    "mean": 1.4447029000000013,
+    "ci90": [
+     0.2771647055555601,
+     2.7658765000000045
+    ]
+   },
+   "gamma 1|pr36 - recal": {
+    "mean": 3.7154050846153814,
+    "ci90": [
+     0.39671491666666725,
+     7.67508879166666
+    ]
+   },
+   "gamma 1|pr48 - recal": {
+    "mean": 2.2946951807692253,
+    "ci90": [
+     0.018168199999993816,
+     4.344121133333313
     ]
    }
   }

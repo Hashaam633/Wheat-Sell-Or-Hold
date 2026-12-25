@@ -23,6 +23,12 @@ does not plan anything in advance: it says which additions were made when the re
   and relative difference; entries that only one side has, with the reason; the forecasting models whose scores or decisions differ at all.
 - **Values near a limit.** All one- and two-sided p-values that lie on different sides of 0.05 on the two computers. An entry counts as a
   p-value if the name of its field says so (`p`, `p_...`, `..._p`, `...pvalue`, `p_value...`).
+- **Lists sorted by a score** are first put into the same order. The report compares lists by position. In the two lists of the tests between
+  models, the Markov-switching model and the ensemble, whose scores are nearly equal, trade places on the Mac. A first version of the
+  comparison read this as two more p-values on the other side of 0.05 (27 instead of 25). A co-author's own count, 25, showed the mistake.
+- **Three kinds of processor.** The paper already reports the main results with the matrix routines of an older processor type
+  (`code/kernel_check.py`, `code/theory_checks.py`). M5 minus SARIMA and the scores are added there, so that the reference computer, the older
+  routines and the Mac can be shown side by side.
 - **Rule for the text.** Where a statement of the paper rests on a p-value that lies on the other side of 0.05 on the Mac, the statement is
   changed: it gives the values and no longer calls them significant. The stored results stay those of the reference computer.
 

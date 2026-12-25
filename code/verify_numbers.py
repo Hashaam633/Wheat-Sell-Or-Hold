@@ -1222,12 +1222,40 @@ def walk(a, b, path=()):
 W_ = list(walk(rj, mj)); chk('v1.25 Mac: numbers compared', len(W_), RD_['numbers']['compared'], tol=0.5)
 close = lambda a, b, t: a == b or abs(a - b) <= t * max(abs(a), abs(b))
 chk('v1.25 Mac: identical', sum(a == b or (a != a and b != b) for _, a, b in W_), RD_['numbers']['identical'], tol=0.5); chk('v1.25 Mac: within 1 percent', sum(close(a, b, 0.01) or (a != a and b != b) for _, a, b in W_), RD_['numbers']['within_1_percent'], tol=0.5)
+def by_model(a, b, path=()):                                        # the same walk, but lists that hold the same models once each are paired by model, not by position
+    if isinstance(a, dict) and isinstance(b, dict):
+        for k in a:
+            if k in b: yield from by_model(a[k], b[k], path + (k,))
+    elif isinstance(a, list) and isinstance(b, list):
+        na, nb = [[z.get('model') for z in x if isinstance(z, dict)] for x in (a, b)]
+        if len(na) == len(a) == len(b) == len(set(na)) and None not in na and set(na) == set(nb): b = [b[nb.index(m_)] for m_ in na]
+        for i_, (x, y) in enumerate(zip(a, b)): yield from by_model(x, y, path + (i_,))
+    elif type(a) in (int, float) and type(b) in (int, float): yield path, a, b
 last = lambda p_: [z for z in p_ if isinstance(z, str) and not z.isdigit()][-1]; ispv = lambda n_: 'p' in n_.replace('pvalue', 'p').split('_') and n_ not in ('p_below', 'mean_p', 'p_may_mean_rs') and not n_.endswith('lt_05')
-pv_ = [(p_, a, b) for p_, a, b in W_ if ispv(last(p_)) and 0 <= a <= 1 and 0 <= b <= 1]; cr_ = [z for z in pv_ if (z[1] < 0.05) != (z[2] < 0.05)]
+pv_ = [(p_, a, b) for p_, a, b in by_model(rj, mj) if ispv(last(p_)) and 0 <= a <= 1 and 0 <= b <= 1]; cr_ = [z for z in pv_ if (z[1] < 0.05) != (z[2] < 0.05)]
 chk('v1.25 Mac: p-values', len(pv_), RD_['p-values']['total'], tol=0.5); chk('v1.25 Mac: p-values on another side of 0.05', len(cr_), RD_['p-values']['on another side of 0.05'], tol=0.5); chk('v1.25 Mac: no longer below', sum(z[1] < 0.05 for z in cr_), RD_['p-values']['no longer below'], tol=0.5)
 ck_ = [(a['p_m5s'], b['p_m5s']) for a, b in zip(rj['cash_credit']['cash'], mj['cash_credit']['cash'])]; chk('v1.25 Mac: cash needs, stored p below 0.05', sum(a < 0.05 for a, _ in ck_), sum(r['p stored'] < 0.05 for r in RD_['cash needs, M5 minus SARIMA']), tol=0.5); chk('v1.25 Mac: cash needs, Mac p below 0.05', sum(b < 0.05 for _, b in ck_), sum(r['p mac'] < 0.05 for r in RD_['cash needs, M5 minus SARIMA']), tol=0.5)
 chk('v1.25 Mac: stored cash results are still those of the paper', max(abs(a['p_m5s'] - b['p_m5s']) for a, b in zip(rj['cash_credit']['cash'], N['cash_credit']['cash'])), 0, tol=1e-12)
 for i_, r in enumerate(rj['fc']):
     d_ = sum(a != b for _, a, b in walk(r, mj['fc'][i_])) + sum(a != b for j_, q in enumerate(rj['prob_point_by_model']) if q['model'] in (r['model'], r['model'] + '+R') for _, a, b in walk(q, mj['prob_point_by_model'][j_])); chk(f"v1.25 Mac: numbers of {r['model']} that differ", d_, RD_['by model'][r['model']]['different'], tol=0.5)
+mcs = lambda d: sorted(r['model'] for r in d['mcs_all'] if r['mcs_pvalue'] >= 0.1); chk('v1.25 Mac: models in one 90 percent confidence set only', len(set(mcs(rj)) ^ set(mcs(mj))), 0, tol=0.5)
+# (e) the two settings of the reference computer: M5 minus SARIMA and the scores, by the second program
+import second_chain_networks as SN
+oth_ = {k: dict(v) for k, v in SCM.members.items()}
+for k, m_, q in SN.read(B + 'other_kernel_forecasts.csv.gz'):
+    if k in oth_ and m_ in oth_[k]: oth_[k][m_] = q
+KK_ = N['theory_checks']['kernel']; k5_ = {}
+for lab, M_ in (('stored', SCM.members), ('other', oth_)):
+    sale_ = {}
+    for mo_ in ('m5', 'sarima'):
+        P_ = SN.program_with({k: {str(i): v[mo_] for i in range(11)} for k, v in M_.items() if mo_ in v}); sale_[mo_] = {c: P_.monthly_rule('raw', *c) for c in cells}
+    d_ = [ce([sale_['m5'][c][1] for c in cells if c[1] == s_]) - ce([sale_['sarima'][c][1] for c in cells if c[1] == s_]) for s_ in S]; d_ = [x if abs(x) > 1e-6 else 0.0 for x in d_]; k5_[lab] = sale_
+    r_ = KK_[lab]['m5 - sarima']; chk(f'v1.25 processor, {lab}: M5 minus SARIMA', mv(d_), r_['mean'], tol=1e-4); chk(f'v1.25 processor, {lab}: its p-value', SCM.flip_p(d_, 0), r_['p_greater'], tol=1e-9)
+    for i_, e_ in enumerate(SCM.interval(d_)): chk(f"v1.25 processor, {lab}: its interval, {('lower', 'upper')[i_]} end", e_, r_['ci90'][i_], tol=2e-3)
+    sc_ = SN.program_with(M_).scores(cells[:1])
+    for w in ('median', 'raw', 'recal', 'pr', 'pr36'): chk(f'v1.25 processor, {lab}: score, {w}', sc_[w]['quantile_score'], KK_[lab]['scores'][w], tol=1e-6)
+for mo_ in ('m5', 'sarima'): chk(f'v1.25 processor: sale months of {mo_} that change', sum(k5_['stored'][mo_][c][0] != k5_['other'][mo_][c][0] for c in cells), KK_['changed_sale_months_by_model'][mo_], tol=0.5)
+for q_, i_ in (('mean', None), ('ci90', 0), ('ci90', 1), ('p_greater', None)):
+    a_ = N['rerun_differences']['apple']['m5 - sarima'][q_]; b_ = KK_['other']['m5 - sarima'][q_]; chk(f'v1.25 processor: M5 minus SARIMA on the Mac equals the older routines, {q_}{i_ if i_ is not None else ""}', a_ if i_ is None else a_[i_], b_ if i_ is None else b_[i_], tol=1e-5)
 
 print('\nALL MATCH' if all(ok_all) else '\nSOME MISMATCH', f'({sum(ok_all)}/{len(ok_all)})')

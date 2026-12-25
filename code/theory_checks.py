@@ -22,6 +22,7 @@ import numpy as np
 import pandas as pd
 
 import decisions_v3 as DV
+import deep_refits as DR
 import paired_tests as PT
 import point_risk as PR
 import rebuild_ways as RW
@@ -146,10 +147,19 @@ def main():
         Gn = pd.concat([full[~full.index.isin(old.index)], new[full.columns]], ignore_index=True)
         Q2 = RW.quantiles(Gn); S2 = RW.sales(Q2, price, pol); cs2 = {w: DV.build_cases(d.assign(model=w), price) for w, d in Q2.items()}
         S1 = RW.sales({w: Q[w] for w in ('raw', 'recal', 'pr', 'pr36')}, price, pol); RW.check(S1)
-        for lab, S in (('stored', S1), ('other', S2)):
+        rows = DR.evaluation_keys()
+
+        def m5_sarima(F):                                                # H6: both with their distribution as issued, seasonal certainty equivalent (added in v1.25)
+            Y = pd.concat([(lambda z: z[z.way == 'raw'].assign(way=m))(RW.sales(RW.quantiles(F, base=m), price, pol)) for m in ('m5', 'sarima')]).rename(columns={'V_B': 'V', 'k_B': 'k'})
+            return Y, short(Y, 'm5', 'sarima', 'ce')
+        ks = {}
+        for lab, S, F in (('stored', S1, full), ('other', S2, Gn)):
             X = S.rename(columns={'V_B': 'V', 'k_B': 'k'}); kk = X.pivot(index=KEY, columns='way', values='k')
             J['kernel'][lab] = {'h1_same_month': int((kk.recal == kk['median']).sum()), 'h1': short(X, 'recal', 'median'), 'h1_ce': short(X, 'recal', 'median', 'ce'), 'pr36 - recal': short(X, 'pr36', 'recal'), 'pr36_recal_same_month': int((kk.pr36 == kk.recal).sum()),
                                 'below_cost': {w: int((d.V_SF < d.b - 1e-12).sum()) for w, d in S.groupby('way')}}
+            Y, J['kernel'][lab]['m5 - sarima'] = m5_sarima(F); ks[lab] = Y.set_index(['way'] + KEY).k
+            sc = DR.forecast_scores(F[F.unique_id.isin(DV.PRIMARY) & F.model.isin(SB.TRAINED)].reset_index(drop=True), rows); J['kernel'][lab]['scores'] = {w: sc[w] for w in ('median', 'raw', 'recal', 'pr', 'pr36')}
+        J['kernel']['changed_sale_months_by_model'] = {m: int((ks['stored'].loc[m] != ks['other'].loc[m]).sum()) for m in ('m5', 'sarima')}
         a, b = S1.set_index(['way'] + KEY), S2.set_index(['way'] + KEY)
         J['kernel']['changed_sale_months'] = {w: int((a.loc[w].k_B != b.loc[w].k_B).sum()) for w in S1.way.unique()}; J['kernel']['changed_sale_months_SF'] = {w: int((a.loc[w].k_SF != b.loc[w].k_SF).sum()) for w in S1.way.unique()}
         mar = []                                                         # the threshold gap of every split, under both settings
