@@ -12,7 +12,7 @@ forecast is used. Everything here describes or corrects; nothing replaces a regi
 errors come from forecasts issued at most 35 months before (for a waiting time of h months: h to 35 months before). Both programs for the
 Pakistani data and both programs for the U.S. data do the same. The paper and the filed U.S. protocol say "the previous 36 months", which
 a reader can take to include the forecasts issued exactly 36 months before. The specification of v1.23 (part 5b) and the caption of Table
-S23 say that the 12 extra months of the longer window were issued "25 to 36 months earlier"; the programs use 24 to 35.
+S23 of draft v1.26 say that the 12 extra months of the longer window were issued "25 to 36 months earlier"; the programs use 24 to 35.
 
 **What is done.** The definition of the programs stays, in the paper and in the U.S. test, whose program was registered with the protocol.
 The wording is made exact. Next to it we report the other reading, with the month at the edge counted as well (windows of 24, 36, 48 and 60

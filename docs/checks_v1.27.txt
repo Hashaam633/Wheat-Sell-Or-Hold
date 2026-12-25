@@ -1,6 +1,3 @@
-Output of the last two steps of run_all.sh in the full run of December 26, 2026 (draft v1.26; commit and versions: docs/run_manifest_v1.26.json).
-First the number check (left: computed here with separate code; right: the paper's file), then the unit tests.
-
 ==> verify_numbers.py
 H1 ens+R prob - point                          independent 0.09011466533846645  paper file     0.090115  OK
 H6 M5 - SARIMA (prob)                          independent 5.746032244664719  paper file     5.746032  OK
@@ -4996,17 +4993,334 @@ v1.26 U.S., soybeans|WISCONSIN: used           independent        False  paper f
 v1.26 U.S.: state-seasons with a missing sale month independent           38  paper file           38  OK
 v1.26 U.S.: state-seasons with all prices      independent         1768  paper file         1768  OK
 v1.26 U.S.: the best month in hindsight        independent 10.311578258875114  paper file 10.311578258875114  OK
+v1.27 24 months, window of the paper, minus the distribution independent -0.6015930866512078  paper file -0.6015931230769229  OK
+v1.27 24 months, window of the paper, minus the distribution: without 2025 independent -0.6354227322258291  paper file -0.6354227666666666  OK
+v1.27 24 months, window of the paper, minus the distribution: end 0 independent -3.5345668151213467  paper file -3.5345668666666654  OK
+v1.27 24 months, window of the paper, minus the distribution: end 1 independent 2.3531571632418333  paper file 2.3531571600000007  OK
+v1.27 24 months, window of the paper, minus the median independent -0.964568129138162  paper file -0.9645681538461536  OK
+v1.27 24 months, window of the paper, minus the median: without 2025 independent -0.40342231298346065  paper file -0.40342233333333316  OK
+v1.27 24 months, window of the paper, minus the median: end 0 independent -2.756113322833981  paper file -2.756113333333333  OK
+v1.27 24 months, window of the paper, minus the median: end 1 independent 0.8829593494476929  paper file 0.882959333333333  OK
+v1.27 24 months, window of the paper: same month as the distribution independent           42  paper file           42  OK
+v1.27 24 months, window of the paper: below cost, own fallback independent            7  paper file            7  OK
+v1.27 24 months, window of the paper: below cost, shared fallback independent            7  paper file            7  OK
+v1.27 24 months, with the month at the edge, minus the distribution independent 0.06262738814824625  paper file 0.06262733846153834  OK
+v1.27 24 months, with the month at the edge, minus the distribution: without 2025 independent 0.08414944880691277  paper file 0.08414939999999982  OK
+v1.27 24 months, with the month at the edge, minus the distribution: end 0 independent -2.8796278307231753  paper file  -2.87962784  OK
+v1.27 24 months, with the month at the edge, minus the distribution: end 1 independent 3.0090987789209676  paper file   3.00909868  OK
+v1.27 24 months, with the month at the edge, minus the median independent -0.3003476543387084  paper file -0.3003476923076922  OK
+v1.27 24 months, with the month at the edge, minus the median: without 2025 independent 0.31614986804928075  paper file 0.31614983333333324  OK
+v1.27 24 months, with the month at the edge, minus the median: end 0 independent -2.2662069420216433  paper file -2.2662069999999996  OK
+v1.27 24 months, with the month at the edge, minus the median: end 1 independent 1.622653187817512  paper file 1.6226531599999994  OK
+v1.27 24 months, with the month at the edge: same month as the distribution independent           41  paper file           41  OK
+v1.27 24 months, with the month at the edge: below cost, own fallback independent            7  paper file            7  OK
+v1.27 24 months, with the month at the edge: below cost, shared fallback independent            7  paper file            7  OK
+v1.27 24 months: sales in another month        independent            6  paper file            6  OK
+v1.27 24 months, Karachi 2023                  independent 6.298579352384026  paper file 6.298578999999993  OK
+v1.27 24 months, Karachi 2024                  independent 8.38964126554471  paper file 8.389641000000003  OK
+v1.27 24 months, Multan 2018                   independent -1.3573776371907487  paper file -1.357377000000004  OK
+v1.27 24 months, Peshawar 2020                 independent 25.42649731793343  paper file 25.42649699999999  OK
+v1.27 24 months, Peshawar 2021                 independent 2.266681965713402  paper file 2.2666819999999976  OK
+v1.27 24 months, Peshawar 2022                 independent 2.1503085975796754  paper file 2.1503080000000008  OK
+v1.27 36 months, window of the paper, minus the distribution independent 2.2353496768840637  paper file 2.235349653846153  OK
+v1.27 36 months, window of the paper, minus the distribution: without 2025 independent 0.5246004043149678  paper file 0.524600391666666  OK
+v1.27 36 months, window of the paper, minus the distribution: end 0 independent -1.3837611603060747  paper file -1.3837611875000009  OK
+v1.27 36 months, window of the paper, minus the distribution: end 1 independent 6.002648001461583  paper file 6.002647964285714  OK
+v1.27 36 months, window of the paper, minus the median independent 1.8723746343971088  paper file 1.8723746230769223  OK
+v1.27 36 months, window of the paper, minus the median: without 2025 independent 0.7566008235573358  paper file 0.7566008249999995  OK
+v1.27 36 months, window of the paper, minus the median: end 0 independent -0.32897999123287297  paper file -0.32898004166666667  OK
+v1.27 36 months, window of the paper, minus the median: end 1 independent 4.205271317927426  paper file 4.205271237499999  OK
+v1.27 36 months, window of the paper: same month as the distribution independent           42  paper file           42  OK
+v1.27 36 months, window of the paper: below cost, own fallback independent            2  paper file            2  OK
+v1.27 36 months, window of the paper: below cost, shared fallback independent            7  paper file            7  OK
+v1.27 36 months, with the month at the edge, minus the distribution independent 2.0335259521044358  paper file 2.03352593076923  OK
+v1.27 36 months, with the month at the edge, minus the distribution: without 2025 independent 0.305958035803704  paper file 0.3059580249999995  OK
+v1.27 36 months, with the month at the edge, minus the distribution: end 0 independent -1.92445741887639  paper file -1.9244574375  OK
+v1.27 36 months, with the month at the edge, minus the distribution: end 1 independent 6.105794446982403  paper file 6.1057943875  OK
+v1.27 36 months, with the month at the edge, minus the median independent 1.6705509096174809  paper file 1.6705508999999994  OK
+v1.27 36 months, with the month at the edge, minus the median: without 2025 independent 0.5379584550460722  paper file 0.5379584583333329  OK
+v1.27 36 months, with the month at the edge, minus the median: end 0 independent -0.633226446082021  paper file -0.6332264357142856  OK
+v1.27 36 months, with the month at the edge, minus the median: end 1 independent 4.157343084955179  paper file 4.157343039999998  OK
+v1.27 36 months, with the month at the edge: same month as the distribution independent           41  paper file           41  OK
+v1.27 36 months, with the month at the edge: below cost, own fallback independent            2  paper file            2  OK
+v1.27 36 months, with the month at the edge: below cost, shared fallback independent            7  paper file            7  OK
+v1.27 36 months: sales in another month        independent            3  paper file            3  OK
+v1.27 36 months, Lahore 2020                   independent 7.35898778927051  paper file 7.3589879999999885  OK
+v1.27 36 months, Multan 2019                   independent -2.3434600479124157  paper file -2.343459999999986  OK
+v1.27 36 months, Peshawar 2024                 independent -18.134069852033907  paper file -18.13406999999999  OK
+v1.27 48 months, window of the paper, minus the distribution independent 0.6360719537806347  paper file 0.6360719461538458  OK
+v1.27 48 months, window of the paper, minus the distribution: without 2025 independent 0.06385456799245193  paper file 0.06385455833333313  OK
+v1.27 48 months, window of the paper, minus the distribution: end 0 independent -1.4996567843959288  paper file -1.4996568400000003  OK
+v1.27 48 months, window of the paper, minus the distribution: end 1 independent 2.739376333238314  paper file 2.739376358333333  OK
+v1.27 48 months, window of the paper, minus the median independent 0.27309691129367997  paper file 0.27309691538461517  OK
+v1.27 48 months, window of the paper, minus the median: without 2025 independent 0.29585498723481995  paper file 0.29585499166666646  OK
+v1.27 48 months, window of the paper, minus the median: end 0 independent -0.6609329455927014  paper file -0.6609329750000005  OK
+v1.27 48 months, window of the paper, minus the median: end 1 independent 1.195744212659566  paper file 1.1957441799999997  OK
+v1.27 48 months, window of the paper: same month as the distribution independent           44  paper file           44  OK
+v1.27 48 months, window of the paper: below cost, own fallback independent            2  paper file            2  OK
+v1.27 48 months, window of the paper: below cost, shared fallback independent            7  paper file            7  OK
+v1.27 48 months, with the month at the edge, minus the distribution independent 0.5391707329747265  paper file 0.5391707307692306  OK
+v1.27 48 months, with the month at the edge, minus the distribution: without 2025 independent -0.04112175454728199  paper file -0.04112175833333335  OK
+v1.27 48 months, with the month at the edge, minus the distribution: end 0 independent -1.7199426331832481  paper file -1.719942666666667  OK
+v1.27 48 months, with the month at the edge, minus the distribution: end 1 independent 2.739376333238314  paper file 2.739376358333333  OK
+v1.27 48 months, with the month at the edge, minus the median independent 0.17619569048777192  paper file 0.17619569999999987  OK
+v1.27 48 months, with the month at the edge, minus the median: without 2025 independent 0.19087866469508627  paper file 0.19087867499999986  OK
+v1.27 48 months, with the month at the edge, minus the median: end 0 independent -0.8719992190563496  paper file -0.8719992416666669  OK
+v1.27 48 months, with the month at the edge, minus the median: end 1 independent 1.1921766568072196  paper file 1.1921767099999991  OK
+v1.27 48 months, with the month at the edge: same month as the distribution independent           44  paper file           44  OK
+v1.27 48 months, with the month at the edge: below cost, own fallback independent            2  paper file            2  OK
+v1.27 48 months, with the month at the edge: below cost, shared fallback independent            7  paper file            7  OK
+v1.27 48 months: sales in another month        independent            1  paper file            1  OK
+v1.27 48 months, Karachi 2023                  independent -6.298579352384026  paper file -6.298578999999993  OK
+v1.27 60 months, window of the paper, minus the distribution independent -0.26930196158535485  paper file -0.2693019884615384  OK
+v1.27 60 months, window of the paper, minus the distribution: without 2025 independent -0.27544068007115513  paper file -0.27544070416666666  OK
+v1.27 60 months, window of the paper, minus the distribution: end 0 independent -2.3558139150690782  paper file -2.3558139499999995  OK
+v1.27 60 months, window of the paper, minus the distribution: end 1 independent 1.8499056706304495  paper file 1.8499056785714287  OK
+v1.27 60 months, window of the paper, minus the median independent -0.6322770040723096  paper file -0.6322770192307693  OK
+v1.27 60 months, window of the paper, minus the median: without 2025 independent -0.043440260828787124  paper file -0.04344027083333346  OK
+v1.27 60 months, window of the paper, minus the median: end 0 independent -1.925717835779608  paper file -1.9257178999999998  OK
+v1.27 60 months, window of the paper, minus the median: end 1 independent 0.5547040822067861  paper file 0.5547040999999997  OK
+v1.27 60 months, window of the paper: same month as the distribution independent           46  paper file           46  OK
+v1.27 60 months, window of the paper: below cost, own fallback independent            3  paper file            3  OK
+v1.27 60 months, window of the paper: below cost, shared fallback independent            8  paper file            8  OK
+v1.27 60 months, with the month at the edge, minus the distribution independent -0.8356273612474705  paper file -0.8356273730769228  OK
+v1.27 60 months, with the month at the edge, minus the distribution: without 2025 independent -0.8889598630384471  paper file -0.8889598708333332  OK
+v1.27 60 months, with the month at the edge, minus the distribution: end 0 independent -3.529848217459875  paper file -3.5298482799999995  OK
+v1.27 60 months, with the month at the edge, minus the distribution: end 1 independent 1.7628670679763063  paper file 1.7628670999999996  OK
+v1.27 60 months, with the month at the edge, minus the median independent -1.198602403734425  paper file -1.1986024038461536  OK
+v1.27 60 months, with the month at the edge, minus the median: without 2025 independent -0.656959443796079  paper file -0.6569594374999999  OK
+v1.27 60 months, with the month at the edge, minus the median: end 0 independent -2.6537062197465886  paper file -2.6537061999999993  OK
+v1.27 60 months, with the month at the edge, minus the median: end 1 independent 0.3160192226460084  paper file 0.31601922857142856  OK
+v1.27 60 months, with the month at the edge: same month as the distribution independent           44  paper file           44  OK
+v1.27 60 months, with the month at the edge: below cost, own fallback independent            3  paper file            3  OK
+v1.27 60 months, with the month at the edge: below cost, shared fallback independent            8  paper file            8  OK
+v1.27 60 months: sales in another month        independent            3  paper file            3  OK
+v1.27 60 months, Karachi 2023                  independent -6.298579352384026  paper file -6.298578999999993  OK
+v1.27 60 months, Multan 2019                   independent -4.811814347041321  paper file -4.811813999999992  OK
+v1.27 60 months, Peshawar 2024                 independent -25.700757278612162  paper file -25.700756999999996  OK
+v1.27 H1: ens+R prob - point: mean             independent 0.09011466533846645  paper file 0.09011466533846392  OK
+v1.27 H1: ens+R prob - point: power at the stated effect independent 0.8156666666666667  paper file          0.8  OK
+v1.27 H1: ens+R prob - point: power 0.3 points below it independent         True  paper file         True  OK
+v1.27 H1: ens+R prob - point: cap              independent 0.6033622141622365  paper file 0.6033622141622357  OK
+v1.27 H1: ens+R prob - point, mean value: mean independent -0.3629750307692295  paper file -0.3629750307692304  OK
+v1.27 H1: ens+R prob - point, mean value: power at the stated effect independent 0.8136666666666666  paper file          0.8  OK
+v1.27 H1: ens+R prob - point, mean value: power 0.3 points below it independent         True  paper file         True  OK
+v1.27 H1: ens+R prob - point, mean value: cap  independent 0.6033622141622365  paper file 0.6033622141622357  OK
+v1.27 median, five runs: market_seasons        independent           12  paper file           12  OK
+v1.27 median, five runs: most_months           independent            3  paper file            3  OK
+v1.27 median, five runs: difference_when_changing independent    8.2868859  paper file    8.2868859  OK
+v1.27 median, five runs: difference_all        independent   1.65737718  paper file   1.65737718  OK
+v1.27 median, five runs: range_when_changing   independent 17.075449666666664  paper file 17.07544966666666  OK
+v1.27 median, five runs: largest_range         independent 41.80537399999999  paper file    41.805374  OK
+v1.27 median, 0.5 percent: close calls         independent           18  paper file           18  OK
+v1.27 median, five runs, 0.5 percent: changing if close independent           10  paper file           10  OK
+v1.27 median, five runs, 0.5 percent: changing if not independent            2  paper file            2  OK
+v1.27 median, 1 percent: close calls           independent           34  paper file           34  OK
+v1.27 median, five runs, 1 percent: changing if close independent           12  paper file           12  OK
+v1.27 median, five runs, 1 percent: changing if not independent            0  paper file            0  OK
+v1.27 median, 2 percent: close calls           independent           44  paper file           44  OK
+v1.27 median, five runs, 2 percent: changing if close independent           12  paper file           12  OK
+v1.27 median, five runs, 2 percent: changing if not independent            0  paper file            0  OK
+v1.27 median, fifteen runs: market_seasons     independent           33  paper file           33  OK
+v1.27 median, fifteen runs: most_months        independent            6  paper file            6  OK
+v1.27 median, fifteen runs: difference_when_changing independent 5.9668827815295815  paper file 5.966882781529581  OK
+v1.27 median, fifteen runs: difference_all     independent 3.28178552984127  paper file 3.28178552984127  OK
+v1.27 median, fifteen runs: range_when_changing independent 18.514546666666668  paper file 18.514546666666664  OK
+v1.27 median, fifteen runs: largest_range      independent    72.584625  paper file 72.58462500000002  OK
+v1.27 median, 0.5 percent: close calls         independent           18  paper file           18  OK
+v1.27 median, fifteen runs, 0.5 percent: changing if close independent           16  paper file           16  OK
+v1.27 median, fifteen runs, 0.5 percent: changing if not independent           17  paper file           17  OK
+v1.27 median, 1 percent: close calls           independent           34  paper file           34  OK
+v1.27 median, fifteen runs, 1 percent: changing if close independent           28  paper file           28  OK
+v1.27 median, fifteen runs, 1 percent: changing if not independent            5  paper file            5  OK
+v1.27 median, 2 percent: close calls           independent           44  paper file           44  OK
+v1.27 median, fifteen runs, 2 percent: changing if close independent           32  paper file           32  OK
+v1.27 median, fifteen runs, 2 percent: changing if not independent            1  paper file            1  OK
+v1.27 recal, five runs: market_seasons         independent           12  paper file           12  OK
+v1.27 recal, five runs: most_months            independent            3  paper file            3  OK
+v1.27 recal, five runs: difference_when_changing independent 3.4158984500000007  paper file 3.4158984500000003  OK
+v1.27 recal, five runs: difference_all         independent 0.6831796900000001  paper file   0.68317969  OK
+v1.27 recal, five runs: range_when_changing    independent 7.762655750000003  paper file 7.762655750000001  OK
+v1.27 recal, five runs: largest_range          independent 25.198925000000006  paper file 25.198925000000003  OK
+v1.27 recal, 0.5 percent: close calls          independent           18  paper file           18  OK
+v1.27 recal, five runs, 0.5 percent: changing if close independent           10  paper file           10  OK
+v1.27 recal, five runs, 0.5 percent: changing if not independent            2  paper file            2  OK
+v1.27 recal, 1 percent: close calls            independent           28  paper file           28  OK
+v1.27 recal, five runs, 1 percent: changing if close independent           12  paper file           12  OK
+v1.27 recal, five runs, 1 percent: changing if not independent            0  paper file            0  OK
+v1.27 recal, 2 percent: close calls            independent           43  paper file           43  OK
+v1.27 recal, five runs, 2 percent: changing if close independent           12  paper file           12  OK
+v1.27 recal, five runs, 2 percent: changing if not independent            0  paper file            0  OK
+v1.27 recal, fifteen runs: market_seasons      independent           25  paper file           25  OK
+v1.27 recal, fifteen runs: most_months         independent            6  paper file            6  OK
+v1.27 recal, fifteen runs: difference_when_changing independent 4.080923251809524  paper file 4.080923251809524  OK
+v1.27 recal, fifteen runs: difference_all      independent 1.7003846882539684  paper file 1.7003846882539686  OK
+v1.27 recal, fifteen runs: range_when_changing independent 12.755336520000004  paper file  12.75533652  OK
+v1.27 recal, fifteen runs: largest_range       independent    72.584625  paper file 72.58462500000002  OK
+v1.27 recal, 0.5 percent: close calls          independent           18  paper file           18  OK
+v1.27 recal, fifteen runs, 0.5 percent: changing if close independent           15  paper file           15  OK
+v1.27 recal, fifteen runs, 0.5 percent: changing if not independent           10  paper file           10  OK
+v1.27 recal, 1 percent: close calls            independent           28  paper file           28  OK
+v1.27 recal, fifteen runs, 1 percent: changing if close independent           21  paper file           21  OK
+v1.27 recal, fifteen runs, 1 percent: changing if not independent            4  paper file            4  OK
+v1.27 recal, 2 percent: close calls            independent           43  paper file           43  OK
+v1.27 recal, fifteen runs, 2 percent: changing if close independent           24  paper file           24  OK
+v1.27 recal, fifteen runs, 2 percent: changing if not independent            1  paper file            1  OK
+v1.27 pr36, five runs: market_seasons          independent           13  paper file           13  OK
+v1.27 pr36, five runs: most_months             independent            3  paper file            3  OK
+v1.27 pr36, five runs: difference_when_changing independent 9.777575446153845  paper file 9.777575446153847  OK
+v1.27 pr36, five runs: difference_all          independent   2.11847468  paper file 2.1184746800000003  OK
+v1.27 pr36, five runs: range_when_changing     independent 19.728155076923073  paper file 19.728155076923073  OK
+v1.27 pr36, five runs: largest_range           independent 48.583558000000004  paper file 48.58355800000001  OK
+v1.27 pr36, 0.5 percent: close calls           independent           21  paper file           21  OK
+v1.27 pr36, five runs, 0.5 percent: changing if close independent            9  paper file            9  OK
+v1.27 pr36, five runs, 0.5 percent: changing if not independent            4  paper file            4  OK
+v1.27 pr36, 1 percent: close calls             independent           25  paper file           25  OK
+v1.27 pr36, five runs, 1 percent: changing if close independent           11  paper file           11  OK
+v1.27 pr36, five runs, 1 percent: changing if not independent            2  paper file            2  OK
+v1.27 pr36, 2 percent: close calls             independent           48  paper file           48  OK
+v1.27 pr36, five runs, 2 percent: changing if close independent           13  paper file           13  OK
+v1.27 pr36, five runs, 2 percent: changing if not independent            0  paper file            0  OK
+v1.27 pr36, fifteen runs: market_seasons       independent           33  paper file           33  OK
+v1.27 pr36, fifteen runs: most_months          independent            4  paper file            4  OK
+v1.27 pr36, fifteen runs: difference_when_changing independent    6.2330572  paper file 6.233057200000001  OK
+v1.27 pr36, fifteen runs: difference_all       independent   3.42818146  paper file 3.4281814600000002  OK
+v1.27 pr36, fifteen runs: range_when_changing  independent 17.9390693030303  paper file 17.9390693030303  OK
+v1.27 pr36, fifteen runs: largest_range        independent 60.97719399999999  paper file    60.977194  OK
+v1.27 pr36, 0.5 percent: close calls           independent           21  paper file           21  OK
+v1.27 pr36, fifteen runs, 0.5 percent: changing if close independent           20  paper file           20  OK
+v1.27 pr36, fifteen runs, 0.5 percent: changing if not independent           13  paper file           13  OK
+v1.27 pr36, 1 percent: close calls             independent           25  paper file           25  OK
+v1.27 pr36, fifteen runs, 1 percent: changing if close independent           23  paper file           23  OK
+v1.27 pr36, fifteen runs, 1 percent: changing if not independent           10  paper file           10  OK
+v1.27 pr36, 2 percent: close calls             independent           48  paper file           48  OK
+v1.27 pr36, fifteen runs, 2 percent: changing if close independent           32  paper file           32  OK
+v1.27 pr36, fifteen runs, 2 percent: changing if not independent            1  paper file            1  OK
+v1.27 recal - median: different                independent            8  paper file            8  OK
+v1.27 recal - median: better                   independent            4  paper file            4  OK
+v1.27 recal - median: worse                    independent            4  paper file            4  OK
+v1.27 recal - median: mean_absolute            independent 19.628509875  paper file 19.628509875  OK
+v1.27 pr36 - recal: different                  independent           18  paper file           18  OK
+v1.27 pr36 - recal: better                     independent            9  paper file            9  OK
+v1.27 pr36 - recal: worse                      independent            9  paper file            9  OK
+v1.27 pr36 - recal: mean_absolute              independent 16.449256666666667  paper file 16.449256666666667  OK
+v1.27 pr36 - median: different                 independent           14  paper file           14  OK
+v1.27 pr36 - median: better                    independent            8  paper file            8  OK
+v1.27 pr36 - median: worse                     independent            6  paper file            6  OK
+v1.27 pr36 - median: mean_absolute             independent   12.8160565  paper file 12.816056499999998  OK
+v1.27 runs in which distribution and median differ before 2020 independent           10  paper file           10  OK
+v1.27 stored forecasts                         independent       573408  paper file       573408  OK
+v1.27 forecasts with a level at or below zero  independent            1  paper file            1  OK
+v1.27 the same forecasts                       independent         True  paper file         True  OK
+v1.27 U.S., with the edge, recent errors minus distribution independent 0.020392579825234323  paper file 0.020392572428622968  OK
+v1.27 U.S., with the edge, recent errors minus distribution: median independent -0.06558621565934036  paper file -0.06558622090267363  OK
+v1.27 U.S., with the edge, recent errors minus distribution: years positive independent           20  paper file           20  OK
+v1.27 U.S., with the edge, recent errors minus distribution: years negative independent           22  paper file           22  OK
+v1.27 U.S., with the edge, recent errors minus distribution: years zero independent            0  paper file            0  OK
+v1.27 U.S., with the edge, recent errors minus median independent 0.009322818434607744  paper file 0.009322820053002381  OK
+v1.27 U.S., with the edge, recent errors minus median: median independent 0.014599430288461413  paper file 0.014599420895898163  OK
+v1.27 U.S., with the edge, recent errors minus median: years positive independent           21  paper file           21  OK
+v1.27 U.S., with the edge, recent errors minus median: years negative independent           20  paper file           20  OK
+v1.27 U.S., with the edge, recent errors minus median: years zero independent            1  paper file            1  OK
+v1.27 U.S., with the edge, recent errors minus all past errors independent 0.05531789487371096  paper file 0.055317893655932746  OK
+v1.27 U.S., with the edge, recent errors minus all past errors: median independent 0.028585528846153955  paper file 0.02858551375528151  OK
+v1.27 U.S., with the edge, recent errors minus all past errors: years positive independent           22  paper file           22  OK
+v1.27 U.S., with the edge, recent errors minus all past errors: years negative independent           19  paper file           19  OK
+v1.27 U.S., with the edge, recent errors minus all past errors: years zero independent            1  paper file            1  OK
+v1.27 U.S., with the edge, wheat               independent -0.372545817016317  paper file -0.37254582786818263  OK
+v1.27 U.S., with the edge, wheat: median       independent -0.0010443076923075752  paper file -0.0010443492463920734  OK
+v1.27 U.S., with the edge, wheat: years positive independent           14  paper file           14  OK
+v1.27 U.S., with the edge, wheat: years negative independent           21  paper file           21  OK
+v1.27 U.S., with the edge, wheat: years zero   independent            7  paper file            7  OK
+v1.27 U.S., with the edge, corn                independent 0.37485152668650784  paper file 0.3748515236672058  OK
+v1.27 U.S., with the edge, corn: median        independent 0.21010671874999962  paper file 0.21010669150354033  OK
+v1.27 U.S., with the edge, corn: years positive independent           25  paper file           25  OK
+v1.27 U.S., with the edge, corn: years negative independent           16  paper file           16  OK
+v1.27 U.S., with the edge, corn: years zero    independent            1  paper file            1  OK
+v1.27 U.S., with the edge, soybeans            independent 0.05887202980551215  paper file 0.058872021486845734  OK
+v1.27 U.S., with the edge, soybeans: median    independent          0.0  paper file          0.0  OK
+v1.27 U.S., with the edge, soybeans: years positive independent           20  paper file           20  OK
+v1.27 U.S., with the edge, soybeans: years negative independent           20  paper file           20  OK
+v1.27 U.S., with the edge, soybeans: years zero independent            2  paper file            2  OK
+v1.27 U.S., sales in another month: state_seasons independent           96  paper file           96  OK
+v1.27 U.S., sales in another month: of         independent         1768  paper file         1768  OK
+v1.27 U.S., sales in another month: better     independent           50  paper file           50  OK
+v1.27 U.S., sales in another month: worse      independent           46  paper file           46  OK
+v1.27 U.S., sales in another month: mean_absolute independent 5.72073009375  paper file 5.720730096328037  OK
+v1.27 U.S., base: share below the reference price independent 42.301732658875515  paper file 42.301732658875515  OK
+v1.27 U.S., base: median minus recent errors   independent 6.640575033432177  paper file 6.640575033432177  OK
+v1.27 U.S., base: median minus recent errors: median independent 1.1904761904761905  paper file 1.1904761904761898  OK
+v1.27 U.S., base: median minus recent errors: years positive independent           21  paper file           21  OK
+v1.27 U.S., base: median minus recent errors: years negative independent            0  paper file            0  OK
+v1.27 U.S., base: median minus recent errors: years zero independent           21  paper file           21  OK
+v1.27 U.S., common fallback: share below the reference price independent 45.57434298505727  paper file 45.57434298505727  OK
+v1.27 U.S., common fallback: median minus recent errors independent 3.3679647072504215  paper file 3.367964707250421  OK
+v1.27 U.S., common fallback: median minus recent errors: median independent          0.0  paper file          0.0  OK
+v1.27 U.S., common fallback: median minus recent errors: years positive independent           15  paper file           15  OK
+v1.27 U.S., common fallback: median minus recent errors: years negative independent            0  paper file            0  OK
+v1.27 U.S., common fallback: median minus recent errors: years zero independent           27  paper file           27  OK
+v1.27 U.S., second program: sales that differ  independent            0  paper file            0  OK
+v1.27 U.S., second program: case               independent            1  paper file            1  OK
+v1.27 U.S., second program: combined interval, end 0 independent -0.45088863930685324  paper file -0.44988054168478414  OK
+v1.27 U.S., second program: combined interval, end 1 independent 0.4849976466021213  paper file 0.4862340786285557  OK
+v1.27 U.S., second program: mean with 24 months independent 0.08518239471281687  paper file 0.08518239471281641  OK
+v1.27 U.S., second program: mean with 48 months independent -0.3349941542528492  paper file -0.33499415425284906  OK
+v1.27 U.S., second program: mean with 60 months independent -0.33107106493150984  paper file -0.3310710649315102  OK
+v1.27 U.S., 24 months: the registered difference independent 0.10011797050418873  paper file 0.10011797050418873  OK
+v1.27 U.S., 36 months: the registered difference independent -0.037895947047188454  paper file -0.037895947047188454  OK
+v1.27 U.S., 48 months: the registered difference independent -0.31383321099083467  paper file -0.31383321099083467  OK
+v1.27 U.S., 60 months: the registered difference independent -0.24210528204998036  paper file -0.24210528204998036  OK
+v1.27 Peshawar 2014: contribution to distribution minus median independent          0.0  paper file          0.0  OK
+v1.27 Peshawar 2014: contribution to recent errors minus distribution independent 0.12760282692307684  paper file     0.127603  OK
+v1.27 Multan 2015: contribution to distribution minus median independent          0.0  paper file          0.0  OK
+v1.27 Multan 2015: contribution to recent errors minus distribution independent 0.10225851923076917  paper file     0.102259  OK
+v1.27 Multan 2018: contribution to distribution minus median independent          0.0  paper file          0.0  OK
+v1.27 Multan 2018: contribution to recent errors minus distribution independent -0.02088272307692329  paper file    -0.020883  OK
+v1.27 Karachi 2020: contribution to distribution minus median independent          0.0  paper file          0.0  OK
+v1.27 Karachi 2020: contribution to recent errors minus distribution independent 0.22093464615384623  paper file     0.220935  OK
+v1.27 Lahore 2020: contribution to distribution minus median independent -0.1976252000000001  paper file    -0.197625  OK
+v1.27 Lahore 2020: contribution to recent errors minus distribution independent 0.1976252000000001  paper file     0.197625  OK
+v1.27 Multan 2020: contribution to distribution minus median independent 0.03354030769230707  paper file      0.03354  OK
+v1.27 Multan 2020: contribution to recent errors minus distribution independent -0.03354030769230707  paper file     -0.03354  OK
+v1.27 Peshawar 2020: contribution to distribution minus median independent          0.0  paper file          0.0  OK
+v1.27 Peshawar 2020: contribution to recent errors minus distribution independent 0.3911768769230769  paper file     0.391177  OK
+v1.27 Multan 2021: contribution to distribution minus median independent          0.0  paper file          0.0  OK
+v1.27 Multan 2021: contribution to recent errors minus distribution independent -0.017174800000000143  paper file    -0.017175  OK
+v1.27 Peshawar 2021: contribution to distribution minus median independent          0.0  paper file          0.0  OK
+v1.27 Peshawar 2021: contribution to recent errors minus distribution independent 0.034872030769230594  paper file     0.034872  OK
+v1.27 Lahore 2022: contribution to distribution minus median independent -0.5926771076923077  paper file    -0.592677  OK
+v1.27 Lahore 2022: contribution to recent errors minus distribution independent 0.5926771076923077  paper file     0.592677  OK
+v1.27 Peshawar 2022: contribution to distribution minus median independent          0.0  paper file          0.0  OK
+v1.27 Peshawar 2022: contribution to recent errors minus distribution independent -0.03308166153846147  paper file    -0.033082  OK
+v1.27 Karachi 2023: contribution to distribution minus median independent          0.0  paper file          0.0  OK
+v1.27 Karachi 2023: contribution to recent errors minus distribution independent -0.13449235384615402  paper file    -0.134492  OK
+v1.27 Peshawar 2023: contribution to distribution minus median independent -0.02196423076923089  paper file    -0.021964  OK
+v1.27 Peshawar 2023: contribution to recent errors minus distribution independent -0.12298318461538452  paper file    -0.122983  OK
+v1.27 Quetta 2023: contribution to distribution minus median independent 0.3166593230769231  paper file     0.316659  OK
+v1.27 Quetta 2023: contribution to recent errors minus distribution independent -0.3166593230769231  paper file    -0.316659  OK
+v1.27 Lahore 2024: contribution to distribution minus median independent 0.38767576923076924  paper file     0.387676  OK
+v1.27 Lahore 2024: contribution to recent errors minus distribution independent -0.38767576923076924  paper file    -0.387676  OK
+v1.27 Multan 2024: contribution to distribution minus median independent 0.28854538461538454  paper file     0.288545  OK
+v1.27 Multan 2024: contribution to recent errors minus distribution independent          0.0  paper file          0.0  OK
+v1.27 Peshawar 2024: contribution to distribution minus median independent          0.0  paper file          0.0  OK
+v1.27 Peshawar 2024: contribution to recent errors minus distribution independent -0.11641056923076926  paper file    -0.116411  OK
+v1.27 Lahore 2025: contribution to distribution minus median independent          0.0  paper file          0.0  OK
+v1.27 Lahore 2025: contribution to recent errors minus distribution independent 0.8129924615384614  paper file     0.812992  OK
+v1.27 Multan 2025: contribution to distribution minus median independent -0.5771292769230766  paper file    -0.577129  OK
+v1.27 Multan 2025: contribution to recent errors minus distribution independent 0.9381106769230769  paper file     0.938111  OK
+v1.27 the contributions add up to H1           independent    -0.362975  paper file -0.3629750307692295  OK
+v1.27 sales behind H1                          independent            8  paper file            8  OK
 
-ALL MATCH (4991/4991)
+ALL MATCH (5308/5308)
 
 ==> unit tests
-............................................                             [100%]
+...............................................                          [100%]
 =============================== warnings summary ===============================
 tests/test_us.py::test_no_look_ahead
 tests/test_us.py::test_no_look_ahead
-  /usr/local/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=9946) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  /usr/local/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=3568) is multi-threaded, use of fork() may lead to deadlocks in the child.
     self.pid = os.fork()
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-44 passed, 2 warnings in 72.49s (0:01:12)
+47 passed, 2 warnings in 74.65s (0:01:14)
 exit 0
