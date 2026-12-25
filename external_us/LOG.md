@@ -23,6 +23,7 @@ Times are Pakistan time (UTC+5). Every line is written when the event happens an
 | The second program was run: all 19,412 sales that it compares have the same month and value, and the reading is the same | December 26, 2026, 00:24 | authors | results/check_us.json |
 | After the result was known: descriptive numbers that explain it (us_extra.py), and the second program extended to the scores, the fixed selling month, the version with one number for each waiting time and the screen; all of them agree. The paper marks what was added | December 26, 2026, about 00:30 to 00:55 | authors | git history; results/us_extra.json, results/check_us.json |
 | The result was added to the registration on OSF as an update, as step 4 of the order of work asks. Text only: a justification and paragraphs at the end of the summary; the two registered files stay as they are | December 26, 2026, reported at 02:31 | Muhammad Hashaam | https://osf.io/wr69y; the text gives the checksums of the downloads, of results/us_results.json and of results/us_rows.csv.gz |
+| The page of the registration says that the update was made on December 26, 2026, and that the registration stays private until November 21, 2027 | December 26, 2026, 02:33 | Muhammad Hashaam | screenshot of https://osf.io/wr69y |
 
 ## Departures from the protocol
 
