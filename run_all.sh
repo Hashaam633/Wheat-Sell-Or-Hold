@@ -6,7 +6,8 @@
 #   REBUILD_PANELS=1 bash run_all.sh   first rebuild the panels from the raw files (download them first, see data/README.md)
 #
 # The deep-learning and foundation-model forecasts come from colab/wheat_benchmark_colab.ipynb (GPU);
-# their outputs are stored in results/colab_raw/ and are not rerun here.
+# their outputs are stored in results/colab_raw/ and are not rerun here. The same holds for the 15 new trainings of
+# DeepAR and the transformer (gpu/retrain_deep_models.py), which are stored in results/deep_refits/.
 #
 # Exact reproduction: the stored results match OpenBLAS's AVX-512 kernels (SkylakeX) exactly. OpenBLAS picks its
 # kernels by CPU, and with other kernels (for example Haswell/AVX2) the SARIMA, ETS and MS-AR fits of statsmodels differ
@@ -66,6 +67,9 @@ step decile_scores.py              # foundation models scored on the deciles tha
 step mutation_test.py              # look-ahead audit: random data after each origin change no forecast or decision (v1.18)
 step data_audit.py                 # repeated, filled and corrected prices; the ensemble without the Lahore-Multan average (exploratory, v1.22)
 step unit_check.py               # the wholesale row of 2024-25: a second record, and the models refitted without it (exploratory, v1.23)
+step deep_refits.py                # DeepAR and the transformer trained again 15 times by a co-author: every sale rebuilt with the new forecasts, about 5 minutes (exploratory, v1.25)
+step second_chain_networks.py      # the same 15 runs computed a second time by the second program (v1.25)
+step rerun_differences.py          # the analysis on a co-author's Apple computer, compared entry by entry (v1.25)
 step unit_check_networks.py        # the same row and the two neural networks, from their stored refits results/network_row_refits.csv.gz (exploratory, v1.24)
 step forecast_audit.py             # misses by side and lead, cut tails, payoffs of zero or less, foundation models on a common window (exploratory, v1.22)
 if [ "${OPENBLAS_CORETYPE:-}" = "SkylakeX" ]; then

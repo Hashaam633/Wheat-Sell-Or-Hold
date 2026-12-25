@@ -119,6 +119,12 @@ def describe(G, X, W, price, pol, rows):
         Y = RW.sales(RW.quantiles(G, base=m), price, pol)
         alone[m] = dict(same_month=int((k(Y, 'recal', 'k_B') == k(Y, 'median', 'k_B')).sum()), mean=pair(Y, 'recal', 'median', 'mean'), ce=pair(Y, 'recal', 'median', 'ce'))
     out['network by itself, recal - median'] = alone
+    # added on December 25, 2026, when the results above were known (docs/analysis_spec_v1.25.md, part 1): what 2025 contributes
+    v = X.pivot_table(index=KEY, columns='way', values='V_B').reset_index(); d = 100 * (v.pr36 - v.recal); d = d.where(d.abs() > 1e-6, 0.0)
+    part = d / v.groupby('season').unique_id.transform('count') / v.season.nunique(); by = d.groupby(v.season).mean(); two = (v.season == 2025) & v.unique_id.isin(['wfp_wheat_Lahore', 'wfp_wheat_Multan'])
+    late = X[(X.season == 2025) & X.way.isin(['median', 'recal', 'pr36'])]
+    out['pr36 - recal and 2025'] = {'by season': {int(s): float(x) for s, x in by.items()}, 'without 2025': float(by.drop(2025).mean()), 'from Lahore and Multan 2025': float(part[two].sum()),
+                                    'months of storage in 2025': {w: {u.split('_')[-1]: int(q) for u, q in zip(g.unique_id, g.k_B)} for w, g in late.groupby('way')}}
     return out
 
 
@@ -150,6 +156,7 @@ def summary(runs):
             o[lab] = {w: rng(lambda d: d[lab][w]) for w in WAYS}
         o['scores'] = {s: rng(lambda d: d['scores'][s]) for s in D[0]['scores']}
         o['network by itself, recal - median'] = {m: rng(lambda d: d['network by itself, recal - median'][m]['mean']['mean']) for m in NETS}
+        o['pr36 - recal and 2025'] = {s: rng(lambda d: d['pr36 - recal and 2025'][s]) for s in ('without 2025', 'from Lahore and Multan 2025')}
         out[v] = o
     return out
 

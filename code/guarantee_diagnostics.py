@@ -46,7 +46,7 @@ def main():
         for m in METHODS:
             e = d[m] - d.y; sq = (e ** 2).groupby(d.season).sum()
             r[m] = dict(rmse=float(np.sqrt((e ** 2).mean())), mae=float(e.abs().mean()), bias=float(e.mean()), rmse_pct_of_strike=100 * float(np.sqrt(((e / d.K) ** 2).mean())),
-                        top_harvests={int(s): 100 * float(v / sq.sum()) for s, v in sq.sort_values(ascending=False).head(3).items()} if sq.sum() > 0 else {})
+                        top_harvests={int(s): 100 * float(v / sq.sum()) for s, v in sq.sort_index(ascending=False).sort_values(ascending=False, kind='stable').head(3).items()} if sq.sum() > 0 else {})
             r[m]['rmse_without_one_harvest'] = {int(s): float(np.sqrt((e[d.season != s] ** 2).mean())) for s in sorted(d.season.unique())}
         a, b = (d.dist - d.y).abs(), (d['median'] - d.y).abs(); r['dist_vs_median_closer'] = dict(dist=int((a < b - 1e-9).sum()), tie=int(((a - b).abs() <= 1e-9).sum()), median=int((a > b + 1e-9).sum()))
         r['brier'] = dict(dist=float(((d.p - d.below) ** 2).mean()), recent=float(((d.p_recent - d.below) ** 2).mean()), past=float(((d.p_past - d.below) ** 2).mean()))

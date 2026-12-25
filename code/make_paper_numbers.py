@@ -466,6 +466,10 @@ N['bridge'] = json.load(open(B + '../external_us/results/bridge_pakistan.json'))
 for k_ in ('threshold_trace', 'model_sets', 'unit_check_networks'):
     N[k_] = json.load(open(B + k_ + '.json'))
 N['model_sets']['sales'] = recs(pd.read_csv(B + 'model_sets_sales.csv'))
+# ---------------------------------------------------------------- v1.25: the two co-author computers (docs/analysis_spec_v1.23.md, parts 1 and 2; docs/analysis_spec_v1.25.md)
+for k_ in ('deep_refits', 'rerun_differences'):
+    N[k_] = json.load(open(B + k_ + '.json'))
+N['second_chain_networks'] = {k: v for k, v in json.load(open(B + 'second_chain_networks.json')).items() if k != 'runs'}
 N['us_power'] = json.load(open(B + '../external_us/results/us_power.json'))                   # planning calculation of the U.S. protocol, no U.S. data
 # status of the registered 2026 decisions at the registration cutoff, by forecaster and form (sold before the cutoff or still open)
 _st = json.load(open(B + 'prospective_2026_registration.json'))['status']
