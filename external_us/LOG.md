@@ -18,11 +18,13 @@ Times are Pakistan time (UTC+5). Every line is written when the event happens an
 | First U.S. price files downloaded | December 25, 2026, after 21:03, when the site still refused the authors' usual connection (403), and before 21:43. Three exports of Quick Stats, one for each crop. The exact time and the connection used follow in a separate line | Muhammad Hashaam | SHA-256 of the files, first 16 digits: wheat 681ef54d457329c8, corn fa6a6d387dbb8d02, soybeans df48b9153b0a3c31; full checksums in results/input_checksums.txt |
 | First U.S. price files opened, only to see that they are complete (items, states, years, months, missing values; no prices looked at). The wheat export also has the year 1976, which the code does not use. FEDFUNDS downloaded from FRED at 21:44 | December 25, 2026, 21:43 to 21:45 | authors | SHA-256 of fedfunds.csv, first 16 digits: 7e5e2231b51b8112 |
 | The first of the three price files was saved at 21:30, through a VPN connection, because the site refuses the authors' usual connection. The files are the exports of the site itself; anybody can download them again and compare the numbers | December 25, 2026, 21:30 (told at 22:50) | Muhammad Hashaam | checksums above |
-| The test was run | to be filled in | | results/run_times.txt, results/output_checksums.txt |
+| A second program for the test was written, which shares no code with the registered one (check_us.py), before any result was known | December 25, 2026, 21:48 | authors | commit e18800b |
+| The test was run once, from start to end, with bash external_us/run_us.sh. No program error, no failed fit, no departure from the protocol | December 25, 2026, 21:45, to December 26, 2026, 00:22 | authors | results/run_times.txt, results/output_checksums.txt, results/us_test_output.txt |
+| The second program was run: all 19,412 sales that it compares have the same month and value, and the reading is the same | December 26, 2026, 00:24 | authors | results/check_us.json |
 
 ## Departures from the protocol
 
-None so far. A departure is listed here with its date, its reason and the results it can affect, before any result is written up.
+None. A departure would be listed here with its date, its reason and the results it can affect, before any result is written up.
 
 | Date | What was changed | Why | Which results it can affect |
 | --- | --- | --- | --- |

@@ -11,11 +11,15 @@ two intervals and the row of the table in Section 6 of PROTOCOL.md. Every sale m
 results/us_rows.csv.gz, and every mean the same value as in results/us_results.json. The two intervals use other random draws than the
 registered program, so their ends may differ by the random error of the draws. From us_config.py it takes only the list of harvest months.
 Months are whole numbers here (12 x year + month - 1), as in code/second_chain.py.
-Usage: python external_us/check_us.py     Output: results/check_us.json
+The forecasts of the single models (138 MB) are not kept in the repository; run_us.sh makes them again in two to three hours. Their
+average, the ensemble, is kept (results/us_ensemble.csv.xz, written by this program with --store). If the forecasts are missing, this
+program starts from the stored ensemble.
+Usage: python external_us/check_us.py [--store]     Output: results/check_us.json
 """
 import csv
 import gzip
 import json
+import lzma
 import math
 import os
 import sys
@@ -33,10 +37,11 @@ P19 = [round(0.05 * i, 2) for i in range(1, 20)]
 START, END = 12 * 1977, 12 * 2026 + 7
 YEARS = range(1984, 2026)
 WAYS = ['median', 'raw', 'recal', 'pr', 'pr36']
+ENSEMBLE = os.path.join(RES, 'us_ensemble.csv.xz')
 
 
-def opened(path):
-    return gzip.open(path, 'rt', newline='') if path.endswith('.gz') else open(path, newline='')
+def opened(path, mode='rt'):
+    return gzip.open(path, mode, newline='') if path.endswith('.gz') else lzma.open(path, mode, newline='') if path.endswith('.xz') else open(path, newline='')
 
 
 # ---- interest: federal funds rate of the harvest month plus five points
@@ -77,6 +82,11 @@ class Crop:
         return math.log(self.price[(u, o + h)] / self.price[(u, o)])
 
     def read_forecasts(self):
+        self.incomplete = 0
+        if not os.path.exists(os.path.join(RES, f'us_forecasts_{self.name}.csv.gz')):
+            with opened(ENSEMBLE) as f:
+                self.Q = {(r[0], 12 * int(r[1][:4]) + int(r[1][5:7]) - 1, int(r[2])): np.array([float(x) for x in r[3:]]) for r in csv.reader(f) if r[0].startswith(self.name + '_')}
+            return
         total, count = {}, {}
         with opened(os.path.join(RES, f'us_forecasts_{self.name}.csv.gz')) as f:
             g = csv.reader(f); head = next(g); c = {k: head.index(k) for k in ('model', 'unique_id', 'origin', 'h')}; q0 = head.index('q0.05')
@@ -246,6 +256,12 @@ if __name__ == '__main__':
                     if z is None or z[0] != k or abs(z[1] - v) > 2e-6:
                         different.append((name, w, u, s, k, round(v, 6), z))
         print(c, len(C.states), 'states,', len(done), 'state-seasons,', C.incomplete, 'forecasts without all seven models', flush=True)
+    if '--store' in sys.argv:
+        with opened(ENSEMBLE, 'wt') as f:
+            g = csv.writer(f, lineterminator='\n'); g.writerow(['unique_id', 'origin', 'h'] + [f'q{p:.2f}' for p in P19])
+            for C in crops.values():
+                for (u, o, h), q in sorted(C.Q.items()):
+                    g.writerow([u, f'{o // 12}-{o % 12 + 1:02d}', h] + [f'{x:.6f}' for x in q])
     print('sales compared:', compared, '| different:', len(different)); [print('  ', d) for d in different[:15]]
     d = yearly(V, ('pr36',), ('recal',)); d[np.abs(d) < 1e-9] = 0; flip, boot = intervals(d); L, U = min(flip[0], boot[0]), max(flip[1], boot[1])
     out = dict(sales_compared=compared, different=len(different), state_seasons=len({k[1:] for k in V}), left_out=len(left), mean=float(d.mean()), median=float(np.median(d)), by_year={str(s): float(x) for s, x in zip(YEARS, d)},
