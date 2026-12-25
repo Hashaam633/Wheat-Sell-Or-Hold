@@ -1133,6 +1133,32 @@ for (m_, o, h), q in SC7.Q.items():
 for w, v in q7.items():
     chk(f'v1.24 seven models: quantile score, {w}', mv(v), MSJ['scores']['seven'][w], tol=2e-5)
 dif_ = [c for c in cells if abs((K7['pr36'][c][1] - K7['recal'][c][1]) - (K11['pr36'][c][1] - K11['recal'][c][1])) > 1e-8]; chk('v1.24 sales whose R - D differs between the sets', len(dif_), MSJ['change by sale']['sales whose R - D differs between the sets'], tol=0.5)
+# (c2) the two sets that waited for the registration of the U.S. test (v1.26): nine models each, rebuilt by the second program
+for set_, out_ in (('without the networks', ("'deepar', ", "'tft', ")), ('without the world-price models', ("'ecm', ", ", 'm5'"))):
+    if set_ not in MSJ['contrasts']:
+        continue
+    e9 = e11
+    for x_ in out_:
+        assert e9.count(x_) == 1; e9 = e9.replace(x_, '')
+    SC9 = types.ModuleType('second_chain_nine'); SC9.__file__ = SCM.__file__; exec(compile(src.replace(e11, e9).replace('len(v) == 11', 'len(v) == 9'), 'second_chain_nine', 'exec'), SC9.__dict__); assert len(SC9.ELEVEN) == 9
+    K9 = {w: {c: SC9.monthly_rule(w, *c) for c in cells} for w in ('median', 'recal', 'pr36')}
+    for lab, a_, b_ in (('R - D', 'pr36', 'recal'), ('D - M', 'recal', 'median'), ('R - M', 'pr36', 'median')):
+        y9 = [v if abs(v) > 1e-6 else 0.0 for v in sy(K9, a_, b_)]; t = MSJ['contrasts'][set_][lab]; iv = SCM.interval(y9)
+        chk(f'v1.26 {set_}, {lab}', mv(y9), t['mean'], tol=1e-4); chk(f'v1.26 {set_}, {lab}: lower end', iv[0], t['ci90'][0], tol=2e-3); chk(f'v1.26 {set_}, {lab}: upper end', iv[1], t['ci90'][1], tol=2e-3)
+        chk(f'v1.26 {set_}, {lab}: sales that differ', sum(K9[a_][c][0] != K9[b_][c][0] for c in cells), t['sales that differ'], tol=0.5)
+    for n_, w in col.items():
+        t = MSJ['sales that change'][f'{set_} against eleven'][n_]; chk(f'v1.26 {set_}: sales of {n_} that change', sum(K9[w][c][0] != K11[w][c][0] for c in cells), t['changed'], tol=0.5); chk(f'v1.26 {set_}: sales of {n_} that move later', sum(K9[w][c][0] > K11[w][c][0] for c in cells), t['later'], tol=0.5)
+    q9 = {w: [] for w in K9}; sp9 = {}
+    for (m_, o, h), q in SC9.Q.items():
+        y = SC9.outcome(m_, o, h)
+        if y is None or o < SCM.month('2013-04'):
+            continue
+        if (o, h) not in sp9:
+            sp9[(o, h)] = SC9.spread(o, h, 36)
+        for w, f_ in (('median', SCM.np.full(19, q[9])), ('recal', q[9] + SC9.factor[(m_, o, h)] * (q - q[9])), ('pr36', q[9] + sp9[(o, h)])):
+            q9[w].append(qloss(f_, y) / 100)
+    for w, v in q9.items():
+        chk(f'v1.26 {set_}: quantile score, {w}', mv(v), MSJ['scores'][set_][w], tol=2e-5)
 # (d) the two networks without the corrected row: counts and means from the stored sales; the sales of one run from its forecasts
 UN = N['unit_check_networks']; un = {}
 for r in csv.DictReader(open(B + 'unit_check_networks_sales.csv')):

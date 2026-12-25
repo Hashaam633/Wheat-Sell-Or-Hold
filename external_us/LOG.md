@@ -14,6 +14,7 @@ Times are Pakistan time (UTC+5). Every line is written when the event happens an
 | The authors have made the code repository private; the protocol no longer calls it public. No question, rule, model, margin or line of code changed. The files prepared for OSF are now called v2d and hold everything that the test needs | December 25, 2026 | authors | git history |
 | Protocol and code registered on OSF | December 25, 2026: filed before 20:39, approved by email before 20:50, status “Embargoed” | Muhammad Hashaam | link: https://osf.io/wr69y; files OSF_Registration_US_Test_v2c.pdf and OSF_US_Test_Code_v2d.zip |
 | The filed PDF is v2c, the filed code is v2d. They differ only in PROTOCOL.md, in the words that say whether the code repository is public; the other 20 files have the checksums that the PDF lists. The PDF is the registered text, so PROTOCOL.md in the repository is again the text of v2c, and all 21 files here have the checksums of the PDF. No U.S. price had been opened | December 25, 2026, 20:55 | authors | checksums in the PDF; git history |
+| After the registration the two sets of models that had waited for it were run on the Pakistani data (code/model_sets.py; results/model_sets.json). No U.S. data are used in them, and nothing in the protocol or its code changed | December 25, 2026, 20:57 | authors | git history |
 | First U.S. price file opened or downloaded | to be filled in | | file dates; checksums in results/input_checksums.txt |
 | The test was run | to be filled in | | results/run_times.txt, results/output_checksums.txt |
 
