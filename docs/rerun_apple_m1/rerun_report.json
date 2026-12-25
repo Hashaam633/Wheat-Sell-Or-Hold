@@ -1,0 +1,100 @@
+{
+ "commit": "a0ff63a9f6f4a2592a85b4c13b978fd7535f35fe",
+ "date": "2026-12-24 22:43",
+ "computer": {
+  "system": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "processor": "Apple M1",
+  "machine": "arm64",
+  "threads": 8,
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "scipy": "1.18.1",
+  "statsmodels": "0.15.0",
+  "matrix_routines": "accelerate unknown",
+  "openblas_coretype": null
+ },
+ "main": {
+  "Distribution minus median, points (H1)": [
+   -0.3629750307692295,
+   -0.3629750307692295
+  ],
+  "The same as certainty equivalent": [
+   0.09011466533846399,
+   0.09011466533846399
+  ],
+  "Same sale month as the median, of 60": [
+   52,
+   52
+  ],
+  "Recent errors minus distribution, points": [
+   2.235349653846154,
+   2.235349653846154
+  ],
+  "Same sale month in both, of 60": [
+   42,
+   42
+  ],
+  "Score of the median": [
+   0.12436018703341487,
+   0.12419453526807436
+  ],
+  "Score of the recalibrated distribution": [
+   0.09638524472012837,
+   0.09621460483286749
+  ],
+  "Score of the median with recent errors": [
+   0.0966506774461371,
+   0.09650189961208527
+  ],
+  "M5 minus SARIMA, points (H6)": [
+   5.746032244664718,
+   5.756969929987411
+  ],
+  "Sales below cost, own fallback (median, distribution, recent errors)": [
+   "9, 2, 2",
+   "9, 2, 2"
+  ],
+  "Sales below cost, shared fallback (median, distribution, recent errors)": [
+   "9, 7, 7",
+   "9, 7, 7"
+  ]
+ },
+ "changed_sale_months": {
+  "median": {
+   "monthly_rule": [],
+   "safety_first": 0
+  },
+  "raw": {
+   "monthly_rule": [],
+   "safety_first": 0
+  },
+  "recal": {
+   "monthly_rule": [],
+   "safety_first": 0
+  },
+  "pr": {
+   "monthly_rule": [],
+   "safety_first": 0
+  },
+  "pr36": {
+   "monthly_rule": [],
+   "safety_first": 0
+  },
+  "mean": {
+   "monthly_rule": [],
+   "safety_first": 0
+  }
+ },
+ "numbers": {
+  "compared": 52546,
+  "identical": 39816,
+  "within_0_1_percent": 43855,
+  "within_1_percent": 47672,
+  "only_in_one": 22
+ },
+ "files": {
+  "compared": 186,
+  "identical": 63
+ }
+}

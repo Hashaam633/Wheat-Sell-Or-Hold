@@ -1,0 +1,778 @@
+{
+ "forecasts per run": 1440,
+ "runs": {
+  "as used|seed 1": {
+   "H1": {
+    "mean": -0.9373781846153866,
+    "ci90": [
+     -3.742480399999998,
+     1.758175
+    ],
+    "p_greater": 0.71875,
+    "positive": 2,
+    "negative": 3,
+    "zero": 8
+   },
+   "recent errors - distribution": {
+    "mean": 2.065516792307691,
+    "ci90": [
+     -1.3837611875000029,
+     5.612263680000003
+    ],
+    "p_greater": 0.16796875,
+    "positive": 6,
+    "negative": 3,
+    "zero": 4
+   }
+  },
+  "as used|seed 2": {
+   "H1": {
+    "mean": -0.863986938461541,
+    "ci90": [
+     -3.50395885,
+     1.758175
+    ],
+    "p_greater": 0.71875,
+    "positive": 2,
+    "negative": 3,
+    "zero": 8
+   },
+   "recent errors - distribution": {
+    "mean": 1.7045353923076902,
+    "ci90": [
+     -1.3837611875000029,
+     4.823751049999994
+    ],
+    "p_greater": 0.16796875,
+    "positive": 6,
+    "negative": 3,
+    "zero": 4
+   }
+  },
+  "as used|seed 3": {
+   "H1": {
+    "mean": -0.3629750307692326,
+    "ci90": [
+     -2.4772266571428605,
+     1.758175
+    ],
+    "p_greater": 0.625,
+    "positive": 2,
+    "negative": 3,
+    "zero": 8
+   },
+   "recent errors - distribution": {
+    "mean": 1.7045353923076902,
+    "ci90": [
+     -1.3837611875000029,
+     4.823751049999994
+    ],
+    "p_greater": 0.16796875,
+    "positive": 6,
+    "negative": 3,
+    "zero": 4
+   }
+  },
+  "as used|seed 4": {
+   "H1": {
+    "mean": -1.0061346307692314,
+    "ci90": [
+     -3.9280929666666657,
+     1.758175
+    ],
+    "p_greater": 0.71875,
+    "positive": 2,
+    "negative": 3,
+    "zero": 8
+   },
+   "recent errors - distribution": {
+    "mean": 2.065516792307691,
+    "ci90": [
+     -1.3837611875000029,
+     5.612263680000003
+    ],
+    "p_greater": 0.16796875,
+    "positive": 6,
+    "negative": 3,
+    "zero": 4
+   }
+  },
+  "as used|seed 5": {
+   "H1": {
+    "mean": -0.8920975692307707,
+    "ci90": [
+     -3.5953183999999965,
+     1.758175
+    ],
+    "p_greater": 0.71875,
+    "positive": 2,
+    "negative": 3,
+    "zero": 8
+   },
+   "recent errors - distribution": {
+    "mean": 2.451974746153847,
+    "ci90": [
+     -1.3837611875000029,
+     6.561994100000002
+    ],
+    "p_greater": 0.16796875,
+    "positive": 6,
+    "negative": 3,
+    "zero": 4
+   }
+  },
+  "without the row|seed 1": {
+   "H1": {
+    "mean": -0.863986938461541,
+    "ci90": [
+     -3.50395885,
+     1.758175
+    ],
+    "p_greater": 0.71875,
+    "positive": 2,
+    "negative": 3,
+    "zero": 8
+   },
+   "recent errors - distribution": {
+    "mean": 1.7045353923076902,
+    "ci90": [
+     -1.3837611875000029,
+     4.823751049999994
+    ],
+    "p_greater": 0.16796875,
+    "positive": 6,
+    "negative": 3,
+    "zero": 4
+   }
+  },
+  "without the row|seed 2": {
+   "H1": {
+    "mean": -1.6114262923076956,
+    "ci90": [
+     -5.239558233333338,
+     1.758175
+    ],
+    "p_greater": 0.71875,
+    "positive": 2,
+    "negative": 3,
+    "zero": 8
+   },
+   "recent errors - distribution": {
+    "mean": 3.133508515384615,
+    "ci90": [
+     -1.3837611875000029,
+     8.589037466666667
+    ],
+    "p_greater": 0.16796875,
+    "positive": 6,
+    "negative": 3,
+    "zero": 4
+   }
+  },
+  "without the row|seed 3": {
+   "H1": {
+    "mean": -0.863986938461541,
+    "ci90": [
+     -3.50395885,
+     1.758175
+    ],
+    "p_greater": 0.71875,
+    "positive": 2,
+    "negative": 3,
+    "zero": 8
+   },
+   "recent errors - distribution": {
+    "mean": 2.8745791769230755,
+    "ci90": [
+     -1.3837611875000029,
+     7.768581149999996
+    ],
+    "p_greater": 0.16796875,
+    "positive": 6,
+    "negative": 3,
+    "zero": 4
+   }
+  },
+  "without the row|seed 4": {
+   "H1": {
+    "mean": -2.2379274769230793,
+    "ci90": [
+     -6.952494733333339,
+     1.758175
+    ],
+    "p_greater": 0.71875,
+    "positive": 2,
+    "negative": 3,
+    "zero": 8
+   },
+   "recent errors - distribution": {
+    "mean": 2.9758478076923085,
+    "ci90": [
+     -1.3837611875000029,
+     8.097704200000003
+    ],
+    "p_greater": 0.16796875,
+    "positive": 6,
+    "negative": 3,
+    "zero": 4
+   }
+  },
+  "without the row|seed 5": {
+   "H1": {
+    "mean": -1.0061346307692314,
+    "ci90": [
+     -3.9280929666666657,
+     1.758175
+    ],
+    "p_greater": 0.71875,
+    "positive": 2,
+    "negative": 3,
+    "zero": 8
+   },
+   "recent errors - distribution": {
+    "mean": 3.127858023076923,
+    "ci90": [
+     -1.3837611875000029,
+     8.576794733333335
+    ],
+    "p_greater": 0.16796875,
+    "positive": 6,
+    "negative": 3,
+    "zero": 4
+   }
+  }
+ },
+ "row left out against data as used, same seed": {
+  "seed 1": {
+   "changed sale months": {
+    "median": 1,
+    "recal": 0,
+    "pr36": 1
+   },
+   "which": [
+    {
+     "way": "median",
+     "market": "Lahore",
+     "season": 2025,
+     "first": 6,
+     "second": 5
+    },
+    {
+     "way": "pr36",
+     "market": "Multan",
+     "season": 2025,
+     "first": 8,
+     "second": 6
+    }
+   ]
+  },
+  "seed 2": {
+   "changed sale months": {
+    "median": 1,
+    "recal": 0,
+    "pr36": 2
+   },
+   "which": [
+    {
+     "way": "median",
+     "market": "Peshawar",
+     "season": 2025,
+     "first": 0,
+     "second": 5
+    },
+    {
+     "way": "pr36",
+     "market": "Karachi",
+     "season": 2025,
+     "first": 0,
+     "second": 5
+    },
+    {
+     "way": "pr36",
+     "market": "Peshawar",
+     "season": 2025,
+     "first": 0,
+     "second": 6
+    }
+   ]
+  },
+  "seed 3": {
+   "changed sale months": {
+    "median": 1,
+    "recal": 0,
+    "pr36": 2
+   },
+   "which": [
+    {
+     "way": "median",
+     "market": "Lahore",
+     "season": 2025,
+     "first": 0,
+     "second": 5
+    },
+    {
+     "way": "pr36",
+     "market": "Multan",
+     "season": 2025,
+     "first": 6,
+     "second": 8
+    },
+    {
+     "way": "pr36",
+     "market": "Peshawar",
+     "season": 2025,
+     "first": 0,
+     "second": 7
+    }
+   ]
+  },
+  "seed 4": {
+   "changed sale months": {
+    "median": 3,
+    "recal": 0,
+    "pr36": 3
+   },
+   "which": [
+    {
+     "way": "median",
+     "market": "Karachi",
+     "season": 2025,
+     "first": 0,
+     "second": 5
+    },
+    {
+     "way": "median",
+     "market": "Lahore",
+     "season": 2025,
+     "first": 7,
+     "second": 5
+    },
+    {
+     "way": "median",
+     "market": "Peshawar",
+     "season": 2025,
+     "first": 0,
+     "second": 5
+    },
+    {
+     "way": "pr36",
+     "market": "Karachi",
+     "season": 2025,
+     "first": 0,
+     "second": 6
+    },
+    {
+     "way": "pr36",
+     "market": "Multan",
+     "season": 2025,
+     "first": 8,
+     "second": 6
+    },
+    {
+     "way": "pr36",
+     "market": "Peshawar",
+     "season": 2025,
+     "first": 0,
+     "second": 5
+    }
+   ]
+  },
+  "seed 5": {
+   "changed sale months": {
+    "median": 2,
+    "recal": 0,
+    "pr36": 2
+   },
+   "which": [
+    {
+     "way": "median",
+     "market": "Lahore",
+     "season": 2025,
+     "first": 5,
+     "second": 7
+    },
+    {
+     "way": "median",
+     "market": "Multan",
+     "season": 2025,
+     "first": 5,
+     "second": 6
+    },
+    {
+     "way": "pr36",
+     "market": "Multan",
+     "season": 2025,
+     "first": 6,
+     "second": 8
+    },
+    {
+     "way": "pr36",
+     "market": "Peshawar",
+     "season": 2025,
+     "first": 5,
+     "second": 8
+    }
+   ]
+  }
+ },
+ "different seeds, data as used": {
+  "seeds 1 and 2": {
+   "median": 1,
+   "recal": 0,
+   "pr36": 1
+  },
+  "seeds 1 and 3": {
+   "median": 1,
+   "recal": 0,
+   "pr36": 1
+  },
+  "seeds 1 and 4": {
+   "median": 1,
+   "recal": 0,
+   "pr36": 0
+  },
+  "seeds 1 and 5": {
+   "median": 2,
+   "recal": 0,
+   "pr36": 2
+  },
+  "seeds 2 and 3": {
+   "median": 1,
+   "recal": 0,
+   "pr36": 0
+  },
+  "seeds 2 and 4": {
+   "median": 1,
+   "recal": 0,
+   "pr36": 1
+  },
+  "seeds 2 and 5": {
+   "median": 1,
+   "recal": 0,
+   "pr36": 1
+  },
+  "seeds 3 and 4": {
+   "median": 1,
+   "recal": 0,
+   "pr36": 1
+  },
+  "seeds 3 and 5": {
+   "median": 2,
+   "recal": 0,
+   "pr36": 1
+  },
+  "seeds 4 and 5": {
+   "median": 2,
+   "recal": 0,
+   "pr36": 2
+  }
+ },
+ "data as used against the stored forecasts": {
+  "seed 1": {
+   "median": 1,
+   "recal": 0,
+   "pr36": 1
+  },
+  "seed 2": {
+   "median": 1,
+   "recal": 0,
+   "pr36": 2
+  },
+  "seed 3": {
+   "median": 0,
+   "recal": 0,
+   "pr36": 2
+  },
+  "seed 4": {
+   "median": 1,
+   "recal": 0,
+   "pr36": 1
+  },
+  "seed 5": {
+   "median": 2,
+   "recal": 0,
+   "pr36": 3
+  }
+ },
+ "change of the median forecast when the row is left out (percent)": {
+  "deepar": {
+   "median absolute": 5.961535076376685,
+   "largest absolute": 142.32029332681276
+  },
+  "tft": {
+   "median absolute": 5.600015864656305,
+   "largest absolute": 49.50189322821224
+  }
+ },
+ "spread of the median forecast between seeds, data as used (percent, standard deviation)": {
+  "deepar": 4.6662257481735345,
+  "tft": 6.125666295539126
+ },
+ "change of the median forecast between two seeds, data as used (percent)": {
+  "deepar": {
+   "median absolute": 4.235337525030504,
+   "largest absolute": 184.76614095480738
+  },
+  "tft": {
+   "median absolute": 6.23844179449779,
+   "largest absolute": 53.06466547936625
+  }
+ },
+ "months of storage in the harvest of 2025": {
+  "as used|seed 1": {
+   "median": {
+    "Karachi": 0,
+    "Lahore": 6,
+    "Multan": 6,
+    "Peshawar": 0,
+    "Quetta": 0
+   },
+   "recal": {
+    "Karachi": 0,
+    "Lahore": 0,
+    "Multan": 0,
+    "Peshawar": 0,
+    "Quetta": 0
+   },
+   "pr36": {
+    "Karachi": 0,
+    "Lahore": 7,
+    "Multan": 8,
+    "Peshawar": 0,
+    "Quetta": 0
+   }
+  },
+  "as used|seed 2": {
+   "median": {
+    "Karachi": 0,
+    "Lahore": 5,
+    "Multan": 6,
+    "Peshawar": 0,
+    "Quetta": 0
+   },
+   "recal": {
+    "Karachi": 0,
+    "Lahore": 0,
+    "Multan": 0,
+    "Peshawar": 0,
+    "Quetta": 0
+   },
+   "pr36": {
+    "Karachi": 0,
+    "Lahore": 7,
+    "Multan": 6,
+    "Peshawar": 0,
+    "Quetta": 0
+   }
+  },
+  "as used|seed 3": {
+   "median": {
+    "Karachi": 0,
+    "Lahore": 0,
+    "Multan": 6,
+    "Peshawar": 0,
+    "Quetta": 0
+   },
+   "recal": {
+    "Karachi": 0,
+    "Lahore": 0,
+    "Multan": 0,
+    "Peshawar": 0,
+    "Quetta": 0
+   },
+   "pr36": {
+    "Karachi": 0,
+    "Lahore": 7,
+    "Multan": 6,
+    "Peshawar": 0,
+    "Quetta": 0
+   }
+  },
+  "as used|seed 4": {
+   "median": {
+    "Karachi": 0,
+    "Lahore": 7,
+    "Multan": 6,
+    "Peshawar": 0,
+    "Quetta": 0
+   },
+   "recal": {
+    "Karachi": 0,
+    "Lahore": 0,
+    "Multan": 0,
+    "Peshawar": 0,
+    "Quetta": 0
+   },
+   "pr36": {
+    "Karachi": 0,
+    "Lahore": 7,
+    "Multan": 8,
+    "Peshawar": 0,
+    "Quetta": 0
+   }
+  },
+  "as used|seed 5": {
+   "median": {
+    "Karachi": 0,
+    "Lahore": 5,
+    "Multan": 5,
+    "Peshawar": 0,
+    "Quetta": 0
+   },
+   "recal": {
+    "Karachi": 0,
+    "Lahore": 0,
+    "Multan": 0,
+    "Peshawar": 0,
+    "Quetta": 0
+   },
+   "pr36": {
+    "Karachi": 0,
+    "Lahore": 7,
+    "Multan": 6,
+    "Peshawar": 5,
+    "Quetta": 0
+   }
+  },
+  "without the row|seed 1": {
+   "median": {
+    "Karachi": 0,
+    "Lahore": 5,
+    "Multan": 6,
+    "Peshawar": 0,
+    "Quetta": 0
+   },
+   "recal": {
+    "Karachi": 0,
+    "Lahore": 0,
+    "Multan": 0,
+    "Peshawar": 0,
+    "Quetta": 0
+   },
+   "pr36": {
+    "Karachi": 0,
+    "Lahore": 7,
+    "Multan": 6,
+    "Peshawar": 0,
+    "Quetta": 0
+   }
+  },
+  "without the row|seed 2": {
+   "median": {
+    "Karachi": 0,
+    "Lahore": 5,
+    "Multan": 6,
+    "Peshawar": 5,
+    "Quetta": 0
+   },
+   "recal": {
+    "Karachi": 0,
+    "Lahore": 0,
+    "Multan": 0,
+    "Peshawar": 0,
+    "Quetta": 0
+   },
+   "pr36": {
+    "Karachi": 5,
+    "Lahore": 7,
+    "Multan": 6,
+    "Peshawar": 6,
+    "Quetta": 0
+   }
+  },
+  "without the row|seed 3": {
+   "median": {
+    "Karachi": 0,
+    "Lahore": 5,
+    "Multan": 6,
+    "Peshawar": 0,
+    "Quetta": 0
+   },
+   "recal": {
+    "Karachi": 0,
+    "Lahore": 0,
+    "Multan": 0,
+    "Peshawar": 0,
+    "Quetta": 0
+   },
+   "pr36": {
+    "Karachi": 0,
+    "Lahore": 7,
+    "Multan": 8,
+    "Peshawar": 7,
+    "Quetta": 0
+   }
+  },
+  "without the row|seed 4": {
+   "median": {
+    "Karachi": 5,
+    "Lahore": 5,
+    "Multan": 6,
+    "Peshawar": 5,
+    "Quetta": 0
+   },
+   "recal": {
+    "Karachi": 0,
+    "Lahore": 0,
+    "Multan": 0,
+    "Peshawar": 0,
+    "Quetta": 0
+   },
+   "pr36": {
+    "Karachi": 6,
+    "Lahore": 7,
+    "Multan": 6,
+    "Peshawar": 5,
+    "Quetta": 0
+   }
+  },
+  "without the row|seed 5": {
+   "median": {
+    "Karachi": 0,
+    "Lahore": 7,
+    "Multan": 6,
+    "Peshawar": 0,
+    "Quetta": 0
+   },
+   "recal": {
+    "Karachi": 0,
+    "Lahore": 0,
+    "Multan": 0,
+    "Peshawar": 0,
+    "Quetta": 0
+   },
+   "pr36": {
+    "Karachi": 0,
+    "Lahore": 7,
+    "Multan": 8,
+    "Peshawar": 8,
+    "Quetta": 0
+   }
+  }
+ },
+ "sales outside 2025 that differ from the stored ones": 0,
+ "changed sale months, summary": {
+  "row left out, all seeds and ways": 18,
+  "sales compared": 900,
+  "different seeds, mean per pair": 2.3,
+  "row left out, mean per seed": 3.6
+ },
+ "quantiles below 1 percent of the price of the origin month": {
+  "rows": 13,
+  "quantiles": 17,
+  "of rows": 14400,
+  "models": [
+   "deepar"
+  ],
+  "origins": [
+   "2025-04"
+  ],
+  "leads": [
+   9,
+   10,
+   11,
+   12
+  ],
+  "rows with a target month up to December 2025": 0
+ }
+}

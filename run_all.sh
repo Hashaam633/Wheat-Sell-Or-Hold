@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # Rerun the analysis from the panels in data/derived to the numbers in results/paper_numbers.json.
 #
-#   bash run_all.sh                    full run (about 65 minutes on 2 CPU cores)
+#   bash run_all.sh                    full run (about 74 minutes on 2 CPU cores)
 #   SKIP_FORECASTS=1 bash run_all.sh   keep the stored local forecasts (saves about 8 minutes)
 #   REBUILD_PANELS=1 bash run_all.sh   first rebuild the panels from the raw files (download them first, see data/README.md)
 #
 # The deep-learning and foundation-model forecasts come from colab/wheat_benchmark_colab.ipynb (GPU);
-# their outputs are stored in results/colab_raw/ and are not rerun here.
+# their outputs are stored in results/colab_raw/ and are not rerun here. The same holds for the 15 new trainings of
+# DeepAR and the transformer (gpu/retrain_deep_models.py), which are stored in results/deep_refits/.
 #
 # Exact reproduction: the stored results match OpenBLAS's AVX-512 kernels (SkylakeX) exactly. OpenBLAS picks its
 # kernels by CPU, and with other kernels (for example Haswell/AVX2) the SARIMA, ETS and MS-AR fits of statsmodels differ
@@ -66,6 +67,10 @@ step decile_scores.py              # foundation models scored on the deciles tha
 step mutation_test.py              # look-ahead audit: random data after each origin change no forecast or decision (v1.18)
 step data_audit.py                 # repeated, filled and corrected prices; the ensemble without the Lahore-Multan average (exploratory, v1.22)
 step unit_check.py               # the wholesale row of 2024-25: a second record, and the models refitted without it (exploratory, v1.23)
+step deep_refits.py                # DeepAR and the transformer trained again 15 times by a co-author: every sale rebuilt with the new forecasts, about 5 minutes (exploratory, v1.25)
+step second_chain_networks.py      # the same 15 runs computed a second time by the second program (v1.25)
+step rerun_differences.py          # the analysis on a co-author's Apple computer, compared entry by entry (v1.25)
+step unit_check_networks.py        # the same row and the two neural networks, from their stored refits results/network_row_refits.csv.gz (exploratory, v1.24)
 step forecast_audit.py             # misses by side and lead, cut tails, payoffs of zero or less, foundation models on a common window (exploratory, v1.22)
 if [ "${OPENBLAS_CORETYPE:-}" = "SkylakeX" ]; then
   echo; echo "==> kernel_check.py (Haswell kernels)"; OPENBLAS_CORETYPE=Haswell python kernel_check.py   # results/other_kernel_forecasts.csv.gz (v1.22)
@@ -77,6 +82,8 @@ step switch_errors.py            # the error of Equation 7 in the months in whic
 step screen_payoff.py            # what the screen would lose (exploratory, v1.23)
 step worked_decisions.py           # two decisions written out in rupees (v1.22)
 step decision_trace.py           # one decision from its inputs to the sale; the threshold grid; the sales that cut tails change (v1.23)
+step threshold_trace.py            # the waiting threshold sale by sale; Lahore and Multan in 2025 (exploratory, v1.24)
+step model_sets.py                 # which sales change with the seven models of the U.S. test instead of eleven (exploratory, v1.24)
 step placebo_world_price.py        # placebo world prices with scrambled timing (exploratory; about 20 minutes)
 step gap_predictive_test.py        # does the price gap predict price changes? all 16 series (exploratory)
 step world_price_checks.py         # concentration of the world-price gain, placebo ranks, resampled pull coefficients (exploratory, v1.22)
@@ -96,6 +103,7 @@ step prospective_2026.py evaluate  # scores the registered 2026/2027 forecasts o
 step prospective_2027.py evaluate  # second addendum: the trade-aware M5's 2027 forecasts and the 2027 season (pending until then)
 step make_figures_v3.py            # figures/fig2-fig9 (fig2 is in the main text; the others are in the supplement or older)
 step make_figures_v123.py          # figures of the main text in draft v1.23 (1, 3, 4, 5, 6) and the gap figure of the supplement
+step headline_numbers.py           # docs/headline_numbers.csv: file and entry behind every number of the abstract and the conclusion (v1.24)
 step make_paper_numbers.py         # results/paper_numbers.json (every number in the paper)
 step verify_numbers.py             # independent recomputation of key numbers
 echo; echo "==> unit tests"; (cd .. && python -m pytest -q tests)   # tests/test_core.py (v1.18)

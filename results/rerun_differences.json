@@ -1,0 +1,727 @@
+{
+ "commit": "a0ff63a9f6f4a2592a85b4c13b978fd7535f35fe",
+ "date": "2026-12-24 22:43",
+ "computer": {
+  "system": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "processor": "Apple M1",
+  "machine": "arm64",
+  "threads": 8,
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "scipy": "1.18.1",
+  "statsmodels": "0.15.0",
+  "matrix_routines": "accelerate unknown",
+  "openblas_coretype": null
+ },
+ "numbers": {
+  "compared": 52546,
+  "identical": 39816,
+  "within_0_1_percent": 43855,
+  "within_1_percent": 47672,
+  "only_in_one": 22
+ },
+ "files": {
+  "compared": 186,
+  "identical": 63
+ },
+ "changed_sale_months": {
+  "median": {
+   "monthly_rule": [],
+   "safety_first": 0
+  },
+  "raw": {
+   "monthly_rule": [],
+   "safety_first": 0
+  },
+  "recal": {
+   "monthly_rule": [],
+   "safety_first": 0
+  },
+  "pr": {
+   "monthly_rule": [],
+   "safety_first": 0
+  },
+  "pr36": {
+   "monthly_rule": [],
+   "safety_first": 0
+  },
+  "mean": {
+   "monthly_rule": [],
+   "safety_first": 0
+  }
+ },
+ "main": {
+  "Distribution minus median, points (H1)": [
+   -0.3629750307692295,
+   -0.3629750307692295
+  ],
+  "The same as certainty equivalent": [
+   0.09011466533846399,
+   0.09011466533846399
+  ],
+  "Same sale month as the median, of 60": [
+   52,
+   52
+  ],
+  "Recent errors minus distribution, points": [
+   2.235349653846154,
+   2.235349653846154
+  ],
+  "Same sale month in both, of 60": [
+   42,
+   42
+  ],
+  "Score of the median": [
+   0.12436018703341487,
+   0.12419453526807436
+  ],
+  "Score of the recalibrated distribution": [
+   0.09638524472012837,
+   0.09621460483286749
+  ],
+  "Score of the median with recent errors": [
+   0.0966506774461371,
+   0.09650189961208527
+  ],
+  "M5 minus SARIMA, points (H6)": [
+   5.746032244664718,
+   5.756969929987411
+  ],
+  "Sales below cost, own fallback (median, distribution, recent errors)": [
+   "9, 2, 2",
+   "9, 2, 2"
+  ],
+  "Sales below cost, shared fallback (median, distribution, recent errors)": [
+   "9, 7, 7",
+   "9, 7, 7"
+  ]
+ },
+ "lists in another order": [
+  "mcs_all",
+  "stepm_all"
+ ],
+ "entries on one side only": {
+  "list of models whose sales differ from an archived draft": 12,
+  "exact tie between two harvests": 10
+ },
+ "words or flags that differ": 43,
+ "by model": {
+  "snaive": {
+   "numbers": 78,
+   "different": 0
+  },
+  "m0": {
+   "numbers": 78,
+   "different": 0
+  },
+  "sarima": {
+   "numbers": 78,
+   "different": 56
+  },
+  "ets": {
+   "numbers": 78,
+   "different": 61
+  },
+  "ecm": {
+   "numbers": 78,
+   "different": 0
+  },
+  "msar": {
+   "numbers": 78,
+   "different": 3
+  },
+  "lgbm": {
+   "numbers": 78,
+   "different": 0
+  },
+  "qrf": {
+   "numbers": 78,
+   "different": 0
+  },
+  "deepar": {
+   "numbers": 78,
+   "different": 0
+  },
+  "tft": {
+   "numbers": 78,
+   "different": 0
+  },
+  "m5": {
+   "numbers": 78,
+   "different": 57
+  },
+  "ens": {
+   "numbers": 78,
+   "different": 26
+  },
+  "rw": {
+   "numbers": 34,
+   "different": 0
+  }
+ },
+ "p-values": {
+  "total": 3872,
+  "on another side of 0.05": 25,
+  "no longer below": 15,
+  "now below": 10,
+  "which": [
+   {
+    "field": "cash_credit/cash/0/p_m5s",
+    "stored": 0.04443359375,
+    "mac": 0.0576171875
+   },
+   {
+    "field": "cash_credit/cash/1/p_m5s",
+    "stored": 0.04296875,
+    "mac": 0.060791015625
+   },
+   {
+    "field": "cash_credit/cash/13/p_m5s",
+    "stored": 0.0419921875,
+    "mac": 0.055908203125
+   },
+   {
+    "field": "cash_credit/cash/2/p_gap_m5",
+    "stored": 0.03125,
+    "mac": 0.453125
+   },
+   {
+    "field": "cash_credit/cash/4/p_m5s",
+    "stored": 0.04345703125,
+    "mac": 0.054931640625
+   },
+   {
+    "field": "cash_credit/cash/5/p_m5s",
+    "stored": 0.042724609375,
+    "mac": 0.05615234375
+   },
+   {
+    "field": "cash_credit/cash/6/p_m5s",
+    "stored": 0.042236328125,
+    "mac": 0.057373046875
+   },
+   {
+    "field": "cash_credit/cash/8/p_m5s",
+    "stored": 0.048828125,
+    "mac": 0.0615234375
+   },
+   {
+    "field": "partial_tests/69/p_one_sided",
+    "stored": 0.03125,
+    "mac": 0.085938
+   },
+   {
+    "field": "point_risk/rule_B/pr36 gamma 1/ets/p_pr_minus_point",
+    "stored": 0.0390625,
+    "mac": 0.09375
+   },
+   {
+    "field": "point_risk/rule_B/pr36 gamma 2/ets/p_pr_minus_point",
+    "stored": 0.015625,
+    "mac": 0.1328125
+   },
+   {
+    "field": "risk_pair/stress/gamma 1|pr - recal/equivalence/p_below_plus_margin",
+    "stored": 0.0352783203125,
+    "mac": 0.059326171875
+   },
+   {
+    "field": "risk_pair/stress/gamma 1|pr60 - recal/equivalence/p_above_minus_margin",
+    "stored": 0.0133056640625,
+    "mac": 0.092041015625
+   },
+   {
+    "field": "rule_d/15/D_minus_point_p",
+    "stored": 0.005859,
+    "mac": 0.227539
+   },
+   {
+    "field": "safety_first/by_setting/norent/models/sarima+R/p_value_lower",
+    "stored": 0.046875,
+    "mac": 0.109375
+   },
+   {
+    "field": "ablation/14/p_one_sided",
+    "stored": 0.068359,
+    "mac": 0.048828
+   },
+   {
+    "field": "ablation/15/p_one_sided",
+    "stored": 0.056641,
+    "mac": 0.039062
+   },
+   {
+    "field": "ablation/17/p_one_sided",
+    "stored": 0.054688,
+    "mac": 0.039062
+   },
+   {
+    "field": "ablation/22/p_one_sided",
+    "stored": 0.068359,
+    "mac": 0.048828
+   },
+   {
+    "field": "ablation/23/p_one_sided",
+    "stored": 0.068359,
+    "mac": 0.048828
+   },
+   {
+    "field": "ablation/72/p_one_sided",
+    "stored": 0.0625,
+    "mac": 0.03125
+   },
+   {
+    "field": "partial_tests/3/p_one_sided",
+    "stored": 0.054688,
+    "mac": 0.023438
+   },
+   {
+    "field": "risk_pair/stress/gamma 1|pr48 - recal/p_greater",
+    "stored": 0.0859375,
+    "mac": 0.0390625
+   },
+   {
+    "field": "safety_first/by_setting/ms56/models/m5+R/p_value_lower",
+    "stored": 0.07421875,
+    "mac": 0.04296875
+   },
+   {
+    "field": "safety_first/by_setting/ms56_13hi/models/m5+R/p_value_lower",
+    "stored": 0.0654296875,
+    "mac": 0.0380859375
+   }
+  ]
+ },
+ "cash needs, M5 minus SARIMA": [
+  {
+   "share": 25,
+   "month": "July",
+   "credit": "No credit",
+   "stored": 4.681796443177951,
+   "p stored": 0.04443359375,
+   "mac": 4.53960890898056,
+   "p mac": 0.0576171875,
+   "gap m5 stored": 0.09205021692441426,
+   "p gap m5 stored": 0.34375,
+   "gap m5 mac": -0.050137317272976795,
+   "p gap m5 mac": 0.53125
+  },
+  {
+   "share": 25,
+   "month": "July",
+   "credit": "Credit, +10 points",
+   "stored": 6.024196662045247,
+   "p stored": 0.04296875,
+   "mac": 5.8385646994687015,
+   "p mac": 0.060791015625,
+   "gap m5 stored": 0.2946742176835163,
+   "p gap m5 stored": 0.265625,
+   "gap m5 mac": 0.23548683807274554,
+   "p gap m5 mac": 0.0625
+  },
+  {
+   "share": 25,
+   "month": "July",
+   "credit": "Credit, +25 points",
+   "stored": 7.351173295453644,
+   "p stored": 0.01025390625,
+   "mac": 6.622935757729181,
+   "p mac": 0.01953125,
+   "gap m5 stored": 0.5717055585055676,
+   "p gap m5 stored": 0.03125,
+   "gap m5 mac": 0.04982319725144214,
+   "p gap m5 mac": 0.453125
+  },
+  {
+   "share": 25,
+   "month": "July",
+   "credit": "Credit, +50 points",
+   "stored": 4.1279981244986015,
+   "p stored": 0.044921875,
+   "mac": 4.249370429256307,
+   "p mac": 0.03515625,
+   "gap m5 stored": -2.2609327244630575,
+   "p gap m5 stored": 0.796875,
+   "gap m5 mac": -2.229876242374014,
+   "p gap m5 mac": 0.796875
+  },
+  {
+   "share": 25,
+   "month": "November",
+   "credit": "No credit",
+   "stored": 5.592323400665418,
+   "p stored": 0.04345703125,
+   "mac": 5.427918154825921,
+   "p mac": 0.054931640625,
+   "gap m5 stored": 0.24070188736399387,
+   "p gap m5 stored": 0.21875,
+   "gap m5 mac": 0.07629664152449643,
+   "p gap m5 mac": 0.421875
+  },
+  {
+   "share": 25,
+   "month": "November",
+   "credit": "Credit, +10 points",
+   "stored": 6.095614774161721,
+   "p stored": 0.042724609375,
+   "mac": 5.928132651907145,
+   "p mac": 0.05615234375,
+   "gap m5 stored": 0.09466676872031202,
+   "p gap m5 stored": 0.41015625,
+   "gap m5 mac": -0.09545905418528972,
+   "p gap m5 mac": 0.5859375
+  },
+  {
+   "share": 25,
+   "month": "November",
+   "credit": "Credit, +25 points",
+   "stored": 5.751754478970702,
+   "p stored": 0.042236328125,
+   "mac": 5.576901369801771,
+   "p mac": 0.057373046875,
+   "gap m5 stored": -0.042891122766347184,
+   "p gap m5 stored": 0.515625,
+   "gap m5 mac": -0.21774423193527964,
+   "p gap m5 mac": 0.71875
+  },
+  {
+   "share": 25,
+   "month": "November",
+   "credit": "Credit, +50 points",
+   "stored": 4.352055512395737,
+   "p stored": 0.004638671875,
+   "mac": 4.1645767308002695,
+   "p mac": 0.010009765625,
+   "gap m5 stored": 0.24040044390018325,
+   "p gap m5 stored": 0.3203125,
+   "gap m5 mac": 0.5954834422718696,
+   "p gap m5 mac": 0.125
+  },
+  {
+   "share": 50,
+   "month": "July",
+   "credit": "No credit",
+   "stored": 2.7575670824414535,
+   "p stored": 0.048828125,
+   "mac": 2.6392262870720606,
+   "p mac": 0.0615234375,
+   "gap m5 stored": -0.38936190017217254,
+   "p gap m5 stored": 0.53125,
+   "gap m5 mac": -0.38936190017217254,
+   "p gap m5 mac": 0.53125
+  },
+  {
+   "share": 50,
+   "month": "July",
+   "credit": "Credit, +10 points",
+   "stored": 6.847476972232641,
+   "p stored": 0.00048828125,
+   "mac": 6.643594519943152,
+   "p mac": 0.00146484375,
+   "gap m5 stored": 0.9983258518537307,
+   "p gap m5 stored": 0.00390625,
+   "gap m5 mac": 0.9937991473844653,
+   "p gap m5 mac": 0.00390625
+  },
+  {
+   "share": 50,
+   "month": "July",
+   "credit": "Credit, +25 points",
+   "stored": 4.0150254943604695,
+   "p stored": 0.03125,
+   "mac": 4.046813225023462,
+   "p mac": 0.03125,
+   "gap m5 stored": -1.8153053402333224,
+   "p gap m5 stored": 0.66796875,
+   "gap m5 mac": -1.7835176095703296,
+   "p gap m5 mac": 0.66796875
+  },
+  {
+   "share": 50,
+   "month": "July",
+   "credit": "Credit, +50 points",
+   "stored": -0.4207521207595821,
+   "p stored": 0.693359375,
+   "mac": -0.4207521207595821,
+   "p mac": 0.693359375,
+   "gap m5 stored": -0.7832658419768811,
+   "p gap m5 stored": 0.90625,
+   "gap m5 mac": -0.7832658419768811,
+   "p gap m5 mac": 0.90625
+  },
+  {
+   "share": 50,
+   "month": "November",
+   "credit": "No credit",
+   "stored": 5.076623287760771,
+   "p stored": 0.0341796875,
+   "mac": 4.921977543168465,
+   "p mac": 0.0478515625,
+   "gap m5 stored": 0.4857964617839673,
+   "p gap m5 stored": 0.171875,
+   "gap m5 mac": 0.4922316361652395,
+   "p gap m5 mac": 0.15625
+  },
+  {
+   "share": 50,
+   "month": "November",
+   "credit": "Credit, +10 points",
+   "stored": 5.769946757619888,
+   "p stored": 0.0419921875,
+   "mac": 5.597434248655689,
+   "p mac": 0.055908203125,
+   "gap m5 stored": -0.0597538017837863,
+   "p gap m5 stored": 0.5078125,
+   "gap m5 mac": -0.23226631074798518,
+   "p gap m5 mac": 0.734375
+  },
+  {
+   "share": 50,
+   "month": "November",
+   "credit": "Credit, +25 points",
+   "stored": 4.3593450850447235,
+   "p stored": 0.0048828125,
+   "mac": 4.169771852690437,
+   "p mac": 0.010009765625,
+   "gap m5 stored": 0.25597825401899316,
+   "p gap m5 stored": 0.3125,
+   "gap m5 mac": 0.6093608785422362,
+   "p gap m5 mac": 0.1015625
+  },
+  {
+   "share": 50,
+   "month": "November",
+   "credit": "Credit, +50 points",
+   "stored": 5.769708131925084,
+   "p stored": 0.00048828125,
+   "mac": 5.769708131925084,
+   "p mac": 0.00048828125,
+   "gap m5 stored": -0.05678842107591437,
+   "p gap m5 stored": 0.54296875,
+   "gap m5 mac": 0.1678462353761327,
+   "p gap m5 mac": 0.349609375
+  }
+ ],
+ "cash needs, harvests in which M5 differs": {
+  "base": {
+   "2018": [
+    -0.6323319787587933,
+    -0.49014218546611366
+   ]
+  },
+  "cash25_Jul_nocredit": {
+   "2021": [
+    4.578404196287411,
+    2.7299662517213275
+   ]
+  },
+  "cash25_Jul_credit+10": {
+   "2021": [
+    5.2469051447050274,
+    2.8336896312099347
+   ]
+  },
+  "cash25_Jul_credit+25": {
+   "2014": [
+    -0.10066143736878752,
+    -2.1943219248870216
+   ],
+   "2021": [
+    3.119676240414848,
+    0.4131076155031721
+   ],
+   "2025": [
+    51.44694892331152,
+    46.7800900453234
+   ]
+  },
+  "cash25_Jul_credit+50": {
+   "2025": [
+    18.578521979284133,
+    18.982256246441697
+   ]
+  }
+ },
+ "error windows, recent errors minus distribution": {
+  "pr24": {
+   "stored": {
+    "mean": -0.6015931230769197,
+    "ci90": [
+     -3.5345668666666605,
+     2.3531571600000034
+    ]
+   },
+   "mac": {
+    "mean": -1.024731692307688,
+    "ci90": [
+     -3.8330741999999915,
+     1.6032055333333375
+    ]
+   }
+  },
+  "pr36": {
+   "stored": {
+    "mean": 2.235349653846154,
+    "ci90": [
+     -1.3837611875000029,
+     6.0026479642857185
+    ]
+   },
+   "mac": {
+    "mean": 2.235349653846154,
+    "ci90": [
+     -1.3837611875000029,
+     6.0026479642857185
+    ]
+   }
+  },
+  "pr48": {
+   "stored": {
+    "mean": 0.6360719461538458,
+    "ci90": [
+     -1.49965684,
+     2.7393763583333333
+    ]
+   },
+   "mac": {
+    "mean": 0.6360719461538458,
+    "ci90": [
+     -1.49965684,
+     2.7393763583333333
+    ]
+   }
+  },
+  "pr60": {
+   "stored": {
+    "mean": -0.2693019884615353,
+    "ci90": [
+     -2.355813949999998,
+     1.8499056785714336
+    ]
+   },
+   "mac": {
+    "mean": -0.40712660384614946,
+    "ci90": [
+     -2.487544575000001,
+     1.681692830000003
+    ]
+   }
+  },
+  "pr": {
+   "stored": {
+    "mean": -0.711633280769229,
+    "ci90": [
+     -2.6332590666666675,
+     1.3453000583333363
+    ]
+   },
+   "mac": {
+    "mean": -0.711633280769229,
+    "ci90": [
+     -2.6332590666666675,
+     1.3453000583333363
+    ]
+   }
+  }
+ },
+ "apple": {
+  "h1_same_month": 52,
+  "h1": {
+   "mean": -0.3629750307692326,
+   "ci90": [
+    -2.4772266571428605,
+    1.758175
+   ],
+   "p_greater": 0.625,
+   "positive": 2,
+   "negative": 3,
+   "zero": 8
+  },
+  "h1_ce": {
+   "mean": 0.09011466533846474,
+   "ci90": [
+    -1.889336190850185,
+    2.104433914851808
+   ],
+   "p_greater": 0.5,
+   "positive": 2,
+   "negative": 3,
+   "zero": 8
+  },
+  "pr36 - recal": {
+   "mean": 2.235349653846154,
+   "ci90": [
+    -1.3837611875000029,
+    6.0026479642857185
+   ],
+   "p_greater": 0.16796875,
+   "positive": 6,
+   "negative": 3,
+   "zero": 4
+  },
+  "pr36_recal_same_month": 42,
+  "below_cost": {
+   "median": 9,
+   "pr": 4,
+   "pr36": 2,
+   "raw": 3,
+   "recal": 2
+  },
+  "m5 - sarima": {
+   "mean": 5.75697,
+   "ci90": [
+    -0.220981,
+    12.375204
+   ],
+   "p_greater": 0.073486,
+   "positive": 10,
+   "negative": 2,
+   "zero": 1
+  },
+  "scores": {
+   "median": 0.12419453526807436,
+   "recal": 0.09621460483286749,
+   "pr36": 0.09650189961208527
+  }
+ },
+ "error windows and risk aversion": {
+  "combinations": 20,
+  "interval without zero, stored": [
+   "gamma 0|pr36 - recal",
+   "gamma 1|pr36 - recal"
+  ],
+  "interval without zero, mac": [
+   "gamma 0|pr36 - recal",
+   "gamma 1|pr36 - recal",
+   "gamma 1|pr48 - recal"
+  ],
+  "mac": {
+   "gamma 0|pr36 - recal": {
+    "mean": 1.4447029000000013,
+    "ci90": [
+     0.2771647055555601,
+     2.7658765000000045
+    ]
+   },
+   "gamma 1|pr36 - recal": {
+    "mean": 3.7154050846153814,
+    "ci90": [
+     0.39671491666666725,
+     7.67508879166666
+    ]
+   },
+   "gamma 1|pr48 - recal": {
+    "mean": 2.2946951807692253,
+    "ci90": [
+     0.018168199999993816,
+     4.344121133333313
+    ]
+   }
+  }
+ },
+ "checks passed there": {
+  "number checks": 611,
+  "unit tests": 29
+ }
+}

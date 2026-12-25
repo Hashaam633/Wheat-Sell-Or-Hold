@@ -25,7 +25,7 @@ STEP 2. Type these two lines, each followed by Enter:
 
 STEP 3. When it says  DONE , send this file to Hashaam (a Finder window shows it):
 
-    wheat_rerun/wheat_rerun_report.zip
+    wheat_rerun/wheat_rerun_report_xxxxxxx.zip      (xxxxxxx stands for the version of the code that ran)
 
 What to expect
   Small differences are normal, because a Mac calculates with other matrix routines. For example, one or

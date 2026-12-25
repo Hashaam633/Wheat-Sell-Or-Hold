@@ -1,0 +1,916 @@
+{
+ "all 60 sales": {
+  "0 percent": {
+   "changed against no threshold": {
+    "median": 0,
+    "recal": 0,
+    "pr36": 0
+   },
+   "later than without a threshold": 0,
+   "R - D": {
+    "mean": 2.235349653846153,
+    "ci90": [
+     -1.3837611875000009,
+     6.002647964285714
+    ],
+    "sales that differ": 18,
+    "by_season": {
+     "2013": 0.0,
+     "2014": 1.6588367500000007,
+     "2015": 1.3293607499999998,
+     "2016": 0.0,
+     "2017": 0.0,
+     "2018": -0.2714754000000008,
+     "2019": 0.0,
+     "2020": 10.090553400000001,
+     "2021": 0.23006399999999871,
+     "2022": 7.274740799999999,
+     "2023": -7.463753200000004,
+     "2024": -6.553122400000002,
+     "2025": 22.764340799999996
+    },
+    "from Lahore and Multan 2025": 1.7511031384615383,
+    "from the rest of 2025": 0.0,
+    "from all other harvests": 0.4842465153846147,
+    "largest single sales": [
+     {
+      "market": "Multan",
+      "season": 2025,
+      "contribution": 0.9381106769230768,
+      "difference": 60.97719399999999,
+      "recent_errors": "January",
+      "distribution": "May"
+     },
+     {
+      "market": "Lahore",
+      "season": 2025,
+      "contribution": 0.8129924615384614,
+      "difference": 52.844509999999985,
+      "recent_errors": "January",
+      "distribution": "May"
+     },
+     {
+      "market": "Lahore",
+      "season": 2022,
+      "contribution": 0.5926771076923077,
+      "difference": 38.524012,
+      "recent_errors": "January",
+      "distribution": "October"
+     },
+     {
+      "market": "Peshawar",
+      "season": 2020,
+      "contribution": 0.3911768769230768,
+      "difference": 25.42649699999999,
+      "recent_errors": "July",
+      "distribution": "May"
+     },
+     {
+      "market": "Lahore",
+      "season": 2024,
+      "contribution": -0.38767576923076935,
+      "difference": -25.198925000000006,
+      "recent_errors": "January",
+      "distribution": "May"
+     }
+    ]
+   },
+   "D - M": {
+    "mean": -0.3629750307692307,
+    "ci90": [
+     -2.4772266571428574,
+     1.758175
+    ],
+    "sales that differ": 8,
+    "by_season": {
+     "2013": 0.0,
+     "2014": 0.0,
+     "2015": 0.0,
+     "2016": 0.0,
+     "2017": 0.0,
+     "2018": 0.0,
+     "2019": 0.0,
+     "2020": -2.133103600000004,
+     "2021": 0.0,
+     "2022": -7.7048024,
+     "2023": 3.8310362000000024,
+     "2024": 8.790875,
+     "2025": -7.502680599999998
+    }
+   },
+   "R - M": {
+    "mean": 1.8723746230769223,
+    "ci90": [
+     -0.32898004166666667,
+     4.205271237499999
+    ],
+    "sales that differ": 14,
+    "by_season": {
+     "2013": 0.0,
+     "2014": 1.6588367500000007,
+     "2015": 1.3293607499999998,
+     "2016": 0.0,
+     "2017": 0.0,
+     "2018": -0.2714754000000008,
+     "2019": 0.0,
+     "2020": 7.957449799999997,
+     "2021": 0.23006399999999871,
+     "2022": -0.43006160000000015,
+     "2023": -3.632717000000001,
+     "2024": 2.237752599999998,
+     "2025": 15.261660199999998
+    }
+   }
+  },
+  "0.25 percent": {
+   "changed against no threshold": {
+    "median": 5,
+    "recal": 7,
+    "pr36": 4
+   },
+   "later than without a threshold": 0,
+   "R - D": {
+    "mean": 2.863369534615384,
+    "ci90": [
+     -1.2239239000000015,
+     6.798356466666665
+    ],
+    "sales that differ": 18,
+    "by_season": {
+     "2013": 0.0,
+     "2014": 0.0,
+     "2015": 1.3293607499999998,
+     "2016": 0.0,
+     "2017": 0.0,
+     "2018": 0.0,
+     "2019": 0.0,
+     "2020": 11.010376599999997,
+     "2021": 2.5680575999999977,
+     "2022": 14.2630336,
+     "2023": -7.463753200000004,
+     "2024": -5.039785000000001,
+     "2025": 20.556513599999995
+    },
+    "from Lahore and Multan 2025": 1.5812702769230769,
+    "from the rest of 2025": 0.0,
+    "from all other harvests": 1.2820992576923071,
+    "largest single sales": [
+     {
+      "market": "Multan",
+      "season": 2025,
+      "contribution": 0.9381106769230768,
+      "difference": 60.97719399999999,
+      "recent_errors": "January",
+      "distribution": "May"
+     },
+     {
+      "market": "Lahore",
+      "season": 2025,
+      "contribution": 0.6431595999999999,
+      "difference": 41.80537399999999,
+      "recent_errors": "December",
+      "distribution": "May"
+     },
+     {
+      "market": "Lahore",
+      "season": 2022,
+      "contribution": 0.5926771076923077,
+      "difference": 38.524012,
+      "recent_errors": "January",
+      "distribution": "October"
+     },
+     {
+      "market": "Karachi",
+      "season": 2022,
+      "contribution": 0.4231385692307692,
+      "difference": 27.504006999999998,
+      "recent_errors": "October",
+      "distribution": "May"
+     },
+     {
+      "market": "Peshawar",
+      "season": 2020,
+      "contribution": 0.3911768769230768,
+      "difference": 25.42649699999999,
+      "recent_errors": "July",
+      "distribution": "May"
+     }
+    ]
+   },
+   "D - M": {
+    "mean": -1.0607199192307688,
+    "ci90": [
+     -3.6315755,
+     1.4923028500000002
+    ],
+    "sales that differ": 11,
+    "by_season": {
+     "2013": 0.0,
+     "2014": 0.0,
+     "2015": -1.3293607499999998,
+     "2016": 0.0,
+     "2017": 0.0,
+     "2018": 0.0,
+     "2019": 0.0,
+     "2020": -3.0529268000000003,
+     "2021": -1.320698199999999,
+     "2022": -13.2056038,
+     "2023": 3.8310362000000024,
+     "2024": 8.790875,
+     "2025": -7.502680599999998
+    }
+   },
+   "R - M": {
+    "mean": 1.8026496153846148,
+    "ci90": [
+     -0.26558556000000033,
+     3.8860119999999987
+    ],
+    "sales that differ": 12,
+    "by_season": {
+     "2013": 0.0,
+     "2014": 0.0,
+     "2015": 0.0,
+     "2016": 0.0,
+     "2017": 0.0,
+     "2018": 0.0,
+     "2019": 0.0,
+     "2020": 7.957449799999997,
+     "2021": 1.2473593999999988,
+     "2022": 1.0574298000000004,
+     "2023": -3.632717000000001,
+     "2024": 3.751089999999999,
+     "2025": 13.053832999999997
+    }
+   }
+  },
+  "0.5 percent": {
+   "changed against no threshold": {
+    "median": 11,
+    "recal": 10,
+    "pr36": 11
+   },
+   "later than without a threshold": 0,
+   "R - D": {
+    "mean": 2.6973486192307687,
+    "ci90": [
+     -0.4572606583333337,
+     5.80221237142857
+    ],
+    "sales that differ": 19,
+    "by_season": {
+     "2013": 0.0,
+     "2014": 3.5060002500000023,
+     "2015": 0.0,
+     "2016": 0.0,
+     "2017": 0.0,
+     "2018": 0.0,
+     "2019": 0.0,
+     "2020": 11.010376599999997,
+     "2021": 2.8063905999999994,
+     "2022": 15.6876722,
+     "2023": -5.579436800000004,
+     "2024": -3.4765179999999996,
+     "2025": 11.111047199999996
+    },
+    "from Lahore and Multan 2025": 0.8546959384615382,
+    "from the rest of 2025": 0.0,
+    "from all other harvests": 1.8426526807692305,
+    "largest single sales": [
+     {
+      "market": "Lahore",
+      "season": 2025,
+      "contribution": 0.6431595999999999,
+      "difference": 41.80537399999999,
+      "recent_errors": "December",
+      "distribution": "May"
+     },
+     {
+      "market": "Lahore",
+      "season": 2022,
+      "contribution": 0.5926771076923077,
+      "difference": 38.524012,
+      "recent_errors": "January",
+      "distribution": "October"
+     },
+     {
+      "market": "Karachi",
+      "season": 2022,
+      "contribution": 0.4231385692307692,
+      "difference": 27.504006999999998,
+      "recent_errors": "October",
+      "distribution": "May"
+     },
+     {
+      "market": "Peshawar",
+      "season": 2020,
+      "contribution": 0.3911768769230768,
+      "difference": 25.42649699999999,
+      "recent_errors": "July",
+      "distribution": "May"
+     },
+     {
+      "market": "Quetta",
+      "season": 2023,
+      "contribution": -0.3166593230769232,
+      "difference": -20.582856000000007,
+      "recent_errors": "January",
+      "distribution": "May"
+     }
+    ]
+   },
+   "D - M": {
+    "mean": -0.04895106153846118,
+    "ci90": [
+     -1.2908516399999996,
+     1.1635788800000006
+    ],
+    "sales that differ": 8,
+    "by_season": {
+     "2013": 0.0,
+     "2014": 0.0,
+     "2015": 0.0,
+     "2016": 0.0,
+     "2017": 0.0,
+     "2018": 0.0,
+     "2019": 0.0,
+     "2020": -3.0529268000000003,
+     "2021": 0.0,
+     "2022": -3.7042858,
+     "2023": 3.8310362000000024,
+     "2024": 5.039785000000001,
+     "2025": -2.749972399999998
+    }
+   },
+   "R - M": {
+    "mean": 2.6483975576923076,
+    "ci90": [
+     0.46773176666666655,
+     4.716985166666665
+    ],
+    "sales that differ": 14,
+    "by_season": {
+     "2013": 0.0,
+     "2014": 3.5060002500000023,
+     "2015": 0.0,
+     "2016": 0.0,
+     "2017": 0.0,
+     "2018": 0.0,
+     "2019": 0.0,
+     "2020": 7.957449799999997,
+     "2021": 2.8063905999999994,
+     "2022": 11.983386399999997,
+     "2023": -1.7484006000000019,
+     "2024": 1.5632670000000015,
+     "2025": 8.361074799999999
+    }
+   }
+  },
+  "1 percent": {
+   "changed against no threshold": {
+    "median": 19,
+    "recal": 17,
+    "pr36": 16
+   },
+   "later than without a threshold": 0,
+   "R - D": {
+    "mean": 1.6501525923076916,
+    "ci90": [
+     -0.40630404000000075,
+     3.747639471428571
+    ],
+    "sales that differ": 18,
+    "by_season": {
+     "2013": 0.0,
+     "2014": 2.245774500000003,
+     "2015": 0.0,
+     "2016": 0.0,
+     "2017": 0.0,
+     "2018": 0.0,
+     "2019": 0.0,
+     "2020": 5.9250772,
+     "2021": 4.498999599999998,
+     "2022": 12.609954799999997,
+     "2023": -4.781492600000002,
+     "2024": -1.7963021999999995,
+     "2025": 2.749972399999998
+    },
+    "from Lahore and Multan 2025": 0.21153633846153833,
+    "from the rest of 2025": 0.0,
+    "from all other harvests": 1.4386162538461535,
+    "largest single sales": [
+     {
+      "market": "Lahore",
+      "season": 2022,
+      "contribution": 0.6366850153846154,
+      "difference": 41.384526,
+      "recent_errors": "January",
+      "distribution": "September"
+     },
+     {
+      "market": "Quetta",
+      "season": 2023,
+      "contribution": -0.3166593230769232,
+      "difference": -20.582856000000007,
+      "recent_errors": "January",
+      "distribution": "May"
+     },
+     {
+      "market": "Multan",
+      "season": 2022,
+      "contribution": 0.2237239230769229,
+      "difference": 14.542054999999987,
+      "recent_errors": "October",
+      "distribution": "August"
+     },
+     {
+      "market": "Karachi",
+      "season": 2020,
+      "contribution": 0.22093464615384614,
+      "difference": 14.360751999999998,
+      "recent_errors": "January",
+      "distribution": "May"
+     },
+     {
+      "market": "Multan",
+      "season": 2025,
+      "contribution": 0.21153633846153833,
+      "difference": 13.74986199999999,
+      "recent_errors": "August",
+      "distribution": "May"
+     }
+    ]
+   },
+   "D - M": {
+    "mean": -0.03427033846153798,
+    "ci90": [
+     -0.7681780333333325,
+     0.7935832800000003
+    ],
+    "sales that differ": 10,
+    "by_season": {
+     "2013": 0.0,
+     "2014": 0.4230319999999982,
+     "2015": 0.0,
+     "2016": 0.0,
+     "2017": 0.0,
+     "2018": 0.0,
+     "2019": 0.0,
+     "2020": -0.9198231999999962,
+     "2021": -1.692608999999998,
+     "2022": -2.9164591999999967,
+     "2023": 4.4647076,
+     "2024": 0.0,
+     "2025": 0.1956373999999994
+    }
+   },
+   "R - M": {
+    "mean": 1.6158822538461535,
+    "ci90": [
+     0.13875376666666606,
+     3.090575525
+    ],
+    "sales that differ": 16,
+    "by_season": {
+     "2013": 0.0,
+     "2014": 2.6688065000000005,
+     "2015": 0.0,
+     "2016": 0.0,
+     "2017": 0.0,
+     "2018": 0.0,
+     "2019": 0.0,
+     "2020": 5.005254000000003,
+     "2021": 2.8063905999999994,
+     "2022": 9.6934956,
+     "2023": -0.31678500000000165,
+     "2024": -1.7963021999999995,
+     "2025": 2.9456097999999975
+    }
+   }
+  },
+  "2 percent": {
+   "changed against no threshold": {
+    "median": 24,
+    "recal": 21,
+    "pr36": 25
+   },
+   "later than without a threshold": 0,
+   "R - D": {
+    "mean": 0.47029528846153773,
+    "ci90": [
+     -0.7973177750000007,
+     1.7181428374999994
+    ],
+    "sales that differ": 16,
+    "by_season": {
+     "2013": 0.1878129999999978,
+     "2014": 1.258990749999997,
+     "2015": 0.0,
+     "2016": 0.0,
+     "2017": 0.0,
+     "2018": 0.0,
+     "2019": 0.0,
+     "2020": 5.809218,
+     "2021": 1.9842552000000002,
+     "2022": 2.9164591999999967,
+     "2023": -5.847260000000001,
+     "2024": 0.0,
+     "2025": -0.1956373999999994
+    },
+    "from Lahore and Multan 2025": -0.015049030769230724,
+    "from the rest of 2025": 0.0,
+    "from all other harvests": 0.4853443192307686,
+    "largest single sales": [
+     {
+      "market": "Quetta",
+      "season": 2023,
+      "contribution": -0.3166593230769232,
+      "difference": -20.582856000000007,
+      "recent_errors": "January",
+      "distribution": "May"
+     },
+     {
+      "market": "Multan",
+      "season": 2020,
+      "contribution": 0.24923772307692307,
+      "difference": 16.200452,
+      "recent_errors": "December",
+      "distribution": "July"
+     },
+     {
+      "market": "Lahore",
+      "season": 2020,
+      "contribution": 0.19762520000000008,
+      "difference": 12.845638000000005,
+      "recent_errors": "June",
+      "distribution": "May"
+     },
+     {
+      "market": "Multan",
+      "season": 2021,
+      "contribution": 0.14502232307692295,
+      "difference": 9.426450999999991,
+      "recent_errors": "October",
+      "distribution": "August"
+     },
+     {
+      "market": "Lahore",
+      "season": 2021,
+      "contribution": 0.12857309230769248,
+      "difference": 8.35725100000001,
+      "recent_errors": "October",
+      "distribution": "July"
+     }
+    ]
+   },
+   "D - M": {
+    "mean": 0.3217448307692304,
+    "ci90": [
+     -0.4640534400000007,
+     1.27461176
+    ],
+    "sales that differ": 7,
+    "by_season": {
+     "2013": 0.0,
+     "2014": 0.0,
+     "2015": 0.0,
+     "2016": 0.0,
+     "2017": 0.0,
+     "2018": 0.0,
+     "2019": 0.0,
+     "2020": -2.3202672000000035,
+     "2021": 0.30067439999999834,
+     "2022": 0.0,
+     "2023": 6.3730588,
+     "2024": 0.0,
+     "2025": -0.1707831999999998
+    }
+   },
+   "R - M": {
+    "mean": 0.7920401192307681,
+    "ci90": [
+     0.10515975999999982,
+     1.4347982699999977
+    ],
+    "sales that differ": 14,
+    "by_season": {
+     "2013": 0.1878129999999978,
+     "2014": 1.258990749999997,
+     "2015": 0.0,
+     "2016": 0.0,
+     "2017": 0.0,
+     "2018": 0.0,
+     "2019": 0.0,
+     "2020": 3.488950799999997,
+     "2021": 2.2849295999999986,
+     "2022": 2.9164591999999967,
+     "2023": 0.5257987999999991,
+     "2024": 0.0,
+     "2025": -0.3664205999999992
+    }
+   }
+  }
+ },
+ "2025": {
+  "Lahore": {
+   "value of a sale in each month": {
+    "May": 1.0,
+    "June": 0.9907884041007379,
+    "July": 0.9542602279458859,
+    "August": 1.0414583348954687,
+    "September": 1.2966272018945526,
+    "October": 1.3256577435854484,
+    "November": 1.3733620454054178,
+    "December": 1.4180537372162085,
+    "January": 1.5284451034541338
+   },
+   "promised gain from waiting (percent)": {
+    "median": {
+     "May": {
+      "gain": -0.5778188430699771,
+      "aims for": "December"
+     }
+    },
+    "recal": {
+     "May": {
+      "gain": -3.0696354041833573,
+      "aims for": "June"
+     }
+    },
+    "pr36": {
+     "May": {
+      "gain": 0.7141080416112278,
+      "aims for": "December"
+     },
+     "June": {
+      "gain": 2.478793094658438,
+      "aims for": "December"
+     },
+     "July": {
+      "gain": 1.78334001212328,
+      "aims for": "January"
+     },
+     "August": {
+      "gain": 1.832431518651223,
+      "aims for": "January"
+     },
+     "September": {
+      "gain": 3.0224026510174085,
+      "aims for": "October"
+     },
+     "October": {
+      "gain": 1.4170103637224818,
+      "aims for": "December"
+     },
+     "November": {
+      "gain": 1.3549958405195461,
+      "aims for": "December"
+     },
+     "December": {
+      "gain": 0.10482546495462763,
+      "aims for": "January"
+     }
+    }
+   },
+   "sales": {
+    "0 percent": {
+     "median": {
+      "month": "May",
+      "value": 1.0
+     },
+     "recal": {
+      "month": "May",
+      "value": 1.0
+     },
+     "pr36": {
+      "month": "January",
+      "value": 1.5284451034541338
+     },
+     "R - D": 52.844510345413376
+    },
+    "0.25 percent": {
+     "median": {
+      "month": "May",
+      "value": 1.0
+     },
+     "recal": {
+      "month": "May",
+      "value": 1.0
+     },
+     "pr36": {
+      "month": "December",
+      "value": 1.4180537372162085
+     },
+     "R - D": 41.80537372162085
+    },
+    "0.5 percent": {
+     "median": {
+      "month": "May",
+      "value": 1.0
+     },
+     "recal": {
+      "month": "May",
+      "value": 1.0
+     },
+     "pr36": {
+      "month": "December",
+      "value": 1.4180537372162085
+     },
+     "R - D": 41.80537372162085
+    },
+    "1 percent": {
+     "median": {
+      "month": "May",
+      "value": 1.0
+     },
+     "recal": {
+      "month": "May",
+      "value": 1.0
+     },
+     "pr36": {
+      "month": "May",
+      "value": 1.0
+     },
+     "R - D": 0.0
+    },
+    "2 percent": {
+     "median": {
+      "month": "May",
+      "value": 1.0
+     },
+     "recal": {
+      "month": "May",
+      "value": 1.0
+     },
+     "pr36": {
+      "month": "May",
+      "value": 1.0
+     },
+     "R - D": 0.0
+    }
+   }
+  },
+  "Multan": {
+   "value of a sale in each month": {
+    "May": 1.0,
+    "June": 1.0085391646317343,
+    "July": 0.9902181330122124,
+    "August": 1.137498619371144,
+    "September": 1.4622111328119494,
+    "October": 1.393405936993872,
+    "November": 1.3751340291619414,
+    "December": 1.3453305815712988,
+    "January": 1.609771943931527
+   },
+   "promised gain from waiting (percent)": {
+    "median": {
+     "May": {
+      "gain": 2.946615504048511,
+      "aims for": "January"
+     },
+     "June": {
+      "gain": 1.7159511497237379,
+      "aims for": "January"
+     },
+     "July": {
+      "gain": 0.6613465353716652,
+      "aims for": "January"
+     },
+     "August": {
+      "gain": 0.36139213345209864,
+      "aims for": "January"
+     },
+     "September": {
+      "gain": 1.4402944974998722,
+      "aims for": "November"
+     },
+     "October": {
+      "gain": 0.791731854444433,
+      "aims for": "November"
+     },
+     "November": {
+      "gain": -0.48849228254357335,
+      "aims for": "January"
+     }
+    },
+    "recal": {
+     "May": {
+      "gain": -1.6229776718605815,
+      "aims for": "June"
+     }
+    },
+    "pr36": {
+     "May": {
+      "gain": 4.199415074146584,
+      "aims for": "January"
+     },
+     "June": {
+      "gain": 2.7886976210389935,
+      "aims for": "January"
+     },
+     "July": {
+      "gain": 1.4623680889377377,
+      "aims for": "January"
+     },
+     "August": {
+      "gain": 0.44242483503211805,
+      "aims for": "January"
+     },
+     "September": {
+      "gain": 2.444755832690393,
+      "aims for": "November"
+     },
+     "October": {
+      "gain": 1.6982431450641489,
+      "aims for": "November"
+     },
+     "November": {
+      "gain": 0.30812222703098247,
+      "aims for": "January"
+     },
+     "December": {
+      "gain": 1.1555477539436643,
+      "aims for": "January"
+     }
+    }
+   },
+   "sales": {
+    "0 percent": {
+     "median": {
+      "month": "November",
+      "value": 1.3751340291619414
+     },
+     "recal": {
+      "month": "May",
+      "value": 1.0
+     },
+     "pr36": {
+      "month": "January",
+      "value": 1.609771943931527
+     },
+     "R - D": 60.9771943931527
+    },
+    "0.25 percent": {
+     "median": {
+      "month": "November",
+      "value": 1.3751340291619414
+     },
+     "recal": {
+      "month": "May",
+      "value": 1.0
+     },
+     "pr36": {
+      "month": "January",
+      "value": 1.609771943931527
+     },
+     "R - D": 60.9771943931527
+    },
+    "0.5 percent": {
+     "median": {
+      "month": "August",
+      "value": 1.137498619371144
+     },
+     "recal": {
+      "month": "May",
+      "value": 1.0
+     },
+     "pr36": {
+      "month": "August",
+      "value": 1.137498619371144
+     },
+     "R - D": 13.749861937114405
+    },
+    "1 percent": {
+     "median": {
+      "month": "July",
+      "value": 0.9902181330122124
+     },
+     "recal": {
+      "month": "May",
+      "value": 1.0
+     },
+     "pr36": {
+      "month": "August",
+      "value": 1.137498619371144
+     },
+     "R - D": 13.749861937114405
+    },
+    "2 percent": {
+     "median": {
+      "month": "June",
+      "value": 1.0085391646317343
+     },
+     "recal": {
+      "month": "May",
+      "value": 1.0
+     },
+     "pr36": {
+      "month": "July",
+      "value": 0.9902181330122124
+     },
+     "R - D": -0.9781866987787602
+    }
+   }
+  }
+ }
+}

@@ -1076,4 +1076,189 @@ DT = N['decision_trace']['trace']; o = SCM.month(DT['origin']); chk('v1.23 trace
 for h in (1, 6):
     e = [(a, b) for a, b, _ in SCM.errors[h] if b <= o and a > o - 36]; t = DT['recent_errors'][f'lead {h}']; chk(f'v1.23 trace: recent errors at lead {h}', len(e), t['errors'], tol=0.5); chk(f'v1.23 trace: last outcome used at lead {h}', max(b for _, b in e), SCM.month(t['last_outcome']), tol=0.5)
 
+# ================================================================ v1.24: the checks after the review of v1.23
+import types
+# (a) the waiting threshold, sale by sale, with the functions of the second program
+TT = N['threshold_trace']; PAT13 = SCM.np.array(list(itertools.product([1.0, -1.0], repeat=13))); stored_t = {(r['threshold_pct'], r['way'], r['market'], int(r['season'])): (int(r['k']), float(r['V'])) for r in csv.DictReader(open(B + 'threshold_sales.csv'))}
+base_t = {}
+for g_ in (0.0, 0.25, 0.5, 1.0, 2.0):
+    tr = {w: {c: tie_rule(w, *c, g_ / 100) for c in cells} for w in ('median', 'recal', 'pr36')}; base_t = base_t or tr; T_ = TT['all 60 sales'][f'{g_:g} percent']
+    chk(f'v1.24 threshold {g_:g}: sale months that differ from the stored ones', sum(tr[w][c][0] != stored_t[(next(k[0] for k in stored_t if float(k[0]) == g_), w, *c)][0] for w in tr for c in cells), 0, tol=0.5)
+    for lab, w in (('M', 'median'), ('D', 'recal'), ('R', 'pr36')):
+        chk(f'v1.24 threshold {g_:g}: sales of {lab} that change', sum(tr[w][c][0] != base_t[w][c][0] for c in cells), T_['changed against no threshold'][w], tol=0.5)
+    x_ = sd('pr36', 'recal'); chk(f'v1.24 threshold {g_:g}: R - D', mv(x_), T_['R - D']['mean'], tol=1e-4); chk(f'v1.24 threshold {g_:g}: sales in which R and D differ', sum(tr['pr36'][c][0] != tr['recal'][c][0] for c in cells), T_['R - D']['sales that differ'], tol=0.5)
+    SCM.PAT = PAT13; iv = SCM.interval([v if abs(v) > 1e-6 else 0.0 for v in x_]); chk(f'v1.24 threshold {g_:g}: interval, lower end', iv[0], T_['R - D']['ci90'][0], tol=2e-3); chk(f'v1.24 threshold {g_:g}: interval, upper end', iv[1], T_['R - D']['ci90'][1], tol=2e-3)
+    part = {c: 100 * (tr['pr36'][c][1] - tr['recal'][c][1]) / 13 / sum(d[1] == c[1] for d in cells) for c in cells}; two = part[('Lahore', 2025)] + part[('Multan', 2025)]
+    chk(f'v1.24 threshold {g_:g}: Lahore and Multan 2025', two, T_['R - D']['from Lahore and Multan 2025'], tol=1e-5); chk(f'v1.24 threshold {g_:g}: other harvests', sum(v for c, v in part.items() if c[1] != 2025), T_['R - D']['from all other harvests'], tol=1e-4)
+    top = max((c for c in cells if c not in (('Lahore', 2025), ('Multan', 2025))), key=lambda c: abs(part[c])); st_ = next(z for z in T_['R - D']['largest single sales'] if (z['market'], z['season']) not in (('Lahore', 2025), ('Multan', 2025)))
+    chk(f'v1.24 threshold {g_:g}: largest other sale ({top[0]} {top[1]})', part[top], st_['contribution'] if (st_['market'], st_['season']) == top else float('nan'), tol=1e-5)
+for m_ in ('Lahore', 'Multan'):
+    may = SCM.month('2025-05'); r_ = SCM.policy[may] + 0.05
+    for w in ('median', 'recal', 'pr36'):
+        for mon, o in TT['2025'][m_]['promised gain from waiting (percent)'][w].items():
+            k_ = MON.index(mon); now = SCM.price[(m_, may + k_)] / SCM.price[(m_, may)]
+            best = max(1 / float((1 / SCM.net(now * SCM.ratios(w, m_, may + k_, j - k_), j, r_).clip(min=1e-6)).mean()) for j in range(k_ + 1, 9))
+            chk(f'v1.24 {m_} {mon} 2025, {w}: promised gain from waiting (%)', 100 * (best / float(SCM.net(now, k_, r_)) - 1), o['gain'], tol=2e-3)
+# (b) the safety-first differences in rupees, harvests weighted equally, with their intervals
+for lab, fb in (('own', 'roy'), ('shared', 'median')):
+    for per, keep in (('all', S), ('without 2025', [s_ for s_ in S if s_ != 2025])):
+        SCM.PAT = SCM.np.array(list(itertools.product([1.0, -1.0], repeat=len(keep))))
+        for c, w1, w2 in (('d_minus_m', 'recal', 'median'), ('r_minus_m', 'pr36', 'median'), ('r_minus_d', 'pr36', 'recal')):
+            y_ = [mv([(sq[(fb, w1, *k)][0] - sq[(fb, w2, *k)][0]) * sq[(fb, w1, *k)][2] for k in M3 if k[1] == s_]) for s_ in keep]; iv = SCM.interval([v if abs(v) > 1e-4 else 0.0 for v in y_]); t = N['safety_proceeds'][lab][per][c]['rupees_ci90']
+            chk(f'v1.24 {lab} fallback, {per}, {c}: rupee interval, lower end', iv[0], t[0], tol=0.05); chk(f'v1.24 {lab} fallback, {per}, {c}: rupee interval, upper end', iv[1], t[1], tol=0.05)
+# (c) the seven-model ensemble rebuilt by the second program (the same source with another set of models)
+src = open(SCM.__file__, encoding='utf8').read(); e11 = "ELEVEN = {'snaive', 'm0', 'sarima', 'ets', 'ecm', 'msar', 'lgbm', 'qrf', 'deepar', 'tft', 'm5'}"; assert src.count(e11) == 1 and src.count('len(v) == 11') == 1
+SC7 = types.ModuleType('second_chain_seven'); SC7.__file__ = SCM.__file__; exec(compile(src.replace(e11, "ELEVEN = {'snaive', 'm0', 'sarima', 'ets', 'msar', 'lgbm', 'qrf'}").replace('len(v) == 11', 'len(v) == 7'), 'second_chain_seven', 'exec'), SC7.__dict__)
+K7 = {w: {c: SC7.monthly_rule(w, *c) for c in cells} for w in ('median', 'recal', 'pr36')}; K11 = {w: {c: SCM.monthly_rule(w, *c) for c in cells} for w in K7}; MSJ = N['model_sets']; col = {'M': 'median', 'D': 'recal', 'R': 'pr36'}
+rows7 = {(r['market'], int(r['season'])): r for r in csv.DictReader(open(B + 'model_sets_sales.csv'))}
+chk('v1.24 seven models: sale months that differ from the stored ones', sum(MON[K7[w][c][0]] != rows7[c][f'{n_}_seven'] for n_, w in col.items() for c in cells), 0, tol=0.5)
+sy = lambda K_, a_, b_: [100 * (mv([K_[a_][c][1] for c in cells if c[1] == s_]) - mv([K_[b_][c][1] for c in cells if c[1] == s_])) for s_ in S]
+SCM.PAT = PAT13
+for lab, a_, b_ in (('R - D', 'pr36', 'recal'), ('D - M', 'recal', 'median'), ('R - M', 'pr36', 'median')):
+    y7, y11 = sy(K7, a_, b_), sy(K11, a_, b_); t = MSJ['contrasts']['seven'][lab]; chk(f'v1.24 seven models, {lab}', mv(y7), t['mean'], tol=1e-4); chk(f'v1.24 seven models, {lab}: sales that differ', sum(K7[a_][c][0] != K7[b_][c][0] for c in cells), t['sales that differ'], tol=0.5)
+    d = [p_ - q_ if abs(p_ - q_) > 1e-6 else 0.0 for p_, q_ in zip(y7, y11)]; t = MSJ['seven less eleven'][lab]; iv = SCM.interval(d); chk(f'v1.24 seven less eleven, {lab}', mv(d), t['mean'], tol=1e-4); chk(f'v1.24 seven less eleven, {lab}: lower end', iv[0], t['ci90'][0], tol=2e-3); chk(f'v1.24 seven less eleven, {lab}: upper end', iv[1], t['ci90'][1], tol=2e-3)
+    for s_, v in zip(S, d):
+        chk(f'v1.24 seven less eleven, {lab}, {s_}', v, t['by_season'][str(s_)], tol=1e-4)
+for n_, w in col.items():
+    t = MSJ['sales that change']['seven against eleven'][n_]; chk(f'v1.24 sales of {n_} that change', sum(K7[w][c][0] != K11[w][c][0] for c in cells), t['changed'], tol=0.5); chk(f'v1.24 sales of {n_} that move later', sum(K7[w][c][0] > K11[w][c][0] for c in cells), t['later'], tol=0.5)
+q7 = {w: [] for w in ('median', 'recal', 'pr36')}; sp7 = {}
+for (m_, o, h), q in SC7.Q.items():
+    y = SC7.outcome(m_, o, h)
+    if y is None or o < SCM.month('2013-04'):
+        continue
+    if (o, h) not in sp7:
+        sp7[(o, h)] = SC7.spread(o, h, 36)
+    for w, f_ in (('median', SCM.np.full(19, q[9])), ('recal', q[9] + SC7.factor[(m_, o, h)] * (q - q[9])), ('pr36', q[9] + sp7[(o, h)])):
+        q7[w].append(qloss(f_, y) / 100)
+for w, v in q7.items():
+    chk(f'v1.24 seven models: quantile score, {w}', mv(v), MSJ['scores']['seven'][w], tol=2e-5)
+dif_ = [c for c in cells if abs((K7['pr36'][c][1] - K7['recal'][c][1]) - (K11['pr36'][c][1] - K11['recal'][c][1])) > 1e-8]; chk('v1.24 sales whose R - D differs between the sets', len(dif_), MSJ['change by sale']['sales whose R - D differs between the sets'], tol=0.5)
+# (d) the two networks without the corrected row: counts and means from the stored sales; the sales of one run from its forecasts
+UN = N['unit_check_networks']; un = {}
+for r in csv.DictReader(open(B + 'unit_check_networks_sales.csv')):
+    un[(r['case'], int(r['seed']), r['way'], r['unique_id'].replace('wfp_wheat_', ''), int(r['season']))] = (int(r['k_B']), float(r['V_B']))
+seeds_ = sorted({k[1] for k in un}); sm = lambda c_, z_, w: [mv([un[(c_, z_, w, *c)][1] for c in cells if c[1] == s_]) for s_ in S]
+for z_ in seeds_:
+    for w in ('median', 'recal', 'pr36'):
+        chk(f'v1.24 networks, start {z_}: sales of {w} that change without the row', sum(un[('as used', z_, w, *c)][0] != un[('without the row', z_, w, *c)][0] for c in cells), UN['row left out against data as used, same seed'][f'seed {z_}']['changed sale months'][w], tol=0.5)
+    for c_ in ('as used', 'without the row'):
+        chk(f'v1.24 networks, start {z_}, {c_}: H1', 100 * mv([a - b for a, b in zip(sm(c_, z_, 'recal'), sm(c_, z_, 'median'))]), UN['runs'][f'{c_}|seed {z_}']['H1']['mean'], tol=1e-4)
+        chk(f'v1.24 networks, start {z_}, {c_}: R - D', 100 * mv([a - b for a, b in zip(sm(c_, z_, 'pr36'), sm(c_, z_, 'recal'))]), UN['runs'][f'{c_}|seed {z_}']['recent errors - distribution']['mean'], tol=1e-4)
+z_ = seeds_[0]; mem = {k: dict(v) for k, v in SCM.members.items()}
+for r in SCM.rows(B + 'network_row_refits.csv.gz'):
+    if r['case'] == 'as used' and int(r['seed']) == z_:
+        m_, o = SCM.series[r['unique_id']], SCM.month(r['origin'])
+        if (m_, o, int(r['h'])) in mem:
+            mem[(m_, o, int(r['h']))][r['model']] = sorted(math.log(max(float(r[f'q{p_:.2f}']) / SCM.price[(m_, o)], 0.01)) for p_ in SCM.LEVELS)
+cut_at = src.index('# ---- recalibration: before each origin'); SCN = types.ModuleType('second_chain_networks'); SCN.__file__ = SCM.__file__; exec(compile(src[:cut_at], 'part1', 'exec'), SCN.__dict__)
+SCN.members = mem; SCN.Q = {k: SCM.np.mean([v[n_] for n_ in sorted(v)], axis=0) for k, v in mem.items() if len(v) == 11}; exec(compile(src[cut_at:], 'part2', 'exec'), SCN.__dict__)
+chk(f'v1.24 networks, start {z_}, as used: sale months that differ from the stored ones', sum(SCN.monthly_rule(w, *c)[0] != un[('as used', z_, w, *c)][0] for w in ('median', 'recal', 'pr36') for c in cells), 0, tol=0.5)
+M25 = UN['months of storage in the harvest of 2025']
+chk('v1.24 networks: sale months of 2025 that differ from the stored ones', sum(un[(c_, z_, w, m_, 2025)][0] != M25[f'{c_}|seed {z_}'][w][m_] for c_ in ('as used', 'without the row') for z_ in seeds_ for w in ('median', 'recal', 'pr36') for m_ in ('Lahore', 'Multan', 'Karachi', 'Peshawar', 'Quetta')), 0, tol=0.5)
+md_, low_, late_ = {}, 0, 0
+for r in SCM.rows(B + 'network_row_refits.csv.gz'):
+    o = SCM.month(r['origin']); md_[(r['model'], r['unique_id'], r['origin'], r['h'], r['case'], int(r['seed']))] = math.log(float(r['q0.50']))
+    if min(float(r[f'q{p_:.2f}']) for p_ in SCM.LEVELS) < 0.01 * SCM.price[(SCM.series[r['unique_id']], o)]:
+        low_ += 1; late_ += o + int(r['h']) <= SCM.month('2025-12')
+chk('v1.24 networks: forecasts below 1 percent of the price', low_, UN['quantiles below 1 percent of the price of the origin month']['rows'], tol=0.5); chk('v1.24 networks: of these, known by December 2025', late_, 0, tol=0.5)
+for mo_ in ('deepar', 'tft'):
+    id_ = {k[1:4] for k in md_ if k[0] == mo_}
+    x_ = sorted(100 * abs(md_[(mo_, *i, 'without the row', z_)] - md_[(mo_, *i, 'as used', z_)]) for i in id_ for z_ in seeds_); chk(f'v1.24 networks, {mo_}: change without the row (%)', (x_[len(x_) // 2 - 1] + x_[len(x_) // 2]) / 2, UN['change of the median forecast when the row is left out (percent)'][mo_]['median absolute'], tol=1e-5)
+    x_ = sorted(100 * abs(md_[(mo_, *i, 'as used', a_)] - md_[(mo_, *i, 'as used', b_)]) for i in id_ for a_, b_ in itertools.combinations(seeds_, 2)); chk(f'v1.24 networks, {mo_}: change between two starts (%)', (x_[len(x_) // 2 - 1] + x_[len(x_) // 2]) / 2, UN['change of the median forecast between two seeds, data as used (percent)'][mo_]['median absolute'], tol=1e-5)
+# (e) every headline number, opened again from its file
+for r in csv.DictReader(open(R + 'docs/headline_numbers.csv', encoding='utf8')):
+    v = json.load(open(R + r['file']))
+    for p_ in r['entry'].split(' > '):
+        v = v[int(p_)] if isinstance(v, list) else v[p_]
+    shown = float(r['printed'].replace('−', '-').replace('+', '')); v = 100 * v if r['entry'].endswith('share_of_net_mean') else v
+    chk(f"v1.24 headline number {r['printed']} ({r['what'][:60]})", round(float(v), 2 if '.' in r['printed'] else 0), shown, tol=1e-9)
+
+# ---- v1.25: the two co-author computers
+# (a) the 15 new trainings: the paper's program against the second program, run by run
+DRF, S2N = N['deep_refits'], json.load(open(B + 'second_chain_networks.json')); single = [r for r in DRF['runs'] if '_seed' in r]
+chk('v1.25 runs', len(single), 15, tol=0.5); chk('v1.25 refits without an error', len(DRF['errors']) + len(DRF['incomplete runs']), 0, tol=0.5)
+chk('v1.25 second program: sales compared', S2N['sales_compared'], 18 * 3 * 60 * 3, tol=0.5); chk('v1.25 second program: sales that differ', S2N['different'], N['second_chain_networks']['different'], tol=0.5)
+for r_, d in DRF['runs'].items():
+    for lab in ('recal - median', 'pr36 - recal', 'pr36 - median'):
+        a, b = S2N['runs'][r_][lab], d[lab]['mean']; chk(f'v1.25 {r_}, {lab}: mean', a['mean'], b['mean'], tol=1e-4)
+        chk(f'v1.25 {r_}, {lab}: interval, lower end', a['interval_90'][0], b['ci90'][0], tol=2e-3); chk(f'v1.25 {r_}, {lab}: interval, upper end', a['interval_90'][1], b['ci90'][1], tol=2e-3)
+    chk(f'v1.25 {r_}: without 2025', sum(v for s_, v in S2N['runs'][r_]['pr36 - recal']['by_season'].items() if s_ != '2025') / 12, d['pr36 - recal and 2025']['without 2025'], tol=1e-4)
+    for w in ('median', 'recal', 'pr36'):
+        for i_, lab in enumerate(('below cost, own fallback', 'below cost, shared fallback')):
+            chk(f'v1.25 {r_}, {w}: {lab}', S2N['runs'][r_]['below cost, own and shared fallback'][w][i_], d[lab][w], tol=0.5)
+ALLR = DRF['summary']['all']
+for lab in ('recal - median', 'pr36 - recal', 'pr36 - median'):
+    iv_ = [S2N['runs'][r_][lab]['interval_90'] for r_ in single]; me_ = [S2N['runs'][r_][lab]['mean'] for r_ in single]
+    chk(f'v1.25 {lab}: runs whose interval contains zero', sum(a <= 0 <= b for a, b in iv_), ALLR[lab]['interval contains zero'], tol=0.5); chk(f'v1.25 {lab}: runs above zero', sum(a > 0 for a, b in iv_), ALLR[lab]['interval above zero'], tol=0.5)
+    chk(f'v1.25 {lab}: lowest mean', min(me_), ALLR[lab]['mean'][0], tol=1e-4); chk(f'v1.25 {lab}: highest mean', max(me_), ALLR[lab]['mean'][1], tol=1e-4)
+# (b) from the sale rows: changed sale months, same sale month, the two sales of 2025
+drs = {(r['run'], r['way'], r['unique_id'].replace('wfp_wheat_', ''), int(r['season'])): (int(r['k_B']), float(r['V_B'])) for r in csv.DictReader(open(B + 'deep_refits_sales.csv'))}
+for r_, d in DRF['runs'].items():
+    for w in ('median', 'recal', 'pr36'):
+        chk(f'v1.25 {r_}, {w}: sale months that differ from Table 4', sum(drs[(r_, w, *c)][0] != drs[('stored', w, *c)][0] for c in cells), d['sale months that differ from Table 4'][w], tol=0.5)
+    for lab, a, b in (('recal - median', 'recal', 'median'), ('pr36 - recal', 'pr36', 'recal'), ('pr36 - median', 'pr36', 'median')):
+        for s_ in S: chk(f'v1.25 {r_}, {lab}: harvest {s_}', S2N['runs'][r_][lab]['by_season'][str(s_)], d['by season'][lab][str(s_)], tol=1e-4)
+        chk(f'v1.25 {r_}, {lab}: same sale month', sum(drs[(r_, a, *c)][0] == drs[(r_, b, *c)][0] for c in cells), d[lab]['same_month'], tol=0.5)
+    chk(f'v1.25 {r_}: Lahore and Multan 2025', sum(100 * (drs[(r_, 'pr36', m_, 2025)][1] - drs[(r_, 'recal', m_, 2025)][1]) / 5 / 13 for m_ in ('Lahore', 'Multan')), d['pr36 - recal and 2025']['from Lahore and Multan 2025'], tol=1e-4)
+for w in ('median', 'recal', 'pr36'):
+    for m_ in ('Lahore', 'Multan', 'Karachi', 'Peshawar', 'Quetta'): chk(f'v1.25 runs in which {w} waits after May 2025 in {m_}', sum(drs[(r_, w, m_, 2025)][0] > 0 for r_ in single), ALLR['runs that wait in 2025'][w][m_], tol=0.5)
+# (c) scores and coverage of the two networks and of the ensemble, from the raw files
+import lzma
+keys_ = [k for k in SCM.Q if k[1] >= SCM.month('2013-04') and SCM.outcome(*k) is not None]; tau_ = SCM.np.array(SCM.LEVELS); y_ = SCM.np.array([SCM.outcome(*k) for k in keys_]); pin_ = lambda q: float((2 * SCM.np.maximum(tau_ * (y_[:, None] - q), (tau_ - 1) * (y_[:, None] - q))).mean())
+for r_ in single:
+    raw_ = {}
+    for r in csv.DictReader(lzma.open(B + f'deep_refits/{r_}.csv.xz', 'rt', newline='')):
+        if r['unique_id'] in SCM.series:
+            m_, o = SCM.series[r['unique_id']], SCM.month(r['origin']); raw_[(r['model'], m_, o, int(r['h']))] = sorted(math.log(max(float(r[f'q{p_:.2f}']) / SCM.price[(m_, o)], 0.01)) for p_ in SCM.LEVELS)
+    for mo_ in ('deepar', 'tft'):
+        q_ = SCM.np.array([raw_[(mo_, *k)] for k in keys_]); chk(f'v1.25 {r_}: score of {mo_}', pin_(q_), DRF['runs'][r_]['scores'][mo_], tol=1e-5)
+        chk(f'v1.25 {r_}: coverage of {mo_}', float(((y_ >= q_[:, 1]) & (y_ <= q_[:, 17])).mean()), DRF['runs'][r_]['scores'][mo_ + ' coverage'], tol=1e-5)
+# (d) the Apple computer: counts from the two number files, with separate code
+RD_ = N['rerun_differences']; mf = os.path.join(B, '..', 'docs', 'rerun_apple_m1'); rj, mj = (json.loads(gzip.open(os.path.join(mf, f)).read()) for f in ('paper_numbers_reference.json.gz', 'paper_numbers_mac.json.gz'))
+def walk(a, b, path=()):
+    if isinstance(a, dict) and isinstance(b, dict):
+        for k in a:
+            if k in b: yield from walk(a[k], b[k], path + (k,))
+    elif isinstance(a, list) and isinstance(b, list):
+        for i_, (x, y) in enumerate(zip(a, b)): yield from walk(x, y, path + (i_,))
+    elif type(a) in (int, float) and type(b) in (int, float): yield path, a, b
+W_ = list(walk(rj, mj)); chk('v1.25 Mac: numbers compared', len(W_), RD_['numbers']['compared'], tol=0.5)
+close = lambda a, b, t: a == b or abs(a - b) <= t * max(abs(a), abs(b))
+chk('v1.25 Mac: identical', sum(a == b or (a != a and b != b) for _, a, b in W_), RD_['numbers']['identical'], tol=0.5); chk('v1.25 Mac: within 1 percent', sum(close(a, b, 0.01) or (a != a and b != b) for _, a, b in W_), RD_['numbers']['within_1_percent'], tol=0.5)
+def by_model(a, b, path=()):                                        # the same walk, but lists that hold the same models once each are paired by model, not by position
+    if isinstance(a, dict) and isinstance(b, dict):
+        for k in a:
+            if k in b: yield from by_model(a[k], b[k], path + (k,))
+    elif isinstance(a, list) and isinstance(b, list):
+        na, nb = [[z.get('model') for z in x if isinstance(z, dict)] for x in (a, b)]
+        if len(na) == len(a) == len(b) == len(set(na)) and None not in na and set(na) == set(nb): b = [b[nb.index(m_)] for m_ in na]
+        for i_, (x, y) in enumerate(zip(a, b)): yield from by_model(x, y, path + (i_,))
+    elif type(a) in (int, float) and type(b) in (int, float): yield path, a, b
+last = lambda p_: [z for z in p_ if isinstance(z, str) and not z.isdigit()][-1]; ispv = lambda n_: 'p' in n_.replace('pvalue', 'p').split('_') and n_ not in ('p_below', 'mean_p', 'p_may_mean_rs') and not n_.endswith('lt_05')
+pv_ = [(p_, a, b) for p_, a, b in by_model(rj, mj) if ispv(last(p_)) and 0 <= a <= 1 and 0 <= b <= 1]; cr_ = [z for z in pv_ if (z[1] < 0.05) != (z[2] < 0.05)]
+chk('v1.25 Mac: p-values', len(pv_), RD_['p-values']['total'], tol=0.5); chk('v1.25 Mac: p-values on another side of 0.05', len(cr_), RD_['p-values']['on another side of 0.05'], tol=0.5); chk('v1.25 Mac: no longer below', sum(z[1] < 0.05 for z in cr_), RD_['p-values']['no longer below'], tol=0.5)
+ck_ = [(a['p_m5s'], b['p_m5s']) for a, b in zip(rj['cash_credit']['cash'], mj['cash_credit']['cash'])]; chk('v1.25 Mac: cash needs, stored p below 0.05', sum(a < 0.05 for a, _ in ck_), sum(r['p stored'] < 0.05 for r in RD_['cash needs, M5 minus SARIMA']), tol=0.5); chk('v1.25 Mac: cash needs, Mac p below 0.05', sum(b < 0.05 for _, b in ck_), sum(r['p mac'] < 0.05 for r in RD_['cash needs, M5 minus SARIMA']), tol=0.5)
+chk('v1.25 Mac: stored cash results are still those of the paper', max(abs(a['p_m5s'] - b['p_m5s']) for a, b in zip(rj['cash_credit']['cash'], N['cash_credit']['cash'])), 0, tol=1e-12)
+for i_, r in enumerate(rj['fc']):
+    d_ = sum(a != b for _, a, b in walk(r, mj['fc'][i_])) + sum(a != b for j_, q in enumerate(rj['prob_point_by_model']) if q['model'] in (r['model'], r['model'] + '+R') for _, a, b in walk(q, mj['prob_point_by_model'][j_])); chk(f"v1.25 Mac: numbers of {r['model']} that differ", d_, RD_['by model'][r['model']]['different'], tol=0.5)
+mcs = lambda d: sorted(r['model'] for r in d['mcs_all'] if r['mcs_pvalue'] >= 0.1); chk('v1.25 Mac: models in one 90 percent confidence set only', len(set(mcs(rj)) ^ set(mcs(mj))), 0, tol=0.5)
+# (e) the two settings of the reference computer: M5 minus SARIMA and the scores, by the second program
+import second_chain_networks as SN
+oth_ = {k: dict(v) for k, v in SCM.members.items()}
+for k, m_, q in SN.read(B + 'other_kernel_forecasts.csv.gz'):
+    if k in oth_ and m_ in oth_[k]: oth_[k][m_] = q
+KK_ = N['theory_checks']['kernel']; k5_ = {}
+for lab, M_ in (('stored', SCM.members), ('other', oth_)):
+    sale_ = {}
+    for mo_ in ('m5', 'sarima'):
+        P_ = SN.program_with({k: {str(i): v[mo_] for i in range(11)} for k, v in M_.items() if mo_ in v}); sale_[mo_] = {c: P_.monthly_rule('raw', *c) for c in cells}
+    d_ = [ce([sale_['m5'][c][1] for c in cells if c[1] == s_]) - ce([sale_['sarima'][c][1] for c in cells if c[1] == s_]) for s_ in S]; d_ = [x if abs(x) > 1e-6 else 0.0 for x in d_]; k5_[lab] = sale_
+    r_ = KK_[lab]['m5 - sarima']; chk(f'v1.25 processor, {lab}: M5 minus SARIMA', mv(d_), r_['mean'], tol=1e-4); chk(f'v1.25 processor, {lab}: its p-value', SCM.flip_p(d_, 0), r_['p_greater'], tol=1e-9)
+    for i_, e_ in enumerate(SCM.interval(d_)): chk(f"v1.25 processor, {lab}: its interval, {('lower', 'upper')[i_]} end", e_, r_['ci90'][i_], tol=2e-3)
+    sc_ = SN.program_with(M_).scores(cells[:1])
+    for w in ('median', 'raw', 'recal', 'pr', 'pr36'): chk(f'v1.25 processor, {lab}: score, {w}', sc_[w]['quantile_score'], KK_[lab]['scores'][w], tol=1e-6)
+for mo_ in ('m5', 'sarima'): chk(f'v1.25 processor: sale months of {mo_} that change', sum(k5_['stored'][mo_][c][0] != k5_['other'][mo_][c][0] for c in cells), KK_['changed_sale_months_by_model'][mo_], tol=0.5)
+for q_, i_ in (('mean', None), ('ci90', 0), ('ci90', 1), ('p_greater', None)):
+    a_ = N['rerun_differences']['apple']['m5 - sarima'][q_]; b_ = KK_['other']['m5 - sarima'][q_]; chk(f'v1.25 processor: M5 minus SARIMA on the Mac equals the older routines, {q_}{i_ if i_ is not None else ""}', a_ if i_ is None else a_[i_], b_ if i_ is None else b_[i_], tol=1e-5)
+
 print('\nALL MATCH' if all(ok_all) else '\nSOME MISMATCH', f'({sum(ok_all)}/{len(ok_all)})')

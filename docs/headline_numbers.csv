@@ -1,0 +1,27 @@
+printed,where,what,file,entry,script,unrounded
+60,"abstract, conclusion","market-seasons: five markets, 2013 to 2025 (Quetta from 2018)",results/risk_pair.json,n_pairs,code/risk_pair.py,60
+13,"abstract, conclusion",harvests with a complete selling season,results/risk_pair.json,pr36 - recal > mean > n,code/risk_pair.py,13
+22,"abstract, conclusion","percent by which the recalibrated distribution scores better than its median alone, all 8,586 forecasts",results/matched_scores.json,all forecasts > ways > recal > below_median_pct,code/matched_scores.py,22.495095078756833
+52,"abstract, conclusion",market-seasons in which the distribution and the median sell in the same month,results/risk_information.json,rules > B > recal > same_month,code/risk_information.py,52
+−0.36,"abstract, conclusion","planned test: distribution minus median, points of the harvest price",results/risk_information.json,rules > B > recal > ar_mean_pp,code/risk_information.py,-0.36297503076923116
+−2.48,"abstract, conclusion",lower end of its 90 percent interval,results/risk_information.json,rules > B > recal > ar_ci90 > 0,code/risk_information.py,-2.4772266571428596
++1.76,"abstract, conclusion",upper end of its 90 percent interval,results/risk_information.json,rules > B > recal > ar_ci90 > 1,code/risk_information.py,1.7581750000000018
+2.24,abstract,"recent errors (36 months) minus distribution, points of the harvest price",results/risk_pair.json,pr36 - recal > mean > mean,code/risk_pair.py,2.235349653846154
+−1.38,abstract,lower end of its 90 percent interval,results/risk_pair.json,pr36 - recal > mean > ci90 > 0,code/risk_pair.py,-1.3837611875000029
++6.00,abstract,upper end of its 90 percent interval,results/risk_pair.json,pr36 - recal > mean > ci90 > 1,code/risk_pair.py,6.0026479642857185
+78,"abstract, conclusion","percent of this difference that comes from two sales of 2025 (abstract: ""most of this"")",results/decision_accounting.json,2025 > share_of_net_mean,code/decision_accounting.py,0.7833687832454229
+−0.60,"abstract, conclusion",the same difference with errors of 24 months (abstract and conclusion in words: reversed),results/decision_accounting.json,windows > pr24 > mean,code/decision_accounting.py,-0.6015931230769229
++0.64,"abstract, conclusion",with errors of 48 months (abstract in words: shrank),results/decision_accounting.json,windows > pr48 > mean,code/decision_accounting.py,0.6360719461538458
+−0.27,"abstract, conclusion",with errors of 60 months (in words: reversed),results/decision_accounting.json,windows > pr60 > mean,code/decision_accounting.py,-0.2693019884615384
+−0.71,"abstract, conclusion",with all past errors (in words: reversed),results/decision_accounting.json,windows > pr > mean,code/decision_accounting.py,-0.7116332807692307
++1.75,conclusion,points that two sales of 2025 add to the difference of 2.24,results/threshold_trace.json,all 60 sales > 0 percent > R - D > from Lahore and Multan 2025,code/threshold_trace.py,1.7511031384615383
++0.21,conclusion,the same if waiting must promise 1 percent more than selling (in words: a threshold of 1 percent removes most of it),results/threshold_trace.json,all 60 sales > 1 percent > R - D > from Lahore and Multan 2025,code/threshold_trace.py,0.21153633846153833
++1.61,conclusion,recent errors minus distribution with seven of the eleven models,results/model_sets.json,contrasts > seven > R - D > mean,code/model_sets.py,1.6076349461538457
++15.01,conclusion,"its largest harvest, 2022 (in words: with seven models the difference comes from other harvests)",results/model_sets.json,contrasts > seven > R - D > by_season > 2022,code/model_sets.py,15.0135386
+−0.20,conclusion,"its harvest of 2025, +22.76 with eleven models",results/model_sets.json,contrasts > seven > R - D > by_season > 2025,code/model_sets.py,-0.1956373999999994
+9,"abstract, conclusion","sales below the cost of production, safety-first rule, median",results/safety_proceeds.json,own > all > ways > median > below,code/safety_proceeds.py,9
+2,"abstract, conclusion",the same with the distribution (and with the recent errors),results/safety_proceeds.json,own > all > ways > recal > below,code/safety_proceeds.py,2
+7,"abstract, conclusion",the same when all methods share one fallback,results/safety_proceeds.json,shared > all > ways > recal > below,code/safety_proceeds.py,7
+4,conclusion,"shared fallback, without 2025, median",results/safety_proceeds.json,shared > without 2025 > ways > median > below,code/safety_proceeds.py,4
+3,conclusion,"shared fallback, without 2025, distribution",results/safety_proceeds.json,shared > without 2025 > ways > recal > below,code/safety_proceeds.py,3
+94,conclusion,percent of the world-price model's gain over SARIMA that comes from two harvests (in words: nearly all),results/world_price_checks.json,concentration > two_year_share_pct,code/world_price_checks.py,93.86776548834962

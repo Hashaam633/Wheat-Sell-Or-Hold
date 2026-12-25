@@ -33,13 +33,16 @@ QC, QL, KEY, ROW = DV.QC, DV.QL, ['unique_id', 'season'], ['model', 'unique_id',
 NETS = ['deepar', 'tft']
 WAYS = ['median', 'raw', 'recal', 'pr', 'pr36']
 SPREAD, LAM = DV.COSTS['base']
+PAIRS = {'recal - median': ('recal', 'median'), 'pr36 - recal': ('pr36', 'recal'), 'pr36 - median': ('pr36', 'median')}   # the third was added on December 25, 2026
+LOWEST = 0.01                                    # lowest forecast price a refitted network may issue, as a share of the price of the origin month
 
 
 def as_log_ratios(N, price):
-    """Forecast prices to sorted log ratios to the price of the origin month, as in score_benchmark.load()."""
+    """Forecast prices to sorted log ratios to the price of the origin month, as in score_benchmark.load(). The networks forecast in rupees,
+    so a low quantile can be zero or less, which no price can be: ratios below LOWEST are set to it (docs/analysis_spec_v1.24.md, part 6)."""
     N = N[N.unique_id.isin(DV.PRIMARY)].copy(); N['o'] = pd.PeriodIndex(N.origin, freq='M')
     p0 = np.array([price[(u, o)] for u, o in zip(N.unique_id, N.o)])
-    N[QC] = np.sort(np.log(N[QC].to_numpy(float) / p0[:, None]), axis=1)
+    N[QC] = np.sort(np.log(np.maximum(N[QC].to_numpy(float) / p0[:, None], LOWEST)), axis=1)
     return N[ROW + QC]
 
 
@@ -105,7 +108,7 @@ def describe(G, X, W, price, pol, rows):
     """Everything the specification asks for, for one set of forecasts G and its sales X."""
     k = lambda D, w, c: D[D.way == w].set_index(KEY)[c].sort_index()
     out = {}
-    for lab, (a, b) in {'recal - median': ('recal', 'median'), 'pr36 - recal': ('pr36', 'recal')}.items():
+    for lab, (a, b) in PAIRS.items():
         ka, kb = k(X, a, 'k_B'), k(X, b, 'k_B')
         out[lab] = dict(same_month=int((ka == kb).sum()), later=int((ka > kb).sum()), earlier=int((ka < kb).sum()), mean=pair(X, a, b, 'mean'), ce=pair(X, a, b, 'ce'))
     out['sale months that differ from Table 4'] = {w: int((k(X, w, 'k_B') != k(W, w, 'k_B')).sum()) for w in WAYS}
@@ -117,6 +120,13 @@ def describe(G, X, W, price, pol, rows):
         Y = RW.sales(RW.quantiles(G, base=m), price, pol)
         alone[m] = dict(same_month=int((k(Y, 'recal', 'k_B') == k(Y, 'median', 'k_B')).sum()), mean=pair(Y, 'recal', 'median', 'mean'), ce=pair(Y, 'recal', 'median', 'ce'))
     out['network by itself, recal - median'] = alone
+    # added on December 25, 2026, when the results above were known (docs/analysis_spec_v1.25.md, part 1): what 2025 contributes
+    v = X.pivot_table(index=KEY, columns='way', values='V_B').reset_index(); diff = lambda a, b: (100 * (v[a] - v[b])).pipe(lambda z: z.where(z.abs() > 1e-6, 0.0))
+    out['by season'] = {lab: {int(s): float(x) for s, x in diff(a, b).groupby(v.season).mean().items()} for lab, (a, b) in PAIRS.items()}
+    d = diff('pr36', 'recal'); part = d / v.groupby('season').unique_id.transform('count') / v.season.nunique(); by = d.groupby(v.season).mean(); two = (v.season == 2025) & v.unique_id.isin(['wfp_wheat_Lahore', 'wfp_wheat_Multan'])
+    late = X[(X.season == 2025) & X.way.isin(['median', 'recal', 'pr36'])]
+    out['pr36 - recal and 2025'] = {'without 2025': float(by.drop(2025).mean()), 'from Lahore and Multan 2025': float(part[two].sum()),
+                                    'months of storage in 2025': {w: {u.split('_')[-1]: int(q) for u, q in zip(g.unique_id, g.k_B)} for w, g in late.groupby('way')}}
     return out
 
 
@@ -140,7 +150,7 @@ def summary(runs):
         D = [d for r, d in runs.items() if '_seed' in r and (v == 'all' or r.split('_seed')[0] == v)]
         rng = lambda f: [min(map(f, D)), max(map(f, D))]
         o = {'runs': len(D)}
-        for lab in ('recal - median', 'pr36 - recal'):
+        for lab in PAIRS:
             ci = [d[lab]['mean']['ci90'] for d in D]
             o[lab] = {'mean': rng(lambda d: d[lab]['mean']['mean']), 'ce': rng(lambda d: d[lab]['ce']['mean']), 'same_month': rng(lambda d: d[lab]['same_month']),
                       'interval contains zero': sum(a <= 0 <= b for a, b in ci), 'interval above zero': sum(a > 0 for a, _ in ci), 'interval below zero': sum(b < 0 for _, b in ci)}
@@ -148,6 +158,9 @@ def summary(runs):
             o[lab] = {w: rng(lambda d: d[lab][w]) for w in WAYS}
         o['scores'] = {s: rng(lambda d: d['scores'][s]) for s in D[0]['scores']}
         o['network by itself, recal - median'] = {m: rng(lambda d: d['network by itself, recal - median'][m]['mean']['mean']) for m in NETS}
+        o['pr36 - recal and 2025'] = {s: rng(lambda d: d['pr36 - recal and 2025'][s]) for s in ('without 2025', 'from Lahore and Multan 2025')}
+        w25 = [d['pr36 - recal and 2025']['months of storage in 2025'] for d in D]                    # runs in which a way held the grain after May 2025
+        o['runs that wait in 2025'] = {w: {c: sum(x[w][c] > 0 for x in w25) for c in w25[0][w]} for w in w25[0]}
         out[v] = o
     return out
 
