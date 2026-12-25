@@ -80,7 +80,7 @@ def main():
             below[w] = [b_own, b_shared]
         year = lambda w, s: sum(value[(w, *c)] for c in cells if c[1] == s) / sum(c[1] == s for c in cells)
         out[n] = {'below cost, own and shared fallback': below}
-        for lab, a, b in (('recal - median', 'recal', 'median'), ('pr36 - recal', 'pr36', 'recal')):
+        for lab, a, b in (('recal - median', 'recal', 'median'), ('pr36 - recal', 'pr36', 'recal'), ('pr36 - median', 'pr36', 'median')):
             d = [100 * (year(a, s) - year(b, s)) for s in range(2013, 2026)]; d = [x if abs(x) > 1e-6 else 0.0 for x in d]
             out[n][lab] = {'mean': sum(d) / 13, 'interval_90': SC.interval(d), 'by_season': {str(s): round(x, 6) for s, x in zip(range(2013, 2026), d)}}
         print(n, {k: round(v['mean'], 2) for k, v in out[n].items() if 'mean' in v}, below, flush=True)

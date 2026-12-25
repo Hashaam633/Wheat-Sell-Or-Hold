@@ -12,6 +12,9 @@ does not plan anything in advance: it says which additions were made when the re
 - **Added now:** the difference between recent errors and distribution without the harvest of 2025, the part of it that comes from the two
   sales in Lahore and Multan in 2025, and the sale months of 2025. Reason: the paper says that these two sales make up 78 percent of the
   difference, so a reader will ask whether that holds in the new runs.
+- **Also added now:** the recent errors minus the median alone, with its interval. The two differences defined on December 23 add up to it, so any
+  reader can work it out from them. It is positive in all 15 runs and its interval excludes zero in ten, which is a stronger result than the
+  paper's own (+1.87, -0.33 to +4.21). We report it together with the fact that we looked for it only after we knew the other two.
 - The 15 runs share the same 13 harvests and the same nine other models. They are not 15 independent pieces of evidence, and we do not test
   how many of them have the same sign.
 

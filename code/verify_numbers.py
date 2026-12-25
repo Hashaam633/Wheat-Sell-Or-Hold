@@ -1179,7 +1179,7 @@ DRF, S2N = N['deep_refits'], json.load(open(B + 'second_chain_networks.json')); 
 chk('v1.25 runs', len(single), 15, tol=0.5); chk('v1.25 refits without an error', len(DRF['errors']) + len(DRF['incomplete runs']), 0, tol=0.5)
 chk('v1.25 second program: sales compared', S2N['sales_compared'], 18 * 3 * 60 * 3, tol=0.5); chk('v1.25 second program: sales that differ', S2N['different'], N['second_chain_networks']['different'], tol=0.5)
 for r_, d in DRF['runs'].items():
-    for lab in ('recal - median', 'pr36 - recal'):
+    for lab in ('recal - median', 'pr36 - recal', 'pr36 - median'):
         a, b = S2N['runs'][r_][lab], d[lab]['mean']; chk(f'v1.25 {r_}, {lab}: mean', a['mean'], b['mean'], tol=1e-4)
         chk(f'v1.25 {r_}, {lab}: interval, lower end', a['interval_90'][0], b['ci90'][0], tol=2e-3); chk(f'v1.25 {r_}, {lab}: interval, upper end', a['interval_90'][1], b['ci90'][1], tol=2e-3)
     chk(f'v1.25 {r_}: without 2025', sum(v for s_, v in S2N['runs'][r_]['pr36 - recal']['by_season'].items() if s_ != '2025') / 12, d['pr36 - recal and 2025']['without 2025'], tol=1e-4)
@@ -1187,7 +1187,7 @@ for r_, d in DRF['runs'].items():
         for i_, lab in enumerate(('below cost, own fallback', 'below cost, shared fallback')):
             chk(f'v1.25 {r_}, {w}: {lab}', S2N['runs'][r_]['below cost, own and shared fallback'][w][i_], d[lab][w], tol=0.5)
 ALLR = DRF['summary']['all']
-for lab in ('recal - median', 'pr36 - recal'):
+for lab in ('recal - median', 'pr36 - recal', 'pr36 - median'):
     iv_ = [S2N['runs'][r_][lab]['interval_90'] for r_ in single]; me_ = [S2N['runs'][r_][lab]['mean'] for r_ in single]
     chk(f'v1.25 {lab}: runs whose interval contains zero', sum(a <= 0 <= b for a, b in iv_), ALLR[lab]['interval contains zero'], tol=0.5); chk(f'v1.25 {lab}: runs above zero', sum(a > 0 for a, b in iv_), ALLR[lab]['interval above zero'], tol=0.5)
     chk(f'v1.25 {lab}: lowest mean', min(me_), ALLR[lab]['mean'][0], tol=1e-4); chk(f'v1.25 {lab}: highest mean', max(me_), ALLR[lab]['mean'][1], tol=1e-4)
@@ -1196,9 +1196,12 @@ drs = {(r['run'], r['way'], r['unique_id'].replace('wfp_wheat_', ''), int(r['sea
 for r_, d in DRF['runs'].items():
     for w in ('median', 'recal', 'pr36'):
         chk(f'v1.25 {r_}, {w}: sale months that differ from Table 4', sum(drs[(r_, w, *c)][0] != drs[('stored', w, *c)][0] for c in cells), d['sale months that differ from Table 4'][w], tol=0.5)
-    for lab, a, b in (('recal - median', 'recal', 'median'), ('pr36 - recal', 'pr36', 'recal')):
+    for lab, a, b in (('recal - median', 'recal', 'median'), ('pr36 - recal', 'pr36', 'recal'), ('pr36 - median', 'pr36', 'median')):
+        for s_ in S: chk(f'v1.25 {r_}, {lab}: harvest {s_}', S2N['runs'][r_][lab]['by_season'][str(s_)], d['by season'][lab][str(s_)], tol=1e-4)
         chk(f'v1.25 {r_}, {lab}: same sale month', sum(drs[(r_, a, *c)][0] == drs[(r_, b, *c)][0] for c in cells), d[lab]['same_month'], tol=0.5)
     chk(f'v1.25 {r_}: Lahore and Multan 2025', sum(100 * (drs[(r_, 'pr36', m_, 2025)][1] - drs[(r_, 'recal', m_, 2025)][1]) / 5 / 13 for m_ in ('Lahore', 'Multan')), d['pr36 - recal and 2025']['from Lahore and Multan 2025'], tol=1e-4)
+for w in ('median', 'recal', 'pr36'):
+    for m_ in ('Lahore', 'Multan', 'Karachi', 'Peshawar', 'Quetta'): chk(f'v1.25 runs in which {w} waits after May 2025 in {m_}', sum(drs[(r_, w, m_, 2025)][0] > 0 for r_ in single), ALLR['runs that wait in 2025'][w][m_], tol=0.5)
 # (c) scores and coverage of the two networks and of the ensemble, from the raw files
 import lzma
 keys_ = [k for k in SCM.Q if k[1] >= SCM.month('2013-04') and SCM.outcome(*k) is not None]; tau_ = SCM.np.array(SCM.LEVELS); y_ = SCM.np.array([SCM.outcome(*k) for k in keys_]); pin_ = lambda q: float((2 * SCM.np.maximum(tau_ * (y_[:, None] - q), (tau_ - 1) * (y_[:, None] - q))).mean())
