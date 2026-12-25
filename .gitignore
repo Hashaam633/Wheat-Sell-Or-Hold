@@ -13,3 +13,5 @@ data/raw/Exchange_Rates_-_PKR_US_.csv
 data/raw/fao_fpma_pakistan_wheat_flour_retail.xlsx
 # pieces kept while the U.S. forecasts run
 external_us/results/parts/
+# forecasts of the seven single models in the U.S. test (138 MB); run_us.sh makes them again, their checksums are in output_checksums.txt
+external_us/results/us_forecasts_*.csv.gz

@@ -58,4 +58,6 @@ The terms for redistributing these files could not be confirmed, so they are not
 | `panel_flags.csv` | `build_colab_panel.py` | Months filled forward over gaps of up to three months; these are never used as a forecast origin or target |
 | `panel_series_info.csv` | `build_colab_panel.py` | Start, end and length of each series |
 
+The data of the registered U.S. test are not here but in `external_us/data/`: monthly prices received by farmers from Quick Stats (National Agricultural Statistics Service, U.S. Department of Agriculture) and the federal funds rate (Federal Reserve, through FRED). `external_us/README.md` says how to download them again.
+
 Series names starting with `pbs_whsl_` are the official wholesale prices (data from the provincial marketing departments and PBS, published in the Agricultural Statistics of Pakistan).

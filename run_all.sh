@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Rerun the analysis from the panels in data/derived to the numbers in results/paper_numbers.json.
 #
-#   bash run_all.sh                    full run (about 74 minutes on 2 CPU cores)
+#   bash run_all.sh                    full run (about 77 minutes on 2 CPU cores)
 #   SKIP_FORECASTS=1 bash run_all.sh   keep the stored local forecasts (saves about 8 minutes)
 #   REBUILD_PANELS=1 bash run_all.sh   first rebuild the panels from the raw files (download them first, see data/README.md)
 #
@@ -70,6 +70,8 @@ step unit_check.py               # the wholesale row of 2024-25: a second record
 step deep_refits.py                # DeepAR and the transformer trained again 15 times by a co-author: every sale rebuilt with the new forecasts, about 5 minutes (exploratory, v1.25)
 step second_chain_networks.py      # the same 15 runs computed a second time by the second program (v1.25)
 step rerun_differences.py          # the analysis on a co-author's Apple computer, compared entry by entry (v1.25)
+step ../external_us/us_extra.py    # descriptive numbers on the registered U.S. test, from its stored sales (v1.26; the test itself: external_us/run_us.sh)
+step ../external_us/check_us.py    # the second program for the U.S. test, from the stored average forecast to every sale and both intervals (v1.26)
 step unit_check_networks.py        # the same row and the two neural networks, from their stored refits results/network_row_refits.csv.gz (exploratory, v1.24)
 step forecast_audit.py             # misses by side and lead, cut tails, payoffs of zero or less, foundation models on a common window (exploratory, v1.22)
 if [ "${OPENBLAS_CORETYPE:-}" = "SkylakeX" ]; then

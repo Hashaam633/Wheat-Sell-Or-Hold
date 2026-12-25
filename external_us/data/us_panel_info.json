@@ -1,0 +1,674 @@
+{
+ "wheat|ALABAMA": {
+  "harvest_end_month": 7,
+  "months": 0,
+  "coverage": 0.0,
+  "longest_gap": 596,
+  "used": false
+ },
+ "wheat|ARIZONA": {
+  "harvest_end_month": 7,
+  "months": 138,
+  "coverage": 0.2315,
+  "longest_gap": 373,
+  "used": false
+ },
+ "wheat|ARKANSAS": {
+  "harvest_end_month": 7,
+  "months": 402,
+  "coverage": 0.6745,
+  "longest_gap": 11,
+  "used": false
+ },
+ "wheat|CALIFORNIA": {
+  "harvest_end_month": 7,
+  "months": 369,
+  "coverage": 0.6191,
+  "longest_gap": 60,
+  "used": false
+ },
+ "wheat|COLORADO": {
+  "harvest_end_month": 7,
+  "months": 594,
+  "coverage": 0.9966,
+  "longest_gap": 1,
+  "used": true
+ },
+ "wheat|DELAWARE": {
+  "harvest_end_month": 7,
+  "months": 0,
+  "coverage": 0.0,
+  "longest_gap": 596,
+  "used": false
+ },
+ "wheat|GEORGIA": {
+  "harvest_end_month": 6,
+  "months": 77,
+  "coverage": 0.1292,
+  "longest_gap": 362,
+  "used": false
+ },
+ "wheat|IDAHO": {
+  "harvest_end_month": 9,
+  "months": 595,
+  "coverage": 0.9983,
+  "longest_gap": 1,
+  "used": true
+ },
+ "wheat|ILLINOIS": {
+  "harvest_end_month": 7,
+  "months": 587,
+  "coverage": 0.9849,
+  "longest_gap": 1,
+  "used": true
+ },
+ "wheat|INDIANA": {
+  "harvest_end_month": 7,
+  "months": 585,
+  "coverage": 0.9815,
+  "longest_gap": 4,
+  "used": false
+ },
+ "wheat|IOWA": {
+  "harvest_end_month": 8,
+  "months": 0,
+  "coverage": 0.0,
+  "longest_gap": 596,
+  "used": false
+ },
+ "wheat|KANSAS": {
+  "harvest_end_month": 7,
+  "months": 594,
+  "coverage": 0.9966,
+  "longest_gap": 1,
+  "used": true
+ },
+ "wheat|KENTUCKY": {
+  "harvest_end_month": 7,
+  "months": 211,
+  "coverage": 0.354,
+  "longest_gap": 385,
+  "used": false
+ },
+ "wheat|MARYLAND": {
+  "harvest_end_month": 7,
+  "months": 7,
+  "coverage": 0.0117,
+  "longest_gap": 392,
+  "used": false
+ },
+ "wheat|MICHIGAN": {
+  "harvest_end_month": 8,
+  "months": 594,
+  "coverage": 0.9966,
+  "longest_gap": 1,
+  "used": true
+ },
+ "wheat|MINNESOTA": {
+  "harvest_end_month": 9,
+  "months": 349,
+  "coverage": 0.5856,
+  "longest_gap": 84,
+  "used": false
+ },
+ "wheat|MISSISSIPPI": {
+  "harvest_end_month": 7,
+  "months": 0,
+  "coverage": 0.0,
+  "longest_gap": 596,
+  "used": false
+ },
+ "wheat|MISSOURI": {
+  "harvest_end_month": 7,
+  "months": 592,
+  "coverage": 0.9933,
+  "longest_gap": 1,
+  "used": true
+ },
+ "wheat|MONTANA": {
+  "harvest_end_month": 8,
+  "months": 595,
+  "coverage": 0.9983,
+  "longest_gap": 1,
+  "used": true
+ },
+ "wheat|NEBRASKA": {
+  "harvest_end_month": 7,
+  "months": 595,
+  "coverage": 0.9983,
+  "longest_gap": 1,
+  "used": true
+ },
+ "wheat|NEW JERSEY": {
+  "harvest_end_month": 7,
+  "months": 0,
+  "coverage": 0.0,
+  "longest_gap": 596,
+  "used": false
+ },
+ "wheat|NEW MEXICO": {
+  "harvest_end_month": 7,
+  "months": 209,
+  "coverage": 0.3507,
+  "longest_gap": 387,
+  "used": false
+ },
+ "wheat|NEW YORK": {
+  "harvest_end_month": 8,
+  "months": 208,
+  "coverage": 0.349,
+  "longest_gap": 388,
+  "used": false
+ },
+ "wheat|NORTH CAROLINA": {
+  "harvest_end_month": 7,
+  "months": 202,
+  "coverage": 0.3389,
+  "longest_gap": 197,
+  "used": false
+ },
+ "wheat|NORTH DAKOTA": {
+  "harvest_end_month": 8,
+  "months": 554,
+  "coverage": 0.9295,
+  "longest_gap": 3,
+  "used": false
+ },
+ "wheat|OHIO": {
+  "harvest_end_month": 7,
+  "months": 596,
+  "coverage": 1.0,
+  "longest_gap": 0,
+  "used": true
+ },
+ "wheat|OKLAHOMA": {
+  "harvest_end_month": 7,
+  "months": 596,
+  "coverage": 1.0,
+  "longest_gap": 0,
+  "used": true
+ },
+ "wheat|OREGON": {
+  "harvest_end_month": 8,
+  "months": 548,
+  "coverage": 0.9195,
+  "longest_gap": 36,
+  "used": false
+ },
+ "wheat|PENNSYLVANIA": {
+  "harvest_end_month": 8,
+  "months": 29,
+  "coverage": 0.0487,
+  "longest_gap": 367,
+  "used": false
+ },
+ "wheat|SOUTH CAROLINA": {
+  "harvest_end_month": 7,
+  "months": 7,
+  "coverage": 0.0117,
+  "longest_gap": 392,
+  "used": false
+ },
+ "wheat|SOUTH DAKOTA": {
+  "harvest_end_month": 8,
+  "months": 596,
+  "coverage": 1.0,
+  "longest_gap": 0,
+  "used": true
+ },
+ "wheat|TENNESSEE": {
+  "harvest_end_month": 7,
+  "months": 0,
+  "coverage": 0.0,
+  "longest_gap": 596,
+  "used": false
+ },
+ "wheat|TEXAS": {
+  "harvest_end_month": 7,
+  "months": 590,
+  "coverage": 0.9899,
+  "longest_gap": 2,
+  "used": true
+ },
+ "wheat|VIRGINIA": {
+  "harvest_end_month": 7,
+  "months": 6,
+  "coverage": 0.0101,
+  "longest_gap": 392,
+  "used": false
+ },
+ "wheat|WASHINGTON": {
+  "harvest_end_month": 8,
+  "months": 595,
+  "coverage": 0.9983,
+  "longest_gap": 1,
+  "used": true
+ },
+ "wheat|WEST VIRGINIA": {
+  "harvest_end_month": 8,
+  "months": 1,
+  "coverage": 0.0017,
+  "longest_gap": 392,
+  "used": false
+ },
+ "wheat|WYOMING": {
+  "harvest_end_month": 8,
+  "months": 110,
+  "coverage": 0.1846,
+  "longest_gap": 390,
+  "used": false
+ },
+ "corn|ALABAMA": {
+  "harvest_end_month": 10,
+  "months": 132,
+  "coverage": 0.2215,
+  "longest_gap": 380,
+  "used": false
+ },
+ "corn|ARIZONA": {
+  "harvest_end_month": 12,
+  "months": 1,
+  "coverage": 0.0017,
+  "longest_gap": 499,
+  "used": false
+ },
+ "corn|ARKANSAS": {
+  "harvest_end_month": 10,
+  "months": 26,
+  "coverage": 0.0436,
+  "longest_gap": 464,
+  "used": false
+ },
+ "corn|COLORADO": {
+  "harvest_end_month": 11,
+  "months": 596,
+  "coverage": 1.0,
+  "longest_gap": 0,
+  "used": true
+ },
+ "corn|DELAWARE": {
+  "harvest_end_month": 11,
+  "months": 2,
+  "coverage": 0.0034,
+  "longest_gap": 572,
+  "used": false
+ },
+ "corn|FLORIDA": {
+  "harvest_end_month": 10,
+  "months": 2,
+  "coverage": 0.0034,
+  "longest_gap": 572,
+  "used": false
+ },
+ "corn|GEORGIA": {
+  "harvest_end_month": 10,
+  "months": 313,
+  "coverage": 0.5252,
+  "longest_gap": 190,
+  "used": false
+ },
+ "corn|IDAHO": {
+  "harvest_end_month": 11,
+  "months": 14,
+  "coverage": 0.0235,
+  "longest_gap": 489,
+  "used": false
+ },
+ "corn|ILLINOIS": {
+  "harvest_end_month": 11,
+  "months": 596,
+  "coverage": 1.0,
+  "longest_gap": 0,
+  "used": true
+ },
+ "corn|INDIANA": {
+  "harvest_end_month": 11,
+  "months": 596,
+  "coverage": 1.0,
+  "longest_gap": 0,
+  "used": true
+ },
+ "corn|IOWA": {
+  "harvest_end_month": 11,
+  "months": 596,
+  "coverage": 1.0,
+  "longest_gap": 0,
+  "used": true
+ },
+ "corn|KANSAS": {
+  "harvest_end_month": 11,
+  "months": 596,
+  "coverage": 1.0,
+  "longest_gap": 0,
+  "used": true
+ },
+ "corn|KENTUCKY": {
+  "harvest_end_month": 11,
+  "months": 596,
+  "coverage": 1.0,
+  "longest_gap": 0,
+  "used": true
+ },
+ "corn|LOUISIANA": {
+  "harvest_end_month": 9,
+  "months": 17,
+  "coverage": 0.0285,
+  "longest_gap": 488,
+  "used": false
+ },
+ "corn|MARYLAND": {
+  "harvest_end_month": 11,
+  "months": 19,
+  "coverage": 0.0319,
+  "longest_gap": 489,
+  "used": false
+ },
+ "corn|MICHIGAN": {
+  "harvest_end_month": 12,
+  "months": 596,
+  "coverage": 1.0,
+  "longest_gap": 0,
+  "used": true
+ },
+ "corn|MINNESOTA": {
+  "harvest_end_month": 11,
+  "months": 596,
+  "coverage": 1.0,
+  "longest_gap": 0,
+  "used": true
+ },
+ "corn|MISSISSIPPI": {
+  "harvest_end_month": 10,
+  "months": 14,
+  "coverage": 0.0235,
+  "longest_gap": 488,
+  "used": false
+ },
+ "corn|MISSOURI": {
+  "harvest_end_month": 12,
+  "months": 596,
+  "coverage": 1.0,
+  "longest_gap": 0,
+  "used": true
+ },
+ "corn|MONTANA": {
+  "harvest_end_month": 12,
+  "months": 2,
+  "coverage": 0.0034,
+  "longest_gap": 493,
+  "used": false
+ },
+ "corn|NEBRASKA": {
+  "harvest_end_month": 11,
+  "months": 596,
+  "coverage": 1.0,
+  "longest_gap": 0,
+  "used": true
+ },
+ "corn|NEW MEXICO": {
+  "harvest_end_month": 11,
+  "months": 177,
+  "coverage": 0.297,
+  "longest_gap": 387,
+  "used": false
+ },
+ "corn|NEW YORK": {
+  "harvest_end_month": 11,
+  "months": 232,
+  "coverage": 0.3893,
+  "longest_gap": 280,
+  "used": false
+ },
+ "corn|NORTH CAROLINA": {
+  "harvest_end_month": 11,
+  "months": 595,
+  "coverage": 0.9983,
+  "longest_gap": 1,
+  "used": true
+ },
+ "corn|NORTH DAKOTA": {
+  "harvest_end_month": 12,
+  "months": 553,
+  "coverage": 0.9279,
+  "longest_gap": 43,
+  "used": false
+ },
+ "corn|OHIO": {
+  "harvest_end_month": 12,
+  "months": 596,
+  "coverage": 1.0,
+  "longest_gap": 0,
+  "used": true
+ },
+ "corn|OKLAHOMA": {
+  "harvest_end_month": 10,
+  "months": 25,
+  "coverage": 0.0419,
+  "longest_gap": 464,
+  "used": false
+ },
+ "corn|PENNSYLVANIA": {
+  "harvest_end_month": 12,
+  "months": 596,
+  "coverage": 1.0,
+  "longest_gap": 0,
+  "used": true
+ },
+ "corn|SOUTH CAROLINA": {
+  "harvest_end_month": 10,
+  "months": 10,
+  "coverage": 0.0168,
+  "longest_gap": 488,
+  "used": false
+ },
+ "corn|SOUTH DAKOTA": {
+  "harvest_end_month": 12,
+  "months": 596,
+  "coverage": 1.0,
+  "longest_gap": 0,
+  "used": true
+ },
+ "corn|TENNESSEE": {
+  "harvest_end_month": 10,
+  "months": 350,
+  "coverage": 0.5872,
+  "longest_gap": 224,
+  "used": false
+ },
+ "corn|TEXAS": {
+  "harvest_end_month": 11,
+  "months": 594,
+  "coverage": 0.9966,
+  "longest_gap": 1,
+  "used": true
+ },
+ "corn|UTAH": {
+  "harvest_end_month": 12,
+  "months": 3,
+  "coverage": 0.005,
+  "longest_gap": 490,
+  "used": false
+ },
+ "corn|VIRGINIA": {
+  "harvest_end_month": 11,
+  "months": 22,
+  "coverage": 0.0369,
+  "longest_gap": 489,
+  "used": false
+ },
+ "corn|WASHINGTON": {
+  "harvest_end_month": 11,
+  "months": 9,
+  "coverage": 0.0151,
+  "longest_gap": 468,
+  "used": false
+ },
+ "corn|WISCONSIN": {
+  "harvest_end_month": 11,
+  "months": 596,
+  "coverage": 1.0,
+  "longest_gap": 0,
+  "used": true
+ },
+ "corn|WYOMING": {
+  "harvest_end_month": 12,
+  "months": 207,
+  "coverage": 0.3473,
+  "longest_gap": 296,
+  "used": false
+ },
+ "soybeans|ALABAMA": {
+  "harvest_end_month": 12,
+  "months": 199,
+  "coverage": 0.3339,
+  "longest_gap": 390,
+  "used": false
+ },
+ "soybeans|ARKANSAS": {
+  "harvest_end_month": 11,
+  "months": 572,
+  "coverage": 0.9597,
+  "longest_gap": 3,
+  "used": true
+ },
+ "soybeans|GEORGIA": {
+  "harvest_end_month": 12,
+  "months": 280,
+  "coverage": 0.4698,
+  "longest_gap": 299,
+  "used": false
+ },
+ "soybeans|ILLINOIS": {
+  "harvest_end_month": 11,
+  "months": 596,
+  "coverage": 1.0,
+  "longest_gap": 0,
+  "used": true
+ },
+ "soybeans|INDIANA": {
+  "harvest_end_month": 11,
+  "months": 596,
+  "coverage": 1.0,
+  "longest_gap": 0,
+  "used": true
+ },
+ "soybeans|IOWA": {
+  "harvest_end_month": 10,
+  "months": 596,
+  "coverage": 1.0,
+  "longest_gap": 0,
+  "used": true
+ },
+ "soybeans|KANSAS": {
+  "harvest_end_month": 11,
+  "months": 596,
+  "coverage": 1.0,
+  "longest_gap": 0,
+  "used": true
+ },
+ "soybeans|KENTUCKY": {
+  "harvest_end_month": 11,
+  "months": 589,
+  "coverage": 0.9883,
+  "longest_gap": 3,
+  "used": true
+ },
+ "soybeans|LOUISIANA": {
+  "harvest_end_month": 10,
+  "months": 531,
+  "coverage": 0.8909,
+  "longest_gap": 5,
+  "used": false
+ },
+ "soybeans|MICHIGAN": {
+  "harvest_end_month": 11,
+  "months": 591,
+  "coverage": 0.9916,
+  "longest_gap": 2,
+  "used": true
+ },
+ "soybeans|MINNESOTA": {
+  "harvest_end_month": 10,
+  "months": 596,
+  "coverage": 1.0,
+  "longest_gap": 0,
+  "used": true
+ },
+ "soybeans|MISSISSIPPI": {
+  "harvest_end_month": 11,
+  "months": 549,
+  "coverage": 0.9211,
+  "longest_gap": 3,
+  "used": false
+ },
+ "soybeans|MISSOURI": {
+  "harvest_end_month": 11,
+  "months": 596,
+  "coverage": 1.0,
+  "longest_gap": 0,
+  "used": true
+ },
+ "soybeans|NEBRASKA": {
+  "harvest_end_month": 11,
+  "months": 596,
+  "coverage": 1.0,
+  "longest_gap": 0,
+  "used": true
+ },
+ "soybeans|NORTH CAROLINA": {
+  "harvest_end_month": 12,
+  "months": 591,
+  "coverage": 0.9916,
+  "longest_gap": 1,
+  "used": true
+ },
+ "soybeans|NORTH DAKOTA": {
+  "harvest_end_month": 11,
+  "months": 596,
+  "coverage": 1.0,
+  "longest_gap": 0,
+  "used": true
+ },
+ "soybeans|OHIO": {
+  "harvest_end_month": 11,
+  "months": 596,
+  "coverage": 1.0,
+  "longest_gap": 0,
+  "used": true
+ },
+ "soybeans|SOUTH CAROLINA": {
+  "harvest_end_month": 12,
+  "months": 234,
+  "coverage": 0.3926,
+  "longest_gap": 359,
+  "used": false
+ },
+ "soybeans|SOUTH DAKOTA": {
+  "harvest_end_month": 11,
+  "months": 540,
+  "coverage": 0.906,
+  "longest_gap": 56,
+  "used": false
+ },
+ "soybeans|TENNESSEE": {
+  "harvest_end_month": 11,
+  "months": 594,
+  "coverage": 0.9966,
+  "longest_gap": 1,
+  "used": true
+ },
+ "soybeans|TEXAS": {
+  "harvest_end_month": 11,
+  "months": 197,
+  "coverage": 0.3305,
+  "longest_gap": 372,
+  "used": false
+ },
+ "soybeans|WISCONSIN": {
+  "harvest_end_month": 11,
+  "months": 571,
+  "coverage": 0.9581,
+  "longest_gap": 25,
+  "used": false
+ }
+}

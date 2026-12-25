@@ -471,6 +471,26 @@ for k_ in ('deep_refits', 'rerun_differences'):
     N[k_] = json.load(open(B + k_ + '.json'))
 N['second_chain_networks'] = {k: v for k, v in json.load(open(B + 'second_chain_networks.json')).items() if k != 'runs'}
 N['us_power'] = json.load(open(B + '../external_us/results/us_power.json'))                   # planning calculation of the U.S. protocol, no U.S. data
+# ---------------------------------------------------------------- v1.26: the registered U.S. test (external_us/PROTOCOL.md), its second program and descriptive additions
+
+
+def slim(o):
+    """The result file without the lists that the paper does not use: means without single years, and yearly values of the descriptive rows."""
+    if isinstance(o, dict):
+        return {k: slim(v) for k, v in o.items() if k not in ('without',)}
+    return o
+
+
+_us = {c: slim(v) for c, v in json.load(open(B + '../external_us/results/us_results.json')).items()}
+for _c in _us.values():
+    for _k in ('robustness', 'single_models'):
+        for _v in _c.get(_k, {}).values():
+            for _w in ([_v] if 'mean' in _v else _v.values()):
+                _w.pop('by_season', None); _w.pop('leave_one_out', None)
+N['us_test'] = _us
+for k_ in ('us_extra', 'check_us'):
+    N[k_] = json.load(open(B + f'../external_us/results/{k_}.json'))
+N['us_panel_info'] = json.load(open(B + '../external_us/data/us_panel_info.json'))
 # status of the registered 2026 decisions at the registration cutoff, by forecaster and form (sold before the cutoff or still open)
 _st = json.load(open(B + 'prospective_2026_registration.json'))['status']
 N['prospective_2026_status'] = {f"{m}|{f}": {k: sum(1 for x in _st if x['model'] == m and x['form'] == f and x['status'] == k) for k in ['sold', 'open']}

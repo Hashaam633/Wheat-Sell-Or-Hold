@@ -329,3 +329,25 @@ def test_headline_numbers_round_to_what_is_printed():
     import headline_numbers as HN
     for printed, form, _, _, file, path, _ in HN.ROWS:
         assert form(HN.entry(file, path)) == printed, (printed, file, path)
+
+
+def test_the_us_additions_average_states_then_crops_then_count_the_sales_that_differ():
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'external_us'))
+    import us_extra as UX
+    i = pd.MultiIndex.from_tuples([('wheat', 'a', 2000), ('wheat', 'b', 2000), ('corn', 'c', 2000), ('wheat', 'a', 2001), ('corn', 'c', 2001)], names=['crop', 'unique_id', 'season'])
+    y = UX.yearly(pd.Series([1.0, 3.0, 10.0, 0.0, 4.0], index=i))
+    assert y.to_dict() == {2000: 6.0, 2001: 2.0}                  # (mean(1, 3) + 10) / 2, not the mean of the three states
+    a, b, ka, kb = [pd.Series(v, index=i) for v in ([1.10, 1.00, 0.90, 1.00, 1.30], [1.00, 1.00, 1.00, 1.00, 1.00], [3, 0, 2, 1, 8], [0, 0, 5, 1, 0])]
+    s = UX.split(a, b, ka, kb)
+    assert (s['different'], s['first_earlier'], s['first_later'], s['first_better'], s['first_worse']) == (3, 1, 2, 2, 1)
+    assert s['mean_gain_when_better'] == pytest.approx(20.0) and s['mean_loss_when_worse'] == pytest.approx(-10.0) and s['mean_absolute'] == pytest.approx(50 / 3)
+
+
+@pytest.mark.stored_results
+def test_the_seven_cases_of_the_us_protocol():
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'external_us'))
+    import check_us as CU                                         # reads the stored interest rates when it is imported
+    examples = [(-0.6, 0.7), (0.2, 0.8), (-0.8, -0.2), (0.3, 1.6), (-0.7, 1.4), (-1.8, -0.2), (-1.4, 1.2)]           # Section 6 of external_us/PROTOCOL.md
+    assert [CU.row_of_table(*e) for e in examples] == [1, 2, 3, 4, 5, 6, 7]
+    J = __import__('json').load(open(os.path.join(CU.RES, 'us_results.json')))
+    assert [CU.row_of_table(*J[c]['primary']['wide90']) for c in ('all crops', 'wheat', 'corn', 'soybeans')] == [1, 6, 5, 1]

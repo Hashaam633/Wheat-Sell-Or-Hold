@@ -1133,6 +1133,32 @@ for (m_, o, h), q in SC7.Q.items():
 for w, v in q7.items():
     chk(f'v1.24 seven models: quantile score, {w}', mv(v), MSJ['scores']['seven'][w], tol=2e-5)
 dif_ = [c for c in cells if abs((K7['pr36'][c][1] - K7['recal'][c][1]) - (K11['pr36'][c][1] - K11['recal'][c][1])) > 1e-8]; chk('v1.24 sales whose R - D differs between the sets', len(dif_), MSJ['change by sale']['sales whose R - D differs between the sets'], tol=0.5)
+# (c2) the two sets that waited for the registration of the U.S. test (v1.26): nine models each, rebuilt by the second program
+for set_, out_ in (('without the networks', ("'deepar', ", "'tft', ")), ('without the world-price models', ("'ecm', ", ", 'm5'"))):
+    if set_ not in MSJ['contrasts']:
+        continue
+    e9 = e11
+    for x_ in out_:
+        assert e9.count(x_) == 1; e9 = e9.replace(x_, '')
+    SC9 = types.ModuleType('second_chain_nine'); SC9.__file__ = SCM.__file__; exec(compile(src.replace(e11, e9).replace('len(v) == 11', 'len(v) == 9'), 'second_chain_nine', 'exec'), SC9.__dict__); assert len(SC9.ELEVEN) == 9
+    K9 = {w: {c: SC9.monthly_rule(w, *c) for c in cells} for w in ('median', 'recal', 'pr36')}
+    for lab, a_, b_ in (('R - D', 'pr36', 'recal'), ('D - M', 'recal', 'median'), ('R - M', 'pr36', 'median')):
+        y9 = [v if abs(v) > 1e-6 else 0.0 for v in sy(K9, a_, b_)]; t = MSJ['contrasts'][set_][lab]; iv = SCM.interval(y9)
+        chk(f'v1.26 {set_}, {lab}', mv(y9), t['mean'], tol=1e-4); chk(f'v1.26 {set_}, {lab}: lower end', iv[0], t['ci90'][0], tol=2e-3); chk(f'v1.26 {set_}, {lab}: upper end', iv[1], t['ci90'][1], tol=2e-3)
+        chk(f'v1.26 {set_}, {lab}: sales that differ', sum(K9[a_][c][0] != K9[b_][c][0] for c in cells), t['sales that differ'], tol=0.5)
+    for n_, w in col.items():
+        t = MSJ['sales that change'][f'{set_} against eleven'][n_]; chk(f'v1.26 {set_}: sales of {n_} that change', sum(K9[w][c][0] != K11[w][c][0] for c in cells), t['changed'], tol=0.5); chk(f'v1.26 {set_}: sales of {n_} that move later', sum(K9[w][c][0] > K11[w][c][0] for c in cells), t['later'], tol=0.5)
+    q9 = {w: [] for w in K9}; sp9 = {}
+    for (m_, o, h), q in SC9.Q.items():
+        y = SC9.outcome(m_, o, h)
+        if y is None or o < SCM.month('2013-04'):
+            continue
+        if (o, h) not in sp9:
+            sp9[(o, h)] = SC9.spread(o, h, 36)
+        for w, f_ in (('median', SCM.np.full(19, q[9])), ('recal', q[9] + SC9.factor[(m_, o, h)] * (q - q[9])), ('pr36', q[9] + sp9[(o, h)])):
+            q9[w].append(qloss(f_, y) / 100)
+    for w, v in q9.items():
+        chk(f'v1.26 {set_}: quantile score, {w}', mv(v), MSJ['scores'][set_][w], tol=2e-5)
 # (d) the two networks without the corrected row: counts and means from the stored sales; the sales of one run from its forecasts
 UN = N['unit_check_networks']; un = {}
 for r in csv.DictReader(open(B + 'unit_check_networks_sales.csv')):
@@ -1171,7 +1197,7 @@ for r in csv.DictReader(open(R + 'docs/headline_numbers.csv', encoding='utf8')):
     for p_ in r['entry'].split(' > '):
         v = v[int(p_)] if isinstance(v, list) else v[p_]
     shown = float(r['printed'].replace('−', '-').replace('+', '')); v = 100 * v if r['entry'].endswith('share_of_net_mean') else v
-    chk(f"v1.24 headline number {r['printed']} ({r['what'][:60]})", round(float(v), 2 if '.' in r['printed'] else 0), shown, tol=1e-9)
+    chk(f"v1.24 headline number {r['printed']} ({r['what'][:60]})", round(float(v), len(r['printed'].split('.')[1]) if '.' in r['printed'] else 0), shown, tol=1e-9)
 
 # ---- v1.25: the two co-author computers
 # (a) the 15 new trainings: the paper's program against the second program, run by run
@@ -1260,5 +1286,112 @@ for lab, M_ in (('stored', SCM.members), ('other', oth_)):
 for mo_ in ('m5', 'sarima'): chk(f'v1.25 processor: sale months of {mo_} that change', sum(k5_['stored'][mo_][c][0] != k5_['other'][mo_][c][0] for c in cells), KK_['changed_sale_months_by_model'][mo_], tol=0.5)
 for q_, i_ in (('mean', None), ('ci90', 0), ('ci90', 1), ('p_greater', None)):
     a_ = N['rerun_differences']['apple']['m5 - sarima'][q_]; b_ = KK_['other']['m5 - sarima'][q_]; chk(f'v1.25 processor: M5 minus SARIMA on the Mac equals the older routines, {q_}{i_ if i_ is not None else ""}', a_ if i_ is None else a_[i_], b_ if i_ is None else b_[i_], tol=1e-5)
+
+# ---- v1.26: the registered U.S. test. The means, counts and shares again from the stored sales (external_us/results/us_rows.csv.gz) with plain
+# Python; the intervals from the second program (external_us/check_us.py), which uses other random draws; the list of states from the downloads
+import csv as csv_, gzip as gzip_, statistics as st_
+UF_ = B + '../external_us/'; US_, UX_, UC_ = N['us_test'], N['us_extra'], N['check_us']; CR_ = ('wheat', 'corn', 'soybeans'); YR_ = range(1984, 2026); ur_ = {}
+with gzip_.open(UF_ + 'results/us_rows.csv.gz', 'rt', newline='') as f_:
+    for r in csv_.DictReader(f_):
+        g_ = r['gamma'] and str(int(float(r['gamma']))); ur_.setdefault((r['forecaster'], r['rule'], r['variant'], g_, r['way']), {})[(r['crop'], r['unique_id'], int(r['season']))] = (float(r['V']), int(float(r['k'])), float(r['b']) if r['b'] else None, bool(r['fallback']) and float(r['fallback']) > 0.5)
+main_us = lambda w, fc='ens': ur_[(fc, 'B', 'base', '2', w)]
+def yearly_us(f_, crops=CR_, years=YR_):                                    # f_: value of every state-season; states of a crop first, then the crops
+    d_ = {}
+    for (c_, _, s_), v in f_.items(): d_.setdefault((s_, c_), []).append(v)
+    return [sum(mv(d_[(s_, c_)]) for c_ in crops) / len(crops) for s_ in years]
+def grouped_us(f_, stat, crops=CR_, years=YR_):                             # the same with another summary over the states
+    d_ = {}
+    for (c_, _, s_), v in f_.items(): d_.setdefault((s_, c_), []).append(v)
+    return [sum(stat(d_[(s_, c_)]) for c_ in crops) / len(crops) for s_ in years]
+def diff_us(a, b): assert a.keys() == b.keys(); return {k: 100 * (a[k][0] - b[k][0]) for k in a}
+def row_us(lab, x, t, tol=1e-4):
+    x = [0.0 if abs(v) < 1e-9 else v for v in x]; chk(f'v1.26 U.S., {lab}: mean', mv(x), t['mean'], tol=tol)
+    for q_, v in (('median', st_.median(x)), ('sd', st_.stdev(x))): chk(f'v1.26 U.S., {lab}: {q_}', v, t[q_], tol=tol)
+    for q_, v in (('positive', sum(z > 0 for z in x)), ('negative', sum(z < 0 for z in x)), ('zero', sum(z == 0 for z in x))): chk(f'v1.26 U.S., {lab}: years {q_}', v, t[q_], tol=0.5)
+    return x
+only_us = lambda f_, crops: {k: v for k, v in f_.items() if k[0] in crops}
+for set_, crops in [('all crops', CR_)] + [(c_, (c_,)) for c_ in CR_]:
+    J_ = US_[set_]; R_us = J_['robustness']; M_, D_, E_, A_us = [only_us(main_us(w), crops) for w in ('median', 'recal', 'pr36', 'pr')]; yy = lambda a, b, years=YR_: yearly_us(diff_us(a, b), crops, years)
+    chk(f'v1.26 U.S., {set_}: state-seasons', len(M_), J_['state_seasons'], tol=0.5); chk(f'v1.26 U.S., {set_}: states', len({k[1] for k in M_}), sum(J_['states'].values()), tol=0.5)
+    d_ = row_us(f'{set_}, main test', yy(E_, D_), J_['primary']); s1_ = row_us(f'{set_}, U1', yy(D_, M_), J_['secondary']['S1']); s2_ = row_us(f'{set_}, U2', yy(E_, A_us), J_['secondary']['S2'])
+    lo_ = [(sum(d_) - v) / 41 for v in d_]; chk(f'v1.26 U.S., {set_}: lowest mean without one year', min(lo_), J_['primary']['leave_one_out']['min'], tol=1e-4); chk(f'v1.26 U.S., {set_}: highest mean without one year', max(lo_), J_['primary']['leave_one_out']['max'], tol=1e-4)
+    l2_ = [(sum(d_) - d_[i_] - d_[j_]) / 40 for i_ in range(42) for j_ in range(i_)]; chk(f'v1.26 U.S., {set_}: lowest mean without two years', min(l2_), J_['primary']['leave_two_out']['min'], tol=1e-4); chk(f'v1.26 U.S., {set_}: highest mean without two years', max(l2_), J_['primary']['leave_two_out']['max'], tol=1e-4)
+    for q_, f_ in (('same', lambda a, b: a == b), ('recent_earlier', lambda a, b: a < b), ('recent_later', lambda a, b: a > b)): chk(f'v1.26 U.S., {set_}: sales {q_}', sum(f_(E_[k][1], D_[k][1]) for k in E_), J_['primary']['timing'][q_], tol=0.5)
+    for i_ in (0, 1): chk(f'v1.26 U.S., {set_}: combined interval, end {i_}', (min if i_ == 0 else max)(J_['primary']['ci90'][i_], J_['primary']['boot_t90'][i_]), J_['primary']['wide90'][i_], tol=1e-9); chk(f'v1.26 U.S., {set_}: break-even cost, end {i_}', -J_['primary']['wide90'][1 - i_], J_['primary']['break_even_extra_cost']['range'][i_], tol=1e-9)
+    # other settings
+    U2_ = lambda v: 1 - 1 / v; CE_ = lambda z: 100 * (1 / mv([1 / v for v in z])); val_ = lambda f_: {k: v[0] for k, v in f_.items()}
+    PAIR_ = {'pr36 - recal': (E_, D_), 'recal - median': (D_, M_), 'pr36 - median': (E_, M_)}
+    for lab, (a, b) in PAIR_.items():
+        row_us(f'{set_}, base, {lab}', yy(a, b), R_us[f'base|{lab}']); row_us(f'{set_}, expected utility, {lab}', yearly_us({k: 100 * (U2_(a[k][0]) - U2_(b[k][0])) for k in a}, crops), R_us[f'expected utility, gamma 2|{lab}'])
+        ce_a, ce_b = [grouped_us(val_(z), CE_, crops) for z in (a, b)]; row_us(f'{set_}, certainty equivalent, {lab}', [p_ - q_ for p_, q_ in zip(ce_a, ce_b)], R_us[f'certainty equivalent by season|{lab}'])
+        for h_, yrs in (('harvests 1984-2004', range(1984, 2005)), ('harvests 2005-2025', range(2005, 2026))): row_us(f'{set_}, {h_}, {lab}', yy(a, b, yrs), R_us[f'{h_}|{lab}'])
+        wa, wb = lab.split(' - ')
+        for v_, key in ((('lag', '2'), 'one-month lag'), (('store2', '2'), 'storage cost doubled'), (('base', '0'), 'gamma 0'), (('base', '1'), 'gamma 1'), (('base', '4'), 'gamma 4')):
+            row_us(f'{set_}, {key}, {lab}', yy(*[only_us(ur_[('ens', 'B', *v_, w)], crops) for w in (wa, wb)]), R_us[f'{key}|{lab}'])
+    for n_ in ('24', '48', '60'):
+        for o_ in ('recal', 'median'): row_us(f'{set_}, errors of {n_} months minus {o_}', yy(only_us(main_us('pr' + n_), crops), {'recal': D_, 'median': M_}[o_]), R_us[f'errors of {n_} months|pr{n_} - {o_}'])
+    row_us(f'{set_}, all past errors minus recal', yy(A_us, D_), R_us['all past errors|pr - recal'])
+    # the safety-first rule
+    for v_, key, lab_ in (('base', 'rule SF', 'base'), ('common fallback', 'rule SF, common fallback', 'common fallback')):
+        S_us = {w: only_us(ur_[('ens', 'SF', v_, '', w)], crops) for w in ('median', 'mean', 'pr', 'pr36', 'raw', 'recal')}; bl_ = {w: {k: 100.0 * (v[0] < v[2] - 1e-12) for k, v in z.items()} for w, z in S_us.items()}
+        for lab in PAIR_: wa, wb = lab.split(' - '); row_us(f'{set_}, {key}, {lab}', yy(S_us[wa], S_us[wb]), R_us[f'{key}|{lab}'])
+        for wa, wb in (('median', 'recal'), ('median', 'pr36'), ('recal', 'pr36')): row_us(f'{set_}, sales below, {lab_}, {wa} - {wb}', yearly_us({k: bl_[wa][k] - bl_[wb][k] for k in bl_[wa]}, crops), R_us[f'rule SF, sales below reference, {lab_}|{wa} - {wb}'])
+        row_us(f"{set_}, {'U3' if v_ == 'base' else 'U4'}", yearly_us({k: bl_['median'][k] - bl_['recal'][k] for k in bl_['median']}, crops), J_['secondary']['S3' if v_ == 'base' else 'S4'])
+        for w, z in S_us.items():
+            t = J_['table4'][f'SF|{v_}|{w}']; low_ = [100 * (v[2] - v[0]) for v in z.values() if v[0] < v[2] - 1e-12]
+            for q_, v in (('n', len(z)), ('below_reference', len(low_)), ('fallback_used', sum(x[3] for x in z.values())), ('same', sum(z[k][1] == S_us['median'][k][1] for k in z)), ('earlier', sum(z[k][1] < S_us['median'][k][1] for k in z)), ('later', sum(z[k][1] > S_us['median'][k][1] for k in z))): chk(f'v1.26 U.S., {set_}, safety first, {v_}, {w}: {q_}', v, t[q_], tol=0.5)
+            for q_, v in (('below_reference_pct', mv(yearly_us(bl_[w], crops))), ('depth_when_below_pct', mv(low_)), ('mean_value_pct', mv(yearly_us({k: 100 * x[0] for k, x in z.items()}, crops)) - 100)): chk(f'v1.26 U.S., {set_}, safety first, {v_}, {w}: {q_}', v, t[q_], tol=1e-4)
+            if set_ == 'all crops' and w != 'mean':
+                e_ = UX_['shortfall'][v_]; sh_ = {k: 100 * max(x[2] - x[0], 0) for k, x in z.items()}; chk(f'v1.26 U.S., {v_}, {w}: average shortfall', mv(yearly_us(sh_)), e_['ways'][w]['average'], tol=1e-4); chk(f'v1.26 U.S., {v_}, {w}: no safe option, percent', mv(yearly_us({k: 100.0 * x[3] for k, x in z.items()})), e_['ways'][w]['fallback_pct'], tol=1e-4)
+        if set_ == 'all crops':
+            sh2 = {w: {k: 100 * max(x[2] - x[0], 0) for k, x in z.items()} for w, z in S_us.items()}
+            for lab in PAIR_:
+                wa, wb = lab.split(' - '); x = [0.0 if abs(v) < 1e-9 else v for v in yearly_us({k: sh2[wa][k] - sh2[wb][k] for k in sh2[wa]})]; t = UX_['shortfall'][v_][lab]; chk(f'v1.26 U.S., average shortfall, {v_}, {lab}', mv(x), t['mean'], tol=1e-4); chk(f'v1.26 U.S., average shortfall, {v_}, {lab}: years above zero', sum(z > 0 for z in x), t['positive'], tol=0.5); chk(f'v1.26 U.S., average shortfall, {v_}, {lab}: years below zero', sum(z < 0 for z in x), t['negative'], tol=0.5)
+    for w in ('median', 'mean', 'pr', 'pr36', 'raw', 'recal'):
+        z = only_us(main_us(w), crops); t = J_['table4'][f'B|base|{w}']; chk(f'v1.26 U.S., {set_}, monthly rule, {w}: value', mv(yearly_us({k: 100 * x[0] for k, x in z.items()}, crops)) - 100, t['mean_value_pct'], tol=1e-4)
+        for q_, f_ in (('same', lambda a, b: a == b), ('earlier', lambda a, b: a < b), ('later', lambda a, b: a > b)): chk(f'v1.26 U.S., {set_}, monthly rule, {w}: {q_}', sum(f_(z[k][1], M_[k][1]) for k in z), t[q_], tol=0.5)
+A_ = US_['all crops']; mE_, mD_, mM_ = [main_us(w) for w in ('pr36', 'recal', 'median')]
+for u_, t in A_['by_state_mean_pp'].items():
+    for lab, (a, b) in (('pr36_minus_recal', (mE_, mD_)), ('recal_minus_median', (mD_, mM_))): chk(f'v1.26 U.S., {u_}: {lab}', mv([100 * (a[k][0] - b[k][0]) for k in a if k[1] == u_]), t[lab], tol=1e-4)
+for m_, T_ in A_['single_models'].items():
+    for lab, t in T_.items(): wa, wb = lab.split(' - '); row_us(f'{m_} alone, {lab}', yearly_us(diff_us(main_us(wa, m_), main_us(wb, m_))), t)
+chk('v1.26 U.S.: one number per waiting time, same month', sum(main_us('mark36')[k][1] == mE_[k][1] for k in mE_), A_['one_number_markdown']['same_month_as_pr36'], tol=0.5); chk('v1.26 U.S.: one number, the second program', UC_['one_number_same_month'], A_['one_number_markdown']['same_month_as_pr36'], tol=0.5)
+# the second program against the registered one: intervals (other draws), scores, fixed selling month, screen
+for q_, t in (('sign_flip', 'ci90'), ('studentized_bootstrap', 'boot_t90'), ('combined', 'wide90')):
+    for i_ in (0, 1): chk(f'v1.26 U.S., second program: {q_}, end {i_}', UC_[q_][i_], A_['primary'][t][i_], tol=0.01)
+for k_ in ('S1', 'S2', 'S3', 'S4'):
+    for q_, t in (('sign_flip', 'ci90'), ('studentized_bootstrap', 'boot_t90')):
+        for i_ in (0, 1): chk(f'v1.26 U.S., second program: {k_}, {q_}, end {i_}', UC_['secondary'][k_][q_][i_], A_['secondary'][k_][t][i_], tol=0.05)
+for w in ('raw', 'recal', 'pr', 'pr36'):
+    for q_ in ('qs', 'cov80', 'width80'): chk(f'v1.26 U.S., second program: {q_} of {w}', UC_['scores'][w][q_], A_['scores'][w][q_], tol=1e-3)
+for w in ('median', 'recal', 'pr36'): chk(f'v1.26 U.S., second program: {w} against the fixed selling month', UC_['calendar'][w], A_['calendar'][f'{w} - calendar']['mean'], tol=1e-4)
+for q_ in ('decision_months', 'flagged', 'switches', 'switches_caught', 'flagged_on_path', 'months_on_path', 'n', 'same_month_as_recal'): chk(f'v1.26 U.S., second program: screen, {q_}', UC_['screen'][q_], A_['screening'][q_], tol=0.5)
+chk('v1.26 U.S., second program: sales that differ', UC_['different'], 0, tol=0.5); chk('v1.26 U.S., second program: case', UC_['case'], int(A_['primary']['verdict'][5]), tol=0.5)
+ens_ = json.load(open(UF_ + 'results/check_us_from_ensemble.json')); chk('v1.26 U.S., second program from the stored ensemble: sales that differ', ens_['different'], 0, tol=0.5); chk('v1.26 U.S., second program from the stored ensemble: mean', ens_['mean'], UC_['mean'], tol=1e-9)
+# descriptive additions
+G_ = UX_['agreement']; K3 = [(mM_[k][1], mD_[k][1], mE_[k][1]) for k in mM_]
+for q_, v in (('state_seasons', len(K3)), ('all_three_same', sum(a == b == c for a, b, c in K3)), ('distribution_as_median', sum(a == b for a, b, _ in K3)), ('recent_errors_as_median', sum(a == c for a, _, c in K3)), ('recent_errors_as_distribution', sum(b == c for _, b, c in K3))): chk(f'v1.26 U.S., agreement: {q_}', v, G_[q_], tol=0.5)
+for lab, (a, b) in (('pr36 - recal', (mE_, mD_)), ('recal - median', (mD_, mM_))):
+    x = [100 * (a[k][0] - b[k][0]) for k in a if a[k][1] != b[k][1]]; t = G_[lab]; up_, dn_ = [v for v in x if v > 1e-9], [v for v in x if v < -1e-9]
+    for q_, v in (('different', len(x)), ('first_better', len(up_)), ('first_worse', len(dn_)), ('first_earlier', sum(a[k][1] < b[k][1] for k in a)), ('first_later', sum(a[k][1] > b[k][1] for k in a))): chk(f'v1.26 U.S., {lab}: {q_}', v, t[q_], tol=0.5)
+    for q_, v in (('mean_absolute', mv([abs(v) for v in x])), ('mean_gain_when_better', mv(up_)), ('mean_loss_when_worse', mv(dn_))): chk(f'v1.26 U.S., {lab}: {q_}', v, t[q_], tol=1e-4)
+x = yearly_us({k: 100 * (v[0] - 1) for k, v in mM_.items()}); chk('v1.26 U.S.: the median over a sale at harvest', mv(x), UX_['forecasts']['median over a harvest sale']['mean'], tol=1e-4)
+# the downloads: coverage and gaps of every state, state-seasons with a missing sale month, the best month in hindsight
+MON_ = {m: i for i, m in enumerate('JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split())}; ITEM_ = {'wheat': 'WHEAT, WINTER - PRICE RECEIVED, MEASURED IN $ / BU', 'corn': 'CORN, GRAIN - PRICE RECEIVED, MEASURED IN $ / BU', 'soybeans': 'SOYBEANS - PRICE RECEIVED, MEASURED IN $ / BU'}; pr_ = {}
+for c_ in CR_:
+    for r in csv_.DictReader(open(UF_ + f'data/nass_prices_received_{c_}.csv', newline='')):
+        if r['Data Item'] == ITEM_[c_] and r['Geo Level'] == 'STATE' and r['Program'] == 'SURVEY' and r['Period'] in MON_:
+            try: pr_[(c_, r['State'], 12 * int(r['Year']) + MON_[r['Period']])] = float(r['Value'].replace(',', ''))
+            except ValueError: pass
+T0_, T1_ = 12 * 1977, 12 * 2026 + 7; ff_ = {int(a[:4]) * 12 + int(a[5:7]) - 1: float(b) for a, b in list(csv_.reader(open(UF_ + 'data/fedfunds.csv')))[1:]}; used_ = {}; miss_ = 0; best_ = {}
+for key, t in N['us_panel_info'].items():
+    c_, st__ = key.split('|'); have = [(c_, st__, m_) in pr_ for m_ in range(T0_, T1_ + 1)]; gap_ = max((len(z) for z in ''.join('x' if h_ else '.' for h_ in have).split('x')), default=0)
+    chk(f'v1.26 U.S., {key}: share of months', sum(have) / len(have), t['coverage'], tol=6e-5); chk(f'v1.26 U.S., {key}: longest gap', gap_, t['longest_gap'], tol=0.5); chk(f'v1.26 U.S., {key}: used', sum(have) >= 0.95 * len(have) and gap_ <= 3, t['used'], tol=0.5)
+    if t['used']:
+        for s_ in YR_:
+            m0_ = 12 * s_ + t['harvest_end_month'] - 1; ps_ = [pr_.get((c_, st__, m0_ + k)) for k in range(9)]
+            if None in ps_: miss_ += 1; continue
+            rr_ = ff_[m0_] / 100 + 0.05; best_[(c_, st__, s_)] = 100 * (max((p_ / ps_[0] * 0.997 ** k - 0.003 * k) / (1 + rr_) ** (k / 12) for k, p_ in enumerate(ps_)) - 1)
+chk('v1.26 U.S.: state-seasons with a missing sale month', miss_, len(A_['left_out']), tol=0.5); chk('v1.26 U.S.: state-seasons with all prices', len(best_), A_['state_seasons'], tol=0.5); chk('v1.26 U.S.: the best month in hindsight', mv(yearly_us(best_)), UX_['forecasts']['best month in hindsight over a harvest sale'], tol=1e-4)
 
 print('\nALL MATCH' if all(ok_all) else '\nSOME MISMATCH', f'({sum(ok_all)}/{len(ok_all)})')

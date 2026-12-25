@@ -1,0 +1,352 @@
+wheat done
+corn done
+soybeans done
+
+=== all crops: states {'corn': 16, 'soybeans': 14, 'wheat': 13}, 1768 state-seasons, 42 harvest years
+PRIMARY: recent errors - model distribution -0.04 (-0.49 to +0.41) points; studentized bootstrap -0.49 to +0.41; combined -0.493 to +0.412; block bootstrap -0.45 to +0.37; median year -0.19; years +/-/0: 18/24/0
+  larger of the two p-values: not worse by more than the margin 0.0006; recent errors ahead 0.5569; below +margin 0.0001; model distribution ahead 0.4458; READING: case 1: equivalent within 1 point, direction open
+  mean without one year -0.14 to +0.07, without two years -0.25 to +0.18; largest extra cost at which the model distribution breaks even +0.04 points (-0.41 to +0.49)
+  state-seasons left out: 38 [{'crop': 'wheat', 'state': 'wheat_colorado', 'season': 2017, 'reason': 'a sale month without a published price'}, {'crop': 'wheat', 'state': 'wheat_illinois', 'season': 2019, 'reason': 'a sale month without a published price'}, {'crop': 'wheat', 'state': 'wheat_illinois', 'season': 2020, 'reason': 'a sale month without a published price'}, {'crop': 'wheat', 'state': 'wheat_illinois', 'season': 2023, 'reason': 'a sale month without a published price'}, {'crop': 'wheat', 'state': 'wheat_illinois', 'season': 2024, 'reason': 'a sale month without a published price'}, {'crop': 'wheat', 'state': 'wheat_michigan', 'season': 2023, 'reason': 'a sale month without a published price'}, {'crop': 'wheat', 'state': 'wheat_montana', 'season': 2022, 'reason': 'a sale month without a published price'}, {'crop': 'wheat', 'state': 'wheat_texas', 'season': 2017, 'reason': 'a sale month without a published price'}, {'crop': 'wheat', 'state': 'wheat_texas', 'season': 2019, 'reason': 'a sale month without a published price'}, {'crop': 'wheat', 'state': 'wheat_texas', 'season': 2020, 'reason': 'a sale month without a published price'}, {'crop': 'wheat', 'state': 'wheat_texas', 'season': 2022, 'reason': 'a sale month without a published price'}, {'crop': 'corn', 'state': 'corn_texas', 'season': 2003, 'reason': 'a sale month without a published price'}]
+  sale months: {'same': 1175, 'recent_earlier': 228, 'recent_later': 365, 'cross_vs_median': {'-1,-1': 170, '-1,0': 170, '-1,1': 3, '0,-1': 124, '0,0': 1040, '0,1': 17, '1,-1': 30, '1,0': 193, '1,1': 21}}
+  S1 recal - median: equivalent within 1 point: p 0.0001, Holm 0.0004
+  S2 pr36 - pr above zero: p 0.5046, Holm 0.5046
+  S3 rule SF, sales below reference: median - recal above zero: p 0.0001, Holm 0.0004
+  S4 the same with one common fallback: p 0.0001, Holm 0.0004
+  S1 -0.01 (-0.33 to +0.31): case 1: equivalent within 1 point, direction open; S2 -0.00 (-0.42 to +0.42); S3 +7.07 (+4.37 to +9.78); S4 +3.58 (+1.82 to +5.38)
+                                n    same  earlier  later  seasons_changed  mean_value_pct  eu_value_pct  mean_month  vs_median_mean_pp  vs_median_eu_pp  below_reference  below_reference_pct  fallback_used  depth_when_below_pct
+B|base|median              1768.0  1768.0      0.0    0.0              0.0            1.84          0.69        2.97                NaN              NaN              NaN                  NaN            NaN                   NaN
+B|base|mean                1768.0  1301.0     24.0  443.0             42.0            1.74          0.30        3.66              -0.10            -0.39              NaN                  NaN            NaN                   NaN
+B|base|pr                  1768.0  1628.0     96.0   44.0             35.0            1.79          0.67        2.91              -0.05            -0.02              NaN                  NaN            NaN                   NaN
+B|base|pr36                1768.0  1181.0    343.0  244.0             41.0            1.79          0.71        2.74              -0.05             0.02              NaN                  NaN            NaN                   NaN
+B|base|raw                 1768.0  1473.0    253.0   42.0             42.0            1.93          0.92        2.63               0.10             0.22              NaN                  NaN            NaN                   NaN
+B|base|recal               1768.0  1403.0    324.0   41.0             42.0            1.83          0.89        2.48              -0.01             0.19              NaN                  NaN            NaN                   NaN
+B|base|mark36              1768.0  1184.0    337.0  247.0             41.0            1.78          0.71        2.76              -0.05             0.01              NaN                  NaN            NaN                   NaN
+SF|base|median             1762.0  1762.0      0.0    0.0              0.0            1.85          0.70        2.98                NaN              NaN            867.0                48.94          900.0                 23.41
+SF|base|mean               1762.0  1297.0     24.0  441.0             42.0            1.76          0.32        3.66              -0.09            -0.38            893.0                50.31          930.0                 23.14
+SF|base|pr                 1762.0   858.0    180.0  724.0             42.0            1.22         -0.28        4.15              -0.63            -0.98            736.0                41.68          856.0                 29.32
+SF|base|pr36               1762.0   839.0    260.0  663.0             42.0            1.13         -0.23        3.82              -0.72            -0.93            749.0                42.35          858.0                 28.50
+SF|base|raw                1762.0   942.0    198.0  622.0             42.0            1.40          0.03        3.89              -0.45            -0.67            726.0                41.15          855.0                 29.19
+SF|base|recal              1762.0   880.0    227.0  655.0             42.0            1.22         -0.23        3.87              -0.63            -0.93            740.0                41.87          853.0                 29.21
+SF|common fallback|median  1762.0  1762.0      0.0    0.0              0.0            1.85          0.70        2.98                NaN              NaN            867.0                48.94          900.0                 23.41
+SF|common fallback|mean    1762.0  1479.0     12.0  271.0             31.0            1.81          0.47        3.38              -0.04            -0.24            900.0                50.74          930.0                 22.76
+SF|common fallback|pr      1762.0  1416.0    178.0  168.0             31.0            2.06          0.86        2.87               0.21             0.16            803.0                45.48          856.0                 24.78
+SF|common fallback|pr36    1762.0  1314.0    225.0  223.0             31.0            1.84          0.71        2.85              -0.01             0.00            805.0                45.57          858.0                 24.75
+SF|common fallback|raw     1762.0  1438.0    192.0  132.0             32.0            1.99          0.85        2.77               0.15             0.15            801.0                45.37          855.0                 24.84
+SF|common fallback|recal   1762.0  1377.0    223.0  162.0             32.0            2.07          0.91        2.75               0.22             0.21            801.0                45.36          853.0                 24.85
+  base|pr36 - recal: -0.04 (-0.49 to +0.41)
+  base|recal - median: -0.01 (-0.33 to +0.31)
+  base|pr36 - median: -0.05 (-0.44 to +0.35)
+  expected utility, gamma 2|pr36 - recal: -0.18 (-0.60 to +0.25)
+  expected utility, gamma 2|recal - median: +0.19 (-0.11 to +0.50)
+  expected utility, gamma 2|pr36 - median: +0.02 (-0.40 to +0.44)
+  certainty equivalent by season|pr36 - recal: -0.00 (-0.46 to +0.46)
+  certainty equivalent by season|recal - median: +0.03 (-0.29 to +0.35)
+  certainty equivalent by season|pr36 - median: +0.03 (-0.37 to +0.43)
+  one-month lag|pr36 - recal: -0.03 (-0.75 to +0.69)
+  one-month lag|recal - median: -0.11 (-0.56 to +0.35)
+  one-month lag|pr36 - median: -0.14 (-0.72 to +0.45)
+  storage cost doubled|pr36 - recal: +0.25 (-0.27 to +0.77)
+  storage cost doubled|recal - median: +0.01 (-0.29 to +0.31)
+  storage cost doubled|pr36 - median: +0.25 (-0.10 to +0.61)
+  gamma 0|pr36 - recal: -0.18 (-0.79 to +0.42)
+  gamma 0|recal - median: -0.10 (-0.62 to +0.42)
+  gamma 0|pr36 - median: -0.29 (-0.96 to +0.39)
+  gamma 1|pr36 - recal: -0.19 (-0.65 to +0.28)
+  gamma 1|recal - median: -0.01 (-0.19 to +0.17)
+  gamma 1|pr36 - median: -0.20 (-0.70 to +0.31)
+  gamma 4|pr36 - recal: +0.15 (-0.37 to +0.67)
+  gamma 4|recal - median: -0.05 (-0.82 to +0.72)
+  gamma 4|pr36 - median: +0.10 (-0.43 to +0.62)
+  harvests 1984-2004|pr36 - recal: -0.11 (-0.71 to +0.51)
+  harvests 1984-2004|recal - median: -0.07 (-0.58 to +0.44)
+  harvests 1984-2004|pr36 - median: -0.18 (-0.76 to +0.41)
+  harvests 2005-2025|pr36 - recal: +0.03 (-0.67 to +0.74)
+  harvests 2005-2025|recal - median: +0.05 (-0.39 to +0.48)
+  harvests 2005-2025|pr36 - median: +0.08 (-0.48 to +0.65)
+  rule SF|pr36 - recal: -0.09 (-0.55 to +0.38)
+  rule SF|recal - median: -0.63 (-1.28 to +0.02)
+  rule SF|pr36 - median: -0.72 (-1.32 to -0.10)
+  rule SF, common fallback|pr36 - recal: -0.22 (-0.64 to +0.19)
+  rule SF, common fallback|recal - median: +0.22 (-0.18 to +0.62)
+  rule SF, common fallback|pr36 - median: -0.01 (-0.42 to +0.41)
+  errors of 24 months|pr24 - recal: +0.10 (-0.32 to +0.52)
+  errors of 24 months|pr24 - median: +0.09 (-0.25 to +0.43)
+  errors of 48 months|pr48 - recal: -0.31 (-0.70 to +0.07)
+  errors of 48 months|pr48 - median: -0.32 (-0.70 to +0.04)
+  errors of 60 months|pr60 - recal: -0.24 (-0.63 to +0.15)
+  errors of 60 months|pr60 - median: -0.25 (-0.59 to +0.09)
+  all past errors|pr - recal: -0.03 (-0.40 to +0.33)
+  rule SF, sales below reference, base|median - recal: +7.07 (+4.37 to +9.78)
+  rule SF, sales below reference, base|median - pr36: +6.59 (+4.08 to +9.10)
+  rule SF, sales below reference, base|recal - pr36: -0.48 (-0.85 to -0.11)
+  rule SF, sales below reference, common fallback|median - recal: +3.58 (+1.82 to +5.38)
+  rule SF, sales below reference, common fallback|median - pr36: +3.37 (+1.65 to +5.13)
+  rule SF, sales below reference, common fallback|recal - pr36: -0.21 (-0.42 to +0.00)
+  one number per wait: {'same_month_as_pr36': 1756, 'n': 1768, 'mean_difference': -0.005819152579525798}
+  scores: {'raw': {'qs': 5.67, 'cov80': 82.99, 'width80': 25.4}, 'recal': {'qs': 5.78, 'cov80': 85.43, 'width80': 29.18}, 'pr': {'qs': 5.7, 'cov80': 82.57, 'width80': 26.33}, 'pr36': {'qs': 5.8, 'cov80': 80.58, 'width80': 26.21}} | pr36 - recal +0.02 (-0.04 to +0.09)
+  screening: {'seasons': [1994, 2025], 'decision_months': 10704, 'flagged': 3530, 'switches': 672, 'switches_caught': 641, 'flagged_on_path': 1605, 'months_on_path': 4897, 'n': 1338, 'same_month_as_recal': 1322, 'median_same_month_as_recal': 1059, 'last_cut': 0.05149591249607285} | screened - recal +0.04 (-0.01 to +0.10)
+  calendar: {'median - calendar': '+1.19 (+0.32 to +2.06)', 'recal - calendar': '+1.18 (+0.22 to +2.13)', 'pr36 - calendar': '+1.14 (+0.15 to +2.14)', 'calendar_mean_value_pct': 0.6510977404540483}
+  single snaive|pr36 - recal: +0.02 (-0.27 to +0.32)
+  single snaive|recal - median: -0.11 (-0.49 to +0.26)
+  single snaive|pr36 - median: -0.09 (-0.47 to +0.28)
+  single m0|pr36 - recal: -0.08 (-0.70 to +0.55)
+  single m0|recal - median: -0.16 (-0.50 to +0.18)
+  single m0|pr36 - median: -0.24 (-0.80 to +0.33)
+  single sarima|pr36 - recal: +0.13 (-0.36 to +0.62)
+  single sarima|recal - median: -0.06 (-0.52 to +0.41)
+  single sarima|pr36 - median: +0.07 (-0.35 to +0.49)
+  single ets|pr36 - recal: +0.03 (-0.68 to +0.75)
+  single ets|recal - median: -0.51 (-1.13 to +0.10)
+  single ets|pr36 - median: -0.48 (-1.05 to +0.09)
+  single msar|pr36 - recal: +0.02 (-0.46 to +0.49)
+  single msar|recal - median: -0.05 (-0.44 to +0.34)
+  single msar|pr36 - median: -0.03 (-0.50 to +0.43)
+  single lgbm|pr36 - recal: -0.35 (-0.78 to +0.08)
+  single lgbm|recal - median: +0.36 (-0.04 to +0.76)
+  single lgbm|pr36 - median: +0.01 (-0.18 to +0.20)
+  single qrf|pr36 - recal: -0.14 (-0.51 to +0.21)
+  single qrf|recal - median: +0.10 (-0.26 to +0.45)
+  single qrf|pr36 - median: -0.05 (-0.39 to +0.30)
+
+=== wheat: states {'wheat': 13}, 535 state-seasons, 42 harvest years
+same comparison, descriptive: recent errors - model distribution -0.55 (-1.06 to -0.04) points; studentized bootstrap -1.10 to -0.08; combined -1.104 to -0.044; block bootstrap -1.22 to +0.03; median year -0.10; years +/-/0: 11/25/6
+  larger of the two p-values: not worse by more than the margin 0.0886; recent errors ahead 0.9731; below +margin 0.0001; model distribution ahead 0.0367; READING: case 6: the model distribution ahead, by more than 1 point: open
+  mean without one year -0.66 to -0.38, without two years -0.77 to -0.28; largest extra cost at which the model distribution breaks even +0.55 points (+0.04 to +1.10)
+  sale months: {'same': 401, 'recent_earlier': 54, 'recent_later': 80, 'cross_vs_median': {'-1,-1': 36, '-1,0': 45, '-1,1': 0, '0,-1': 37, '0,0': 374, '0,1': 2, '1,-1': 7, '1,0': 32, '1,1': 2}}
+  S1 recal - median: equivalent within 1 point: p 0.0006, Holm 0.0019
+  S2 pr36 - pr above zero: p 0.9168, Holm 0.9168
+  S3 rule SF, sales below reference: median - recal above zero: p 0.0003, Holm 0.0011
+  S4 the same with one common fallback: p 0.0037, Holm 0.0073
+  S1 +0.04 (-0.44 to +0.52): case 1: equivalent within 1 point, direction open; S2 -0.48 (-1.04 to +0.10); S3 +7.51 (+3.30 to +11.73); S4 +2.65 (+1.00 to +4.32)
+                               n   same  earlier  later  seasons_changed  mean_value_pct  eu_value_pct  mean_month  vs_median_mean_pp  vs_median_eu_pp  below_reference  below_reference_pct  fallback_used  depth_when_below_pct
+B|base|median              535.0  535.0      0.0    0.0              0.0            0.74         -0.55        2.28                NaN              NaN              NaN                  NaN            NaN                   NaN
+B|base|mean                535.0  398.0      5.0  132.0             36.0            0.29         -1.42        3.03              -0.44            -0.87              NaN                  NaN            NaN                   NaN
+B|base|pr                  535.0  481.0     54.0    0.0             22.0            0.70         -0.48        2.00              -0.04             0.07              NaN                  NaN            NaN                   NaN
+B|base|pr36                535.0  413.0     81.0   41.0             32.0            0.23         -0.83        2.04              -0.51            -0.28              NaN                  NaN            NaN                   NaN
+B|base|raw                 535.0  478.0     53.0    4.0             30.0            0.80         -0.39        2.05               0.06             0.16              NaN                  NaN            NaN                   NaN
+B|base|recal               535.0  451.0     80.0    4.0             35.0            0.78         -0.25        1.88               0.04             0.30              NaN                  NaN            NaN                   NaN
+B|base|mark36              535.0  413.0     80.0   42.0             32.0            0.23         -0.82        2.05              -0.51            -0.27              NaN                  NaN            NaN                   NaN
+SF|base|median             530.0  530.0      0.0    0.0              0.0            0.77         -0.52        2.29                NaN              NaN            248.0                46.69          267.0                 28.15
+SF|base|mean               530.0  395.0      5.0  130.0             36.0            0.36         -1.36        3.01              -0.42            -0.84            249.0                46.82          273.0                 28.61
+SF|base|pr                 530.0  287.0     64.0  179.0             38.0           -0.54         -2.25        3.09              -1.31            -1.72            210.0                39.36          262.0                 35.33
+SF|base|pr36               530.0  273.0     84.0  173.0             41.0           -0.85         -2.41        2.96              -1.62            -1.89            212.0                39.73          262.0                 34.82
+SF|base|raw                530.0  307.0     66.0  157.0             40.0           -0.46         -2.06        2.92              -1.23            -1.54            211.0                39.55          262.0                 34.74
+SF|base|recal              530.0  279.0     74.0  177.0             40.0           -0.66         -2.40        3.02              -1.44            -1.88            209.0                39.18          260.0                 35.10
+SF|common fallback|median  530.0  530.0      0.0    0.0              0.0            0.77         -0.52        2.29                NaN              NaN            248.0                46.69          267.0                 28.15
+SF|common fallback|mean    530.0  444.0      1.0   85.0             21.0            0.33         -1.19        2.72              -0.45            -0.66            255.0                47.97          273.0                 27.62
+SF|common fallback|pr      530.0  432.0     62.0   36.0             25.0            0.18         -1.08        2.10              -0.59            -0.56            235.0                44.22          262.0                 29.27
+SF|common fallback|pr36    530.0  405.0     77.0   48.0             28.0           -0.14         -1.33        2.07              -0.92            -0.81            235.0                44.22          262.0                 29.27
+SF|common fallback|raw     530.0  438.0     63.0   29.0             26.0            0.10         -1.16        2.09              -0.67            -0.64            234.0                44.04          262.0                 29.38
+SF|common fallback|recal   530.0  413.0     72.0   45.0             27.0           -0.04         -1.32        2.09              -0.81            -0.80            234.0                44.04          260.0                 29.38
+  base|pr36 - recal: -0.55 (-1.06 to -0.04)
+  base|recal - median: +0.04 (-0.44 to +0.52)
+  base|pr36 - median: -0.51 (-1.06 to +0.04)
+  expected utility, gamma 2|pr36 - recal: -0.59 (-1.16 to -0.01)
+  expected utility, gamma 2|recal - median: +0.30 (-0.23 to +0.83)
+  expected utility, gamma 2|pr36 - median: -0.28 (-0.96 to +0.41)
+  certainty equivalent by season|pr36 - recal: -0.57 (-1.09 to -0.05)
+  certainty equivalent by season|recal - median: +0.11 (-0.36 to +0.57)
+  certainty equivalent by season|pr36 - median: -0.47 (-1.00 to +0.07)
+  one-month lag|pr36 - recal: -0.58 (-1.12 to -0.05)
+  one-month lag|recal - median: +0.15 (-0.47 to +0.75)
+  one-month lag|pr36 - median: -0.44 (-0.97 to +0.09)
+  storage cost doubled|pr36 - recal: -0.48 (-0.98 to +0.03)
+  storage cost doubled|recal - median: +0.04 (-0.41 to +0.49)
+  storage cost doubled|pr36 - median: -0.43 (-1.03 to +0.16)
+  gamma 0|pr36 - recal: -0.02 (-0.73 to +0.68)
+  gamma 0|recal - median: -0.44 (-1.14 to +0.26)
+  gamma 0|pr36 - median: -0.47 (-1.41 to +0.50)
+  gamma 1|pr36 - recal: -0.35 (-0.88 to +0.17)
+  gamma 1|recal - median: -0.06 (-0.31 to +0.19)
+  gamma 1|pr36 - median: -0.41 (-0.95 to +0.11)
+  gamma 4|pr36 - recal: -0.43 (-1.09 to +0.22)
+  gamma 4|recal - median: +0.54 (-0.62 to +1.69)
+  gamma 4|pr36 - median: +0.10 (-0.67 to +0.87)
+  harvests 1984-2004|pr36 - recal: -0.22 (-0.78 to +0.35)
+  harvests 1984-2004|recal - median: -0.21 (-0.76 to +0.33)
+  harvests 1984-2004|pr36 - median: -0.43 (-0.90 to +0.04)
+  harvests 2005-2025|pr36 - recal: -0.89 (-1.77 to -0.02)
+  harvests 2005-2025|recal - median: +0.29 (-0.54 to +1.13)
+  harvests 2005-2025|pr36 - median: -0.60 (-1.63 to +0.45)
+  rule SF|pr36 - recal: -0.18 (-0.81 to +0.45)
+  rule SF|recal - median: -1.44 (-2.57 to -0.31)
+  rule SF|pr36 - median: -1.62 (-2.67 to -0.57)
+  rule SF, common fallback|pr36 - recal: -0.11 (-0.60 to +0.37)
+  rule SF, common fallback|recal - median: -0.81 (-1.48 to -0.14)
+  rule SF, common fallback|pr36 - median: -0.92 (-1.65 to -0.18)
+  errors of 24 months|pr24 - recal: -0.04 (-0.61 to +0.53)
+  errors of 24 months|pr24 - median: +0.00 (-0.50 to +0.51)
+  errors of 48 months|pr48 - recal: -0.12 (-0.63 to +0.39)
+  errors of 48 months|pr48 - median: -0.08 (-0.53 to +0.37)
+  errors of 60 months|pr60 - recal: -0.20 (-0.72 to +0.32)
+  errors of 60 months|pr60 - median: -0.16 (-0.74 to +0.42)
+  all past errors|pr - recal: -0.08 (-0.44 to +0.28)
+  rule SF, sales below reference, base|median - recal: +7.51 (+3.30 to +11.73)
+  rule SF, sales below reference, base|median - pr36: +6.96 (+3.10 to +10.81)
+  rule SF, sales below reference, base|recal - pr36: -0.55 (-1.21 to +0.00)
+  rule SF, sales below reference, common fallback|median - recal: +2.65 (+1.00 to +4.32)
+  rule SF, sales below reference, common fallback|median - pr36: +2.47 (+0.83 to +4.12)
+  rule SF, sales below reference, common fallback|recal - pr36: -0.18 (-0.45 to +0.00)
+  one number per wait: {'same_month_as_pr36': 532, 'n': 535, 'mean_difference': 0.005634156589130902}
+
+=== corn: states {'corn': 16}, 670 state-seasons, 42 harvest years
+same comparison, descriptive: recent errors - model distribution +0.38 (-0.40 to +1.16) points; studentized bootstrap -0.33 to +1.24; combined -0.400 to +1.236; block bootstrap -0.26 to +1.06; median year +0.19; years +/-/0: 25/16/1
+  larger of the two p-values: not worse by more than the margin 0.0008; recent errors ahead 0.2198; below +margin 0.1224; model distribution ahead 0.7988; READING: case 5: recent errors not worse by more than 1 point, equivalence and direction open
+  mean without one year +0.08 to +0.61, without two years -0.09 to +0.71; largest extra cost at which the model distribution breaks even -0.38 points (-1.24 to +0.40)
+  sale months: {'same': 395, 'recent_earlier': 121, 'recent_later': 154, 'cross_vs_median': {'-1,-1': 78, '-1,0': 84, '-1,1': 3, '0,-1': 54, '0,0': 333, '0,1': 13, '1,-1': 10, '1,0': 83, '1,1': 12}}
+  S1 recal - median: equivalent within 1 point: p 0.0002, Holm 0.0006
+  S2 pr36 - pr above zero: p 0.2434, Holm 0.2434
+  S3 rule SF, sales below reference: median - recal above zero: p 0.0001, Holm 0.0004
+  S4 the same with one common fallback: p 0.0005, Holm 0.0010
+  S1 +0.18 (-0.16 to +0.52): case 1: equivalent within 1 point, direction open; S2 +0.42 (-0.45 to +1.28); S3 +9.45 (+4.54 to +14.31); S4 +5.87 (+2.50 to +9.21)
+                               n   same  earlier  later  seasons_changed  mean_value_pct  eu_value_pct  mean_month  vs_median_mean_pp  vs_median_eu_pp  below_reference  below_reference_pct  fallback_used  depth_when_below_pct
+B|base|median              670.0  670.0      0.0    0.0              0.0            2.71          1.38        3.81                NaN              NaN              NaN                  NaN            NaN                   NaN
+B|base|mean                670.0  470.0     13.0  187.0             39.0            2.94          1.28        4.52               0.23            -0.11              NaN                  NaN            NaN                   NaN
+B|base|pr                  670.0  631.0     34.0    5.0             19.0            2.84          1.53        3.69               0.14             0.14              NaN                  NaN            NaN                   NaN
+B|base|pr36                670.0  400.0    165.0  105.0             39.0            3.26          1.91        3.55               0.55             0.52              NaN                  NaN            NaN                   NaN
+B|base|raw                 670.0  526.0    117.0   27.0             41.0            2.82          1.64        3.47               0.11             0.25              NaN                  NaN            NaN                   NaN
+B|base|recal               670.0  500.0    142.0   28.0             42.0            2.89          1.70        3.34               0.18             0.32              NaN                  NaN            NaN                   NaN
+B|base|mark36              670.0  401.0    163.0  106.0             39.0            3.25          1.90        3.57               0.54             0.51              NaN                  NaN            NaN                   NaN
+SF|base|median             670.0  670.0      0.0    0.0              0.0            2.71          1.38        3.81                NaN              NaN            344.0                51.33          354.0                 22.94
+SF|base|mean               670.0  470.0     13.0  187.0             39.0            2.94          1.28        4.52               0.23            -0.11            357.0                53.26          366.0                 22.56
+SF|base|pr                 670.0  336.0     77.0  257.0             41.0            3.84          2.30        4.65               1.13             0.92            276.0                41.13          323.0                 28.39
+SF|base|pr36               670.0  318.0    106.0  246.0             41.0            3.49          2.06        4.44               0.78             0.68            287.0                42.78          326.0                 27.17
+SF|base|raw                670.0  342.0     86.0  242.0             40.0            3.62          2.15        4.56               0.92             0.77            272.0                40.54          322.0                 28.91
+SF|base|recal              670.0  320.0     96.0  254.0             40.0            3.43          1.88        4.54               0.72             0.50            281.0                41.88          323.0                 28.90
+SF|common fallback|median  670.0  670.0      0.0    0.0              0.0            2.71          1.38        3.81                NaN              NaN            344.0                51.33          354.0                 22.94
+SF|common fallback|mean    670.0  567.0      7.0   96.0             22.0            3.03          1.42        4.14               0.33             0.03            358.0                53.41          366.0                 22.32
+SF|common fallback|pr      670.0  531.0     77.0   62.0             26.0            4.01          2.56        3.60               1.31             1.18            305.0                45.46          323.0                 25.06
+SF|common fallback|pr36    670.0  495.0     90.0   85.0             26.0            3.59          2.24        3.63               0.89             0.86            308.0                45.90          326.0                 24.89
+SF|common fallback|raw     670.0  535.0     83.0   52.0             26.0            3.82          2.45        3.53               1.11             1.06            304.0                45.31          322.0                 25.14
+SF|common fallback|recal   670.0  517.0     94.0   59.0             26.0            4.02          2.60        3.48               1.31             1.21            305.0                45.46          323.0                 25.09
+  base|pr36 - recal: +0.38 (-0.40 to +1.16)
+  base|recal - median: +0.18 (-0.16 to +0.52)
+  base|pr36 - median: +0.55 (-0.23 to +1.34)
+  expected utility, gamma 2|pr36 - recal: +0.20 (-0.40 to +0.81)
+  expected utility, gamma 2|recal - median: +0.32 (-0.01 to +0.65)
+  expected utility, gamma 2|pr36 - median: +0.52 (-0.17 to +1.22)
+  certainty equivalent by season|pr36 - recal: +0.46 (-0.30 to +1.23)
+  certainty equivalent by season|recal - median: +0.21 (-0.12 to +0.55)
+  certainty equivalent by season|pr36 - median: +0.67 (-0.10 to +1.45)
+  one-month lag|pr36 - recal: +0.62 (-0.53 to +1.78)
+  one-month lag|recal - median: -0.08 (-0.67 to +0.51)
+  one-month lag|pr36 - median: +0.55 (-0.74 to +1.83)
+  storage cost doubled|pr36 - recal: +0.40 (-0.37 to +1.18)
+  storage cost doubled|recal - median: +0.23 (-0.04 to +0.51)
+  storage cost doubled|pr36 - median: +0.64 (-0.14 to +1.41)
+  gamma 0|pr36 - recal: -0.00 (-1.00 to +0.96)
+  gamma 0|recal - median: +0.23 (-0.59 to +1.06)
+  gamma 0|pr36 - median: +0.23 (-0.55 to +1.01)
+  gamma 1|pr36 - recal: +0.24 (-0.33 to +0.83)
+  gamma 1|recal - median: +0.10 (-0.25 to +0.46)
+  gamma 1|pr36 - median: +0.35 (-0.41 to +1.11)
+  gamma 4|pr36 - recal: +0.08 (-0.49 to +0.65)
+  gamma 4|recal - median: -0.11 (-1.12 to +0.90)
+  gamma 4|pr36 - median: -0.03 (-0.93 to +0.86)
+  harvests 1984-2004|pr36 - recal: -0.20 (-1.12 to +0.66)
+  harvests 1984-2004|recal - median: +0.50 (-0.07 to +1.07)
+  harvests 1984-2004|pr36 - median: +0.30 (-0.95 to +1.50)
+  harvests 2005-2025|pr36 - recal: +0.95 (-0.29 to +2.22)
+  harvests 2005-2025|recal - median: -0.14 (-0.53 to +0.26)
+  harvests 2005-2025|pr36 - median: +0.80 (-0.19 to +1.83)
+  rule SF|pr36 - recal: +0.06 (-0.82 to +0.89)
+  rule SF|recal - median: +0.72 (-0.31 to +1.75)
+  rule SF|pr36 - median: +0.78 (+0.01 to +1.56)
+  rule SF, common fallback|pr36 - recal: -0.42 (-1.21 to +0.28)
+  rule SF, common fallback|recal - median: +1.31 (+0.48 to +2.14)
+  rule SF, common fallback|pr36 - median: +0.89 (+0.21 to +1.57)
+  errors of 24 months|pr24 - recal: -0.14 (-1.02 to +0.75)
+  errors of 24 months|pr24 - median: +0.04 (-0.82 to +0.90)
+  errors of 48 months|pr48 - recal: -0.33 (-0.69 to +0.03)
+  errors of 48 months|pr48 - median: -0.15 (-0.68 to +0.37)
+  errors of 60 months|pr60 - recal: -0.28 (-0.71 to +0.15)
+  errors of 60 months|pr60 - median: -0.10 (-0.56 to +0.36)
+  all past errors|pr - recal: -0.04 (-0.42 to +0.34)
+  rule SF, sales below reference, base|median - recal: +9.45 (+4.54 to +14.31)
+  rule SF, sales below reference, base|median - pr36: +8.55 (+4.11 to +12.94)
+  rule SF, sales below reference, base|recal - pr36: -0.90 (-1.90 to +0.00)
+  rule SF, sales below reference, common fallback|median - recal: +5.87 (+2.50 to +9.21)
+  rule SF, sales below reference, common fallback|median - pr36: +5.43 (+2.27 to +8.58)
+  rule SF, sales below reference, common fallback|recal - pr36: -0.45 (-0.99 to +0.00)
+  one number per wait: {'same_month_as_pr36': 665, 'n': 670, 'mean_difference': -0.012053120476709282}
+
+=== soybeans: states {'soybeans': 14}, 563 state-seasons, 42 harvest years
+same comparison, descriptive: recent errors - model distribution +0.06 (-0.82 to +0.96) points; studentized bootstrap -0.90 to +0.90; combined -0.901 to +0.961; block bootstrap -0.71 to +0.81; median year +0.00; years +/-/0: 19/20/3
+  larger of the two p-values: not worse by more than the margin 0.0358; recent errors ahead 0.4561; below +margin 0.0425; model distribution ahead 0.5487; READING: case 1: equivalent within 1 point, direction open
+  mean without one year -0.16 to +0.33, without two years -0.32 to +0.59; largest extra cost at which the model distribution breaks even -0.06 points (-0.96 to +0.90)
+  sale months: {'same': 379, 'recent_earlier': 53, 'recent_later': 131, 'cross_vs_median': {'-1,-1': 56, '-1,0': 41, '-1,1': 0, '0,-1': 33, '0,0': 333, '0,1': 2, '1,-1': 13, '1,0': 78, '1,1': 7}}
+  S1 recal - median: equivalent within 1 point: p 0.0383, Holm 0.1149
+  S2 pr36 - pr above zero: p 0.4614, Holm 0.4614
+  S3 rule SF, sales below reference: median - recal above zero: p 0.0151, Holm 0.0605
+  S4 the same with one common fallback: p 0.0616, Holm 0.1232
+  S1 -0.25 (-0.86 to +0.35): case 1: equivalent within 1 point, direction open; S2 +0.05 (-0.76 to +0.86); S3 +4.25 (+0.62 to +8.16); S4 +2.21 (+0.00 to +4.51)
+                               n   same  earlier  later  seasons_changed  mean_value_pct  eu_value_pct  mean_month  vs_median_mean_pp  vs_median_eu_pp  below_reference  below_reference_pct  fallback_used  depth_when_below_pct
+B|base|median              563.0  563.0      0.0    0.0              0.0            2.07          1.25        2.63                NaN              NaN              NaN                  NaN            NaN                   NaN
+B|base|mean                563.0  433.0      6.0  124.0             33.0            1.98          1.05        3.23              -0.09            -0.19              NaN                  NaN            NaN                   NaN
+B|base|pr                  563.0  516.0      8.0   39.0             23.0            1.83          0.97        2.84              -0.24            -0.28              NaN                  NaN            NaN                   NaN
+B|base|pr36                563.0  368.0     97.0   98.0             39.0            1.88          1.06        2.45              -0.19            -0.19              NaN                  NaN            NaN                   NaN
+B|base|raw                 563.0  469.0     83.0   11.0             34.0            2.18          1.50        2.19               0.12             0.26              NaN                  NaN            NaN                   NaN
+B|base|recal               563.0  452.0    102.0    9.0             34.0            1.81          1.20        2.02              -0.25            -0.04              NaN                  NaN            NaN                   NaN
+B|base|mark36              563.0  370.0     94.0   99.0             39.0            1.87          1.05        2.46              -0.20            -0.20              NaN                  NaN            NaN                   NaN
+SF|base|median             562.0  562.0      0.0    0.0              0.0            2.07          1.25        2.64                NaN              NaN            275.0                48.81          279.0                 19.72
+SF|base|mean               562.0  432.0      6.0  124.0             33.0            1.98          1.06        3.24              -0.09            -0.19            287.0                50.85          291.0                 19.11
+SF|base|pr                 562.0  235.0     39.0  288.0             40.0            0.37         -0.88        4.56              -1.70            -2.13            250.0                44.56          271.0                 25.28
+SF|base|pr36               562.0  248.0     70.0  244.0             41.0            0.76         -0.35        3.89              -1.31            -1.59            250.0                44.56          270.0                 24.67
+SF|base|raw                562.0  293.0     46.0  223.0             36.0            1.04         -0.00        4.01              -1.03            -1.25            243.0                43.37          271.0                 24.67
+SF|base|recal              562.0  281.0     57.0  224.0             39.0            0.90         -0.18        3.88              -1.17            -1.43            250.0                44.56          270.0                 24.63
+SF|common fallback|median  562.0  562.0      0.0    0.0              0.0            2.07          1.25        2.64                NaN              NaN            275.0                48.81          279.0                 19.72
+SF|common fallback|mean    562.0  468.0      4.0   90.0             20.0            2.06          1.17        3.08              -0.01            -0.08            287.0                50.85          291.0                 18.99
+SF|common fallback|pr      562.0  453.0     39.0   70.0             22.0            1.98          1.10        2.73              -0.09            -0.14            263.0                46.77          271.0                 20.46
+SF|common fallback|pr36    562.0  414.0     58.0   90.0             23.0            2.08          1.21        2.67               0.01            -0.04            262.0                46.60          270.0                 20.53
+SF|common fallback|raw     562.0  465.0     46.0   51.0             21.0            2.06          1.28        2.52              -0.00             0.03            263.0                46.77          271.0                 20.46
+SF|common fallback|recal   562.0  447.0     57.0   58.0             22.0            2.22          1.45        2.50               0.15             0.20            262.0                46.60          270.0                 20.53
+  base|pr36 - recal: +0.06 (-0.82 to +0.96)
+  base|recal - median: -0.25 (-0.86 to +0.35)
+  base|pr36 - median: -0.19 (-1.02 to +0.65)
+  expected utility, gamma 2|pr36 - recal: -0.15 (-1.05 to +0.77)
+  expected utility, gamma 2|recal - median: -0.04 (-0.59 to +0.51)
+  expected utility, gamma 2|pr36 - median: -0.19 (-1.08 to +0.70)
+  certainty equivalent by season|pr36 - recal: +0.11 (-0.82 to +1.05)
+  certainty equivalent by season|recal - median: -0.23 (-0.86 to +0.39)
+  certainty equivalent by season|pr36 - median: -0.12 (-0.94 to +0.71)
+  one-month lag|pr36 - recal: -0.14 (-1.40 to +1.13)
+  one-month lag|recal - median: -0.38 (-1.18 to +0.40)
+  one-month lag|pr36 - median: -0.52 (-1.53 to +0.49)
+  storage cost doubled|pr36 - recal: +0.81 (-0.23 to +1.83)
+  storage cost doubled|recal - median: -0.26 (-0.86 to +0.34)
+  storage cost doubled|pr36 - median: +0.56 (-0.15 to +1.26)
+  gamma 0|pr36 - recal: -0.53 (-1.66 to +0.62)
+  gamma 0|recal - median: -0.09 (-0.68 to +0.50)
+  gamma 0|pr36 - median: -0.61 (-1.70 to +0.48)
+  gamma 1|pr36 - recal: -0.46 (-1.53 to +0.62)
+  gamma 1|recal - median: -0.07 (-0.32 to +0.17)
+  gamma 1|pr36 - median: -0.53 (-1.52 to +0.47)
+  gamma 4|pr36 - recal: +0.80 (-0.12 to +1.72)
+  gamma 4|recal - median: -0.58 (-1.71 to +0.55)
+  gamma 4|pr36 - median: +0.21 (-0.62 to +1.05)
+  harvests 1984-2004|pr36 - recal: +0.09 (-1.35 to +1.51)
+  harvests 1984-2004|recal - median: -0.50 (-1.50 to +0.47)
+  harvests 1984-2004|pr36 - median: -0.41 (-1.53 to +0.75)
+  harvests 2005-2025|pr36 - recal: +0.04 (-1.12 to +1.17)
+  harvests 2005-2025|recal - median: -0.01 (-0.76 to +0.75)
+  harvests 2005-2025|pr36 - median: +0.03 (-1.26 to +1.33)
+  rule SF|pr36 - recal: -0.14 (-1.11 to +0.82)
+  rule SF|recal - median: -1.17 (-2.37 to +0.04)
+  rule SF|pr36 - median: -1.31 (-2.57 to -0.05)
+  rule SF, common fallback|pr36 - recal: -0.14 (-0.89 to +0.62)
+  rule SF, common fallback|recal - median: +0.15 (-0.37 to +0.67)
+  rule SF, common fallback|pr36 - median: +0.01 (-0.86 to +0.89)
+  errors of 24 months|pr24 - recal: +0.48 (-0.17 to +1.13)
+  errors of 24 months|pr24 - median: +0.23 (-0.42 to +0.87)
+  errors of 48 months|pr48 - recal: -0.49 (-1.35 to +0.38)
+  errors of 48 months|pr48 - median: -0.74 (-1.50 to +0.03)
+  errors of 60 months|pr60 - recal: -0.24 (-1.05 to +0.56)
+  errors of 60 months|pr60 - median: -0.50 (-1.21 to +0.22)
+  all past errors|pr - recal: +0.02 (-0.81 to +0.84)
+  rule SF, sales below reference, base|median - recal: +4.25 (+0.62 to +8.16)
+  rule SF, sales below reference, base|median - pr36: +4.25 (+0.62 to +8.16)
+  rule SF, sales below reference, base|recal - pr36: +0.00 (+0.00 to +0.00)
+  rule SF, sales below reference, common fallback|median - recal: +2.21 (+0.00 to +4.51)
+  rule SF, sales below reference, common fallback|median - pr36: +2.21 (+0.00 to +4.51)
+  rule SF, sales below reference, common fallback|recal - pr36: +0.00 (+0.00 to +0.00)
+  one number per wait: {'same_month_as_pr36': 559, 'n': 563, 'mean_difference': -0.011038493850999012}
