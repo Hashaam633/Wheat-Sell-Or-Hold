@@ -1,12 +1,13 @@
 """
-Main-text figures 1, 3, 4, 5 and 6 of draft v1.23 (figure 2 comes from make_figures_v3.py) and one supplement figure. Data: results of the scripts named in each part.
+Main-text figures 1, 3, 4, 5 and 6 (figure 2 comes from make_figures_v3.py) and two supplement figures. Data: results of the scripts named in each part.
   fig1_prices.png              prices, support price and world price; the policy events of 2024-2026 by date
   fig3_value_by_season.png     calibration and value (a); the 13 season differences of the two main comparisons (b)
   fig4_sixty_market_seasons.png the same 60 market-seasons: sale month and value (rule B) and shortfall below cost (rule SF), three ways of advice
   fig5_m5_by_season.png        M5 and its ablations minus SARIMA, with the share of two harvests
-  fig6_guarantee_value.png     what a price guarantee was worth in the forecasts, and the hypothetical shortfall
+  fig_us_test.png              figure 6 since v1.26: the registered U.S. test by harvest year, and next to the Pakistani estimates (external_us/results)
+  fig6_guarantee_value.png     supplement since v1.26: what a price guarantee was worth in the forecasts, and the hypothetical shortfall
   figs_gap_by_harvest.png      supplement: the gap to the world price in May and what M5 did and earned, by harvest (v1.23)
-The values drawn in each of the six main-text figures are also written as tables to results/figure_data/ (csv, one per panel).
+The values drawn in each of the main-text figures are also written as tables to results/figure_data/ (csv, one per panel).
 Usage: python code/make_figures_v123.py [output folder]
 """
 import json
@@ -55,7 +56,7 @@ def figure1():
     pun = P['wfp_punjab_rs40'].loc[:'2026-08']
     for ax in (a, b):
         ax.plot(pun.index, pun, color=C['blue'], lw=1.6, label='Punjab wheat grain (WFP, mean of Lahore and Multan)')
-        ax.plot(P.index, P['world_hrw_rs40'], color=C['orange'], lw=1.1, ls='--', label='US hard red winter wheat in rupees')
+        ax.plot(P.index, P['world_hrw_rs40'], color=C['orange'], lw=1.1, ls='--', label='U.S. hard red winter wheat in rupees')
         ax.plot(xs, ys, color=C['ink2'], lw=1.2, drawstyle='steps-post', label='Support price, by harvest year')
         ax.set_ylabel('Rupees per 40 kg')
     a.axvspan(pd.Timestamp('2023-04-01'), pd.Timestamp('2026-09-30'), color='#e6e5e0', alpha=0.7, lw=0); a.text(pd.Timestamp('2024-12-30'), 5650, 'panel b', ha='center', va='top', fontsize=7, color=C['ink2'])
@@ -213,7 +214,35 @@ def figure_gap():
     data('figureS_gap_by_harvest', G[['season', 'markets', 'gap_pct', 'plain_gap_pct', 'different_months', 'm5_later', 'm5_earlier', 'gain']]); fig.tight_layout(); fig.savefig(OUT + 'figs_gap_by_harvest.png'); return fig
 
 
-FIGURES = {'fig1_prices': figure1, 'fig3_value_by_season': figure3, 'fig4_sixty_market_seasons': figure4, 'fig5_m5_by_season': figure5, 'fig6_guarantee_value': figure6, 'figs_gap_by_harvest': figure_gap}
+def figure_us():
+    """The registered U.S. test: 42 yearly differences (a); its estimates and combined intervals next to those of the Pakistani sample (b)."""
+    U = json.load(open(B + '../external_us/results/us_results.json')); K = json.load(open(B + '../external_us/results/bridge_pakistan.json')); A = U['all crops']; P = A['primary']
+    pk = lambda q: [(f'Pakistan, 13 harvests, {n}', 'pk', K[k][q]['mean']['mean'], *K[k][q]['mean']['ci90']) for n, k in (('eleven models', 'eleven models (paper)'), ('seven models', 'seven price-only models'))]
+    us = lambda lab, d, kind='us': (lab, kind, d['mean'], *d['wide90']); crops = [us(f'     {c} alone', U[c]['primary'], 'crop') for c in ('wheat', 'corn', 'soybeans')]
+    G = [('Recent errors minus the distribution (main test)', pk('pr36 - recal') + [us('United States, 42 harvests', P)] + crops),
+         ('Distribution minus the median (U1)', pk('recal - median') + [us('United States, 42 harvests', A['secondary']['S1'])]),
+         ('Recent errors minus all past errors (U2)', pk('pr36 - pr') + [us('United States, 42 harvests', A['secondary']['S2'])])]
+    fig, (a, b) = plt.subplots(2, 1, figsize=(W, 5.7), gridspec_kw={'height_ratios': [1, 2.05]}); yr = sorted(P['by_season']); d = np.array([P['by_season'][y] for y in yr]); x = np.arange(len(yr))
+    a.bar(x, d, width=0.7, color=[C['blue'] if v > 0 else C['grey'] for v in d], zorder=3); a.axhline(0, color=C['grey'], lw=0.8, zorder=4)
+    a.set_xticks([i for i, y in enumerate(yr) if int(y) % 5 == 0]); a.set_xticklabels([y for y in yr if int(y) % 5 == 0]); a.set_ylabel('Points of the harvest price'); a.grid(False, axis='x'); a.set_ylim(-5.4, 5.4); a.set_xlim(-0.8, len(yr) - 0.2)
+    a.text(0.4, 5.1, 'recent errors earned more', fontsize=7.5, color=C['blue'], va='top'); a.text(0.4, -5.1, 'distribution earned more', fontsize=7.5, color=C['ink2'], va='bottom'); title(a, 'a', 'The 42 U.S. harvests: recent errors minus the distribution')
+    y, rows, LX, L, WD = 0.0, [], -0.93, 0.405, 0.36                       # LX: left edge of the labels in units of the panel's width
+    b.axvspan(-1, 1, color='#e6e5e0', alpha=0.75, lw=0, zorder=0); b.axvline(0, color=C['grey'], lw=0.8, zorder=1)
+    for head, group in G:
+        b.text(LX, y, head, transform=b.get_yaxis_transform(), fontsize=8, color=C['ink'], va='center', ha='left'); y -= 1
+        for lab, kind, m, lo, hi in group:
+            col, mk, ms, fc = {'pk': (C['orange'], 's', 4.4, 'white'), 'us': (C['blue'], 'o', 5.6, C['blue']), 'crop': (C['blue'], 'o', 4.0, 'white')}[kind]
+            b.plot([lo, hi], [y, y], color=col, lw=2.0 if kind == 'us' else 1.2, zorder=3, solid_capstyle='butt'); b.plot([m], [y], mk, ms=ms, mfc=fc, mec=col, mew=1.2, zorder=4)
+            b.text(6.55, y, f'{m:+.2f} ({lo:+.2f} to {hi:+.2f})'.replace('-', '−').replace('+0.00 (', '0.00 (').replace('−0.00 (', '0.00 ('), fontsize=7.5, va='center', ha='left', color=C['ink'])
+            b.text(LX + 0.03, y, lab, transform=b.get_yaxis_transform(), fontsize=7.5, va='center', ha='left', color=C['ink2']); rows.append((head, lab.strip(), m, lo, hi)); y -= 1
+        y -= 0.45
+    b.set_ylim(y + 0.7, 0.8); b.set_xlim(-3, 6.4); b.set_yticks([]); b.grid(False); b.grid(True, axis='x'); b.spines['left'].set_visible(False); b.set_xlabel('Points of the harvest price')
+    b.set_title('(b) Estimates from Pakistan and from the United States', fontsize=8.5, color=C['ink'], loc='left', x=LX); b.text(1.12, 0, 'gray band: margin of one point', fontsize=7, color=C['ink2'], ha='left', va='center', bbox=dict(facecolor='white', edgecolor='none', pad=1.2))
+    data('figure6_us_test_by_harvest', pd.DataFrame({'harvest': yr, 'recent_errors_minus_distribution_pp': d})); data('figure6_us_test_intervals', pd.DataFrame(rows, columns=['comparison', 'sample', 'mean_pp', 'lower_90', 'upper_90']))
+    fig.subplots_adjust(left=0.07, right=0.985, top=0.965, bottom=0.08, hspace=0.27); q = b.get_position(); b.set_position([L, q.y0, WD, q.height]); fig.savefig(OUT + 'fig_us_test.png'); return fig
+
+
+FIGURES = {'fig1_prices': figure1, 'fig3_value_by_season': figure3, 'fig4_sixty_market_seasons': figure4, 'fig5_m5_by_season': figure5, 'fig6_guarantee_value': figure6, 'figs_gap_by_harvest': figure_gap, 'fig_us_test': figure_us}
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); plt.rcParams.update(STYLE)
     for n, f in FIGURES.items():

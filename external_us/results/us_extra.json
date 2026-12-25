@@ -1,0 +1,181 @@
+{
+ "agreement": {
+  "state_seasons": 1768,
+  "all_three_same": 1040,
+  "distribution_as_median": 1403,
+  "recent_errors_as_median": 1181,
+  "recent_errors_as_distribution": 1175,
+  "pr36 - recal": {
+   "different": 593,
+   "first_earlier": 228,
+   "first_later": 365,
+   "first_better": 273,
+   "first_worse": 320,
+   "mean_gain_when_better": 6.980437241758242,
+   "mean_loss_when_worse": -5.932067778125,
+   "mean_absolute": 6.414706671163574,
+   "share_over_10_points": 0.224283305227656
+  },
+  "recal - median": {
+   "different": 365,
+   "first_earlier": 324,
+   "first_later": 41,
+   "first_better": 214,
+   "first_worse": 151,
+   "mean_gain_when_better": 5.692943813084113,
+   "mean_loss_when_worse": -8.087316377483443,
+   "mean_absolute": 6.683492463013699,
+   "share_over_10_points": 0.2054794520547945
+  }
+ },
+ "shortfall": {
+  "base": {
+   "state_seasons": 1762,
+   "ways": {
+    "median": {
+     "average": 11.46684004589567,
+     "below_pct": 48.9423076923077,
+     "fallback_pct": 50.86676550962265
+    },
+    "pr": {
+     "average": 12.242422609652222,
+     "below_pct": 41.683600790743654,
+     "fallback_pct": 48.52858451072736
+    },
+    "pr36": {
+     "average": 12.111646525378987,
+     "below_pct": 42.354642711785566,
+     "fallback_pct": 48.62070469213326
+    },
+    "raw": {
+     "average": 12.016758999434394,
+     "below_pct": 41.14941275655561,
+     "fallback_pct": 48.47898133612419
+    },
+    "recal": {
+     "average": 12.235116489842696,
+     "below_pct": 41.87056660270946,
+     "fallback_pct": 48.34979504622362
+    }
+   },
+   "recal - median": {
+    "mean": 0.7682764439470252,
+    "median": 0.0,
+    "ci90": [
+     0.2202784793727106,
+     1.3166541094709383
+    ],
+    "positive": 20,
+    "negative": 12
+   },
+   "pr36 - median": {
+    "mean": 0.644806479483314,
+    "median": 0.0,
+    "ci90": [
+     0.1640509641500692,
+     1.1214420802152911
+    ],
+    "positive": 18,
+    "negative": 14
+   },
+   "pr36 - recal": {
+    "mean": -0.123469964463711,
+    "median": 0.0,
+    "ci90": [
+     -0.33983086780558625,
+     0.09055311055826881
+    ],
+    "positive": 12,
+    "negative": 15
+   }
+  },
+  "common fallback": {
+   "state_seasons": 1762,
+   "ways": {
+    "median": {
+     "average": 11.46684004589567,
+     "below_pct": 48.9423076923077,
+     "fallback_pct": 50.86676550962265
+    },
+    "pr": {
+     "average": 11.2518248506365,
+     "below_pct": 45.482222803651375,
+     "fallback_pct": 48.52858451072736
+    },
+    "pr36": {
+     "average": 11.26310153608151,
+     "below_pct": 45.57434298505727,
+     "fallback_pct": 48.62070469213326
+    },
+    "raw": {
+     "average": 11.250003101514094,
+     "below_pct": 45.371569567998144,
+     "fallback_pct": 48.47898133612419
+    },
+    "recal": {
+     "average": 11.254398465034503,
+     "below_pct": 45.364483400197685,
+     "fallback_pct": 48.34979504622362
+    }
+   },
+   "recal - median": {
+    "mean": -0.2124415808611693,
+    "median": 0.0,
+    "ci90": [
+     -0.32713128517428336,
+     -0.0979348000565611
+    ],
+    "positive": 0,
+    "negative": 17
+   },
+   "pr36 - median": {
+    "mean": -0.2037385098141607,
+    "median": 0.0,
+    "ci90": [
+     -0.31254283426968865,
+     -0.09553558978574336
+    ],
+    "positive": 0,
+    "negative": 15
+   },
+   "pr36 - recal": {
+    "mean": 0.008703071047008553,
+    "median": 0.0,
+    "ci90": [
+     0.0,
+     0.019238367577597854
+    ],
+    "positive": 3,
+    "negative": 0
+   }
+  }
+ },
+ "forecasts": {
+  "median over a harvest sale": {
+   "mean": 1.8374080566206283,
+   "median": 0.09565391082875405,
+   "ci90": [
+    -0.25330916832252726,
+    3.934738927062521
+   ],
+   "positive": 22,
+   "negative": 20
+  },
+  "distribution over a harvest sale": {
+   "mean": 1.8263382952300014,
+   "median": 0.03249618772893731,
+   "ci90": [
+    -0.058217326603878725,
+    3.7154335231632944
+   ],
+   "positive": 22,
+   "negative": 20
+  },
+  "best month in hindsight over a harvest sale": 10.311578258875114,
+  "sold in the harvest month": {
+   "median": 460,
+   "recal": 571,
+   "pr36": 508
+  }
+ }
+}

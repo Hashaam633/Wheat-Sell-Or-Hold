@@ -1,7 +1,7 @@
 # Outside test on U.S. wheat, corn and soybean prices
 
 `PROTOCOL.md` is the plan. It was written, and the code below was finished and tested on made-up prices, before any U.S. price was
-downloaded. Status: registered on December 25, 2026 (https://osf.io/wr69y, embargoed), run once on December 25 and 26, 2026 (see `LOG.md`). Result: the recent errors and the model distribution are equivalent within one point (case 1 of Section 6; -0.04 points, -0.49 to +0.41). `run_us.sh` stops until `registration.txt` holds the OSF link.
+downloaded. Status: registered on December 25, 2026 (https://osf.io/wr69y, embargoed), run once on December 25 and 26, 2026 (see `LOG.md`), written up in Section 8 and Section S29 of draft v1.26. Result: the recent errors and the model distribution are equivalent within one point (case 1 of Section 6; -0.04 points, -0.49 to +0.41). `run_us.sh` stops until `registration.txt` holds the OSF link.
 
 | File | What it does |
 | --- | --- |
@@ -13,7 +13,11 @@ downloaded. Status: registered on December 25, 2026 (https://osf.io/wr69y, embar
 | `us_power.py` | the planning calculation of Section 8 (uses no U.S. data) |
 | `make_synthetic.py` | made-up data in the format of the two downloads, for testing |
 | `run_us.sh` | the whole test in order, with checksums of inputs and outputs and the times of the run |
+| `check_us.py` | a second program that shares no code with the registered one: from the downloads and the forecasts to every sale, the yearly numbers and both intervals. Not one of the 21 registered files; written before any result was known and extended afterwards (its header says how) |
+| `us_extra.py` | descriptive numbers chosen after the result was known: how often the advice differs, the average shortfall of the safety-first rule, what the forecasts themselves earned |
 | `LOG.md` | when the protocol was registered, when the first price file was opened, when the test ran, and every departure from the protocol |
+
+**Results** (`results/`). `us_results.json`: every comparison; `us_test_output.txt`: the same as text; `us_rows.csv.gz`: every sale (250,732 rows); `us_points.csv.gz`: the advice of every decision month; `us_ensemble.csv.xz`: the average forecast of the seven models; `check_us.json` and `check_us_from_ensemble.json`: the second program, from the forecasts of the seven models and from their stored average; `us_extra.json`; checksums and times of the run. The forecasts of the single models (138 MB) are not stored; `run_us.sh` makes them again in two to three hours. `run_all.sh` in the main folder runs only `us_extra.py` and `check_us.py`, from the stored files.
 
 **Data.** `data/nass_prices_received_wheat.csv`, `..._corn.csv` and `..._soybeans.csv`, one file for each crop because the site gives at
 most 50,000 rows at a time: at https://quickstats.nass.usda.gov choose Program SURVEY, Sector CROPS, Group FIELD CROPS, the commodity

@@ -21,6 +21,7 @@ Times are Pakistan time (UTC+5). Every line is written when the event happens an
 | A second program for the test was written, which shares no code with the registered one (check_us.py), before any result was known | December 25, 2026, 21:48 | authors | commit e18800b |
 | The test was run once, from start to end, with bash external_us/run_us.sh. No program error, no failed fit, no departure from the protocol | December 25, 2026, 21:45, to December 26, 2026, 00:22 | authors | results/run_times.txt, results/output_checksums.txt, results/us_test_output.txt |
 | The second program was run: all 19,412 sales that it compares have the same month and value, and the reading is the same | December 26, 2026, 00:24 | authors | results/check_us.json |
+| After the result was known: descriptive numbers that explain it (us_extra.py), and the second program extended to the scores, the fixed selling month, the version with one number for each waiting time and the screen; all of them agree. The paper marks what was added | December 26, 2026, about 00:30 to 00:55 | authors | git history; results/us_extra.json, results/check_us.json |
 
 ## Departures from the protocol
 

@@ -13,8 +13,11 @@ registered program, so their ends may differ by the random error of the draws. F
 Months are whole numbers here (12 x year + month - 1), as in code/second_chain.py.
 The forecasts of the single models (138 MB) are not kept in the repository; run_us.sh makes them again in two to three hours. Their
 average, the ensemble, is kept (results/us_ensemble.csv.xz, written by this program with --store). If the forecasts are missing, this
-program starts from the stored ensemble.
-Usage: python external_us/check_us.py [--store]     Output: results/check_us.json
+program starts from the stored ensemble and writes check_us_from_ensemble.json instead of check_us.json; run_all.sh does this. The stored
+ensemble has six decimals, so one month of 14,144 with a tie closer than the rounding falls the other way; no sale changes.
+Added on December 26, 2026, after the result was known: the comparison of the scores, of the fixed selling month, of the version with one
+number for each waiting time and of the screen (from "the other reported results" on).
+Usage: python external_us/check_us.py [--store]     Output: results/check_us.json or results/check_us_from_ensemble.json
 """
 import csv
 import gzip
@@ -205,6 +208,81 @@ def safety(C, way, u, s, shared):
     return 8, float(net(C.price[(u, t0 + 8)] / p0, 8, r)), b
 
 
+def one_number(C, u, s):
+    """The recent errors reduced to one number for each waiting time: with gamma 2 the certain price ratio with the same utility is the
+    harmonic mean. The sale month if this number is treated as certain."""
+    t0 = 12 * s + C.harvest[u] - 1; r = RATE[t0]; p0 = C.price[(u, t0)]
+    for k in range(8):
+        now = C.price[(u, t0 + k)] / p0
+        if net(now, k, r) >= max(net(now / float(np.mean(1 / C.ratios('pr36', u, t0 + k, j - k))), j, r) for j in range(k + 1, 9)):
+            return k
+    return 8
+
+
+def forecast_scores(C):
+    """Quantile score (x 100), coverage and width of the 80 percent interval, by way and harvest year, on the forecasts that a sale can use.
+    'median' is the median treated as certain; its score is the mean absolute error. It is not part of the registered output."""
+    out = {w: {s: [] for s in YEARS} for w in WAYS}; tau = np.array(P19)
+    for u in C.states:
+        for s in YEARS:
+            for k in range(8):
+                for h in range(1, 9 - k):
+                    o = 12 * s + C.harvest[u] - 1 + k; q = C.Q.get((u, o, h)); y = C.outcome(u, o, h)
+                    if q is None or y is None:
+                        continue
+                    m = q[9]
+                    for w in WAYS:
+                        f = np.full(19, m) if w == 'median' else q if w == 'raw' else m + C.factor[(u, o, h)] * (q - m) if w == 'recal' else m + C.spread(o, h, {'pr': None, 'pr36': 36}[w])
+                        e = y - f; out[w][s].append((200 * float(np.mean(np.maximum(tau * e, (tau - 1) * e))), 100.0 * (f[1] <= y <= f[17]), 100 * (f[17] - f[1])))
+    return {w: {s: np.mean(v, axis=0) for s, v in d.items()} for w, d in out.items()}
+
+
+def fixed_month(C):
+    """For every harvest year the selling month with the highest mean value over all earlier harvests since 1977 (states, then years)."""
+    V = {}
+    for u in C.states:
+        for s in range(1977, 2026):
+            t0 = 12 * s + C.harvest[u] - 1
+            if all((u, t0 + k) in C.price and (u, t0 + k) not in C.gap for k in range(9)):
+                V[(u, s)] = [float(net(C.price[(u, t0 + k)] / C.price[(u, t0)], k, RATE[t0])) for k in range(9)]
+    year = {s: np.mean([v for (u, z), v in V.items() if z == s], axis=0) for s in {k[1] for k in V}}
+    return V, {s: int(np.argmax(np.mean([year[z] for z in year if z < s], axis=0))) for s in YEARS}
+
+
+def screen(crops, done):
+    """How many decisions could be left to the median alone? z: the median's gain from waiting, as a share of the 80 percent range of the
+    recent errors at that waiting time. A month is flagged if z is not above the cut-off that would have caught 95 percent of the earlier
+    months in which median and distribution disagreed."""
+    M = []
+    for c, C in crops.items():
+        for u, s in done[c]:
+            t0 = 12 * s + C.harvest[u] - 1; r = RATE[t0]; p0 = C.price[(u, t0)]
+            for k in range(8):
+                now = C.price[(u, t0 + k)] / p0; v = float(net(now, k, r)); m = [float(net(now * math.exp(C.Q[(u, t0 + k, j - k)][9]), j, r)) for j in range(k + 1, 9)]
+                wait = min(float(np.mean(1 / np.maximum(net(now * C.ratios('recal', u, t0 + k, j - k), j, r), 1e-6))) for j in range(k + 1, 9)); h = int(np.argmax(m)) + 1; e = C.spread(t0 + k, h, 36)
+                M.append((c, u, s, k, abs(math.log(max(m) / v)) / (e[17] - e[1]), v >= max(m), bool(1 / v <= wait), v, abs(v - max(m))))
+    out = dict(decision_months=0, flagged=0, switches=0, switches_caught=0, flagged_on_path=0, months_on_path=0, n=0, same_month_as_recal=0); V = {}
+    with opened(os.path.join(RES, 'us_points.csv.gz')) as f:                 # the advice of every decision month in the registered program
+        theirs = {(r['crop'], r['unique_id'], int(r['season']), int(r['km'])): (r['sell_median'] == 'True', r['sell_recal'] == 'True') for r in csv.DictReader(f)}
+    assert set(theirs) == {x[:4] for x in M}; out['advice_different'] = [list(x[:4]) + [x[8]] for x in M if theirs[x[:4]] != (x[5], x[6])]
+    by = {}
+    for x in M:
+        by.setdefault(x[:3], []).append(x)
+    for s in range(1994, 2026):
+        cut = float(np.quantile([x[4] for x in M if x[2] < s and x[5] != x[6]], 0.95, method='higher'))
+        for (c, u, z), rows in by.items():
+            if z != s:
+                continue
+            C = crops[c]; t0 = 12 * s + C.harvest[u] - 1; last = float(net(C.price[(u, t0 + 8)] / C.price[(u, t0)], 8, RATE[t0])); rows = sorted(rows, key=lambda x: x[3]); fl = [x[4] <= cut for x in rows]
+            first = lambda act: next((x[3] for x, a in zip(rows, act) if a), 8)
+            ks, kd = first([x[6] if f else x[5] for x, f in zip(rows, fl)]), first([x[6] for x in rows]); held = [f for x, f in zip(rows, fl) if x[3] <= ks]
+            out['decision_months'] += 8; out['flagged'] += int(sum(fl)); out['switches'] += sum(x[5] != x[6] for x in rows); out['switches_caught'] += int(sum(x[5] != x[6] and f for x, f in zip(rows, fl)))
+            out['flagged_on_path'] += int(sum(held)); out['months_on_path'] += len(held); out['n'] += 1; out['same_month_as_recal'] += ks == kd
+            for name, k in (('screened', ks), ('recal', kd)):
+                V[(name, c, u, s)] = rows[k][7] if k < 8 else last
+    return out, V
+
+
 def intervals(x, seed=71):
     """Two 90 percent intervals for the mean of the yearly numbers: sign patterns of whole years (by bisection) and studentized bootstrap."""
     x = np.asarray(x, float); n = len(x); g = np.random.default_rng(seed); S = np.vstack([np.ones(n), g.choice([-1.0, 1.0], size=(199_999, n))])
@@ -228,12 +306,12 @@ def row_of_table(L, U):
     return 6 if U < 0 else 7
 
 
-def yearly(T, a, b):
+def yearly(T, a, b, years=YEARS):
     """One number per harvest year, times 100: way a minus way b, averaged over the states of each crop and then over the three crops."""
     m = {}
     for k, v in T.items():                                               # keys: (way, crop, state, year) or (fallback, way, crop, state, year)
         m.setdefault((k[:-3], k[-3], k[-1]), []).append(v)
-    return np.array([100 * np.mean([np.mean(m[(a, c, s)]) - np.mean(m[(b, c, s)]) for c in ITEM]) for s in YEARS])
+    return np.array([100 * np.mean([np.mean(m[(a, c, s)]) - np.mean(m[(b, c, s)]) for c in ITEM]) for s in years])
 
 
 if __name__ == '__main__':
@@ -242,9 +320,9 @@ if __name__ == '__main__':
         for r in csv.DictReader(f):
             if r['forecaster'] == 'ens' and ((r['rule'] == 'B' and r['variant'] == 'base' and float(r['gamma']) == 2) or r['rule'] == 'SF'):
                 stored[(r['rule'] if r['rule'] == 'B' else r['variant'], r['way'], r['unique_id'], int(r['season']))] = (int(float(r['k'])), float(r['V']))
-    crops = {c: Crop(c) for c in ITEM}; V, below, compared, different, left = {}, {}, 0, [], []
+    crops = {c: Crop(c) for c in ITEM}; V, below, compared, different, left, cells = {}, {}, 0, [], [], {}
     for c, C in crops.items():
-        done, out = C.cells(); left += out
+        done, out = C.cells(); left += out; cells[c] = done
         for u, s in done:
             for w in WAYS:
                 k, v = monthly(C, w, u, s); V[(w, c, u, s)] = v; sales = [('B', k, v)]
@@ -272,6 +350,24 @@ if __name__ == '__main__':
         x[np.abs(x) < 1e-9] = 0; a, b = intervals(x); t = J['secondary'][name]; out['secondary'][name] = dict(mean=float(x.mean()), sign_flip=a, studentized_bootstrap=b)
         print(f"{name}: {x.mean():+.4f} (registered program {t['mean']:+.4f}); sign patterns {a[0]:+.3f} to {a[1]:+.3f} ({t['ci90'][0]:+.3f} to {t['ci90'][1]:+.3f}); bootstrap {b[0]:+.3f} to {b[1]:+.3f} ({t['boot_t90'][0]:+.3f} to {t['boot_t90'][1]:+.3f})")
         assert abs(x.mean() - t['mean']) < 1e-4
-    json.dump(out, open(os.path.join(RES, 'check_us.json'), 'w'), indent=1)
+    # ---- the other reported results that the rows do not show: scores, the fixed selling month, one number per waiting time, the screen
+    S = {c: forecast_scores(C) for c, C in crops.items()}
+    out['scores'] = {w: dict(zip(('qs', 'cov80', 'width80'), map(float, np.mean([[S[c][w][s] for c in ITEM] for s in YEARS], axis=(0, 1))))) for w in WAYS}
+    for w in WAYS[1:]:
+        assert all(abs(out['scores'][w][k] - J['scores'][w][k]) < 1e-3 for k in ('qs', 'cov80', 'width80')), (w, out['scores'][w], J['scores'][w])
+    F = {}
+    for c, C in crops.items():
+        val, month = fixed_month(C); assert month == {int(k): v for k, v in J['calendar']['month_by_season'][c].items()}
+        F.update({('calendar', c, u, s): val[(u, s)][month[s]] for u, s in cells[c]})
+    G = {**V, **F}; out['calendar'] = {w: float(np.mean(yearly(G, (w,), ('calendar',)))) for w in ('median', 'recal', 'pr36')}
+    assert all(abs(v - J['calendar'][f'{w} - calendar']['mean']) < 1e-4 for w, v in out['calendar'].items())
+    same = sum(one_number(C, u, s) == stored[('B', 'pr36', u, s)][0] for c, C in crops.items() for u, s in cells[c]); out['one_number_same_month'] = same; assert same == J['one_number_markdown']['same_month_as_pr36']
+    out['screen'], W = screen(crops, cells); far = out['screen']['advice_different']; whole = os.path.exists(os.path.join(RES, 'us_forecasts_wheat.csv.gz'))
+    out['started_from'] = 'the forecasts of the single models' if whole else 'the stored ensemble (six decimals)'
+    assert len(far) <= (0 if whole else 2) and all(x[-1] < 1e-6 for x in far), far          # the stored ensemble is rounded, so a tie within the rounding may fall the other way
+    assert all(abs(out['screen'][k] - J['screening'][k]) <= len(far) for k in out['screen'] if k != 'advice_different'), (out['screen'], J['screening'])
+    out['screen']['screened_minus_recal'] = float(np.mean(yearly(W, ('screened',), ('recal',), range(1994, 2026)))); assert abs(out['screen']['screened_minus_recal'] - J['screening']['screened_minus_recal']['mean']) < 1e-4
+    print('scores, fixed selling month, one number per waiting time and screen agree too:', {w: round(v['qs'], 3) for w, v in out['scores'].items()}, out['calendar'], same, out['screen'])
+    json.dump(out, open(os.path.join(RES, 'check_us.json' if whole else 'check_us_from_ensemble.json'), 'w'), indent=1)
     assert not different and abs(d.mean() - p['mean']) < 1e-4 and f"case {out['case']}:" in p['verdict']
     print('the second program agrees with the registered one')

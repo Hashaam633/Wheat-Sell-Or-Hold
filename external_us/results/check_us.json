@@ -107,5 +107,51 @@
     6.6321345540290775
    ]
   }
- }
+ },
+ "scores": {
+  "median": {
+   "qs": 7.502561942877754,
+   "cov80": 0.0,
+   "width80": 0.0
+  },
+  "raw": {
+   "qs": 5.666198526100805,
+   "cov80": 82.9932268728573,
+   "width80": 25.39627921312405
+  },
+  "recal": {
+   "qs": 5.775138023782656,
+   "cov80": 85.43480843823723,
+   "width80": 29.181400169738552
+  },
+  "pr": {
+   "qs": 5.69751455858628,
+   "cov80": 82.56978358856574,
+   "width80": 26.331035005434554
+  },
+  "pr36": {
+   "qs": 5.79980482090532,
+   "cov80": 80.58253196473778,
+   "width80": 26.21427945935839
+  }
+ },
+ "calendar": {
+  "median": 1.1863103065745417,
+  "recal": 1.175240554198921,
+  "pr36": 1.1373446071517328
+ },
+ "one_number_same_month": 1756,
+ "screen": {
+  "decision_months": 10704,
+  "flagged": 3530,
+  "switches": 672,
+  "switches_caught": 641,
+  "flagged_on_path": 1605,
+  "months_on_path": 4897,
+  "n": 1338,
+  "same_month_as_recal": 1322,
+  "advice_different": [],
+  "screened_minus_recal": 0.04487953391398488
+ },
+ "started_from": "the forecasts of the single models"
 }

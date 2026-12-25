@@ -7,21 +7,21 @@ printed,where,what,file,entry,script,unrounded
 −2.48,"abstract, conclusion",lower end of its 90 percent interval,results/risk_information.json,rules > B > recal > ar_ci90 > 0,code/risk_information.py,-2.4772266571428596
 +1.76,"abstract, conclusion",upper end of its 90 percent interval,results/risk_information.json,rules > B > recal > ar_ci90 > 1,code/risk_information.py,1.7581750000000018
 2.24,abstract,"recent errors (36 months) minus distribution, points of the harvest price",results/risk_pair.json,pr36 - recal > mean > mean,code/risk_pair.py,2.235349653846154
-−1.38,abstract,lower end of its 90 percent interval,results/risk_pair.json,pr36 - recal > mean > ci90 > 0,code/risk_pair.py,-1.3837611875000029
-+6.00,abstract,upper end of its 90 percent interval,results/risk_pair.json,pr36 - recal > mean > ci90 > 1,code/risk_pair.py,6.0026479642857185
-78,"abstract, conclusion","percent of this difference that comes from two sales of 2025 (abstract: ""most of this"")",results/decision_accounting.json,2025 > share_of_net_mean,code/decision_accounting.py,0.7833687832454229
-−0.60,"abstract, conclusion",the same difference with errors of 24 months (abstract and conclusion in words: reversed),results/decision_accounting.json,windows > pr24 > mean,code/decision_accounting.py,-0.6015931230769229
-+0.64,"abstract, conclusion",with errors of 48 months (abstract in words: shrank),results/decision_accounting.json,windows > pr48 > mean,code/decision_accounting.py,0.6360719461538458
-−0.27,"abstract, conclusion",with errors of 60 months (in words: reversed),results/decision_accounting.json,windows > pr60 > mean,code/decision_accounting.py,-0.2693019884615384
-−0.71,"abstract, conclusion",with all past errors (in words: reversed),results/decision_accounting.json,windows > pr > mean,code/decision_accounting.py,-0.7116332807692307
-+1.75,conclusion,points that two sales of 2025 add to the difference of 2.24,results/threshold_trace.json,all 60 sales > 0 percent > R - D > from Lahore and Multan 2025,code/threshold_trace.py,1.7511031384615383
-+0.21,conclusion,the same if waiting must promise 1 percent more than selling (in words: a threshold of 1 percent removes most of it),results/threshold_trace.json,all 60 sales > 1 percent > R - D > from Lahore and Multan 2025,code/threshold_trace.py,0.21153633846153833
-+1.61,conclusion,recent errors minus distribution with seven of the eleven models,results/model_sets.json,contrasts > seven > R - D > mean,code/model_sets.py,1.6076349461538457
-+15.01,conclusion,"its largest harvest, 2022 (in words: with seven models the difference comes from other harvests)",results/model_sets.json,contrasts > seven > R - D > by_season > 2022,code/model_sets.py,15.0135386
-−0.20,conclusion,"its harvest of 2025, +22.76 with eleven models",results/model_sets.json,contrasts > seven > R - D > by_season > 2025,code/model_sets.py,-0.1956373999999994
-9,"abstract, conclusion","sales below the cost of production, safety-first rule, median",results/safety_proceeds.json,own > all > ways > median > below,code/safety_proceeds.py,9
-2,"abstract, conclusion",the same with the distribution (and with the recent errors),results/safety_proceeds.json,own > all > ways > recal > below,code/safety_proceeds.py,2
-7,"abstract, conclusion",the same when all methods share one fallback,results/safety_proceeds.json,shared > all > ways > recal > below,code/safety_proceeds.py,7
-4,conclusion,"shared fallback, without 2025, median",results/safety_proceeds.json,shared > without 2025 > ways > median > below,code/safety_proceeds.py,4
-3,conclusion,"shared fallback, without 2025, distribution",results/safety_proceeds.json,shared > without 2025 > ways > recal > below,code/safety_proceeds.py,3
+78,"abstract, conclusion","percent of this difference that comes from two sales of 2025 (abstract: ""mostly through two sales"")",results/decision_accounting.json,2025 > share_of_net_mean,code/decision_accounting.py,0.7833687832454229
+42,"abstract, conclusion","U.S. harvests, 1984 to 2025, in the registered test",external_us/results/us_results.json,all crops > primary > n,external_us/us_test.py,42
+−0.04,"abstract, conclusion","registered test: recent errors minus distribution, points of the harvest price",external_us/results/us_results.json,all crops > primary > mean,external_us/us_test.py,-0.037895947047188454
+−0.49,"abstract, conclusion",lower end of its combined 90 percent interval (above −1: not worse by more than one point),external_us/results/us_results.json,all crops > primary > wide90 > 0,external_us/us_test.py,-0.49292265814264147
++0.41,"abstract, conclusion",upper end of its combined 90 percent interval (below +1: equivalent within one point),external_us/results/us_results.json,all crops > primary > wide90 > 1,external_us/us_test.py,0.411722644634397
+−0.01,"abstract, conclusion",registered test: distribution minus median (in words: equivalent within one point),external_us/results/us_results.json,all crops > secondary > S1 > mean,external_us/us_test.py,-0.01106975237562063
+−0.35,"abstract, conclusion",lower end of its combined 90 percent interval,external_us/results/us_results.json,all crops > secondary > S1 > wide90 > 0,external_us/us_test.py,-0.35121886102305316
++0.31,"abstract, conclusion",upper end of its combined 90 percent interval,external_us/results/us_results.json,all crops > secondary > S1 > wide90 > 1,external_us/us_test.py,0.3096178352106838
+49,"abstract, conclusion","percent of U.S. sales below the reference price, safety-first rule, median",external_us/results/us_results.json,all crops > table4 > SF|base|median > below_reference_pct,external_us/us_test.py,48.9423076923077
+42,"abstract, conclusion",the same with the distribution,external_us/results/us_results.json,all crops > table4 > SF|base|recal > below_reference_pct,external_us/us_test.py,41.87056660270946
+45,"abstract, conclusion",the same with the distribution when all methods share one fallback,external_us/results/us_results.json,all crops > table4 > SF|common fallback|recal > below_reference_pct,external_us/us_test.py,45.364483400197685
+23.4,"abstract, conclusion","distance of these sales below the reference, percent of the harvest price, median (in words: the remaining shortfalls became deeper)",external_us/results/us_results.json,all crops > table4 > SF|base|median > depth_when_below_pct,external_us/us_test.py,23.407499367305267
+29.2,"abstract, conclusion",the same with the distribution,external_us/results/us_results.json,all crops > table4 > SF|base|recal > depth_when_below_pct,external_us/us_test.py,29.2100864639434
+24.9,"abstract, conclusion",the same with the distribution and a shared fallback,external_us/results/us_results.json,all crops > table4 > SF|common fallback|recal > depth_when_below_pct,external_us/us_test.py,24.853586229518466
+9,conclusion,"sales below the cost of production in Pakistan, safety-first rule, median",results/safety_proceeds.json,own > all > ways > median > below,code/safety_proceeds.py,9
+2,conclusion,the same with the distribution (and with the recent errors),results/safety_proceeds.json,own > all > ways > recal > below,code/safety_proceeds.py,2
+7,conclusion,the same when all methods share one fallback,results/safety_proceeds.json,shared > all > ways > recal > below,code/safety_proceeds.py,7
 94,conclusion,percent of the world-price model's gain over SARIMA that comes from two harvests (in words: nearly all),results/world_price_checks.json,concentration > two_year_share_pct,code/world_price_checks.py,93.86776548834962
