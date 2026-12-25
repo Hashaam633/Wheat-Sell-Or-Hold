@@ -1394,4 +1394,97 @@ for key, t in N['us_panel_info'].items():
             rr_ = ff_[m0_] / 100 + 0.05; best_[(c_, st__, s_)] = 100 * (max((p_ / ps_[0] * 0.997 ** k - 0.003 * k) / (1 + rr_) ** (k / 12) for k, p_ in enumerate(ps_)) - 1)
 chk('v1.26 U.S.: state-seasons with a missing sale month', miss_, len(A_['left_out']), tol=0.5); chk('v1.26 U.S.: state-seasons with all prices', len(best_), A_['state_seasons'], tol=0.5); chk('v1.26 U.S.: the best month in hindsight', mv(yearly_us(best_)), UX_['forecasts']['best month in hindsight over a harvest sale'], tol=1e-4)
 
-print('\nALL MATCH' if all(ok_all) else '\nSOME MISMATCH', f'({sum(ok_all)}/{len(ok_all)})')
+# ---- v1.27: checks after the outside audit of v1.25 (docs/analysis_spec_v1.27.md)
+# (a) the month at the edge of the window, with the second program: o' > o - (W + 1) instead of o' > o - W
+WE = N['window_edge']; spread27 = SCM.spread; memo27 = {}; sale27 = {('recal', c): SCM.monthly_rule('recal', *c) for c in cells} | {('median', c): SCM.monthly_rule('median', *c) for c in cells}
+def window27(w_):
+    def f(o, h, window):
+        if (o, h, w_) not in memo27: memo27[(o, h, w_)] = spread27(o, h, w_)
+        return memo27[(o, h, w_)]
+    return f
+for w_ in (24, 36, 48, 60):
+    got = {}
+    for lab, e_ in (('window of the paper', 0), ('with the month at the edge', 1)):
+        SCM.spread = window27(w_ + e_); got[e_] = {c: SCM.monthly_rule('pr36', *c) for c in cells}; t = WE[str(w_)][lab]
+        for o_, name in (('recal', 'minus the distribution'), ('median', 'minus the median')):
+            y = [mv([100 * (got[e_][c][1] - sale27[(o_, c)][1]) for c in cells if c[1] == s_]) for s_ in S]; iv = SCM.interval(y)
+            chk(f'v1.27 {w_} months, {lab}, {name}', mv(y), t[name]['mean'], tol=1e-4); chk(f'v1.27 {w_} months, {lab}, {name}: without 2025', mv(y[:-1]), t[name]['without_2025'], tol=1e-4)
+            for i_ in (0, 1): chk(f'v1.27 {w_} months, {lab}, {name}: end {i_}', iv[i_], t[name]['ci90'][i_], tol=2e-3)
+        chk(f'v1.27 {w_} months, {lab}: same month as the distribution', sum(got[e_][c][0] == sale27[('recal', c)][0] for c in cells), t['same month as the distribution'], tol=0.5)
+        for q_, sh_ in (('below cost, own fallback', False), ('below cost, shared fallback', True)):
+            z = [SCM.safety_rule('pr36', *c, sh_) for c in cells]; chk(f'v1.27 {w_} months, {lab}: {q_}', sum(v < b_ - 1e-12 for _, v, b_ in z), t[q_], tol=0.5)
+    ch_ = {c: 100 * (got[1][c][1] - got[0][c][1]) for c in cells if got[1][c][0] != got[0][c][0]}; t = {(x['market'], x['season']): x['difference'] for x in WE[str(w_)]['sales in another month']}
+    chk(f'v1.27 {w_} months: sales in another month', len(ch_), len(t), tol=0.5)
+    for c, v in ch_.items(): chk(f'v1.27 {w_} months, {c[0]} {c[1]}', v, t.get(c), tol=1e-4)
+SCM.spread = spread27
+# (b) power for both readings of H1, with other random draws; the cap from the binomial distribution
+def power27(d, shift, reps=6000):
+    g_ = SCM.np.random.default_rng(99); d = SCM.np.array(d); x = (d - d.mean())[g_.integers(0, 13, (reps, 13))] + shift; pat = SCM.np.array(list(itertools.product([1.0, -1.0], repeat=13)))
+    return float(SCM.np.mean([((x[i:i + 200] @ pat.T) >= x[i:i + 200].sum(axis=1)[:, None] - 1e-9).mean(axis=1) <= 0.05 for i in range(0, reps, 200)]))
+hc_ = [sce('ens+R', 'prob', s_) - sce('ens+R', 'point', s_) for s_ in S]; hv_ = [100 * (mv(acc[('ens+R', 'prob', s_)]) - mv(acc[('ens+R', 'point', s_)])) for s_ in S]
+for d, key in ((hc_, 'H1: ens+R prob - point'), (hv_, 'H1: ens+R prob - point, mean value')):
+    t = N['power'][key]; chk(f'v1.27 {key}: mean', mv(d), t['observed_mean_pp'], tol=1e-4); chk(f'v1.27 {key}: power at the stated effect', power27(d, t['mde80_signflip_pp']), 0.80, tol=0.025)
+    chk(f'v1.27 {key}: power 0.3 points below it', power27(d, t['mde80_signflip_pp'] - 0.3) < 0.80, True, tol=0.5); chk(f'v1.27 {key}: cap', sum(math.comb(13, i_) * (5 / 13) ** i_ * (8 / 13) ** (13 - i_) for i_ in range(5, 14)), t['power_cap'], tol=1e-9)
+# (c) advice across the trainings of the networks, and close calls
+AS_ = N['advice_stability']; run5 = [f'paper_seed{i_}' for i_ in range(1, 6)]; run15 = [f'{v_}_seed{i_}' for v_ in ('paper', 'no_average', 'larger') for i_ in range(1, 6)]
+def closest27(way, m, s_):
+    may = SCM.month(f'{s_}-05'); r = SCM.policy[may] + 0.05; p0 = SCM.price[(m, may)]; g_ = []
+    for k in range(8):
+        now = SCM.price[(m, may + k)] / p0; v = float(SCM.net(now, k, r)); best = max(1 / float((1 / SCM.net(now * SCM.ratios(way, m, may + k, j - k), j, r).clip(min=1e-6)).mean()) for j in range(k + 1, 9))
+        g_.append(abs(100 * (best / v - 1)))
+        if v >= best: break
+    return min(g_)
+for w in ('median', 'recal', 'pr36'):
+    near = {c: closest27(w, *c) for c in cells}
+    for g_, rr in (('five', run5), ('fifteen', run15)):
+        mon = {c: len({drs[(r_, w, *c)][0] for r_ in rr}) for c in cells}; dif = {c: mv([100 * abs(drs[(a, w, *c)][1] - drs[(b_, w, *c)][1]) for a, b_ in itertools.combinations(rr, 2)]) for c in cells}
+        rg_ = {c: 100 * (max(drs[(r_, w, *c)][1] for r_ in rr) - min(drs[(r_, w, *c)][1] for r_ in rr)) for c in cells}; ch_ = [c for c in cells if mon[c] > 1]; t = AS_['change'][w][g_]
+        for q_, v in (('market_seasons', len(ch_)), ('most_months', max(mon.values())), ('difference_when_changing', mv([dif[c] for c in ch_])), ('difference_all', mv(list(dif.values()))), ('range_when_changing', mv([rg_[c] for c in ch_])), ('largest_range', max(rg_.values()))): chk(f'v1.27 {w}, {g_} runs: {q_}', v, t[q_], tol=1e-4)
+        for x_ in (0.5, 1.0, 2.0):
+            t = AS_['close calls'][w][f'{x_:g} percent']; chk(f'v1.27 {w}, {x_:g} percent: close calls', sum(v < x_ for v in near.values()), t['close'], tol=0.5)
+            chk(f'v1.27 {w}, {g_} runs, {x_:g} percent: changing if close', sum(near[c] < x_ for c in ch_), t[g_]['changing_if_close'], tol=0.5); chk(f'v1.27 {w}, {g_} runs, {x_:g} percent: changing if not', sum(near[c] >= x_ for c in ch_), t[g_]['changing_if_not'], tol=0.5)
+for lab, t in AS_['two ways in the run of the paper'].items():
+    wa, wb = lab.split(' - '); x = [100 * (drs[('stored', wa, *c)][1] - drs[('stored', wb, *c)][1]) for c in cells if drs[('stored', wa, *c)][0] != drs[('stored', wb, *c)][0]]
+    for q_, v in (('different', len(x)), ('better', sum(v > 0 for v in x)), ('worse', sum(v < 0 for v in x)), ('mean_absolute', mv([abs(v) for v in x]))): chk(f'v1.27 {lab}: {q_}', v, t[q_], tol=1e-4)
+chk('v1.27 runs in which distribution and median differ before 2020', sum(any(drs[(r_, 'recal', *c)][0] != drs[(r_, 'median', *c)][0] for c in cells if c[1] < 2020) for r_ in run15), AS_['runs in which distribution and median differ before 2020'], tol=0.5)
+# (d) forecast levels at or below zero in the stored forecasts
+n_, low_ = 0, []
+for f27 in ('local_forecasts.csv.gz', 'colab_forecasts.csv.gz'):
+    with gzip.open(B + f27, 'rt', newline='') as f_:
+        g_ = csv.reader(f_); hd = next(g_); i0 = hd.index('q0.05')
+        for r in g_:
+            n_ += 1
+            if min(map(float, r[i0:i0 + 19])) <= 0: low_.append((r[hd.index('model')], r[hd.index('unique_id')], r[hd.index('origin')], int(r[hd.index('h')])))
+t = N['forecast_audit']['levels at or below zero']; chk('v1.27 stored forecasts', n_, t['forecasts'], tol=0.5); chk('v1.27 forecasts with a level at or below zero', len(low_), len(t['affected']), tol=0.5)
+chk('v1.27 the same forecasts', sorted(low_) == sorted((x['model'], x['series'], x['origin'], x['lead']) for x in t['affected']), True, tol=0.5)
+# (e) the U.S. sales with the month at the edge: means and counts from the stored sales, the rest from the second program
+UE_ = N['us_edge']; ue_ = {}
+with gzip_.open(UF_ + 'results/us_edge_rows.csv.gz', 'rt', newline='') as f_:
+    for r in csv_.DictReader(f_): ue_.setdefault(r['rule'] if r['rule'] == 'B' else r['variant'], {})[(r['crop'], r['unique_id'], int(r['season']))] = (float(r['V']), int(float(r['k'])), float(r['b']) if r['b'] else None)
+Eb = ue_['B']; t36 = UE_['main comparison']['36']
+def edge_us(lab, x, t):
+    x = [0.0 if abs(v) < 1e-9 else v for v in x]; chk(f'v1.27 U.S., {lab}', mv(x), t['mean'], tol=1e-4); chk(f'v1.27 U.S., {lab}: median', st_.median(x), t['median'], tol=1e-4)
+    for q_, v in (('positive', sum(z > 0 for z in x)), ('negative', sum(z < 0 for z in x)), ('zero', sum(z == 0 for z in x))): chk(f'v1.27 U.S., {lab}: years {q_}', v, t[q_], tol=0.5)
+edge_us('with the edge, recent errors minus distribution', yearly_us(diff_us(Eb, mD_)), t36['with the month at the edge']); edge_us('with the edge, recent errors minus median', yearly_us(diff_us(Eb, mM_)), t36['with the month at the edge, minus the median'])
+edge_us('with the edge, recent errors minus all past errors', yearly_us(diff_us(Eb, main_us('pr'))), UE_['U2 with 36 months']['with the month at the edge'])
+for c_ in CR_: edge_us(f'with the edge, {c_}', yearly_us(diff_us(only_us(Eb, (c_,)), only_us(mD_, (c_,))), (c_,)), UE_['crops']['with the month at the edge'][c_])
+x = [100 * (Eb[k][0] - mE_[k][0]) for k in Eb if Eb[k][1] != mE_[k][1]]; t = UE_['sales in another month']['36']
+for q_, v in (('state_seasons', len(x)), ('of', len(Eb)), ('better', sum(v > 1e-9 for v in x)), ('worse', sum(v < -1e-9 for v in x)), ('mean_absolute', mv([abs(v) for v in x]))): chk(f'v1.27 U.S., sales in another month: {q_}', v, t[q_], tol=1e-4)
+for v_ in ('base', 'common fallback'):
+    be_ = {k: 100.0 * (z[0] < z[2] - 1e-12) for k, z in ue_[v_].items()}; bm_ = {k: 100.0 * (z[0] < z[2] - 1e-12) for k, z in ur_[('ens', 'SF', v_, '', 'median')].items()}; t = UE_['sales below the reference price']['with the month at the edge'][v_]
+    chk(f'v1.27 U.S., {v_}: share below the reference price', mv(yearly_us(be_)), t['share_pct'], tol=1e-4); edge_us(f'{v_}: median minus recent errors', yearly_us({k: bm_[k] - be_[k] for k in be_}), t)
+ed_ = UC_['edge']; chk('v1.27 U.S., second program: sales that differ', ed_['different'], 0, tol=0.5); chk('v1.27 U.S., second program: case', ed_['case'], t36['with the month at the edge']['case'], tol=0.5)
+for i_ in (0, 1): chk(f'v1.27 U.S., second program: combined interval, end {i_}', ed_['combined'][i_], t36['with the month at the edge']['wide90'][i_], tol=0.01)
+for w_ in (24, 48, 60): chk(f'v1.27 U.S., second program: mean with {w_} months', ed_[f'mean with {w_} months'], UE_['main comparison'][str(w_)]['with the month at the edge']['mean'], tol=1e-4)
+for w_ in (24, 36, 48, 60): t = UE_['main comparison'][str(w_)]['window of the program']; z = US_['all crops']['primary'] if w_ == 36 else US_['all crops']['robustness'][f'errors of {w_} months|pr{w_} - recal']; chk(f'v1.27 U.S., {w_} months: the registered difference', t['mean'], z['mean'], tol=1e-5)
+# (f) the contribution of every changed sale to H1 and to the lead of the recent errors (values from the second program)
+nm_ = {s_: sum(c[1] == s_ for c in cells) for s_ in S}; q_all = N['three_way_cases']
+for q in q_all:
+    v = {w: 100 * drs[('stored', w, q['market'], q['season'])][1] for w in ('median', 'recal', 'pr36')}; lab = f"{q['market']} {q['season']}"
+    chk(f'v1.27 {lab}: contribution to distribution minus median', (v['recal'] - v['median']) / nm_[q['season']] / 13, q['contribution_d_minus_m'], tol=1e-5)
+    chk(f'v1.27 {lab}: contribution to recent errors minus distribution', (v['pr36'] - v['recal']) / nm_[q['season']] / 13, q['contribution_r_minus_d'], tol=1e-5)
+chk('v1.27 the contributions add up to H1', sum(q['contribution_d_minus_m'] for q in q_all), mv(hv_), tol=1e-4); chk('v1.27 sales behind H1', sum(q['contribution_d_minus_m'] != 0 for q in q_all), 8, tol=0.5)
+
+print('\nALL MATCH' if ok_all and all(ok_all) else '\nSOME MISMATCH', f'({sum(ok_all)}/{len(ok_all)})')
+if not ok_all or not all(ok_all):                              # since v1.27 a failed check, or no check at all, stops run_all.sh
+    raise SystemExit(1)

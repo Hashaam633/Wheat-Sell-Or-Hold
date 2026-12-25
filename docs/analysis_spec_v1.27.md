@@ -66,3 +66,9 @@ counts such levels in all stored forecast files and stops if one of them is scor
 - `requirements-tests.txt` names the version of pytest. `requirements.txt` is one of the 21 registered files and stays as it is.
 - New unit tests: a forecast issued 35 months before the decision counts and one issued 36 months before does not, an outcome that is not
   yet known never counts (both programs, both countries), and a sale value exactly at the cost of production is not below it.
+
+## 6. Added when the results were known
+
+- Table S20 of the supplement now also gives the contribution of each of the eight changed sales to H1; the audit lists the same numbers.
+- `external_us/check_us.py`, the second program for the U.S. test, also computes the other reading of the window (all 5,292 sales with 36 months, and
+  the means with 24, 48 and 60).

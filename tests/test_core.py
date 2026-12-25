@@ -351,3 +351,43 @@ def test_the_seven_cases_of_the_us_protocol():
     assert [CU.row_of_table(*e) for e in examples] == [1, 2, 3, 4, 5, 6, 7]
     J = __import__('json').load(open(os.path.join(CU.RES, 'us_results.json')))
     assert [CU.row_of_table(*J[c]['primary']['wide90']) for c in ('all crops', 'wheat', 'corn', 'soybeans')] == [1, 6, 5, 1]
+
+
+def test_recent_errors_were_issued_at_most_35_months_ago_and_their_outcome_is_known(monkeypatch):
+    import point_risk as PR
+    monkeypatch.setattr(PR, 'WINDOWS', {'pr': None, 'pr36': 36})
+    now, h = pd.Period('2020-06', 'M'), 3; col = ['model', 'unique_id', 'o', 'h', 't', 'e']
+    base = [('m', u, now - lag, h, now - lag + h, 0.01 * i) for i, (u, lag) in enumerate(itertools.product('abcde', range(5, 12)))]
+    D = pd.DataFrame({'unique_id': ['a'], 'o': [now], 'h': [h], **{c: [0.0] for c in DV.QC}})
+
+    def used(way, *lags):                                                   # number of errors behind the advice of June 2020 at a lead of three months
+        return PR.pr_quantiles(pd.DataFrame(base + [('m', 'a', now - k, h, now - k + h, 9.9) for k in lags], columns=col), D)[way][1]
+    assert used('pr36') == 35 and used('pr36', 35) == 36                   # issued in July 2017: counts
+    assert used('pr36', 36) == 35 and used('pr', 36) == 36                 # issued in June 2017: only in the window of all errors
+    assert used('pr36', 3) == 36 and used('pr36', 2) == used('pr', 2) == 35   # outcome of June 2020 known, outcome of July 2020 not yet
+
+
+@pytest.mark.stored_results
+def test_both_second_programs_use_the_same_window(monkeypatch):
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'external_us'))
+    import check_us as CU                                         # both read stored files when they are imported; the errors here are made up
+    import second_chain as SC
+    now, h = 12 * 2020 + 5, 3; err = [(now - lag, 0.1 * (i % 7) + 0.01 * i) for i, lag in enumerate([2, 3, 4, 7, 12, 20, 28, 34, 35, 36, 37, 48])]
+    monkeypatch.setattr(SC, 'errors', {h: [(a, a + h, x) for a, x in err]})
+    C = object.__new__(CU.Crop); C.err, C.memo = {h: (np.array([a for a, _ in err]), np.array([x for _, x in err]))}, {}
+    for window, lags in ((36, range(3, 36)), (37, range(3, 37)), (None, range(3, 100))):                      # 37: the month at the edge counts as well
+        x = np.array([v for a, v in err if now - a in lags]); expected = np.quantile(x, DV.QL) - np.median(x)
+        assert np.allclose(SC.spread(now, h, window), expected) and np.allclose(C.spread(now, h, window), expected)
+
+
+def test_a_value_exactly_at_the_cost_is_not_below_it(monkeypatch):
+    import safety_first as SFm
+    monkeypatch.setattr(DV, 'C_STORE', 0.0)
+    R = np.ones(9); b = 0.9
+
+    def month(levels):                                                      # one later month is as good as the price now or a little better; it is safe if at most 10 of 100 levels are below b
+        x = np.full((8, 100), 0.5); x[0] = levels
+        return SFm.decide_sf(R, {'d': {k: x[: 8 - k] for k in range(8)}}, 0.0, 0.0, 'd', b, 0.10)[1]
+    ten, at = np.r_[np.full(10, 0.8), np.full(90, 1.2)], np.r_[np.full(10, 0.8), b, np.full(89, 1.2)]
+    assert month(ten) > 0 and month(at) > 0                                 # ten levels below, and one more exactly at the cost: still safe, so he waits
+    assert month(np.r_[np.full(11, 0.8), np.full(89, 1.2)]) == 0            # eleven below: not safe, and selling now is

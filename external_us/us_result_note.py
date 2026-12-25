@@ -1,7 +1,7 @@
 """
 Writes external_us/RESULT.md, the short report of the registered U.S. test (step 4 of the order of work in PROTOCOL.md). Every number is
 read from results/us_results.json and results/check_us.json; the numbers that were chosen after the result was known come from
-results/us_extra.json and are marked. Not one of the 21 registered files (added on December 26, 2026).
+results/us_extra.json and results/us_edge.json and are marked. Not one of the 21 registered files (added on December 26, 2026).
 """
 import hashlib
 import json
@@ -16,6 +16,7 @@ p4 = lambda v: f'{v:.4f}' if v < 0.1 else f'{v:.2f}'
 sha = lambda path: hashlib.sha256(open(path, 'rb').read()).hexdigest()
 left = {c: sum(r['crop'] == c for r in A['left_out']) for c in ('wheat', 'corn', 'soybeans')}
 own, shared = 'SF|base|', 'SF|common fallback|'
+Y = json.load(open(os.path.join(RES, 'us_edge.json'))); EDGE = 'with the month at the edge'; G = Y['main comparison']['36'][EDGE]                 # v1.27
 assert P['verdict'].startswith('case 1') and Z['different'] == 0 and all(r['reason'] == 'a sale month without a published price' for r in A['left_out'])
 
 TEXT = f"""# Result of the Registered Test on U.S. Wheat, Corn and Soybean Prices
@@ -71,6 +72,8 @@ The simple method (the median forecast with the spread of its own recent errors)
 Single crops: wheat {sg(J['wheat']['primary']['mean'])} ({iv(J['wheat']['primary']['wide90'])}), corn {sg(J['corn']['primary']['mean'])} ({iv(J['corn']['primary']['wide90'])}), soybeans {sg(J['soybeans']['primary']['mean'])} ({iv(J['soybeans']['primary']['wide90'])}). In all other settings that Section 7 of the protocol lists (expected utility, decisions one month earlier, doubled storage cost, γ of 0, 1 and 4, both halves of the period, errors of 24, 48 and 60 months and all errors, each of the seven models alone) the interval of the main difference includes zero. The online supplement of the paper gives every one of these results, with the states, the scores, the fixed selling month and the screen.
 
 Added after the result was known: the safety-first rule makes shortfalls rarer, not smaller. With the rule’s own fallback the sales that still fell below the reference price missed it by {T4[own + 'recal']['depth_when_below_pct']:.1f} percent of the harvest price with the distribution and by {T4[own + 'median']['depth_when_below_pct']:.1f} with the median, and the average shortfall over all sales rose from {X['shortfall']['base']['ways']['median']['average']:.1f} to {X['shortfall']['base']['ways']['recal']['average']:.1f} percent. With the shared fallback it fell to {X['shortfall']['common fallback']['ways']['recal']['average']:.1f} percent.
+
+The protocol’s words “the previous 36 months” can be read in two ways. The registered program counts forecasts issued at most 35 months before the decision. With those issued exactly 36 months before counted as well, the main difference is {sg(G['mean'])} points ({iv(G['wide90'])}), again case {G['case']}; {Y['sales in another month']['36']['state_seasons']} of {Y['sales in another month']['36']['of']:,} sales fall in another month, and for wheat alone the difference is {sg(Y['crops'][EDGE]['wheat']['mean'])} ({iv(Y['crops'][EDGE]['wheat']['wide90'])}).
 
 ## 6. Checksums (SHA-256)
 

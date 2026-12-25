@@ -52,6 +52,8 @@ Single crops: wheat −0.55 (−1.10 to −0.04), corn +0.38 (−0.40 to +1.24),
 
 Added after the result was known: the safety-first rule makes shortfalls rarer, not smaller. With the rule’s own fallback the sales that still fell below the reference price missed it by 29.2 percent of the harvest price with the distribution and by 23.4 with the median, and the average shortfall over all sales rose from 11.5 to 12.2 percent. With the shared fallback it fell to 11.3 percent.
 
+The protocol’s words “the previous 36 months” can be read in two ways. The registered program counts forecasts issued at most 35 months before the decision. With those issued exactly 36 months before counted as well, the main difference is +0.02 points (−0.45 to +0.49), again case 1; 96 of 1,768 sales fall in another month, and for wheat alone the difference is −0.37 (−0.98 to +0.18).
+
 ## 6. Checksums (SHA-256)
 
 - data/nass_prices_received_wheat.csv: 681ef54d457329c806800b039defb7562ac657b4c17a30542e23ca1fa32cf829

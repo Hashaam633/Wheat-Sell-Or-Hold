@@ -1,15 +1,19 @@
 """
 Added in v1.22: records how a full run was made, so that a reader can tell what was rebuilt and from what.
 
-Writes docs/run_manifest_v1.26.json: the commit, the commands, the processor and the matrix routines (OpenBLAS kernels) actually in
+Writes docs/run_manifest_v1.27.json: the commit, the commands, the processor and the matrix routines (OpenBLAS kernels) actually in
 use, the versions of Python and of the packages in requirements.txt, the fixed random seeds, and SHA-256 checksums of every input
 file (data/, the stored GPU forecasts in results/colab_raw/ and results/deep_refits/, the numbers of the Apple computer, the notebook, and the
-downloads and stored results of the U.S. test) and of every result and figure.
+downloads and stored results of the U.S. test) and of every result and figure. Since v1.27 it also holds the checksum of the content of every
+compressed file (the bytes of such a file change with the time stamp inside it, the content does not) and names the outputs that are rebuilt
+by the run but not stored in the repository. python code/check_manifest.py compares a copy of the repository with the record by both.
 Usage, from the repository root after bash run_all.sh:  python code/run_manifest.py [minutes the run took] [a note on the run]
 """
 import datetime
+import gzip
 import hashlib
 import json
+import lzma
 import os
 import platform
 import re
@@ -20,9 +24,10 @@ from importlib import metadata
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 
 
-def sha(path):
+def sha(path, content=False):
+    """SHA-256 of a file, or with content=True of what a .gz or .xz file holds."""
     h = hashlib.sha256()
-    with open(path, 'rb') as f:
+    with (gzip.open if content and path.endswith('.gz') else lzma.open if content and path.endswith('.xz') else open)(path, 'rb') as f:
         for block in iter(lambda: f.read(1 << 20), b''):
             h.update(block)
     return h.hexdigest()
@@ -64,12 +69,13 @@ def seeds():
     return out
 
 
-US = ('external_us/results/us_extra.json', 'external_us/results/check_us_from_ensemble.json')          # rebuilt by run_all.sh from the stored results of the U.S. test (v1.26)
+US = ('external_us/results/us_extra.json', 'external_us/results/us_edge.json', 'external_us/results/us_edge_rows.csv.gz',
+      'external_us/results/check_us_from_ensemble.json')                                                # rebuilt by run_all.sh from the stored results of the U.S. test (v1.26, v1.27)
 
 if __name__ == '__main__':
     cpu = next((line.split(':')[1].strip() for line in open('/proc/cpuinfo') if line.startswith('model name')), None) if os.path.exists('/proc/cpuinfo') else platform.processor()
     flags = open('/proc/cpuinfo').read() if os.path.exists('/proc/cpuinfo') else ''
-    pk = [re.split(r'[=<>~ ]', line.strip())[0] for line in open(os.path.join(ROOT, 'requirements.txt')) if line.strip() and not line.startswith('#')]
+    pk = [re.split(r'[=<>~ ]', line.strip())[0] for f in ('requirements.txt', 'requirements-tests.txt') for line in open(os.path.join(ROOT, f)) if line.strip() and not line.startswith('#')]
     M = dict(written=datetime.date.today().isoformat(), commit=git('rev-parse', 'HEAD'), uncommitted_changes=bool(git('status', '--porcelain', '--', 'code', 'data', 'run_all.sh')),
              commands=['OPENBLAS_CORETYPE=SkylakeX bash run_all.sh', 'python code/run_manifest.py'], minutes=float(sys.argv[1]) if len(sys.argv) > 1 else None, note=sys.argv[2] if len(sys.argv) > 2 else None,
              python=platform.python_version(), system=platform.platform(), cpu=cpu, cores=os.cpu_count(), avx512=' avx512f' in flags, openblas_coretype=os.environ.get('OPENBLAS_CORETYPE'), blas=blas(),
@@ -77,5 +83,8 @@ if __name__ == '__main__':
              recomputed='every file in results/ and figures/ except the stored GPU forecasts in results/colab_raw/ (DeepAR, temporal fusion transformer, Chronos-Bolt, Chronos-2, TimesFM 2.5) and in results/deep_refits/ (15 new trainings of the first two), the registration files results/prospective_*_registration.json, the archives of earlier drafts, the computing time in results/screen_timing.json, which is measured once, and the stored refits of the two networks in results/network_row_refits.csv.gz (code/unit_check_networks.py --train). The registered U.S. test is not run again (external_us/run_us.sh); only its descriptive additions and its second program are, from the stored files',
              inputs={**tree('data'), **tree('results/colab_raw'), **tree('results/deep_refits'), **tree('docs/rerun_apple_m1', ('docs/rerun_apple_m1/differences.csv', 'docs/rerun_apple_m1/README.md')), **tree('colab'), **tree('external_us/data'), **tree('external_us/results', US)},
              outputs={**tree('results', ('results/colab_raw', 'results/deep_refits/', 'results/archive_')), **tree('figures'), **{p: sha(os.path.join(ROOT, p)) for p in US}})
-    json.dump(M, open(os.path.join(ROOT, 'docs', 'run_manifest_v1.26.json'), 'w'), indent=1)
+    files = {**M['inputs'], **M['outputs']}; stored = set((git('ls-files') or '').split('\n'))
+    M['contents'] = {p: sha(os.path.join(ROOT, p), True) for p in files if p.endswith(('.gz', '.xz'))}
+    M['rebuilt but not stored in the repository'] = sorted(p for p in M['outputs'] if p not in stored) if len(stored) > 1 else None
+    json.dump(M, open(os.path.join(ROOT, 'docs', 'run_manifest_v1.27.json'), 'w'), indent=1)
     print(len(M['inputs']), 'inputs,', len(M['outputs']), 'outputs; commit', M['commit'], '; kernels', M['blas'])

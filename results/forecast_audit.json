@@ -1,4 +1,21 @@
 {
+ "levels at or below zero": {
+  "forecasts": 573408,
+  "affected": [
+   {
+    "model": "deepar",
+    "series": "pbs_whsl_Lahore",
+    "origin": "2025-04",
+    "lead": 12,
+    "levels": 1,
+    "outcome_known": false
+   }
+  ],
+  "refits of the networks": {
+   "forecasts": 322920,
+   "with a level below 1 percent of the price": 28
+  }
+ },
  "switch_forecasts": [
   {
    "market": "Lahore",

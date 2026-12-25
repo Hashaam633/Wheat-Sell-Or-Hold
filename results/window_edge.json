@@ -1,0 +1,294 @@
+{
+ "24": {
+  "window of the paper": {
+   "minus the distribution": {
+    "mean": -0.6015931230769229,
+    "ci90": [
+     -3.5345668666666654,
+     2.3531571600000007
+    ],
+    "without_2025": -0.6354227666666666
+   },
+   "minus the median": {
+    "mean": -0.9645681538461536,
+    "ci90": [
+     -2.756113333333333,
+     0.882959333333333
+    ],
+    "without_2025": -0.40342233333333316
+   },
+   "same month as the distribution": 42,
+   "below cost, own fallback": 7,
+   "below cost, shared fallback": 7
+  },
+  "with the month at the edge": {
+   "minus the distribution": {
+    "mean": 0.06262733846153834,
+    "ci90": [
+     -2.87962784,
+     3.00909868
+    ],
+    "without_2025": 0.08414939999999982
+   },
+   "minus the median": {
+    "mean": -0.3003476923076922,
+    "ci90": [
+     -2.2662069999999996,
+     1.6226531599999994
+    ],
+    "without_2025": 0.31614983333333324
+   },
+   "same month as the distribution": 41,
+   "below cost, own fallback": 7,
+   "below cost, shared fallback": 7
+  },
+  "sales in another month": [
+   {
+    "market": "Multan",
+    "season": 2018,
+    "month": "November",
+    "month_with_edge": "December",
+    "difference": -1.357377000000004
+   },
+   {
+    "market": "Peshawar",
+    "season": 2020,
+    "month": "May",
+    "month_with_edge": "July",
+    "difference": 25.42649699999999
+   },
+   {
+    "market": "Peshawar",
+    "season": 2021,
+    "month": "November",
+    "month_with_edge": "January",
+    "difference": 2.2666819999999976
+   },
+   {
+    "market": "Peshawar",
+    "season": 2022,
+    "month": "November",
+    "month_with_edge": "October",
+    "difference": 2.1503080000000008
+   },
+   {
+    "market": "Karachi",
+    "season": 2023,
+    "month": "October",
+    "month_with_edge": "September",
+    "difference": 6.298578999999993
+   },
+   {
+    "market": "Karachi",
+    "season": 2024,
+    "month": "July",
+    "month_with_edge": "May",
+    "difference": 8.389641000000003
+   }
+  ],
+  "safety-first sales in another month": {
+   "k_SF": 1,
+   "k_shared": 1
+  }
+ },
+ "36": {
+  "window of the paper": {
+   "minus the distribution": {
+    "mean": 2.235349653846153,
+    "ci90": [
+     -1.3837611875000009,
+     6.002647964285714
+    ],
+    "without_2025": 0.524600391666666
+   },
+   "minus the median": {
+    "mean": 1.8723746230769223,
+    "ci90": [
+     -0.32898004166666667,
+     4.205271237499999
+    ],
+    "without_2025": 0.7566008249999995
+   },
+   "same month as the distribution": 42,
+   "below cost, own fallback": 2,
+   "below cost, shared fallback": 7
+  },
+  "with the month at the edge": {
+   "minus the distribution": {
+    "mean": 2.03352593076923,
+    "ci90": [
+     -1.9244574375,
+     6.1057943875
+    ],
+    "without_2025": 0.3059580249999995
+   },
+   "minus the median": {
+    "mean": 1.6705508999999994,
+    "ci90": [
+     -0.6332264357142856,
+     4.157343039999998
+    ],
+    "without_2025": 0.5379584583333329
+   },
+   "same month as the distribution": 41,
+   "below cost, own fallback": 2,
+   "below cost, shared fallback": 7
+  },
+  "sales in another month": [
+   {
+    "market": "Multan",
+    "season": 2019,
+    "month": "June",
+    "month_with_edge": "August",
+    "difference": -2.343459999999986
+   },
+   {
+    "market": "Lahore",
+    "season": 2020,
+    "month": "June",
+    "month_with_edge": "July",
+    "difference": 7.3589879999999885
+   },
+   {
+    "market": "Peshawar",
+    "season": 2024,
+    "month": "July",
+    "month_with_edge": "January",
+    "difference": -18.13406999999999
+   }
+  ],
+  "safety-first sales in another month": {
+   "k_SF": 2,
+   "k_shared": 2
+  }
+ },
+ "48": {
+  "window of the paper": {
+   "minus the distribution": {
+    "mean": 0.6360719461538458,
+    "ci90": [
+     -1.4996568400000003,
+     2.739376358333333
+    ],
+    "without_2025": 0.06385455833333313
+   },
+   "minus the median": {
+    "mean": 0.27309691538461517,
+    "ci90": [
+     -0.6609329750000005,
+     1.1957441799999997
+    ],
+    "without_2025": 0.29585499166666646
+   },
+   "same month as the distribution": 44,
+   "below cost, own fallback": 2,
+   "below cost, shared fallback": 7
+  },
+  "with the month at the edge": {
+   "minus the distribution": {
+    "mean": 0.5391707307692306,
+    "ci90": [
+     -1.719942666666667,
+     2.739376358333333
+    ],
+    "without_2025": -0.04112175833333335
+   },
+   "minus the median": {
+    "mean": 0.17619569999999987,
+    "ci90": [
+     -0.8719992416666669,
+     1.1921767099999991
+    ],
+    "without_2025": 0.19087867499999986
+   },
+   "same month as the distribution": 44,
+   "below cost, own fallback": 2,
+   "below cost, shared fallback": 7
+  },
+  "sales in another month": [
+   {
+    "market": "Karachi",
+    "season": 2023,
+    "month": "September",
+    "month_with_edge": "October",
+    "difference": -6.298578999999993
+   }
+  ],
+  "safety-first sales in another month": {
+   "k_SF": 0,
+   "k_shared": 0
+  }
+ },
+ "60": {
+  "window of the paper": {
+   "minus the distribution": {
+    "mean": -0.2693019884615384,
+    "ci90": [
+     -2.3558139499999995,
+     1.8499056785714287
+    ],
+    "without_2025": -0.27544070416666666
+   },
+   "minus the median": {
+    "mean": -0.6322770192307693,
+    "ci90": [
+     -1.9257178999999998,
+     0.5547040999999997
+    ],
+    "without_2025": -0.04344027083333346
+   },
+   "same month as the distribution": 46,
+   "below cost, own fallback": 3,
+   "below cost, shared fallback": 8
+  },
+  "with the month at the edge": {
+   "minus the distribution": {
+    "mean": -0.8356273730769228,
+    "ci90": [
+     -3.5298482799999995,
+     1.7628670999999996
+    ],
+    "without_2025": -0.8889598708333332
+   },
+   "minus the median": {
+    "mean": -1.1986024038461536,
+    "ci90": [
+     -2.6537061999999993,
+     0.31601922857142856
+    ],
+    "without_2025": -0.6569594374999999
+   },
+   "same month as the distribution": 44,
+   "below cost, own fallback": 3,
+   "below cost, shared fallback": 8
+  },
+  "sales in another month": [
+   {
+    "market": "Multan",
+    "season": 2019,
+    "month": "June",
+    "month_with_edge": "May",
+    "difference": -4.811813999999992
+   },
+   {
+    "market": "Karachi",
+    "season": 2023,
+    "month": "September",
+    "month_with_edge": "October",
+    "difference": -6.298578999999993
+   },
+   {
+    "market": "Peshawar",
+    "season": 2024,
+    "month": "May",
+    "month_with_edge": "January",
+    "difference": -25.700756999999996
+   }
+  ],
+  "safety-first sales in another month": {
+   "k_SF": 0,
+   "k_shared": 0
+  }
+ },
+ "issued, months before the decision": "for a waiting time of h months: h to W - 1; with the edge: h to W"
+}
