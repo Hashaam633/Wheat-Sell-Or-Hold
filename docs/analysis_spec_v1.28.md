@@ -41,3 +41,75 @@ crop, then over the three crops. Written as a table with one row per harvest and
 A program compares the 21 registered files with the checksums in the registered PDF (`external_us/registered_checksums.txt`, copied from it), the
 downloaded files with the checksums that the run wrote before it started, and the stored results with those that it wrote at the end; and it checks
 the order of the times. What only a person can check on the page of the registration is listed by the program and in `external_us/README.md`.
+
+# Second part: a research roadmap for the same draft
+
+Written on December 26, 2026, 15:15 Pakistan time, after a second file of the same reviewer ("Research roadmap") and before parts 5 to 11 were run.
+Its lead question: when two ways of using a forecast earn about the same on average, do they give the same advice, or do gains and losses cancel?
+Everything below is exploratory or described. It uses only stored prices, forecasts and sales, reports no new p-value and cannot change the
+reading of the planned tests or of the registered U.S. test. We do not follow the roadmap where it needs new data (a second country, live quotes, a
+trial with advisers) or would delay the paper; those ideas are for later work.
+
+**What was known when this was written.** The Pakistani numbers of parts 5, 6, 7 and 8 are printed in the roadmap, which its author computed from the archive
+of v1.25; we had not computed them. The U.S. numbers of parts 5, 9, 10 and 11 are known to nobody. The roadmap gives rough bounds for part 5 from numbers printed in
+v1.27 (593 of 1,768 sales in another month, 6.4 points apart on average).
+
+## 5. Where do the differences go? (`code/gross_net.py`, `external_us/us_gross_net.py`)
+
+For two ways of giving advice let d be the difference in the value of one sale (points of the harvest price), with the weights of the study: in Pakistan the
+markets of a harvest count equally and so do the 13 harvests; in the U.S. test the states of a crop, the three crops and the 42 harvests.
+
+- how often: the weighted share of sales in another month, and the plain count;
+- how much: the gross difference G, the weighted mean of the absolute value of d over all sales, and the same for changed sales only;
+- which way: the weighted sum of the gains and that of the losses, whose sum is the published mean N;
+- where it cancels: the absolute value is taken after each step of averaging instead of before. Pakistan: G (sale), H (harvest), |N|. United States: G (state and
+  harvest), after averaging states within a crop and year, after averaging crops within a year, |N|. The successive reductions are the parts that cancel between
+  markets or states, between crops and between harvests; the rest is |N|. For the U.S. also in the other order (years within a crop first, then crops), because
+  the split depends on the order.
+
+Comparisons: distribution minus median (D - M) and recent errors minus distribution (R - D); in Pakistan with eleven and with seven models, also with one harvest left
+out at a time; in the United States with the seven models.
+
+How it is read, fixed before the U.S. numbers are computed: if G is below one point, the margin of the registered test, the two ways give nearly the same advice and
+their equal averages say so. If G is above one point, equal averages come from gains and losses that cancel, and the paper must say that equivalence on average
+is not agreement in advice. G is a description of the sample; it says nothing about whether anybody could have known in advance which sale would do better.
+
+## 6. The median or the risk around it? (`code/crossed_forecasts.py`)
+
+Pakistan, rule B, gamma 2. The median of one ensemble (seven or eleven models) is combined with the risk around the median of the other: the recalibrated
+quantiles less their own median, and the recent errors, each moved to the other median. Four combinations; the two unmixed ones must reproduce the stored sales.
+For each: R - D and D - M over the 13 harvests, without 2025 and for 2025, and the sales of Lahore and Multan in 2025, the two that carry most of R - D. These two
+are chosen because of their outcome, and the paper says so. The mixed forecasts are constructed; nobody issued them. A second program without shared code checks
+every sale month. D - M of the mixed combinations is not in the roadmap.
+
+## 7. Other intervals for the 13 harvests (`code/gross_net.py`)
+
+D - M with eleven models, R - D with eleven and with seven: the sign-flip interval of the paper next to bootstrap intervals that draw blocks of one to four successive
+harvests (49,999 draws). All of them are printed together, whatever they show; the planned interval stays the one that the paper uses. For the U.S. test the
+block interval that was registered (three years) is reported with both parts of the combined interval; no other block length is computed.
+
+## 8. More on the trainings and the close calls (`code/advice_stability.py`)
+
+Over the ten pairs of the five trainings with the paper's settings, harvests weighted equally: how often two trainings sell in different months, how many months the
+two sales lie apart when they do, how far their values lie apart, and how long each way stores on average. For the groups of part 1 (first close call before, in the
+same month, after, never): the share of the weighted mean absolute difference that falls on each group. The run that gives the warning is also changed: each of the five
+trainings in turn gives the warning for the other four.
+
+## 9. A shortfall that costs something each time (`external_us/us_burden.py`)
+
+U.S. safety-first rule, distribution against median. Loss of a sale = the distance below the reference price in points of the harvest price (zero at or above it) plus a
+burden b each time the sale falls below. b = 0, 5, 10, 15 and 20 points, fixed now; averages as in the test, differences with the sign-flip interval, own and
+shared fallback. Also the b at which the two losses are equal, from the point estimates, without an interval, because the difference in frequency can come close to
+zero in resamples. The paper does not know b, and neither rule minimizes this loss.
+
+## 10. Other weights for the crops (`external_us/us_years.py`)
+
+R - D of the registered test with half of the weight on wheat and a quarter each on corn and soybeans, and with the same weight for every state-season;
+sign-flip interval over the harvests. Described; the registered weights stay.
+
+## 11. The same harvests in both countries (`external_us/us_years.py`)
+
+R - D with the seven models for the harvests of 2013 to 2025 only: U.S. wheat and all three crops, next to Pakistan with the same models, and U.S. wheat over all 42
+harvests; sign-flip intervals. It shows whether the period or the crop could explain why the lead seen in Pakistan did not come back. It cannot isolate an effect of
+the country.
+
