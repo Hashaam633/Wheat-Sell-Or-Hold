@@ -2,7 +2,7 @@
 Exploratory (added in v1.28; defined in docs/analysis_spec_v1.28.md, part 6, before it was run): is it the median or the description of risk
 around it that makes the recent errors and the distribution sell in different months?
 
-The paper's eleven models and the seven price-only models of the U.S. test differ in both. Here the median of one ensemble is combined with
+The paper's eleven models and the seven model families of the U.S. test (here with their Pakistani inputs) differ in both. Here the median of one ensemble is combined with
 the risk around the median of the other: the recalibrated quantiles and the median plus recent errors, each moved by the difference between
 the two medians (log price ratios), for every market, origin and waiting time. The advice of the median alone needs the median only. Each
 ensemble keeps its own recalibration and its own past errors, rebuilt from what was known at every date. Rule B, gamma 2, 60 market-seasons.

@@ -5,7 +5,7 @@ Every input and output of the record is compared twice: its bytes and, for compr
 time at which it was written, so a rerun gives other bytes and the same content. Files that the run rebuilds but the repository does not store
 are listed apart if they are missing. Use it before a rerun (is the copy complete and unchanged?) and after it (did the run give the same?).
 It changes nothing and ends with an error code if a file differs or if a stored file is missing.
-Usage, from the repository root:  python code/check_manifest.py [docs/run_manifest_v1.28.json]
+Usage, from the repository root:  python code/check_manifest.py [docs/run_manifest_v1.29.json]
 """
 import glob
 import json

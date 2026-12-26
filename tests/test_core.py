@@ -440,6 +440,46 @@ def test_yearly_numbers_average_the_states_of_a_crop_and_then_the_three_crops():
     assert y[2000] == pytest.approx((20 + 0 - 10) / 3) and crop[2000, 'wheat'] == pytest.approx(20) and n == {2000: 4}
 
 
+def test_a_perfect_choice_adds_what_the_better_fixed_way_loses():
+    import gross_net as GN
+    i = pd.MultiIndex.from_tuples([(2013, 'A'), (2013, 'B'), (2014, 'A'), (2014, 'B')], names=['season', 'unique_id']); d = pd.Series([4.0, -2.0, 0.0, 6.0], index=i)
+    o = GN.decompose(d, d != 0, ['unique_id', 'season'])
+    assert (o['gross'], o['net'], o['perfect choice']) == (3.0, 2.0, 0.5) and GN.decompose(-d, d != 0, ['unique_id', 'season'])['perfect choice'] == 0.5
+
+
+def carry_frame():
+    """Four cases in two harvests of one crop: later, earlier, the same month twice."""
+    import carry as CA
+    i = pd.MultiIndex.from_tuples([(2013, 'A'), (2013, 'B'), (2014, 'A'), (2014, 'B')], names=['season', 'unique_id']); K = pd.DataFrame({'a': [3, 0, 2, 0], 'b': [0, 2, 2, 0]}, index=i); r = 0.10
+    price = pd.DataFrame({'a': [1.2, 1.0, 1.1, 1.0], 'b': [1.0, 0.9, 1.1, 1.0]}, index=i); V = (price * (1 - 0.003) ** K - 0.003 * K) / (1 + r) ** (K / 12); w = pd.Series(0.25, index=i)
+    return CA, V, K, w, r, price, CA.frame(V, K, 'a', 'b', w, pd.Series(r, index=i), pd.Series([100, 100, 112, 112], index=i), 'x')
+
+
+def test_a_dearer_month_costs_the_way_that_stores_longer():
+    CA, V, K, w, r, price, T = carry_frame(); o = CA.exposure(T); f = lambda k: k * 1.1 ** (-k / 12)
+    assert o['months'] == [1.25, 1.0] and o['more months'] == 0.25 and o['one point more a month'] == pytest.approx(-0.25 * (f(3) - f(2)))
+    dear = (price * (1 - 0.003) ** K - 0.013 * K) / (1 + r) ** (K / 12); move = 100 * (w * ((dear.a - dear.b) - (V.a - V.b))).sum()     # the same sales with a cost of 1.3 instead of 0.3 percent
+    assert o['one point more a month'] == pytest.approx(move)
+
+
+def test_the_price_of_the_farm_adds_the_computed_uncertainty():
+    CA, V, K, w, r, price, T = carry_frame(); n = CA.noise(T); g = np.random.default_rng(1); m = 200000; part = lambda x: price[x] * (1 - 0.003) ** K[x] / (1 + r) ** (K[x] / 12)
+    both = [(100 * 0.25 * (part('a').iloc[j] * e[0] * (K.a.iloc[j] != K.b.iloc[j]) - part('b').iloc[j] * e[1] * (K.a.iloc[j] != K.b.iloc[j]))) for j in range(4) for e in [g.normal(0, 0.05, (2, m))]]
+    assert np.std(sum(both)) == pytest.approx(n['independent'], rel=0.01)                              # sales in the same month (the two cases of 2014) add nothing
+    e = {t: g.normal(0, 0.05, m) for t in (100, 102, 103)}; one = 25 * (part('a').iloc[0] * e[103] - part('b').iloc[0] * e[100] + part('a').iloc[1] * e[100] - part('b').iloc[1] * e[102])
+    assert np.std(one) == pytest.approx(n['one shock per crop and month'], rel=0.01)
+    P = CA.places(T); assert P.loc['A', 'different_pct'] == 50 and P.loc['B', 'harvests'] == 2 and P.loc['A', 'net'] == pytest.approx(50 * (V.a - V.b).iloc[0]) and P.loc['B', 'gross'] == pytest.approx(P.loc['B', 'net'])
+
+
+def test_the_refitted_trees_see_prices_only(tmp_path, monkeypatch):
+    import same_inputs as SI
+    seen, full, series = [], SI.BL.features, SI.BL.SERIES; u, o = SI.DV.PRIMARY[0], pd.Period('2020-04', 'M')
+    monkeypatch.setattr(SI.BL, 'run_global', lambda: seen.append((list(SI.BL.SERIES), list(SI.BL.features(u, o)))) or [['lgbm', u, '2020-04', 1] + [100.0] * 19]); monkeypatch.setattr(SI, 'OUT', str(tmp_path / 'x.csv.gz'))
+    SI.refit()
+    assert [len(x[1]) for x in seen] == [5, 5] and seen[0][1] == list(full(u, o))[:5] and seen[0][0] == list(series) and sorted(seen[1][0]) == sorted(SI.DV.PRIMARY)
+    assert SI.BL.features is full and SI.BL.SERIES is series and len(full(u, o)) == 8                  # the paper's own inputs are back afterwards
+
+
 @pytest.mark.stored_results
 def test_the_trail_of_evidence_fits_and_a_changed_file_is_found(tmp_path, monkeypatch):
     sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'external_us'))

@@ -1,0 +1,449 @@
+{
+ "sd of the price": 0.05,
+ "comparisons": {
+  "R - D, eleven": {
+   "months": [
+    3.126923076923077,
+    2.2192307692307693
+   ],
+   "more months": 0.9076923076923076,
+   "one point more a month": -0.7992786399581244,
+   "net": 2.2353496538461535,
+   "noise": {
+    "independent": 0.5299667166395431,
+    "one shock per crop and month": 0.6675626610501313
+   },
+   "places": {
+    "places": 5,
+    "harvests": [
+     8,
+     13
+    ],
+    "different_pct": {
+     "min": 12.5,
+     "q25": 15.384615384615385,
+     "middle": 30.76923076923077,
+     "q75": 38.46153846153847,
+     "max": 46.15384615384615
+    },
+    "gross": {
+     "min": 1.7771350000000008,
+     "q25": 2.572857000000001,
+     "middle": 4.0030329230769235,
+     "q75": 5.457576615384614,
+     "max": 9.954852692307693
+    },
+    "net": {
+     "min": -2.572857000000001,
+     "q25": 0.4322114615384607,
+     "middle": 1.278278769230768,
+     "q75": 4.741598307692308,
+     "max": 6.078094999999999
+    }
+   },
+   "by place": {
+    "wfp_wheat_Karachi": {
+     "harvests": 13,
+     "different_pct": 15.384615384615385,
+     "gross": 1.7771350000000008,
+     "net": 0.4322114615384607
+    },
+    "wfp_wheat_Lahore": {
+     "harvests": 13,
+     "different_pct": 30.76923076923077,
+     "gross": 9.954852692307693,
+     "net": 6.078094999999999
+    },
+    "wfp_wheat_Multan": {
+     "harvests": 13,
+     "different_pct": 38.46153846153847,
+     "gross": 5.457576615384614,
+     "net": 4.741598307692308
+    },
+    "wfp_wheat_Peshawar": {
+     "harvests": 13,
+     "different_pct": 46.15384615384615,
+     "gross": 4.0030329230769235,
+     "net": 1.278278769230768
+    },
+    "wfp_wheat_Quetta": {
+     "harvests": 8,
+     "different_pct": 12.5,
+     "gross": 2.572857000000001,
+     "net": -2.572857000000001
+    }
+   },
+   "standard error over harvests": 2.1353176089843284
+  },
+  "D - M, eleven": {
+   "months": [
+    2.2192307692307693,
+    2.742307692307693
+   ],
+   "more months": -0.5230769230769234,
+   "one point more a month": 0.4525917711329783,
+   "net": -0.3629750307692306,
+   "noise": {
+    "independent": 0.3463058339294917,
+    "one shock per crop and month": 0.3562398538485592
+   },
+   "places": {
+    "places": 5,
+    "harvests": [
+     8,
+     13
+    ],
+    "different_pct": {
+     "min": 0.0,
+     "q25": 7.6923076923076925,
+     "middle": 12.5,
+     "q75": 23.076923076923077,
+     "max": 23.076923076923077
+    },
+    "gross": {
+     "min": 0.0,
+     "q25": 0.10982115384615346,
+     "middle": 2.572857000000001,
+     "q75": 4.496074846153844,
+     "max": 5.889890384615385
+    },
+    "net": {
+     "min": -2.013132692307692,
+     "q25": -1.2752179230769238,
+     "middle": -0.10982115384615346,
+     "q75": 0.0,
+     "max": 2.572857000000001
+    }
+   },
+   "by place": {
+    "wfp_wheat_Karachi": {
+     "harvests": 13,
+     "different_pct": 0.0,
+     "gross": 0.0,
+     "net": 0.0
+    },
+    "wfp_wheat_Lahore": {
+     "harvests": 13,
+     "different_pct": 23.076923076923077,
+     "gross": 5.889890384615385,
+     "net": -2.013132692307692
+    },
+    "wfp_wheat_Multan": {
+     "harvests": 13,
+     "different_pct": 23.076923076923077,
+     "gross": 4.496074846153844,
+     "net": -1.2752179230769238
+    },
+    "wfp_wheat_Peshawar": {
+     "harvests": 13,
+     "different_pct": 7.6923076923076925,
+     "gross": 0.10982115384615346,
+     "net": -0.10982115384615346
+    },
+    "wfp_wheat_Quetta": {
+     "harvests": 8,
+     "different_pct": 12.5,
+     "gross": 2.572857000000001,
+     "net": 2.572857000000001
+    }
+   },
+   "standard error over harvests": 1.1614753202777346
+  },
+  "R - M, eleven": {
+   "months": [
+    3.126923076923077,
+    2.742307692307693
+   ],
+   "more months": 0.38461538461538414,
+   "one point more a month": -0.34668686882514604,
+   "net": 1.8723746230769227,
+   "noise": {
+    "independent": 0.4599339117644347,
+    "one shock per crop and month": 0.5514629854832782
+   },
+   "places": {
+    "places": 5,
+    "harvests": [
+     8,
+     13
+    ],
+    "different_pct": {
+     "min": 0.0,
+     "q25": 7.6923076923076925,
+     "middle": 15.384615384615385,
+     "q75": 38.46153846153847,
+     "max": 46.15384615384615
+    },
+    "gross": {
+     "min": 0.0,
+     "q25": 1.7771350000000008,
+     "middle": 3.8469556153846156,
+     "q75": 4.064962307692307,
+     "max": 4.112854076923076
+    },
+    "net": {
+     "min": 0.0,
+     "q25": 0.4322114615384607,
+     "middle": 1.1684576153846147,
+     "q75": 3.4663803846153836,
+     "max": 4.064962307692307
+    }
+   },
+   "by place": {
+    "wfp_wheat_Karachi": {
+     "harvests": 13,
+     "different_pct": 15.384615384615385,
+     "gross": 1.7771350000000008,
+     "net": 0.4322114615384607
+    },
+    "wfp_wheat_Lahore": {
+     "harvests": 13,
+     "different_pct": 7.6923076923076925,
+     "gross": 4.064962307692307,
+     "net": 4.064962307692307
+    },
+    "wfp_wheat_Multan": {
+     "harvests": 13,
+     "different_pct": 38.46153846153847,
+     "gross": 3.8469556153846156,
+     "net": 3.4663803846153836
+    },
+    "wfp_wheat_Peshawar": {
+     "harvests": 13,
+     "different_pct": 46.15384615384615,
+     "gross": 4.112854076923076,
+     "net": 1.1684576153846147
+    },
+    "wfp_wheat_Quetta": {
+     "harvests": 8,
+     "different_pct": 0.0,
+     "gross": 0.0,
+     "net": 0.0
+    }
+   },
+   "standard error over harvests": 1.3245675203369232
+  },
+  "R - D, seven": {
+   "months": [
+    3.526923076923077,
+    3.0
+   ],
+   "more months": 0.5269230769230768,
+   "one point more a month": -0.49197495565241706,
+   "net": 1.6076349461538457,
+   "noise": {
+    "independent": 0.4397487672848873,
+    "one shock per crop and month": 0.4228743884161391
+   },
+   "places": {
+    "places": 5,
+    "harvests": [
+     8,
+     13
+    ],
+    "different_pct": {
+     "min": 12.5,
+     "q25": 15.384615384615385,
+     "middle": 15.384615384615385,
+     "q75": 23.076923076923077,
+     "max": 38.46153846153847
+    },
+    "gross": {
+     "min": 1.1198250000000007,
+     "q25": 1.7851130000000015,
+     "middle": 2.5038223076923063,
+     "q75": 3.2348775384615376,
+     "max": 4.300507846153845
+    },
+    "net": {
+     "min": -1.1198250000000007,
+     "q25": 1.3951840769230768,
+     "middle": 1.6262632307692308,
+     "q75": 2.5038223076923063,
+     "max": 3.205854615384615
+    }
+   },
+   "by place": {
+    "wfp_wheat_Karachi": {
+     "harvests": 13,
+     "different_pct": 23.076923076923077,
+     "gross": 3.2348775384615376,
+     "net": 3.205854615384615
+    },
+    "wfp_wheat_Lahore": {
+     "harvests": 13,
+     "different_pct": 15.384615384615385,
+     "gross": 4.300507846153845,
+     "net": 1.6262632307692308
+    },
+    "wfp_wheat_Multan": {
+     "harvests": 13,
+     "different_pct": 38.46153846153847,
+     "gross": 1.7851130000000015,
+     "net": 1.3951840769230768
+    },
+    "wfp_wheat_Peshawar": {
+     "harvests": 13,
+     "different_pct": 15.384615384615385,
+     "gross": 2.5038223076923063,
+     "net": 2.5038223076923063
+    },
+    "wfp_wheat_Quetta": {
+     "harvests": 8,
+     "different_pct": 12.5,
+     "gross": 1.1198250000000007,
+     "net": -1.1198250000000007
+    }
+   },
+   "standard error over harvests": 1.2876775473964501
+  },
+  "D - M, seven": {
+   "months": [
+    3.0,
+    3.0423076923076926
+   ],
+   "more months": -0.0423076923076926,
+   "one point more a month": 0.0615781397536337,
+   "net": -0.12642573846153857,
+   "noise": {
+    "independent": 0.26928661150871663,
+    "one shock per crop and month": 0.26928661150871663
+   },
+   "places": {
+    "places": 5,
+    "harvests": [
+     8,
+     13
+    ],
+    "different_pct": {
+     "min": 0.0,
+     "q25": 0.0,
+     "middle": 7.6923076923076925,
+     "q75": 15.384615384615385,
+     "max": 23.076923076923077
+    },
+    "gross": {
+     "min": 0.0,
+     "q25": 0.0,
+     "middle": 0.7085906153846154,
+     "q75": 1.4912786153846151,
+     "max": 1.6038460769230767
+    },
+    "net": {
+     "min": -1.4533557692307693,
+     "q25": -0.7085906153846154,
+     "middle": 0.0,
+     "q75": 0.0,
+     "max": 1.4912786153846151
+    }
+   },
+   "by place": {
+    "wfp_wheat_Karachi": {
+     "harvests": 13,
+     "different_pct": 7.6923076923076925,
+     "gross": 0.7085906153846154,
+     "net": -0.7085906153846154
+    },
+    "wfp_wheat_Lahore": {
+     "harvests": 13,
+     "different_pct": 15.384615384615385,
+     "gross": 1.4912786153846151,
+     "net": 1.4912786153846151
+    },
+    "wfp_wheat_Multan": {
+     "harvests": 13,
+     "different_pct": 23.076923076923077,
+     "gross": 1.6038460769230767,
+     "net": -1.4533557692307693
+    },
+    "wfp_wheat_Peshawar": {
+     "harvests": 13,
+     "different_pct": 0.0,
+     "gross": 0.0,
+     "net": 0.0
+    },
+    "wfp_wheat_Quetta": {
+     "harvests": 8,
+     "different_pct": 0.0,
+     "gross": 0.0,
+     "net": 0.0
+    }
+   },
+   "standard error over harvests": 0.15193071007703307
+  },
+  "R - M, seven": {
+   "months": [
+    3.526923076923077,
+    3.0423076923076926
+   ],
+   "more months": 0.4846153846153842,
+   "one point more a month": -0.43039681589878337,
+   "net": 1.4812092076923074,
+   "noise": {
+    "independent": 0.45255687350751594,
+    "one shock per crop and month": 0.4650138111981311
+   },
+   "places": {
+    "places": 5,
+    "harvests": [
+     8,
+     13
+    ],
+    "different_pct": {
+     "min": 12.5,
+     "q25": 15.384615384615385,
+     "middle": 15.384615384615385,
+     "q75": 30.76923076923077,
+     "max": 30.76923076923077
+    },
+    "gross": {
+     "min": 0.35301492307692534,
+     "q25": 1.1198250000000007,
+     "middle": 2.5038223076923063,
+     "q75": 3.117541846153846,
+     "max": 3.943468153846154
+    },
+    "net": {
+     "min": -1.1198250000000007,
+     "q25": -0.058171692307692396,
+     "middle": 2.4972639999999995,
+     "q75": 2.5038223076923063,
+     "max": 3.117541846153846
+    }
+   },
+   "by place": {
+    "wfp_wheat_Karachi": {
+     "harvests": 13,
+     "different_pct": 30.76923076923077,
+     "gross": 3.943468153846154,
+     "net": 2.4972639999999995
+    },
+    "wfp_wheat_Lahore": {
+     "harvests": 13,
+     "different_pct": 15.384615384615385,
+     "gross": 3.117541846153846,
+     "net": 3.117541846153846
+    },
+    "wfp_wheat_Multan": {
+     "harvests": 13,
+     "different_pct": 30.76923076923077,
+     "gross": 0.35301492307692534,
+     "net": -0.058171692307692396
+    },
+    "wfp_wheat_Peshawar": {
+     "harvests": 13,
+     "different_pct": 15.384615384615385,
+     "gross": 2.5038223076923063,
+     "net": 2.5038223076923063
+    },
+    "wfp_wheat_Quetta": {
+     "harvests": 8,
+     "different_pct": 12.5,
+     "gross": 1.1198250000000007,
+     "net": -1.1198250000000007
+    }
+   },
+   "standard error over harvests": 1.3110493216457393
+  }
+ }
+}

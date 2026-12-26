@@ -7,7 +7,7 @@ downloaded. Status: registered on December 25, 2026 (https://osf.io/wr69y, embar
 | --- | --- |
 | `us_config.py` | every fixed setting: data items, harvest months, eligibility rule, models, costs, margin |
 | `us_panel.py` | builds the state panels from the downloaded files |
-| `us_forecast.py` | forecasts of the seven price-only models, one crop at a time |
+| `us_forecast.py` | forecasts of the seven models, one crop at a time; here all seven use prices alone (in Pakistan LightGBM and the quantile forest have more inputs, see `LOG.md`, December 26, 20:23) |
 | `us_test.py` | advice, sales, the registered comparisons and the descriptive ones |
 | `bridge_pakistan.py` | the same seven-model ensemble on the Pakistani data (run before the registration) |
 | `us_power.py` | the planning calculation of Section 8 (uses no U.S. data) |
@@ -19,6 +19,7 @@ downloaded. Status: registered on December 25, 2026 (https://osf.io/wr69y, embar
 | `us_years.py` | the 42 yearly numbers behind every estimate, from the stored sales with the standard library, compared with the registered output; other weights for the crops; the harvests of 2013 to 2025 beside the Pakistani ones (v1.28) |
 | `us_gross_net.py` | how often two ways of advice sell in different months, how far apart the two sales then are, and where gains and losses cancel (v1.28, exploratory) |
 | `us_burden.py` | the average loss below the reference price if every shortfall also carries a fixed burden (v1.28, exploratory) |
+| `us_carry.py` | how far the results carry: months stored by each way and what a dearer month would change, a farmer's own price around the monthly average, all 43 state series, and the settings within one point (v1.29, described) |
 | `check_trail.py`, `registered_checksums.txt` | compares the registered files, the downloads and the stored results with the checksums that were written down at each step, and the order of the times; lists what a person has to check (v1.28) |
 | `RESULT.md`, `us_result_note.py` | the short report of the test, and the program that writes it from the result files; the update of the registration on OSF carries the same numbers |
 | `LOG.md` | when the protocol was registered, when the first price file was opened, when the test ran, and every departure from the protocol |

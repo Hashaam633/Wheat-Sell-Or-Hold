@@ -1621,6 +1621,79 @@ import hashlib
 reg28 = [x.split() for x in open(UF_ + 'registered_checksums.txt')]; chk('v1.28 registered files with their checksum', sum(hashlib.sha256(open(B + '../' + f_, 'rb').read()).hexdigest() == h_ for h_, f_ in reg28), 21, tol=0.5); chk('v1.28 registered files as listed', sum(v == 'same' for v in N['evidence_trail']['registered files'].values()), 21, tol=0.5)
 chk('v1.28 minutes from the registration to the first price file and to the start', [e['minutes after the registration'] for e in N['evidence_trail']['events']][1:3] == [52, 68], True, tol=0.5)
 
+# ---- v1.29: after the review of v1.28 (docs/analysis_spec_v1.29.md)
+# (a) the two tree models with the inputs of the U.S. test: the forecasts read again, every sale by the second program, for three sets of models
+SI_, seven29 = N['same_inputs'], ('snaive', 'm0', 'sarima', 'ets', 'msar', 'lgbm', 'qrf'); sets29 = {'eleven': tuple(SCM.ELEVEN), 'seven': seven29, 'nine': seven29 + ('deepar', 'tft')}; tree29 = {'A': {}, 'B': {}}
+with gzip_.open(B + 'same_inputs_forecasts.csv.gz', 'rt', newline='') as f_:
+    for r in csv.DictReader(f_):
+        m_, o = SCM.series[r['unique_id']], SCM.month(r['origin']); tree29[r['panel']].setdefault((m_, o, int(r['h'])), {})[r['model']] = sorted(math.log(float(r[f'q{p_:.2f}']) / SCM.price[(m_, o)]) for p_ in SCM.LEVELS)
+def program29(members, names):
+    # the second program from the recalibration on, with the average of the named models
+    src_ = open(SCM.__file__, encoding='utf8').read(); P = types.ModuleType('second_chain_v129'); P.__dict__.update({k: v for k, v in SCM.__dict__.items() if not k.startswith('__')}); P.__file__ = SCM.__file__; P.members = members
+    P.Q = {k: SCM.np.mean([v[n] for n in sorted(names)], axis=0) for k, v in members.items() if all(n in v for n in names)}; exec(compile(src_[src_.index(SN.MARK):], 'second_chain, second part', 'exec'), P.__dict__); return P
+kept29 = {(r['ensemble'], r['trees'], r['market'], int(r['season'])): r for r in csv.DictReader(open(B + 'same_inputs_sales.csv'))}; prog29, sale29 = {}, {}
+for p_ in ('stored', 'A', 'B'):
+    mem = {k: {**v, **(tree29[p_][k] if p_ != 'stored' and k in tree29[p_] else {})} for k, v in SCM.members.items()}
+    for set_, names in sets29.items(): P_ = prog29[(set_, p_)] = program29(mem, names); sale29[(set_, p_)] = {w: {c: P_.monthly_rule(w, *c) for c in cells} for w in W3}
+chk('v1.29 same inputs: sales that differ between the two programs, of 1,620', sum(K_[w][c][0] != int(kept29[(*key_, *c)][f'k_{w}']) or abs(K_[w][c][1] - float(kept29[(*key_, *c)][f'V_{w}'])) > 1e-6 for key_, K_ in sale29.items() for w in W3 for c in cells), 0, tol=0.5)
+for (set_, p_), K_ in sale29.items():
+    for lab, a_, b_ in (('R - D', 'pr36', 'recal'), ('D - M', 'recal', 'median'), ('R - M', 'pr36', 'median')):
+        d = {c: 100 * (K_[a_][c][1] - K_[b_][c][1]) for c in cells}; d = {c: v if abs(v) > 1e-6 else 0.0 for c, v in d.items()}; y = [mv([d[c] for c in cells if c[1] == s_]) for s_ in S]; iv = SCM.interval(y); t = SI_['contrasts'][set_][p_][lab]
+        for q_, v in (('mean', mv(y)), ('gross', mv([mv([abs(d[c]) for c in cells if c[1] == s_]) for s_ in S])), ('without 2025', mv(y[:-1])), ('better', sum(v > 0 for v in d.values())), ('worse', sum(v < 0 for v in d.values())), ('sales that differ', sum(K_[a_][c][0] != K_[b_][c][0] for c in cells))): chk(f'v1.29 {set_}, trees {p_}, {lab}: {q_}', v, t[q_], tol=1e-4)
+        for i_ in (0, 1): chk(f'v1.29 {set_}, trees {p_}, {lab}: end {i_}', iv[i_], t['ci90'][i_], tol=2e-3)
+    if p_ != 'stored':
+        K0 = sale29[(set_, 'stored')]; t = SI_['sales that move'][set_][p_]; d0, d1 = [{c for c in cells if z['pr36'][c][0] != z['recal'][c][0]} for z in (K0, K_)]
+        for q_, v in (*((w, sum(K0[w][c][0] != K_[w][c][0] for c in cells)) for w in W3), ('R and D differ in both', len(d0 & d1)), ('only with the stored trees', len(d0 - d1)), ('only with the refitted trees', len(d1 - d0))): chk(f'v1.29 {set_}, trees {p_}: sales that move, {q_}', v, t[q_], tol=0.5)
+src29 = {'eleven': prog29[('eleven', 'stored')], 'seven': prog29[('seven', 'stored')], 'seven A': prog29[('seven', 'A')], 'seven B': prog29[('seven', 'B')]}; far_ = 0
+for c0, r0 in itertools.product(src29, repeat=2):
+    A_, R_ = src29[c0], src29[r0]; own_, oth_ = A_.ratios, R_.ratios
+    for m_ in ('Lahore', 'Multan'):
+        got = {}
+        for w in W3:
+            A_.ratios = (lambda way, m, o, h: own_('median', m, o, h)) if w == 'median' else (lambda way, m, o, h, w=w: oth_(w, m, o, h) * float(own_('median', m, o, h)[0]) / float(oth_('median', m, o, h)[0]))
+            got[w] = A_.monthly_rule(w, m_, 2025)
+        A_.ratios = own_; t = SI_['sales of 2025'][m_][f'median of {c0}, risk of {r0}']; far_ += sum(MON[got[w][0]] != t[n_] for n_, w in col.items()); chk(f'v1.29 {m_} 2025, median of {c0}, risk of {r0}: R - D', 100 * (got['pr36'][1] - got['recal'][1]), t['R - D'], tol=1e-4)
+chk('v1.29 Lahore and Multan in 2025: sale months that differ between the two programs, of 96', far_, 0, tol=0.5)
+# (b) how far the results carry: months stored, a dearer month, the farmer's own price, single places. Pakistan from the second program, the United States from the stored sales
+def carry29(lab, a, b_, rate, first, group, place, year, weight, t):
+    # a, b_: {case: (month, value)}; rate, first: interest rate and calendar number of the harvest month; the price part of a value is the value plus the discounted storage cost
+    f_ = lambda k, r: (1 + r) ** (-k / 12); g_ = lambda z, c: z[c][1] + 0.003 * z[c][0] * f_(z[c][0], rate[c]); w_ = weight; mon = [sum(w_[c] * z[c][0] for c in w_) for z in (a, b_)]
+    chk(f'v1.29 {lab}: months stored', mon[0], t['months'][0], tol=1e-6); chk(f'v1.29 {lab}: months stored, the other', mon[1], t['months'][1], tol=1e-6); chk(f'v1.29 {lab}: more months', mon[0] - mon[1], t['more months'], tol=1e-6)
+    chk(f'v1.29 {lab}: one point more a month', sum(w_[c] * (b_[c][0] * f_(b_[c][0], rate[c]) - a[c][0] * f_(a[c][0], rate[c])) for c in w_), t['one point more a month'], tol=1e-6); chg = [c for c in w_ if a[c][0] != b_[c][0]]; cell_ = {}
+    chk(f'v1.29 {lab}: own price, independent', 5 * math.sqrt(sum(w_[c] ** 2 * (g_(a, c) ** 2 + g_(b_, c) ** 2) for c in chg)), t['noise']['independent'], tol=1e-6)
+    for c in chg:
+        for z, s1 in ((a, 1), (b_, -1)): k_ = (group[c], first[c] + z[c][0]); cell_[k_] = cell_.get(k_, 0) + s1 * w_[c] * g_(z, c)
+    chk(f'v1.29 {lab}: own price, one shock a month', 5 * math.sqrt(sum(v * v for v in cell_.values())), t['noise']['one shock per crop and month'], tol=1e-6); by_ = {}
+    for c in w_: v = 100 * (a[c][1] - b_[c][1]); by_.setdefault(place[c], []).append((v if abs(v) > 1e-6 else 0.0, a[c][0] != b_[c][0]))
+    P_ = {u_: (len(x), 100 * mv([float(z[1]) for z in x]), mv([abs(z[0]) for z in x]), mv([z[0] for z in x])) for u_, x in by_.items()}
+    for i_, q_ in enumerate(('harvests', 'different_pct', 'gross', 'net')): chk(f'v1.29 {lab}: single places, {q_}, largest difference', max(abs(P_[u_][i_] - t['by place'][u_][q_]) for u_ in P_), 0, tol=1e-4)
+    for i_, q_ in ((1, 'different_pct'), (2, 'gross'), (3, 'net')):
+        x = sorted(z[i_] for z in P_.values()); at = lambda p_: x[int(p_ * (len(x) - 1))] + (p_ * (len(x) - 1) % 1) * (x[min(int(p_ * (len(x) - 1)) + 1, len(x) - 1)] - x[int(p_ * (len(x) - 1))])
+        for n_, v in (('min', x[0]), ('q25', at(0.25)), ('middle', at(0.5)), ('q75', at(0.75)), ('max', x[-1])): chk(f'v1.29 {lab}: single places, {q_}, {n_}', v, t['places'][q_][n_], tol=1e-4)
+CY_, CU29 = N['carry'], N['us_carry']; PAIRS29 = (('R - D', 'pr36', 'recal'), ('D - M', 'recal', 'median'), ('R - M', 'pr36', 'median')); nm29 = {c: sum(x[1] == c[1] for x in cells) for c in cells}
+for set_, KS_ in (('eleven', K11), ('seven', K7)):
+    for lab, a_, b_ in PAIRS29:
+        t = CY_['comparisons'][f'{lab}, {set_}']; carry29(f'Pakistan, {lab}, {set_}', KS_[a_], KS_[b_], {c: SCM.policy[SCM.month(f'{c[1]}-05')] + 0.05 for c in cells}, {c: SCM.month(f'{c[1]}-05') for c in cells}, {c: 'wheat' for c in cells}, {c: 'wfp_wheat_' + c[0] for c in cells}, None, {c: 1 / (13 * nm29[c]) for c in cells}, t)
+        y = sy(KS_, a_, b_); chk(f'v1.29 Pakistan, {lab}, {set_}: standard error', st_.stdev([v if abs(v) > 1e-6 else 0.0 for v in y]) / math.sqrt(13), t['standard error over harvests'], tol=1e-5)
+base29 = {r['unique_id']: int(r['base']) for r in csv.DictReader(open(UF_ + 'data/us_panel.csv'))}; ff29 = {}
+with open(UF_ + 'data/fedfunds.csv') as f_:
+    for r in csv.reader(f_):
+        if r[0][:4].isdigit(): ff29[(int(r[0][:4]), int(r[0][5:7]))] = float(r[1]) / 100
+z29 = {w: {k: (v[1], v[0]) for k, v in main_us(w).items()} for w in W3}; keys29 = list(z29['recal']); n29 = {}
+for k in keys29: n29[(k[0], k[2])] = n29.get((k[0], k[2]), 0) + 1
+for lab, a_, b_ in PAIRS29:
+    t = CU29['comparisons'][lab]; carry29(f'U.S., {lab}', z29[a_], z29[b_], {k: ff29[(k[2], base29[k[1]])] + 0.05 for k in keys29}, {k: 12 * k[2] + base29[k[1]] - 1 for k in keys29}, {k: k[0] for k in keys29}, {k: k[1] for k in keys29}, None, {k: 1 / (42 * 3 * n29[(k[0], k[2])]) for k in keys29}, t)
+    y = yearly_us(diff_us(main_us(a_), main_us(b_))); chk(f'v1.29 U.S., {lab}: standard error', st_.stdev(y) / math.sqrt(42), t['standard error over harvests'], tol=1e-5)
+    rb29 = N['us_test']['all crops']; ends = [rb29['robustness'][f'{k_}|{a_} - {b_}']['ci90'] for k_ in ('base', 'expected utility, gamma 2', 'certainty equivalent by season', 'one-month lag', 'storage cost doubled', 'gamma 0', 'gamma 1', 'gamma 4', 'harvests 1984-2004', 'harvests 2005-2025')]
+    ends += [v['ci90'] for k_, v in rb29['robustness'].items() if a_ == 'pr36' and 'errors' in k_ and 'SF' not in k_ and k_.endswith(f'- {b_}')] + [v[f'{a_} - {b_}']['ci90'] for v in rb29['single_models'].values()]; t = CU29['settings'][lab]
+    for q_, v in (('settings', len(ends)), ('within the margin', sum(e_[0] > -1 and e_[1] < 1 for e_ in ends)), ('lowest end', min(e_[0] for e_ in ends)), ('highest end', max(e_[1] for e_ in ends))): chk(f'v1.29 U.S., {lab}: {q_}', v, t[q_], tol=1e-6)
+    chk(f'v1.29 U.S., {lab}: settings without zero', sum(e_[0] > 0 or e_[1] < 0 for e_ in ends), len(t['without zero']), tol=0.5)
+# (c) a perfect choice between two ways: the better value of every sale, less the better fixed way
+for lab, a_, b_ in (('D - M', 'recal', 'median'), ('R - D', 'pr36', 'recal')):
+    for set_, KS_ in (('eleven', K11), ('seven', K7)):
+        lev = lambda f_: 100 * mv([mv([f_(c) for c in cells if c[1] == s_]) for s_ in S]); chk(f'v1.29 perfect choice, {lab}, {set_}', lev(lambda c: max(KS_[a_][c][1], KS_[b_][c][1])) - max(lev(lambda c: KS_[a_][c][1]), lev(lambda c: KS_[b_][c][1])), GN_['comparisons'][f'{lab}, {set_}']['perfect choice'], tol=1e-4)
+    a, b2 = main_us(a_), main_us(b_); lev = lambda f_: 100 * mv(yearly_us({k: f_(k) for k in a})); chk(f'v1.29 perfect choice, {lab}, U.S.', lev(lambda k: max(a[k][0], b2[k][0])) - max(lev(lambda k: a[k][0]), lev(lambda k: b2[k][0])), UG_['comparisons'][lab]['states, crops, harvests']['perfect choice'], tol=1e-4)
+
 print('\nALL MATCH' if ok_all and all(ok_all) else '\nSOME MISMATCH', f'({sum(ok_all)}/{len(ok_all)})')
 if not ok_all or not all(ok_all):                              # since v1.27 a failed check, or no check at all, stops run_all.sh
     raise SystemExit(1)
