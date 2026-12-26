@@ -4,6 +4,10 @@
 
 Each entry gives the date printed on the draft. Section, table and figure numbers refer to the draft named in the entry. Corrections are also reported in the paper's table of deviations from the analysis plan (Table S5 of the online supplement in v1.21), with their effect on the numbers.
 
+## After v1.29
+
+- The workbook with the nine hand checks of the Pakistani results is now `docs/hand_check_v1.29.xlsx`: section numbers of v1.29, the row of every input in its file, and the stored file of the policy rate instead of the State Bank's website, because the OSF registrations of December 2026 allow no new download before the prices of January 2027 are out. The checks and all numbers are the same.
+
 ## v1.29 (December 26, 2026)
 
 - Answers an outside review of v1.28 ("When the same average hides different sales", 9.1 of 10). It gave its lowest marks to the place in the literature (8.4), the writing (8.5) and how far the results hold (8.4), and it found one error of description. No earlier result changed, the registered U.S. test was not run again, and no new price is used. What was to be computed, and how to read it, was written down first (`docs/analysis_spec_v1.29.md`). Everything new is exploratory or described, and there is no new p-value.

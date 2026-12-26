@@ -152,7 +152,7 @@ Figures in drafts v1.28 and v1.29: main text 1 to 4 as in v1.25, 5 `fig_us_test.
 | Figures | `make_figures_v3.py`, `make_figures_v123.py` | `figures/`, `results/figure_data/` | 30 s |
 | Paper numbers | `make_paper_numbers.py`, `verify_numbers.py` | `results/paper_numbers.json` | 10 s |
 | Unit tests | `python -m pytest -q tests` | stops the run if a test fails | 90 s |
-| After the run (optional) | `make_hand_check.py`, `make_hand_check_us.py`, `run_manifest.py` | `docs/hand_check_v1.23.xlsx` and `docs/hand_check_us_v1.28.xlsx` (recalculate them once in a spreadsheet program); `docs/hand_check_us_v1.28_signed.xlsx` is the second one as filled in and signed by a co-author on December 26, 2026 (its "Table 9" is Table 5 since draft v1.29); `docs/run_manifest_v1.29.json` | seconds |
+| After the run (optional) | `make_hand_check.py`, `make_hand_check_us.py`, `run_manifest.py` | `docs/hand_check_v1.29.xlsx` (up to v1.29 `docs/hand_check_v1.23.xlsx`; the same nine checks and numbers, with the section numbers of v1.29 and the row of every input) and `docs/hand_check_us_v1.28.xlsx` (recalculate them once in a spreadsheet program); `docs/hand_check_us_v1.28_signed.xlsx` is the second one as filled in and signed by a co-author on December 26, 2026 (its "Table 9" is Table 5 since draft v1.29); `docs/run_manifest_v1.29.json` | seconds |
 | Before or after a run (v1.27) | `check_manifest.py` | compares the files of this copy with the record of the last full run, by their bytes and, for compressed files, by their content; ends with an error code if one differs | seconds |
 
 \*On 2 CPU cores. `benchmark_local.py` uses two worker processes.
