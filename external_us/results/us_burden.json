@@ -1,0 +1,214 @@
+{
+ "own fallback": {
+  "D - M": {
+   "share below, percentage points": -7.071741089598234,
+   "average distance, points": 0.7682764439470252,
+   "loss": {
+    "0": {
+     "mean": 0.7682764439470252,
+     "ci90": [
+      0.2202784793727106,
+      1.3166541094709383
+     ],
+     "harvests with a lower loss": 12,
+     "harvests with a higher loss": 20
+    },
+    "5": {
+     "mean": 0.4146893894671136,
+     "ci90": [
+      -0.1772078087136155,
+      1.004661166407336
+     ],
+     "harvests with a lower loss": 14,
+     "harvests with a higher loss": 18
+    },
+    "10": {
+     "mean": 0.06110233498720191,
+     "ci90": [
+      -0.597292328087389,
+      0.7188021175114917
+     ],
+     "harvests with a lower loss": 18,
+     "harvests with a higher loss": 14
+    },
+    "15": {
+     "mean": -0.29248471949270965,
+     "ci90": [
+      -1.0415314051727718,
+      0.4519518943556443
+     ],
+     "harvests with a lower loss": 19,
+     "harvests with a higher loss": 13
+    },
+    "20": {
+     "mean": -0.6460717739726212,
+     "ci90": [
+      -1.4976084197509159,
+      0.19959581656807218
+     ],
+     "harvests with a lower loss": 19,
+     "harvests with a higher loss": 13
+    }
+   },
+   "equal at": 10.86403523846591
+  },
+  "R - M": {
+   "share below, percentage points": -6.587664980522123,
+   "average distance, points": 0.644806479483314,
+   "loss": {
+    "0": {
+     "mean": 0.644806479483314,
+     "ci90": [
+      0.1640509641500692,
+      1.1214420802152911
+     ],
+     "harvests with a lower loss": 14,
+     "harvests with a higher loss": 18
+    },
+    "5": {
+     "mean": 0.3154232304572081,
+     "ci90": [
+      -0.203584502343709,
+      0.8302627040253935
+     ],
+     "harvests with a lower loss": 16,
+     "harvests with a higher loss": 16
+    },
+    "10": {
+     "mean": -0.013960018568898128,
+     "ci90": [
+      -0.5976337389989912,
+      0.5642934018695589
+     ],
+     "harvests with a lower loss": 17,
+     "harvests with a higher loss": 15
+    },
+    "15": {
+     "mean": -0.3433432675950043,
+     "ci90": [
+      -1.009810887654232,
+      0.31823721318525205
+     ],
+     "harvests with a lower loss": 18,
+     "harvests with a higher loss": 14
+    },
+    "20": {
+     "mean": -0.6727265166211106,
+     "ci90": [
+      -1.4350883872259685,
+      0.08368854875016951
+     ],
+     "harvests with a lower loss": 19,
+     "harvests with a higher loss": 13
+    }
+   },
+   "equal at": 9.78808851679352
+  }
+ },
+ "shared fallback": {
+  "D - M": {
+   "share below, percentage points": -3.5778242921100065,
+   "average distance, points": -0.2124415808611693,
+   "loss": {
+    "0": {
+     "mean": -0.2124415808611693,
+     "ci90": [
+      -0.32713128517428336,
+      -0.0979348000565611
+     ],
+     "harvests with a lower loss": 17,
+     "harvests with a higher loss": 0
+    },
+    "5": {
+     "mean": -0.3913327954666696,
+     "ci90": [
+      -0.5882844416019537,
+      -0.19618786016085366
+     ],
+     "harvests with a lower loss": 17,
+     "harvests with a higher loss": 0
+    },
+    "10": {
+     "mean": -0.5702240100721699,
+     "ci90": [
+      -0.8543035358682984,
+      -0.28915534542294125
+     ],
+     "harvests with a lower loss": 17,
+     "harvests with a higher loss": 0
+    },
+    "15": {
+     "mean": -0.7491152246776702,
+     "ci90": [
+      -1.1215946032830473,
+      -0.38148938610646604
+     ],
+     "harvests with a lower loss": 17,
+     "harvests with a higher loss": 0
+    },
+    "20": {
+     "mean": -0.9280064392831704,
+     "ci90": [
+      -1.389735397080281,
+      -0.4736839422218407
+     ],
+     "harvests with a lower loss": 17,
+     "harvests with a higher loss": 0
+    }
+   },
+   "equal at": null
+  },
+  "R - M": {
+   "share below, percentage points": -3.367964707250421,
+   "average distance, points": -0.2037385098141607,
+   "loss": {
+    "0": {
+     "mean": -0.2037385098141607,
+     "ci90": [
+      -0.31254283426968865,
+      -0.09553558978574336
+     ],
+     "harvests with a lower loss": 15,
+     "harvests with a higher loss": 0
+    },
+    "5": {
+     "mean": -0.37213674517668177,
+     "ci90": [
+      -0.5611427056277056,
+      -0.18515340313072345
+     ],
+     "harvests with a lower loss": 15,
+     "harvests with a higher loss": 0
+    },
+    "10": {
+     "mean": -0.5405349805392028,
+     "ci90": [
+      -0.8150346871284164,
+      -0.26989666306180593
+     ],
+     "harvests with a lower loss": 15,
+     "harvests with a higher loss": 0
+    },
+    "15": {
+     "mean": -0.7089332159017239,
+     "ci90": [
+      -1.06965326113994,
+      -0.35360657077119306
+     ],
+     "harvests with a lower loss": 15,
+     "harvests with a higher loss": 0
+    },
+    "20": {
+     "mean": -0.8773314512642449,
+     "ci90": [
+      -1.3249501559460215,
+      -0.43690103907801137
+     ],
+     "harvests with a lower loss": 15,
+     "harvests with a higher loss": 0
+    }
+   },
+   "equal at": null
+  }
+ }
+}

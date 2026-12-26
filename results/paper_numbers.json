@@ -99143,6 +99143,193 @@
    }
   },
   "runs in which distribution and median differ before 2020": 10,
+  "timing of the first close call": {
+   "median": {
+    "before": 2,
+    "same month": 9,
+    "after": 1,
+    "never": 0
+   },
+   "recal": {
+    "before": 6,
+    "same month": 6,
+    "after": 0,
+    "never": 0
+   },
+   "pr36": {
+    "before": 3,
+    "same month": 8,
+    "after": 0,
+    "never": 2
+   },
+   "all": {
+    "before": 11,
+    "same month": 23,
+    "after": 1,
+    "never": 2
+   },
+   "cases": 37,
+   "market-seasons behind the cases": 24,
+   "close calls": 87,
+   "close calls that did not change": 52,
+   "market-seasons with a close call": 35,
+   "May alone": {
+    "close calls": 49,
+    "changing": 16
+   }
+  },
+  "weight of the changes": {
+   "paper": {
+    "median": {
+     "market_seasons_equal": 1.6573771799999997,
+     "harvests_equal": 1.530343538461538,
+     "without_2025": 1.2207460666666663
+    },
+    "recal": {
+     "market_seasons_equal": 0.68317969,
+     "harvests_equal": 0.6374133399999999,
+     "without_2025": 0.6905311183333332
+    },
+    "pr36": {
+     "market_seasons_equal": 2.1184746800000003,
+     "harvests_equal": 2.001800741538462,
+     "without_2025": 0.9829433333333335
+    },
+    "harvests without which the distribution is not the steadiest": []
+   },
+   "larger": {
+    "median": {
+     "market_seasons_equal": 4.1350018,
+     "harvests_equal": 3.873833884615385,
+     "without_2025": 2.5348637783333334
+    },
+    "recal": {
+     "market_seasons_equal": 2.279492383333334,
+     "harvests_equal": 2.1612519992307697,
+     "without_2025": 2.3413563325000006
+    },
+    "pr36": {
+     "market_seasons_equal": 3.6450498266666664,
+     "harvests_equal": 3.449463606153846,
+     "without_2025": 2.01631427
+    },
+    "harvests without which the distribution is not the steadiest": [
+     2025
+    ]
+   },
+   "no_average": {
+    "median": {
+     "market_seasons_equal": 1.078719643333333,
+     "harvests_equal": 0.9962242984615381,
+     "without_2025": 0.570520983333333
+    },
+    "recal": {
+     "market_seasons_equal": 0.6855035699999998,
+     "harvests_equal": 0.6339339523076922,
+     "without_2025": 0.6867617816666666
+    },
+    "pr36": {
+     "market_seasons_equal": 1.6784051799999995,
+     "harvests_equal": 1.6092435299999996,
+     "without_2025": 1.1655898041666664
+    },
+    "harvests without which the distribution is not the steadiest": [
+     2025
+    ]
+   }
+  },
+  "pairs of trainings": {
+   "median": {
+    "pairs in different months": 68,
+    "of": 600,
+    "share_pct": 10.615384615384617,
+    "months apart when different": 3.681159420289854,
+    "points apart when different": 14.416279710144922,
+    "points apart, all pairs": 1.530343538461538,
+    "months stored": 2.891538461538462
+   },
+   "recal": {
+    "pairs in different months": 69,
+    "of": 600,
+    "share_pct": 10.923076923076923,
+    "months apart when different": 2.8309859154929575,
+    "points apart when different": 5.835474239436619,
+    "points apart, all pairs": 0.6374133399999999,
+    "months stored": 2.2661538461538457
+   },
+   "pr36": {
+    "pairs in different months": 72,
+    "of": 600,
+    "share_pct": 11.538461538461538,
+    "months apart when different": 3.6,
+    "points apart when different": 17.348939760000004,
+    "points apart, all pairs": 2.001800741538462,
+    "months stored": 3.201538461538462
+   }
+  },
+  "share of the differences": {
+   "warning from the run of the paper": {
+    "before": 12.604331650157903,
+    "same month": 67.06560435836063,
+    "after": 1.0513113821929572,
+    "never": 19.278752609288528
+   },
+   "warning from one training for the other four": {
+    "paper_seed1": {
+     "before": 9.498497588888275,
+     "same month": 67.40895329822453,
+     "after": 0.0,
+     "never": 23.092549112887177
+    },
+    "paper_seed2": {
+     "before": 17.94938547567274,
+     "same month": 57.807691462590476,
+     "after": 3.2288781982727026,
+     "never": 21.014044863464065
+    },
+    "paper_seed3": {
+     "before": 19.669215576279075,
+     "same month": 54.71644281859707,
+     "after": 25.61434160512385,
+     "never": 0.0
+    },
+    "paper_seed4": {
+     "before": 3.459000424296556,
+     "same month": 90.76218664662794,
+     "after": 1.2735427735490579,
+     "never": 4.505270155526427
+    },
+    "paper_seed5": {
+     "before": 11.40195495914101,
+     "same month": 83.20132107332938,
+     "after": 4.152114991117952,
+     "never": 1.244608976411656
+    }
+   }
+  },
+  "sales that one training moves against the run of the paper": {
+   "median": [
+    3,
+    9,
+    7,
+    6,
+    8
+   ],
+   "recal": [
+    2,
+    4,
+    8,
+    6,
+    7
+   ],
+   "pr36": [
+    12,
+    10,
+    12,
+    9,
+    12
+   ]
+  },
   "rows": [
    {
     "season": 2013,
@@ -99154,7 +99341,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 0.24726,
     "range_fifteen": 1.85445,
-    "closest_call": 0.457665
+    "closest_call": 0.457665,
+    "first_close_call": 0,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.74178,
+    "difference_no_average": 0.0
    },
    {
     "season": 2013,
@@ -99166,7 +99358,12 @@
     "months_fifteen": 3,
     "difference_fifteen": 1.488004,
     "range_fifteen": 4.700274,
-    "closest_call": 1.046722
+    "closest_call": 1.046722,
+    "first_close_call": -1,
+    "first_sale_five": 7,
+    "difference_paper": 0.0,
+    "difference_larger": 2.702261,
+    "difference_no_average": 0.0
    },
    {
     "season": 2013,
@@ -99178,7 +99375,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.363211
+    "closest_call": 1.363211,
+    "first_close_call": -1,
+    "first_sale_five": 8,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2013,
@@ -99190,7 +99392,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 2.060783
+    "closest_call": 2.060783,
+    "first_close_call": -1,
+    "first_sale_five": 8,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2014,
@@ -99202,7 +99409,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 2.01501,
     "range_fifteen": 15.112574,
-    "closest_call": 0.635225
+    "closest_call": 0.635225,
+    "first_close_call": 0,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 6.04503,
+    "difference_no_average": 0.0
    },
    {
     "season": 2014,
@@ -99214,7 +99426,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 0.596517
+    "closest_call": 0.596517,
+    "first_close_call": 7,
+    "first_sale_five": 7,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2014,
@@ -99226,7 +99443,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 0.542681
+    "closest_call": 0.542681,
+    "first_close_call": 6,
+    "first_sale_five": 8,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2014,
@@ -99238,7 +99460,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 0.116082
+    "closest_call": 0.116082,
+    "first_close_call": 6,
+    "first_sale_five": 8,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2015,
@@ -99250,7 +99477,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 2.644059
+    "closest_call": 2.644059,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2015,
@@ -99262,7 +99494,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 0.234646,
     "range_fifteen": 1.759844,
-    "closest_call": 0.711863
+    "closest_call": 0.711863,
+    "first_close_call": 0,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.703938,
+    "difference_no_average": 0.0
    },
    {
     "season": 2015,
@@ -99274,7 +99511,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 0.247827
+    "closest_call": 0.247827,
+    "first_close_call": 0,
+    "first_sale_five": 3,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2015,
@@ -99286,7 +99528,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 2.635584
+    "closest_call": 2.635584,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2016,
@@ -99298,7 +99545,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.614042
+    "closest_call": 1.614042,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2016,
@@ -99310,7 +99562,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 0.739114,
     "range_fifteen": 5.543356,
-    "closest_call": 0.811105
+    "closest_call": 0.811105,
+    "first_close_call": 0,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 2.217342,
+    "difference_no_average": 0.0
    },
    {
     "season": 2016,
@@ -99322,7 +99579,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 0.008103,
     "range_fifteen": 0.017016,
-    "closest_call": 0.366427
+    "closest_call": 0.366427,
+    "first_close_call": 0,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.006806,
+    "difference_no_average": 0.006806
    },
    {
     "season": 2016,
@@ -99334,7 +99596,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 4.298541
+    "closest_call": 4.298541,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2017,
@@ -99346,7 +99613,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.997175
+    "closest_call": 1.997175,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2017,
@@ -99358,7 +99630,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.848629
+    "closest_call": 1.848629,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2017,
@@ -99370,7 +99647,12 @@
     "months_fifteen": 3,
     "difference_fifteen": 1.140297,
     "range_fifteen": 4.262361,
-    "closest_call": 0.096246
+    "closest_call": 0.096246,
+    "first_close_call": 0,
+    "first_sale_five": 0,
+    "difference_paper": 0.118797,
+    "difference_larger": 2.379221,
+    "difference_no_average": 0.118797
    },
    {
     "season": 2017,
@@ -99382,7 +99664,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 3.267625
+    "closest_call": 3.267625,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2018,
@@ -99394,7 +99681,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 2.041472
+    "closest_call": 2.041472,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2018,
@@ -99406,7 +99698,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.395145
+    "closest_call": 1.395145,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2018,
@@ -99418,7 +99715,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 0.465386,
     "range_fifteen": 1.357377,
-    "closest_call": 0.12777
+    "closest_call": 0.12777,
+    "first_close_call": 0,
+    "first_sale_five": 6,
+    "difference_paper": 0.0,
+    "difference_larger": 0.814426,
+    "difference_no_average": 0.0
    },
    {
     "season": 2018,
@@ -99430,7 +99732,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 0.349245,
     "range_fifteen": 1.410414,
-    "closest_call": 0.737513
+    "closest_call": 0.737513,
+    "first_close_call": 0,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.846248,
+    "difference_no_average": 0.0
    },
    {
     "season": 2018,
@@ -99442,7 +99749,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 2.017888
+    "closest_call": 2.017888,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2019,
@@ -99454,7 +99766,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 2.09625
+    "closest_call": 2.09625,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2019,
@@ -99466,7 +99783,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.378747
+    "closest_call": 1.378747,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2019,
@@ -99478,7 +99800,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 0.641575,
     "range_fifteen": 4.811814,
-    "closest_call": 0.048943
+    "closest_call": 0.048943,
+    "first_close_call": 0,
+    "first_sale_five": 1,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 1.924726
    },
    {
     "season": 2019,
@@ -99490,7 +99817,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 2.670018
+    "closest_call": 2.670018,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2019,
@@ -99502,7 +99834,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 2.005864
+    "closest_call": 2.005864,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2020,
@@ -99514,7 +99851,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 0.69355
+    "closest_call": 0.69355,
+    "first_close_call": 0,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2020,
@@ -99526,7 +99868,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 1.822226,
     "range_fifteen": 7.358988,
-    "closest_call": 0.528222
+    "closest_call": 0.528222,
+    "first_close_call": 0,
+    "first_sale_five": 1,
+    "difference_paper": 0.0,
+    "difference_larger": 4.415393,
+    "difference_no_average": 0.0
    },
    {
     "season": 2020,
@@ -99538,7 +99885,12 @@
     "months_fifteen": 5,
     "difference_fifteen": 4.665946,
     "range_fifteen": 17.998356,
-    "closest_call": 0.804572
+    "closest_call": 0.804572,
+    "first_close_call": 7,
+    "first_sale_five": 8,
+    "difference_paper": 0.0,
+    "difference_larger": 9.51961,
+    "difference_no_average": 0.872048
    },
    {
     "season": 2020,
@@ -99550,7 +99902,12 @@
     "months_fifteen": 3,
     "difference_fifteen": 10.523795,
     "range_fifteen": 25.426497,
-    "closest_call": 1.276303
+    "closest_call": 1.276303,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 4.158159,
+    "difference_no_average": 0.0
    },
    {
     "season": 2020,
@@ -99562,7 +99919,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 1.51527,
     "range_fifteen": 3.182068,
-    "closest_call": 3.904221
+    "closest_call": 3.904221,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2021,
@@ -99574,7 +99936,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 0.06468,
     "range_fifteen": 0.188649,
-    "closest_call": 0.423891
+    "closest_call": 0.423891,
+    "first_close_call": 0,
+    "first_sale_five": 5,
+    "difference_paper": 0.113189,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.07546
    },
    {
     "season": 2021,
@@ -99586,7 +99953,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 2.712788,
     "range_fifteen": 5.086477,
-    "closest_call": 0.219506
+    "closest_call": 0.219506,
+    "first_close_call": 5,
+    "first_sale_five": 5,
+    "difference_paper": 3.051886,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2021,
@@ -99598,7 +99970,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 0.531601,
     "range_fifteen": 1.116362,
-    "closest_call": 0.161614
+    "closest_call": 0.161614,
+    "first_close_call": 6,
+    "first_sale_five": 6,
+    "difference_paper": 0.446545,
+    "difference_larger": 0.446545,
+    "difference_no_average": 0.669817
    },
    {
     "season": 2021,
@@ -99610,7 +99987,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 1.608957,
     "range_fifteen": 4.692791,
-    "closest_call": 0.35519
+    "closest_call": 0.35519,
+    "first_close_call": 2,
+    "first_sale_five": 6,
+    "difference_paper": 0.0,
+    "difference_larger": 2.815675,
+    "difference_no_average": 0.0
    },
    {
     "season": 2021,
@@ -99622,7 +100004,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 2.307554
+    "closest_call": 2.307554,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2022,
@@ -99634,7 +100021,12 @@
     "months_fifteen": 4,
     "difference_fifteen": 13.815093,
     "range_fifteen": 27.504007,
-    "closest_call": 0.320541
+    "closest_call": 0.320541,
+    "first_close_call": 0,
+    "first_sale_five": 0,
+    "difference_paper": 16.502404,
+    "difference_larger": 16.502404,
+    "difference_no_average": 4.415081
    },
    {
     "season": 2022,
@@ -99646,7 +100038,12 @@
     "months_fifteen": 6,
     "difference_fifteen": 24.41962,
     "range_fifteen": 57.032521,
-    "closest_call": 0.449185
+    "closest_call": 0.449185,
+    "first_close_call": 5,
+    "first_sale_five": 5,
+    "difference_paper": 20.83476,
+    "difference_larger": 9.76653,
+    "difference_no_average": 10.85031
    },
    {
     "season": 2022,
@@ -99658,7 +100055,12 @@
     "months_fifteen": 4,
     "difference_fifteen": 20.258044,
     "range_fifteen": 72.584625,
-    "closest_call": 0.1762
+    "closest_call": 0.1762,
+    "first_close_call": 4,
+    "first_sale_five": 5,
+    "difference_paper": 0.0,
+    "difference_larger": 38.610354,
+    "difference_no_average": 0.0
    },
    {
     "season": 2022,
@@ -99670,7 +100072,12 @@
     "months_fifteen": 4,
     "difference_fifteen": 2.756046,
     "range_fifteen": 7.123193,
-    "closest_call": 0.492773
+    "closest_call": 0.492773,
+    "first_close_call": 4,
+    "first_sale_five": 2,
+    "difference_paper": 2.849277,
+    "difference_larger": 3.843854,
+    "difference_no_average": 0.0
    },
    {
     "season": 2022,
@@ -99682,7 +100089,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 0.937204
+    "closest_call": 0.937204,
+    "first_close_call": 0,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2023,
@@ -99694,7 +100106,12 @@
     "months_fifteen": 4,
     "difference_fifteen": 6.340438,
     "range_fifteen": 15.040582,
-    "closest_call": 0.569185
+    "closest_call": 0.569185,
+    "first_close_call": 2,
+    "first_sale_five": 2,
+    "difference_paper": 7.764633,
+    "difference_larger": 4.331065,
+    "difference_no_average": 7.764633
    },
    {
     "season": 2023,
@@ -99706,7 +100123,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 2.032337
+    "closest_call": 2.032337,
+    "first_close_call": -1,
+    "first_sale_five": 8,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2023,
@@ -99718,7 +100140,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 2.367789
+    "closest_call": 2.367789,
+    "first_close_call": -1,
+    "first_sale_five": 8,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2023,
@@ -99730,7 +100157,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 1.256211,
     "range_fifteen": 9.421582,
-    "closest_call": 0.79269
+    "closest_call": 0.79269,
+    "first_close_call": 1,
+    "first_sale_five": 8,
+    "difference_paper": 0.0,
+    "difference_larger": 3.768633,
+    "difference_no_average": 0.0
    },
    {
     "season": 2023,
@@ -99742,7 +100174,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 1.378233,
     "range_fifteen": 10.33675,
-    "closest_call": 0.993995
+    "closest_call": 0.993995,
+    "first_close_call": 4,
+    "first_sale_five": 8,
+    "difference_paper": 0.0,
+    "difference_larger": 4.1347,
+    "difference_no_average": 0.0
    },
    {
     "season": 2024,
@@ -99754,7 +100191,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 3.087629,
     "range_fifteen": 23.157215,
-    "closest_call": 0.549081
+    "closest_call": 0.549081,
+    "first_close_call": 0,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 9.262886,
+    "difference_no_average": 0.0
    },
    {
     "season": 2024,
@@ -99766,7 +100208,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 3.359857,
     "range_fifteen": 25.198925,
-    "closest_call": 0.75475
+    "closest_call": 0.75475,
+    "first_close_call": 0,
+    "first_sale_five": 8,
+    "difference_paper": 0.0,
+    "difference_larger": 10.07957,
+    "difference_no_average": 0.0
    },
    {
     "season": 2024,
@@ -99778,7 +100225,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 9.64566,
     "range_fifteen": 18.75545,
-    "closest_call": 0.42624
+    "closest_call": 0.42624,
+    "first_close_call": 2,
+    "first_sale_five": 2,
+    "difference_paper": 11.25327,
+    "difference_larger": 0.0,
+    "difference_no_average": 7.50218
    },
    {
     "season": 2024,
@@ -99790,7 +100242,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 12.238456,
     "range_fifteen": 25.700757,
-    "closest_call": 0.250555
+    "closest_call": 0.250555,
+    "first_close_call": 0,
+    "first_sale_five": 0,
+    "difference_paper": 10.280303,
+    "difference_larger": 10.280303,
+    "difference_no_average": 0.0
    },
    {
     "season": 2024,
@@ -99802,7 +100259,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 4.498403
+    "closest_call": 4.498403,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2025,
@@ -99814,7 +100276,12 @@
     "months_fifteen": 3,
     "difference_fifteen": 16.030722,
     "range_fifteen": 47.262385,
-    "closest_call": 1.565078
+    "closest_call": 1.565078,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 18.904954,
+    "difference_no_average": 0.0
    },
    {
     "season": 2025,
@@ -99826,7 +100293,12 @@
     "months_fifteen": 4,
     "difference_fifteen": 18.650703,
     "range_fifteen": 52.84451,
-    "closest_call": 0.577819
+    "closest_call": 0.577819,
+    "first_close_call": 0,
+    "first_sale_five": 0,
+    "difference_paper": 16.72215,
+    "difference_larger": 21.137804,
+    "difference_no_average": 21.137804
    },
    {
     "season": 2025,
@@ -99838,7 +100310,12 @@
     "months_fifteen": 4,
     "difference_fifteen": 15.762349,
     "range_fifteen": 60.977194,
-    "closest_call": 0.361392
+    "closest_call": 0.361392,
+    "first_close_call": 2,
+    "first_sale_five": 3,
+    "difference_paper": 9.505416,
+    "difference_larger": 29.083636,
+    "difference_no_average": 9.385516
    },
    {
     "season": 2025,
@@ -99850,7 +100327,12 @@
     "months_fifteen": 3,
     "difference_fifteen": 17.134169,
     "range_fifteen": 52.160676,
-    "closest_call": 1.261612
+    "closest_call": 1.261612,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 30.580982,
+    "difference_no_average": 0.0
    },
    {
     "season": 2025,
@@ -99862,7 +100344,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 3.995443
+    "closest_call": 3.995443,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2013,
@@ -99874,7 +100361,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 0.24726,
     "range_fifteen": 1.85445,
-    "closest_call": 0.583528
+    "closest_call": 0.583528,
+    "first_close_call": 0,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.74178,
+    "difference_no_average": 0.0
    },
    {
     "season": 2013,
@@ -99886,7 +100378,12 @@
     "months_fifteen": 3,
     "difference_fifteen": 1.488004,
     "range_fifteen": 4.700274,
-    "closest_call": 1.115821
+    "closest_call": 1.115821,
+    "first_close_call": -1,
+    "first_sale_five": 7,
+    "difference_paper": 0.0,
+    "difference_larger": 2.702261,
+    "difference_no_average": 0.0
    },
    {
     "season": 2013,
@@ -99898,7 +100395,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.366792
+    "closest_call": 1.366792,
+    "first_close_call": -1,
+    "first_sale_five": 8,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2013,
@@ -99910,7 +100412,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 2.155236
+    "closest_call": 2.155236,
+    "first_close_call": -1,
+    "first_sale_five": 8,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2014,
@@ -99922,7 +100429,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 2.01501,
     "range_fifteen": 15.112574,
-    "closest_call": 0.66485
+    "closest_call": 0.66485,
+    "first_close_call": 0,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 6.04503,
+    "difference_no_average": 0.0
    },
    {
     "season": 2014,
@@ -99934,7 +100446,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 0.63228
+    "closest_call": 0.63228,
+    "first_close_call": 6,
+    "first_sale_five": 7,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2014,
@@ -99946,7 +100463,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 0.566776
+    "closest_call": 0.566776,
+    "first_close_call": 6,
+    "first_sale_five": 8,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2014,
@@ -99958,7 +100480,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 0.184066
+    "closest_call": 0.184066,
+    "first_close_call": 6,
+    "first_sale_five": 8,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2015,
@@ -99970,7 +100497,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 2.487779
+    "closest_call": 2.487779,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2015,
@@ -99982,7 +100514,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.145249
+    "closest_call": 1.145249,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2015,
@@ -99994,7 +100531,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 0.472595,
     "range_fifteen": 3.544461,
-    "closest_call": 0.340359
+    "closest_call": 0.340359,
+    "first_close_call": 0,
+    "first_sale_five": 3,
+    "difference_paper": 0.0,
+    "difference_larger": 1.417784,
+    "difference_no_average": 0.0
    },
    {
     "season": 2015,
@@ -100006,7 +100548,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 2.258806
+    "closest_call": 2.258806,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2016,
@@ -100018,7 +100565,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.545102
+    "closest_call": 1.545102,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2016,
@@ -100030,7 +100582,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 0.762868
+    "closest_call": 0.762868,
+    "first_close_call": 0,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2016,
@@ -100042,7 +100599,12 @@
     "months_fifteen": 4,
     "difference_fifteen": 0.586654,
     "range_fifteen": 3.665704,
-    "closest_call": 0.538726
+    "closest_call": 0.538726,
+    "first_close_call": 0,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 1.561272,
+    "difference_no_average": 0.183174
    },
    {
     "season": 2016,
@@ -100054,7 +100616,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 4.346001
+    "closest_call": 4.346001,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2017,
@@ -100066,7 +100633,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.93327
+    "closest_call": 1.93327,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2017,
@@ -100078,7 +100650,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.811014
+    "closest_call": 1.811014,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2017,
@@ -100090,7 +100667,12 @@
     "months_fifteen": 3,
     "difference_fifteen": 1.512294,
     "range_fifteen": 4.262361,
-    "closest_call": 0.030168
+    "closest_call": 0.030168,
+    "first_close_call": 0,
+    "first_sale_five": 0,
+    "difference_paper": 1.764343,
+    "difference_larger": 2.379221,
+    "difference_no_average": 0.118797
    },
    {
     "season": 2017,
@@ -100102,7 +100684,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 3.124067
+    "closest_call": 3.124067,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2018,
@@ -100114,7 +100701,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 2.021136
+    "closest_call": 2.021136,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2018,
@@ -100126,7 +100718,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.444675
+    "closest_call": 1.444675,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2018,
@@ -100138,7 +100735,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 0.465386,
     "range_fifteen": 1.357377,
-    "closest_call": 0.14041
+    "closest_call": 0.14041,
+    "first_close_call": 0,
+    "first_sale_five": 6,
+    "difference_paper": 0.0,
+    "difference_larger": 0.814426,
+    "difference_no_average": 0.0
    },
    {
     "season": 2018,
@@ -100150,7 +100752,12 @@
     "months_fifteen": 3,
     "difference_fifteen": 0.375944,
     "range_fifteen": 1.610655,
-    "closest_call": 0.946167
+    "closest_call": 0.946167,
+    "first_close_call": 0,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.926345,
+    "difference_no_average": 0.0
    },
    {
     "season": 2018,
@@ -100162,7 +100769,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 2.135133
+    "closest_call": 2.135133,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2019,
@@ -100174,7 +100786,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 2.053889
+    "closest_call": 2.053889,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2019,
@@ -100186,7 +100803,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.291034
+    "closest_call": 1.291034,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2019,
@@ -100198,7 +100820,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 0.15165
+    "closest_call": 0.15165,
+    "first_close_call": 0,
+    "first_sale_five": 1,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2019,
@@ -100210,7 +100837,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 2.805457
+    "closest_call": 2.805457,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2019,
@@ -100222,7 +100854,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 2.062144
+    "closest_call": 2.062144,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2020,
@@ -100234,7 +100871,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 0.726445
+    "closest_call": 0.726445,
+    "first_close_call": 0,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2020,
@@ -100246,7 +100888,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 5.382934,
     "range_fifteen": 12.845638,
-    "closest_call": 0.03013
+    "closest_call": 0.03013,
+    "first_close_call": 0,
+    "first_sale_five": 1,
+    "difference_paper": 0.0,
+    "difference_larger": 5.138255,
+    "difference_no_average": 7.707383
    },
    {
     "season": 2020,
@@ -100258,7 +100905,12 @@
     "months_fifteen": 5,
     "difference_fifteen": 5.787502,
     "range_fifteen": 18.411596,
-    "closest_call": 0.054085
+    "closest_call": 0.054085,
+    "first_close_call": 3,
+    "first_sale_five": 3,
+    "difference_paper": 2.724104,
+    "difference_larger": 7.002988,
+    "difference_no_average": 3.643927
    },
    {
     "season": 2020,
@@ -100270,7 +100922,12 @@
     "months_fifteen": 3,
     "difference_fifteen": 9.731765,
     "range_fifteen": 25.426497,
-    "closest_call": 1.455069
+    "closest_call": 1.455069,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 2.772106,
+    "difference_no_average": 0.0
    },
    {
     "season": 2020,
@@ -100282,7 +100939,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 1.51527,
     "range_fifteen": 3.182068,
-    "closest_call": 4.889038
+    "closest_call": 4.889038,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2021,
@@ -100294,7 +100956,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 0.100613,
     "range_fifteen": 0.188649,
-    "closest_call": 0.371778
+    "closest_call": 0.371778,
+    "first_close_call": 0,
+    "first_sale_five": 5,
+    "difference_paper": 0.113189,
+    "difference_larger": 0.07546,
+    "difference_no_average": 0.07546
    },
    {
     "season": 2021,
@@ -100306,7 +100973,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 2.131476,
     "range_fifteen": 5.086477,
-    "closest_call": 0.169872
+    "closest_call": 0.169872,
+    "first_close_call": 5,
+    "first_sale_five": 5,
+    "difference_paper": 3.051886,
+    "difference_larger": 3.051886,
+    "difference_no_average": 0.0
    },
    {
     "season": 2021,
@@ -100318,7 +100990,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 0.467809,
     "range_fifteen": 1.116362,
-    "closest_call": 0.235305
+    "closest_call": 0.235305,
+    "first_close_call": 3,
+    "first_sale_five": 6,
+    "difference_paper": 0.446545,
+    "difference_larger": 0.446545,
+    "difference_no_average": 0.669817
    },
    {
     "season": 2021,
@@ -100330,7 +101007,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 1.608957,
     "range_fifteen": 4.692791,
-    "closest_call": 0.236333
+    "closest_call": 0.236333,
+    "first_close_call": 2,
+    "first_sale_five": 6,
+    "difference_paper": 0.0,
+    "difference_larger": 2.815675,
+    "difference_no_average": 0.0
    },
    {
     "season": 2021,
@@ -100342,7 +101024,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 2.45014
+    "closest_call": 2.45014,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2022,
@@ -100354,7 +101041,12 @@
     "months_fifteen": 3,
     "difference_fifteen": 11.532365,
     "range_fifteen": 27.504007,
-    "closest_call": 0.141033
+    "closest_call": 0.141033,
+    "first_close_call": 0,
+    "first_sale_five": 2,
+    "difference_paper": 4.415081,
+    "difference_larger": 16.502404,
+    "difference_no_average": 4.415081
    },
    {
     "season": 2022,
@@ -100366,7 +101058,12 @@
     "months_fifteen": 6,
     "difference_fifteen": 5.872303,
     "range_fifteen": 29.906745,
-    "closest_call": 0.257311
+    "closest_call": 0.257311,
+    "first_close_call": 4,
+    "first_sale_five": 5,
+    "difference_paper": 5.888322,
+    "difference_larger": 9.76653,
+    "difference_no_average": 0.0
    },
    {
     "season": 2022,
@@ -100378,7 +101075,12 @@
     "months_fifteen": 5,
     "difference_fifteen": 18.672787,
     "range_fifteen": 72.584625,
-    "closest_call": 0.04037
+    "closest_call": 0.04037,
+    "first_close_call": 3,
+    "first_sale_five": 4,
+    "difference_paper": 4.462474,
+    "difference_larger": 38.610354,
+    "difference_no_average": 2.974983
    },
    {
     "season": 2022,
@@ -100390,7 +101092,12 @@
     "months_fifteen": 3,
     "difference_fifteen": 3.223625,
     "range_fifteen": 7.123193,
-    "closest_call": 0.260077
+    "closest_call": 0.260077,
+    "first_close_call": 2,
+    "first_sale_five": 2,
+    "difference_paper": 2.849277,
+    "difference_larger": 4.273916,
+    "difference_no_average": 1.503605
    },
    {
     "season": 2022,
@@ -100402,7 +101109,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 0.439128
+    "closest_call": 0.439128,
+    "first_close_call": 0,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2023,
@@ -100414,7 +101126,12 @@
     "months_fifteen": 3,
     "difference_fifteen": 2.850768,
     "range_fifteen": 8.742003,
-    "closest_call": 0.519134
+    "closest_call": 0.519134,
+    "first_close_call": 0,
+    "first_sale_five": 0,
+    "difference_paper": 4.339385,
+    "difference_larger": 1.685168,
+    "difference_no_average": 1.685168
    },
    {
     "season": 2023,
@@ -100426,7 +101143,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.434061
+    "closest_call": 1.434061,
+    "first_close_call": -1,
+    "first_sale_five": 8,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2023,
@@ -100438,7 +101160,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.758281
+    "closest_call": 1.758281,
+    "first_close_call": -1,
+    "first_sale_five": 8,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2023,
@@ -100450,7 +101177,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 0.679845,
     "range_fifteen": 1.427675,
-    "closest_call": 0.973748
+    "closest_call": 0.973748,
+    "first_close_call": 0,
+    "first_sale_five": 1,
+    "difference_paper": 0.856605,
+    "difference_larger": 0.57107,
+    "difference_no_average": 0.57107
    },
    {
     "season": 2023,
@@ -100462,7 +101194,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 5.096707,
     "range_fifteen": 20.582856,
-    "closest_call": 1.85814
+    "closest_call": 1.85814,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 12.349714,
+    "difference_no_average": 0.0
    },
    {
     "season": 2024,
@@ -100474,7 +101211,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.329124
+    "closest_call": 1.329124,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2024,
@@ -100486,7 +101228,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 10.55955,
     "range_fifteen": 25.198925,
-    "closest_call": 0.295774
+    "closest_call": 0.295774,
+    "first_close_call": 0,
+    "first_sale_five": 0,
+    "difference_paper": 10.07957,
+    "difference_larger": 15.119355,
+    "difference_no_average": 10.07957
    },
    {
     "season": 2024,
@@ -100498,7 +101245,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 9.64566,
     "range_fifteen": 18.75545,
-    "closest_call": 0.170958
+    "closest_call": 0.170958,
+    "first_close_call": 2,
+    "first_sale_five": 2,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 7.50218
    },
    {
     "season": 2024,
@@ -100510,7 +101262,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.087873
+    "closest_call": 1.087873,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2024,
@@ -100522,7 +101279,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 4.913802
+    "closest_call": 4.913802,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2025,
@@ -100534,7 +101296,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 3.118324
+    "closest_call": 3.118324,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2025,
@@ -100546,7 +101313,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 3.069635
+    "closest_call": 3.069635,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2025,
@@ -100558,7 +101330,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.622978
+    "closest_call": 1.622978,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2025,
@@ -100570,7 +101347,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 3.52252
+    "closest_call": 3.52252,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2025,
@@ -100582,7 +101364,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 6.387865
+    "closest_call": 6.387865,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2013,
@@ -100594,7 +101381,12 @@
     "months_fifteen": 3,
     "difference_fifteen": 0.256622,
     "range_fifteen": 1.85445,
-    "closest_call": 0.260526
+    "closest_call": 0.260526,
+    "first_close_call": 0,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.758163,
+    "difference_no_average": 0.0
    },
    {
     "season": 2013,
@@ -100606,7 +101398,12 @@
     "months_fifteen": 3,
     "difference_fifteen": 1.096504,
     "range_fifteen": 4.700274,
-    "closest_call": 1.207558
+    "closest_call": 1.207558,
+    "first_close_call": -1,
+    "first_sale_five": 7,
+    "difference_paper": 0.0,
+    "difference_larger": 2.702261,
+    "difference_no_average": 0.0
    },
    {
     "season": 2013,
@@ -100618,7 +101415,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.19766
+    "closest_call": 1.19766,
+    "first_close_call": -1,
+    "first_sale_five": 8,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2013,
@@ -100630,7 +101432,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.894054
+    "closest_call": 1.894054,
+    "first_close_call": -1,
+    "first_sale_five": 8,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2014,
@@ -100642,7 +101449,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 1.097024,
     "range_fifteen": 8.227683,
-    "closest_call": 0.437528
+    "closest_call": 0.437528,
+    "first_close_call": 0,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 3.291073,
+    "difference_no_average": 0.0
    },
    {
     "season": 2014,
@@ -100654,7 +101466,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 0.846723
+    "closest_call": 0.846723,
+    "first_close_call": 4,
+    "first_sale_five": 7,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2014,
@@ -100666,7 +101483,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 7.580403,
     "range_fifteen": 14.739673,
-    "closest_call": 0.2931
+    "closest_call": 0.2931,
+    "first_close_call": 3,
+    "first_sale_five": 3,
+    "difference_paper": 8.843804,
+    "difference_larger": 8.843804,
+    "difference_no_average": 8.843804
    },
    {
     "season": 2014,
@@ -100678,7 +101500,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 1.465824,
     "range_fifteen": 5.919675,
-    "closest_call": 0.135793
+    "closest_call": 0.135793,
+    "first_close_call": 4,
+    "first_sale_five": 8,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 3.551805
    },
    {
     "season": 2015,
@@ -100690,7 +101517,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 2.675434
+    "closest_call": 2.675434,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2015,
@@ -100702,7 +101534,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.48308
+    "closest_call": 1.48308,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2015,
@@ -100714,7 +101551,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 2.83597,
     "range_fifteen": 5.317443,
-    "closest_call": 0.356257
+    "closest_call": 0.356257,
+    "first_close_call": 0,
+    "first_sale_five": 0,
+    "difference_paper": 3.190466,
+    "difference_larger": 3.190466,
+    "difference_no_average": 3.190466
    },
    {
     "season": 2015,
@@ -100726,7 +101568,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 2.998773
+    "closest_call": 2.998773,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2016,
@@ -100738,7 +101585,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.834426
+    "closest_call": 1.834426,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2016,
@@ -100750,7 +101602,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.160398
+    "closest_call": 1.160398,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2016,
@@ -100762,7 +101619,12 @@
     "months_fifteen": 4,
     "difference_fifteen": 0.541096,
     "range_fifteen": 3.665704,
-    "closest_call": 1.069944
+    "closest_call": 1.069944,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 1.557869,
+    "difference_no_average": 0.0
    },
    {
     "season": 2016,
@@ -100774,7 +101636,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 4.128202
+    "closest_call": 4.128202,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2017,
@@ -100786,7 +101653,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 2.105031
+    "closest_call": 2.105031,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2017,
@@ -100798,7 +101670,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.956648
+    "closest_call": 1.956648,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2017,
@@ -100810,7 +101687,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 0.568315,
     "range_fifteen": 4.262361,
-    "closest_call": 0.404669
+    "closest_call": 0.404669,
+    "first_close_call": 0,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 1.704944,
+    "difference_no_average": 0.0
    },
    {
     "season": 2017,
@@ -100822,7 +101704,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 3.456592
+    "closest_call": 3.456592,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2018,
@@ -100834,7 +101721,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.908565
+    "closest_call": 1.908565,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2018,
@@ -100846,7 +101738,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.533231
+    "closest_call": 1.533231,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2018,
@@ -100858,7 +101755,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 0.465386,
     "range_fifteen": 1.357377,
-    "closest_call": 0.036886
+    "closest_call": 0.036886,
+    "first_close_call": 0,
+    "first_sale_five": 6,
+    "difference_paper": 0.0,
+    "difference_larger": 0.814426,
+    "difference_no_average": 0.0
    },
    {
     "season": 2018,
@@ -100870,7 +101772,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 0.214754,
     "range_fifteen": 1.610655,
-    "closest_call": 0.931469
+    "closest_call": 0.931469,
+    "first_close_call": 0,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.644262,
+    "difference_no_average": 0.0
    },
    {
     "season": 2018,
@@ -100882,7 +101789,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.884949
+    "closest_call": 1.884949,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2019,
@@ -100894,7 +101806,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.941884
+    "closest_call": 1.941884,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2019,
@@ -100906,7 +101823,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.223252
+    "closest_call": 1.223252,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2019,
@@ -100918,7 +101840,12 @@
     "months_fifteen": 3,
     "difference_fifteen": 0.732861,
     "range_fifteen": 2.34346,
-    "closest_call": 0.00113
+    "closest_call": 0.00113,
+    "first_close_call": 0,
+    "first_sale_five": 1,
+    "difference_paper": 1.070887,
+    "difference_larger": 0.0,
+    "difference_no_average": 1.070887
    },
    {
     "season": 2019,
@@ -100930,7 +101857,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 2.516554
+    "closest_call": 2.516554,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2019,
@@ -100942,7 +101874,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.851356
+    "closest_call": 1.851356,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2020,
@@ -100954,7 +101891,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 1.914767,
     "range_fifteen": 14.360752,
-    "closest_call": 1.224061
+    "closest_call": 1.224061,
+    "first_close_call": -1,
+    "first_sale_five": 8,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 5.744301
    },
    {
     "season": 2020,
@@ -100966,7 +101908,12 @@
     "months_fifteen": 3,
     "difference_fifteen": 3.25895,
     "range_fifteen": 12.877998,
-    "closest_call": 0.067908
+    "closest_call": 0.067908,
+    "first_close_call": 1,
+    "first_sale_five": 2,
+    "difference_paper": 0.0,
+    "difference_larger": 2.207604,
+    "difference_no_average": 4.415393
    },
    {
     "season": 2020,
@@ -100978,7 +101925,12 @@
     "months_fifteen": 3,
     "difference_fifteen": 0.852936,
     "range_fifteen": 6.39702,
-    "closest_call": 1.687735
+    "closest_call": 1.687735,
+    "first_close_call": -1,
+    "first_sale_five": 8,
+    "difference_paper": 0.0,
+    "difference_larger": 2.558808,
+    "difference_no_average": 0.0
    },
    {
     "season": 2020,
@@ -100990,7 +101942,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 2.952409,
     "range_fifteen": 11.923189,
-    "closest_call": 0.688561
+    "closest_call": 0.688561,
+    "first_close_call": 0,
+    "first_sale_five": 2,
+    "difference_paper": 4.769276,
+    "difference_larger": 4.769276,
+    "difference_no_average": 0.0
    },
    {
     "season": 2020,
@@ -101002,7 +101959,12 @@
     "months_fifteen": 4,
     "difference_fifteen": 4.84489,
     "range_fifteen": 14.029405,
-    "closest_call": 2.752615
+    "closest_call": 2.752615,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 5.939719,
+    "difference_no_average": 0.0
    },
    {
     "season": 2021,
@@ -101014,7 +101976,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 0.025153,
     "range_fifteen": 0.188649,
-    "closest_call": 1.012959
+    "closest_call": 1.012959,
+    "first_close_call": -1,
+    "first_sale_five": 8,
+    "difference_paper": 0.0,
+    "difference_larger": 0.07546,
+    "difference_no_average": 0.0
    },
    {
     "season": 2021,
@@ -101026,7 +101993,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.108219
+    "closest_call": 1.108219,
+    "first_close_call": -1,
+    "first_sale_five": 8,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2021,
@@ -101038,7 +102010,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 0.531601,
     "range_fifteen": 1.116362,
-    "closest_call": 0.464987
+    "closest_call": 0.464987,
+    "first_close_call": 6,
+    "first_sale_five": 6,
+    "difference_paper": 0.669817,
+    "difference_larger": 0.669817,
+    "difference_no_average": 0.446545
    },
    {
     "season": 2021,
@@ -101050,7 +102027,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 0.777148,
     "range_fifteen": 2.266682,
-    "closest_call": 0.284909
+    "closest_call": 0.284909,
+    "first_close_call": 6,
+    "first_sale_five": 6,
+    "difference_paper": 0.906673,
+    "difference_larger": 0.0,
+    "difference_no_average": 1.360009
    },
    {
     "season": 2021,
@@ -101062,7 +102044,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 1.603945
+    "closest_call": 1.603945,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2022,
@@ -101074,7 +102061,12 @@
     "months_fifteen": 3,
     "difference_fifteen": 3.175055,
     "range_fifteen": 14.884142,
-    "closest_call": 0.287864
+    "closest_call": 0.287864,
+    "first_close_call": 0,
+    "first_sale_five": 5,
+    "difference_paper": 0.0,
+    "difference_larger": 8.037037,
+    "difference_no_average": 0.0
    },
    {
     "season": 2022,
@@ -101086,7 +102078,12 @@
     "months_fifteen": 3,
     "difference_fifteen": 10.820031,
     "range_fifteen": 38.524012,
-    "closest_call": 1.108987
+    "closest_call": 1.108987,
+    "first_close_call": -1,
+    "first_sale_five": 8,
+    "difference_paper": 0.0,
+    "difference_larger": 20.83476,
+    "difference_no_average": 0.0
    },
    {
     "season": 2022,
@@ -101098,7 +102095,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 23.713809,
     "range_fifteen": 49.798999,
-    "closest_call": 1.026594
+    "closest_call": 1.026594,
+    "first_close_call": -1,
+    "first_sale_five": 5,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2022,
@@ -101110,7 +102112,12 @@
     "months_fifteen": 4,
     "difference_fifteen": 18.370817,
     "range_fifteen": 42.892552,
-    "closest_call": 0.602746
+    "closest_call": 0.602746,
+    "first_close_call": 5,
+    "first_sale_five": 5,
+    "difference_paper": 14.307744,
+    "difference_larger": 6.923594,
+    "difference_no_average": 14.307744
    },
    {
     "season": 2022,
@@ -101122,7 +102129,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 1.927606,
     "range_fifteen": 14.457045,
-    "closest_call": 0.401233
+    "closest_call": 0.401233,
+    "first_close_call": 0,
+    "first_sale_five": 0,
+    "difference_paper": 5.782818,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2023,
@@ -101134,7 +102146,12 @@
     "months_fifteen": 3,
     "difference_fifteen": 3.760892,
     "range_fifteen": 10.827663,
-    "closest_call": 0.106511
+    "closest_call": 0.106511,
+    "first_close_call": 2,
+    "first_sale_five": 4,
+    "difference_paper": 2.519432,
+    "difference_larger": 6.496598,
+    "difference_no_average": 2.519432
    },
    {
     "season": 2023,
@@ -101146,7 +102163,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 2.587724
+    "closest_call": 2.587724,
+    "first_close_call": -1,
+    "first_sale_five": 8,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2023,
@@ -101158,7 +102180,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 2.923849
+    "closest_call": 2.923849,
+    "first_close_call": -1,
+    "first_sale_five": 8,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2023,
@@ -101170,7 +102197,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 0.372325
+    "closest_call": 0.372325,
+    "first_close_call": 2,
+    "first_sale_five": 8,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2023,
@@ -101182,7 +102214,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 2.617483
+    "closest_call": 2.617483,
+    "first_close_call": -1,
+    "first_sale_five": 8,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2024,
@@ -101194,7 +102231,12 @@
     "months_fifteen": 3,
     "difference_fifteen": 3.641188,
     "range_fifteen": 20.117786,
-    "closest_call": 0.182287
+    "closest_call": 0.182287,
+    "first_close_call": 0,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 8.047114,
+    "difference_no_average": 3.355856
    },
    {
     "season": 2024,
@@ -101206,7 +102248,12 @@
     "months_fifteen": 4,
     "difference_fifteen": 9.46651,
     "range_fifteen": 25.198925,
-    "closest_call": 0.491798
+    "closest_call": 0.491798,
+    "first_close_call": 2,
+    "first_sale_five": 8,
+    "difference_paper": 0.0,
+    "difference_larger": 15.119355,
+    "difference_no_average": 9.730448
    },
    {
     "season": 2024,
@@ -101218,7 +102265,12 @@
     "months_fifteen": 2,
     "difference_fifteen": 9.64566,
     "range_fifteen": 18.75545,
-    "closest_call": 0.268375
+    "closest_call": 0.268375,
+    "first_close_call": 2,
+    "first_sale_five": 2,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 7.50218
    },
    {
     "season": 2024,
@@ -101230,7 +102282,12 @@
     "months_fifteen": 3,
     "difference_fifteen": 12.929277,
     "range_fifteen": 25.700757,
-    "closest_call": 0.006551
+    "closest_call": 0.006551,
+    "first_close_call": 0,
+    "first_sale_five": 0,
+    "difference_paper": 13.907117,
+    "difference_larger": 10.280303,
+    "difference_no_average": 0.0
    },
    {
     "season": 2024,
@@ -101242,7 +102299,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 4.272736
+    "closest_call": 4.272736,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    },
    {
     "season": 2025,
@@ -101254,7 +102316,12 @@
     "months_fifteen": 4,
     "difference_fifteen": 21.41885,
     "range_fifteen": 47.262385,
-    "closest_call": 1.587896
+    "closest_call": 1.587896,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 23.099381,
+    "difference_larger": 21.547081,
+    "difference_no_average": 0.0
    },
    {
     "season": 2025,
@@ -101266,7 +102333,12 @@
     "months_fifteen": 3,
     "difference_fifteen": 8.30755,
     "range_fifteen": 52.84451,
-    "closest_call": 0.104825
+    "closest_call": 0.104825,
+    "first_close_call": 0,
+    "first_sale_five": 7,
+    "difference_paper": 0.0,
+    "difference_larger": 21.137804,
+    "difference_no_average": 4.415654
    },
    {
     "season": 2025,
@@ -101278,7 +102350,12 @@
     "months_fifteen": 4,
     "difference_fifteen": 20.231642,
     "range_fifteen": 60.977194,
-    "closest_call": 0.308122
+    "closest_call": 0.308122,
+    "first_close_call": 3,
+    "first_sale_five": 3,
+    "difference_paper": 18.890933,
+    "difference_larger": 29.083636,
+    "difference_no_average": 9.385516
    },
    {
     "season": 2025,
@@ -101290,7 +102367,12 @@
     "months_fifteen": 4,
     "difference_fifteen": 26.269387,
     "range_fifteen": 52.589055,
-    "closest_call": 1.560281
+    "closest_call": 1.560281,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 29.150135,
+    "difference_larger": 31.467757,
+    "difference_no_average": 20.86427
    },
    {
     "season": 2025,
@@ -101302,7 +102384,12 @@
     "months_fifteen": 1,
     "difference_fifteen": 0.0,
     "range_fifteen": 0.0,
-    "closest_call": 4.141797
+    "closest_call": 4.141797,
+    "first_close_call": -1,
+    "first_sale_five": 0,
+    "difference_paper": 0.0,
+    "difference_larger": 0.0,
+    "difference_no_average": 0.0
    }
   ]
  },
@@ -101717,6 +102804,2073 @@
      "case": 1
     }
    }
+  }
+ },
+ "gross_net": {
+  "comparisons": {
+   "D - M, eleven": {
+    "sales": 60,
+    "changed": 8,
+    "better": 4,
+    "worse": 4,
+    "weighted_share_changed_pct": 12.307692307692307,
+    "gross": 2.4158166,
+    "gross_when_changed": 19.628509875,
+    "plain_mean_when_changed": 19.628509875,
+    "gains": 1.0264207846153846,
+    "losses": -1.389395815384615,
+    "net": -0.3629750307692307,
+    "stages": [
+     2.4158166,
+     2.3048075230769234,
+     0.3629750307692307
+    ],
+    "cancels": {
+     "unique_id": 0.11100907692307649,
+     "season": 1.9418324923076926
+    },
+    "share_pct": {
+     "unique_id": 4.595095377814545,
+     "season": 80.37996312748628,
+     "net": 15.024941494699172
+    },
+    "one harvest left out": {
+     "2013": {
+      "gross": 2.6171346499999997,
+      "net": -0.39322294999999996,
+      "cancels_pct": 84.97505850530082,
+      "between_markets_pct": 4.59509537781453
+     },
+     "2014": {
+      "gross": 2.6171346499999997,
+      "net": -0.39322294999999996,
+      "cancels_pct": 84.97505850530082,
+      "between_markets_pct": 4.59509537781453
+     },
+     "2015": {
+      "gross": 2.6171346499999997,
+      "net": -0.39322294999999996,
+      "cancels_pct": 84.97505850530082,
+      "between_markets_pct": 4.59509537781453
+     },
+     "2016": {
+      "gross": 2.6171346499999997,
+      "net": -0.39322294999999996,
+      "cancels_pct": 84.97505850530082,
+      "between_markets_pct": 4.59509537781453
+     },
+     "2017": {
+      "gross": 2.6171346499999997,
+      "net": -0.39322294999999996,
+      "cancels_pct": 84.97505850530082,
+      "between_markets_pct": 4.59509537781453
+     },
+     "2018": {
+      "gross": 2.6171346499999997,
+      "net": -0.39322294999999996,
+      "cancels_pct": 84.97505850530082,
+      "between_markets_pct": 4.59509537781453
+     },
+     "2019": {
+      "gross": 2.6171346499999997,
+      "net": -0.39322294999999996,
+      "cancels_pct": 84.97505850530082,
+      "between_markets_pct": 4.59509537781453
+     },
+     "2020": {
+      "gross": 2.3667053499999997,
+      "net": -0.21546431666666632,
+      "cancels_pct": 90.89602274881128,
+      "between_markets_pct": 2.0107769928633736
+     },
+     "2021": {
+      "gross": 2.6171346499999997,
+      "net": -0.39322294999999996,
+      "cancels_pct": 84.97505850530082,
+      "between_markets_pct": 4.59509537781453
+     },
+     "2022": {
+      "gross": 1.9750677833333328,
+      "net": 0.24884391666666664,
+      "cancels_pct": 87.40074043197184,
+      "between_markets_pct": 6.088896510193147
+     },
+     "2023": {
+      "gross": 2.250292466666666,
+      "net": -0.7124759666666668,
+      "cancels_pct": 68.33851700521178,
+      "between_markets_pct": 3.2293876348576216
+     },
+     "2024": {
+      "gross": 1.884561733333333,
+      "net": -1.1257958666666665,
+      "cancels_pct": 40.262192171576864,
+      "between_markets_pct": 6.3813156770737445
+     },
+     "2025": {
+      "gross": 1.9919112666666665,
+      "net": 0.2320004333333332,
+      "cancels_pct": 88.35287308146157,
+      "between_markets_pct": 6.037409163038657
+     }
+    },
+    "Lahore and Multan in 2025": {
+     "contribution": -0.5771292769230768,
+     "share_of_net_pct": 158.9997184379328,
+     "share_of_gross_pct": 23.88961467203582
+    }
+   },
+   "R - D, eleven": {
+    "sales": 60,
+    "changed": 18,
+    "better": 9,
+    "worse": 9,
+    "weighted_share_changed_pct": 28.46153846153846,
+    "gross": 4.601151038461539,
+    "gross_when_changed": 16.166206351351352,
+    "plain_mean_when_changed": 16.449256666666667,
+    "gains": 3.4182503461538456,
+    "losses": -1.1829006923076928,
+    "net": 2.235349653846153,
+    "stages": [
+     4.601151038461539,
+     4.4335575,
+     2.235349653846153
+    ],
+    "cancels": {
+     "unique_id": 0.16759353846153857,
+     "season": 2.198207846153847
+    },
+    "share_pct": {
+     "unique_id": 3.6424263637643137,
+     "season": 47.77517251180804,
+     "net": 48.58240112442765
+    },
+    "one harvest left out": {
+     "2013": {
+      "gross": 4.984580291666667,
+      "net": 2.4216287916666657,
+      "cancels_pct": 51.41759887557236,
+      "between_markets_pct": 3.642426363764331
+     },
+     "2014": {
+      "gross": 4.846343895833333,
+      "net": 2.2833923958333324,
+      "cancels_pct": 52.88422685405198,
+      "between_markets_pct": 3.7463223941405124
+     },
+     "2015": {
+      "gross": 4.873800229166666,
+      "net": 2.3108487291666657,
+      "cancels_pct": 52.586305952023395,
+      "between_markets_pct": 3.725217656237613
+     },
+     "2016": {
+      "gross": 4.984580291666667,
+      "net": 2.4216287916666657,
+      "cancels_pct": 51.41759887557236,
+      "between_markets_pct": 3.642426363764331
+     },
+     "2017": {
+      "gross": 4.984580291666667,
+      "net": 2.4216287916666657,
+      "cancels_pct": 51.41759887557236,
+      "between_markets_pct": 3.642426363764331
+     },
+     "2018": {
+      "gross": 4.961957341666666,
+      "net": 2.444251741666666,
+      "cancels_pct": 50.740170191675425,
+      "between_markets_pct": 3.6590332033302415
+     },
+     "2019": {
+      "gross": 4.984580291666667,
+      "net": 2.4216287916666657,
+      "cancels_pct": 51.41759887557236,
+      "between_markets_pct": 3.642426363764331
+     },
+     "2020": {
+      "gross": 4.071030175000001,
+      "net": 1.5807493416666656,
+      "cancels_pct": 61.17077806561172,
+      "between_markets_pct": 2.6747283935324795
+     },
+     "2021": {
+      "gross": 4.928196225,
+      "net": 2.402456791666666,
+      "cancels_pct": 51.250788686551005,
+      "between_markets_pct": 2.929014864865688
+     },
+     "2022": {
+      "gross": 4.306674958333333,
+      "net": 1.8154003916666657,
+      "cancels_pct": 57.84682128949851,
+      "between_markets_pct": 2.551451744012201
+     },
+     "2023": {
+      "gross": 4.362600858333333,
+      "net": 3.0436082249999994,
+      "cancels_pct": 30.23408916297778,
+      "between_markets_pct": 4.161729953356975
+     },
+     "2024": {
+      "gross": 4.438486758333333,
+      "net": 2.967722324999999,
+      "cancels_pct": 33.13661870392987,
+      "between_markets_pct": 4.09057583253539
+     },
+     "2025": {
+      "gross": 3.087551891666667,
+      "net": 0.524600391666666,
+      "cancels_pct": 83.00917976204488,
+      "between_markets_pct": 5.880376202152201
+     }
+    },
+    "Lahore and Multan in 2025": {
+     "contribution": 1.7511031384615383,
+     "share_of_net_pct": 78.3368783245423,
+     "share_of_gross_pct": 38.057936455983956
+    }
+   },
+   "D - M, seven": {
+    "sales": 60,
+    "changed": 6,
+    "better": 3,
+    "worse": 3,
+    "weighted_share_changed_pct": 9.615384615384617,
+    "gross": 0.7684508769230768,
+    "gross_when_changed": 7.991889119999998,
+    "plain_mean_when_changed": 8.241383166666667,
+    "gains": 0.32101256923076915,
+    "losses": -0.44743830769230775,
+    "net": -0.12642573846153857,
+    "stages": [
+     0.7684508769230768,
+     0.2336019538461539,
+     0.12642573846153857
+    ],
+    "cancels": {
+     "unique_id": 0.5348489230769229,
+     "season": 0.10717621538461533
+    },
+    "share_pct": {
+     "unique_id": 69.60092559442316,
+     "season": 13.947048354444632,
+     "net": 16.45202605113222
+    },
+    "one harvest left out": {
+     "2013": {
+      "gross": 0.8324884499999999,
+      "net": -0.13696121666666677,
+      "cancels_pct": 83.54797394886779,
+      "between_markets_pct": 69.60092559442316
+     },
+     "2014": {
+      "gross": 0.8324884499999999,
+      "net": -0.13696121666666677,
+      "cancels_pct": 83.54797394886779,
+      "between_markets_pct": 69.60092559442316
+     },
+     "2015": {
+      "gross": 0.7907377833333332,
+      "net": -0.17871188333333346,
+      "cancels_pct": 77.39934943035371,
+      "between_markets_pct": 73.27582909016172
+     },
+     "2016": {
+      "gross": 0.8324884499999999,
+      "net": -0.13696121666666677,
+      "cancels_pct": 83.54797394886779,
+      "between_markets_pct": 69.60092559442316
+     },
+     "2017": {
+      "gross": 0.8324884499999999,
+      "net": -0.13696121666666677,
+      "cancels_pct": 83.54797394886779,
+      "between_markets_pct": 69.60092559442316
+     },
+     "2018": {
+      "gross": 0.8324884499999999,
+      "net": -0.13696121666666677,
+      "cancels_pct": 83.54797394886779,
+      "between_markets_pct": 69.60092559442316
+     },
+     "2019": {
+      "gross": 0.8324884499999999,
+      "net": -0.13696121666666677,
+      "cancels_pct": 83.54797394886779,
+      "between_markets_pct": 69.60092559442316
+     },
+     "2020": {
+      "gross": 0.8324884499999999,
+      "net": -0.13696121666666677,
+      "cancels_pct": 83.54797394886779,
+      "between_markets_pct": 69.60092559442316
+     },
+     "2021": {
+      "gross": 0.8138824166666665,
+      "net": -0.11835518333333338,
+      "cancels_pct": 85.4579505700506,
+      "between_markets_pct": 71.19206101536575
+     },
+     "2022": {
+      "gross": 0.8324884499999999,
+      "net": -0.13696121666666677,
+      "cancels_pct": 83.54797394886779,
+      "between_markets_pct": 69.60092559442316
+     },
+     "2023": {
+      "gross": 0.6789604833333333,
+      "net": 0.016566749999999894,
+      "cancels_pct": 97.55998317918798,
+      "between_markets_pct": 85.33923267846541
+     },
+     "2024": {
+      "gross": 0.23018778333333337,
+      "net": -0.11408021666666679,
+      "cancels_pct": 50.44036872214543,
+      "between_markets_pct": 0.0
+     },
+     "2025": {
+      "gross": 0.8161853333333333,
+      "net": -0.1532643333333334,
+      "cancels_pct": 81.22187117631779,
+      "between_markets_pct": 70.99118827586544
+     }
+    },
+    "Lahore and Multan in 2025": {
+     "contribution": 0.015049030769230724,
+     "share_of_net_pct": -11.90345490749019,
+     "share_of_gross_pct": 1.9583595023650624
+    }
+   },
+   "R - D, seven": {
+    "sales": 60,
+    "changed": 13,
+    "better": 7,
+    "worse": 6,
+    "weighted_share_changed_pct": 20.384615384615383,
+    "gross": 2.5034540384615385,
+    "gross_when_changed": 12.281095283018868,
+    "plain_mean_when_changed": 12.513443769230769,
+    "gains": 2.0555444923076918,
+    "losses": -0.4479095461538463,
+    "net": 1.6076349461538457,
+    "stages": [
+     2.5034540384615385,
+     1.9686051153846154,
+     1.6076349461538457
+    ],
+    "cancels": {
+     "unique_id": 0.5348489230769231,
+     "season": 0.36097016923076963
+    },
+    "share_pct": {
+     "unique_id": 21.36443948480104,
+     "season": 14.418885415311983,
+     "net": 64.21667509988697
+    },
+    "one harvest left out": {
+     "2013": {
+      "gross": 2.7120752083333333,
+      "net": 1.7416045249999996,
+      "cancels_pct": 35.783324900113016,
+      "between_markets_pct": 21.364439484801046
+     },
+     "2014": {
+      "gross": 2.7120752083333333,
+      "net": 1.7416045249999996,
+      "cancels_pct": 35.783324900113016,
+      "between_markets_pct": 21.364439484801046
+     },
+     "2015": {
+      "gross": 2.7120752083333333,
+      "net": 1.7416045249999996,
+      "cancels_pct": 35.783324900113016,
+      "between_markets_pct": 21.364439484801046
+     },
+     "2016": {
+      "gross": 2.7120752083333333,
+      "net": 1.7416045249999996,
+      "cancels_pct": 35.783324900113016,
+      "between_markets_pct": 21.364439484801046
+     },
+     "2017": {
+      "gross": 2.7079299166666666,
+      "net": 1.7457498166666665,
+      "cancels_pct": 35.53194246564543,
+      "between_markets_pct": 21.397144109988822
+     },
+     "2018": {
+      "gross": 2.689452258333333,
+      "net": 1.7642274749999995,
+      "cancels_pct": 34.401978338395935,
+      "between_markets_pct": 21.54415141117752
+     },
+     "2019": {
+      "gross": 2.7120752083333333,
+      "net": 1.7416045249999996,
+      "cancels_pct": 35.783324900113016,
+      "between_markets_pct": 21.364439484801046
+     },
+     "2020": {
+      "gross": 2.048954391666667,
+      "net": 1.0784837083333332,
+      "cancels_pct": 47.36419157402183,
+      "between_markets_pct": 28.27879766495697
+     },
+     "2021": {
+      "gross": 2.559621058333333,
+      "net": 1.8940586749999995,
+      "cancels_pct": 26.00237957749522,
+      "between_markets_pct": 22.636931540325303
+     },
+     "2022": {
+      "gross": 1.4609469916666666,
+      "net": 0.49047630833333294,
+      "cancels_pct": 66.4275082442388,
+      "between_markets_pct": 39.66055373478386
+     },
+     "2023": {
+      "gross": 2.7120752083333333,
+      "net": 1.7416045249999996,
+      "cancels_pct": 35.783324900113016,
+      "between_markets_pct": 21.364439484801046
+     },
+     "2024": {
+      "gross": 2.1097745416666664,
+      "net": 1.7187235249999997,
+      "cancels_pct": 18.53520406771743,
+      "between_markets_pct": 0.0
+     },
+     "2025": {
+      "gross": 2.6957720916666665,
+      "net": 1.7579076416666661,
+      "cancels_pct": 34.790198062335605,
+      "between_markets_pct": 21.493644379575095
+     }
+    },
+    "Lahore and Multan in 2025": {
+     "contribution": -0.015049030769230724,
+     "share_of_net_pct": -0.9360975142543697,
+     "share_of_gross_pct": 0.6011306993468468
+    }
+   }
+  },
+  "intervals": {
+   "D - M, eleven": {
+    "mean": -0.3629750307692307,
+    "sign flips": [
+     -2.4772266571428574,
+     1.758175
+    ],
+    "blocks of 1": [
+     -2.209002569230769,
+     1.4800942769230725
+    ],
+    "blocks of 2": [
+     -1.7959581846153847,
+     1.3156806923076922
+    ],
+    "blocks of 3": [
+     -1.5172335846153842,
+     0.7564782769230772
+    ],
+    "blocks of 4": [
+     -1.452524292307692,
+     0.6762211538461538
+    ]
+   },
+   "R - D, eleven": {
+    "mean": 2.235349653846153,
+    "sign flips": [
+     -1.3837611875000009,
+     6.002647964285714
+    ],
+    "blocks of 1": [
+     -0.8584891680769243,
+     5.844075440384615
+    ],
+    "blocks of 2": [
+     -0.5915192000000007,
+     5.1669325115384614
+    ],
+    "blocks of 3": [
+     0.03984401538461373,
+     4.70485943076923
+    ],
+    "blocks of 4": [
+     0.25754298461538355,
+     4.445919253846152
+    ]
+   },
+   "D - M, seven": {
+    "mean": -0.12642573846153857,
+    "sign flips": [
+     -0.39003000000000015,
+     0.0978186999999997
+    ],
+    "blocks of 1": [
+     -0.40379009230769236,
+     0.07282661538461517
+    ],
+    "blocks of 2": [
+     -0.41010533846153857,
+     0.07707815384615385
+    ],
+    "blocks of 3": [
+     -0.40986198461538476,
+     0.08126763076923063
+    ],
+    "blocks of 4": [
+     -0.3600276923076925,
+     0.09212718461538458
+    ]
+   },
+   "R - D, seven": {
+    "mean": 1.6076349461538457,
+    "sign flips": [
+     -0.35010304,
+     3.82202765
+    ],
+    "blocks of 1": [
+     -0.1804850846153848,
+     3.9324591461538456
+    ],
+    "blocks of 2": [
+     -0.026290100000000448,
+     3.455685615384615
+    ],
+    "blocks of 3": [
+     -0.03951997692307715,
+     3.730000907692307
+    ],
+    "blocks of 4": [
+     -0.03951997692307715,
+     3.6968354
+    ]
+   }
+  },
+  "influence": {
+   "D - M, eleven": {
+    "one": {
+     "min": -1.1257958666666665,
+     "max": 0.24884391666666664,
+     "n": 13,
+     "n_positive": 2,
+     "without": {
+      "2013": -0.39322294999999996,
+      "2014": -0.39322294999999996,
+      "2015": -0.39322294999999996,
+      "2016": -0.39322294999999996,
+      "2017": -0.39322294999999996,
+      "2018": -0.39322294999999996,
+      "2019": -0.39322294999999996,
+      "2020": -0.21546431666666632,
+      "2021": -0.39322294999999996,
+      "2022": 0.24884391666666664,
+      "2023": -0.7124759666666668,
+      "2024": -1.1257958666666665,
+      "2025": 0.2320004333333332
+     }
+    },
+    "two": {
+     "min": -1.5764169636363639,
+     "max": 0.9535279636363634,
+     "n": 78,
+     "n_positive": 19,
+     "without": null
+    }
+   },
+   "R - D, eleven": {
+    "one": {
+     "min": 0.524600391666666,
+     "max": 3.0436082249999994,
+     "n": 13,
+     "n_positive": 13,
+     "without": {
+      "2013": 2.4216287916666657,
+      "2014": 2.2833923958333324,
+      "2015": 2.3108487291666657,
+      "2016": 2.4216287916666657,
+      "2017": 2.4216287916666657,
+      "2018": 2.444251741666666,
+      "2019": 2.4216287916666657,
+      "2020": 1.5807493416666656,
+      "2021": 2.402456791666666,
+      "2022": 1.8154003916666657,
+      "2023": 3.0436082249999994,
+      "2024": 2.967722324999999,
+      "2025": 0.524600391666666
+     }
+    },
+    "two": {
+     "min": -0.3450317000000008,
+     "max": 3.916038281818181,
+     "n": 78,
+     "n_positive": 76,
+     "without": null
+    }
+   },
+   "D - M, seven": {
+    "one": {
+     "min": -0.17871188333333346,
+     "max": 0.016566749999999894,
+     "n": 13,
+     "n_positive": 1,
+     "without": {
+      "2013": -0.13696121666666677,
+      "2014": -0.13696121666666677,
+      "2015": -0.17871188333333346,
+      "2016": -0.13696121666666677,
+      "2017": -0.13696121666666677,
+      "2018": -0.13696121666666677,
+      "2019": -0.13696121666666677,
+      "2020": -0.13696121666666677,
+      "2021": -0.11835518333333338,
+      "2022": -0.13696121666666677,
+      "2023": 0.016566749999999894,
+      "2024": -0.11408021666666679,
+      "2025": -0.1532643333333334
+     }
+    },
+    "two": {
+     "min": -0.21274363636363647,
+     "max": 0.04303390909090896,
+     "n": 78,
+     "n_positive": 11,
+     "without": null
+    }
+   },
+   "R - D, seven": {
+    "one": {
+     "min": 0.49047630833333294,
+     "max": 1.8940586749999995,
+     "n": 13,
+     "n_positive": 13,
+     "without": {
+      "2013": 1.7416045249999996,
+      "2014": 1.7416045249999996,
+      "2015": 1.7416045249999996,
+      "2016": 1.7416045249999996,
+      "2017": 1.7457498166666665,
+      "2018": 1.7642274749999995,
+      "2019": 1.7416045249999996,
+      "2020": 1.0784837083333332,
+      "2021": 1.8940586749999995,
+      "2022": 0.49047630833333294,
+      "2023": 1.7416045249999996,
+      "2024": 1.7187235249999997,
+      "2025": 1.7579076416666661
+     }
+    },
+    "two": {
+     "min": -0.18833946363636384,
+     "max": 2.0909254090909086,
+     "n": 78,
+     "n_positive": 77,
+     "without": null
+    }
+   }
+  }
+ },
+ "crossed_forecasts": {
+  "combinations": {
+   "median of eleven, risk of eleven": {
+    "R - D": {
+     "mean": 2.235349653846153,
+     "without 2025": 0.524600391666666,
+     "2025": 22.764340799999996,
+     "sales that differ": 18,
+     "by_season": {
+      "2013": 0.0,
+      "2014": 1.6588367500000007,
+      "2015": 1.3293607499999998,
+      "2016": 0.0,
+      "2017": 0.0,
+      "2018": -0.2714754000000008,
+      "2019": 0.0,
+      "2020": 10.090553400000001,
+      "2021": 0.23006399999999871,
+      "2022": 7.274740799999999,
+      "2023": -7.463753200000004,
+      "2024": -6.553122400000002,
+      "2025": 22.764340799999996
+     }
+    },
+    "D - M": {
+     "mean": -0.3629750307692307,
+     "without 2025": 0.2320004333333332,
+     "2025": -7.502680599999998,
+     "sales that differ": 8,
+     "by_season": {
+      "2013": 0.0,
+      "2014": 0.0,
+      "2015": 0.0,
+      "2016": 0.0,
+      "2017": 0.0,
+      "2018": 0.0,
+      "2019": 0.0,
+      "2020": -2.133103600000004,
+      "2021": 0.0,
+      "2022": -7.7048024,
+      "2023": 3.8310362000000024,
+      "2024": 8.790875,
+      "2025": -7.502680599999998
+     }
+    }
+   },
+   "median of eleven, risk of seven": {
+    "R - D": {
+     "mean": 2.5173367999999994,
+     "without 2025": 1.6172086666666663,
+     "2025": 13.318874399999995,
+     "sales that differ": 13,
+     "by_season": {
+      "2013": 0.0,
+      "2014": 3.684918250000002,
+      "2015": 1.3293607499999998,
+      "2016": 0.0,
+      "2017": 0.0,
+      "2018": 0.0,
+      "2019": 0.0,
+      "2020": 8.993223399999998,
+      "2021": 0.0,
+      "2022": 4.995093599999999,
+      "2023": -3.3471820000000023,
+      "2024": 3.751089999999999,
+      "2025": 13.318874399999995
+     }
+    },
+    "D - M": {
+     "mean": -1.0000476307692308,
+     "without 2025": -0.4581615500000001,
+     "2025": -7.502680599999998,
+     "sales that differ": 5,
+     "by_season": {
+      "2013": 0.0,
+      "2014": 0.0,
+      "2015": 0.0,
+      "2016": 0.0,
+      "2017": 0.0,
+      "2018": 0.0,
+      "2019": 0.0,
+      "2020": 0.4360239999999971,
+      "2021": -0.22327240000000081,
+      "2022": -5.425155199999998,
+      "2023": -0.285534999999999,
+      "2024": 0.0,
+      "2025": -7.502680599999998
+     }
+    }
+   },
+   "median of seven, risk of eleven": {
+    "R - D": {
+     "mean": 0.6717513153846149,
+     "without 2025": 0.7440337083333327,
+     "2025": -0.1956373999999994,
+     "sales that differ": 14,
+     "by_season": {
+      "2013": -0.020478500000001287,
+      "2014": 0.0,
+      "2015": 0.0,
+      "2016": 0.0,
+      "2017": 0.0,
+      "2018": -0.2714754000000008,
+      "2019": 0.0,
+      "2020": 7.079196999999996,
+      "2021": -2.052722200000001,
+      "2022": 9.5127372,
+      "2023": -1.8423356000000002,
+      "2024": -3.4765179999999996,
+      "2025": -0.1956373999999994
+     }
+    },
+    "D - M": {
+     "mean": 0.38857047692307695,
+     "without 2025": 0.40464823333333344,
+     "2025": 0.1956373999999994,
+     "sales that differ": 4,
+     "by_season": {
+      "2013": 0.0,
+      "2014": 0.0,
+      "2015": 0.501008,
+      "2016": 0.0,
+      "2017": 0.0,
+      "2018": 0.0,
+      "2019": 0.0,
+      "2020": 0.8782528000000012,
+      "2021": 0.0,
+      "2022": 0.0,
+      "2023": 0.0,
+      "2024": 3.4765179999999996,
+      "2025": 0.1956373999999994
+     }
+    }
+   },
+   "median of seven, risk of seven": {
+    "R - D": {
+     "mean": 1.6076349461538457,
+     "without 2025": 1.7579076416666661,
+     "2025": -0.1956373999999994,
+     "sales that differ": 13,
+     "by_season": {
+      "2013": 0.0,
+      "2014": 0.0,
+      "2015": 0.0,
+      "2016": 0.0,
+      "2017": -0.04974350000000183,
+      "2018": -0.2714754000000008,
+      "2019": 0.0,
+      "2020": 7.957449799999997,
+      "2021": -1.8294498000000003,
+      "2022": 15.0135386,
+      "2023": 0.0,
+      "2024": 0.27457199999999987,
+      "2025": -0.1956373999999994
+     }
+    },
+    "D - M": {
+     "mean": -0.12642573846153857,
+     "without 2025": -0.1532643333333334,
+     "2025": 0.1956373999999994,
+     "sales that differ": 6,
+     "by_season": {
+      "2013": 0.0,
+      "2014": 0.0,
+      "2015": 0.501008,
+      "2016": 0.0,
+      "2017": 0.0,
+      "2018": 0.0,
+      "2019": 0.0,
+      "2020": 0.0,
+      "2021": -0.22327240000000081,
+      "2022": 0.0,
+      "2023": -1.8423356000000002,
+      "2024": -0.27457199999999987,
+      "2025": 0.1956373999999994
+     }
+    }
+   }
+  },
+  "sales of 2025": {
+   "Lahore": {
+    "median of eleven, risk of eleven": {
+     "M": "May",
+     "D": "May",
+     "R": "January",
+     "R - D": 52.844509999999985
+    },
+    "median of eleven, risk of seven": {
+     "M": "May",
+     "D": "May",
+     "R": "January",
+     "R - D": 52.844509999999985
+    },
+    "median of seven, risk of eleven": {
+     "M": "May",
+     "D": "May",
+     "R": "May",
+     "R - D": 0.0
+    },
+    "median of seven, risk of seven": {
+     "M": "May",
+     "D": "May",
+     "R": "May",
+     "R - D": 0.0
+    }
+   },
+   "Multan": {
+    "median of eleven, risk of eleven": {
+     "M": "November",
+     "D": "May",
+     "R": "January",
+     "R - D": 60.97719399999999
+    },
+    "median of eleven, risk of seven": {
+     "M": "November",
+     "D": "May",
+     "R": "August",
+     "R - D": 13.74986199999999
+    },
+    "median of seven, risk of eleven": {
+     "M": "July",
+     "D": "May",
+     "R": "July",
+     "R - D": -0.978186999999997
+    },
+    "median of seven, risk of seven": {
+     "M": "July",
+     "D": "May",
+     "R": "July",
+     "R - D": -0.978186999999997
+    }
+   }
+  }
+ },
+ "us_gross_net": {
+  "margin": 1.0,
+  "comparisons": {
+   "R - D": {
+    "states, crops, harvests": {
+     "sales": 1768,
+     "changed": 593,
+     "better": 273,
+     "worse": 320,
+     "weighted_share_changed_pct": 32.92746274889132,
+     "gross": 2.1265960893505307,
+     "gross_when_changed": 6.45842683224092,
+     "plain_mean_when_changed": 6.414706671163574,
+     "gains": 1.0443500751423842,
+     "losses": -1.0822460142081465,
+     "net": -0.03789593906576225,
+     "stages": [
+      2.1265960893505307,
+      1.6698169615845133,
+      1.1364764796008888,
+      0.03789593906576225
+     ],
+     "cancels": {
+      "unique_id": 0.45677912776601737,
+      "crop": 0.5333404819836245,
+      "season": 1.0985805405351265
+     },
+     "share_pct": {
+      "unique_id": 21.479355203061584,
+      "crop": 25.07953835965665,
+      "season": 51.65910658994189,
+      "net": 1.781999847339877
+     }
+    },
+    "states, harvests, crops": {
+     "sales": 1768,
+     "changed": 593,
+     "better": 273,
+     "worse": 320,
+     "weighted_share_changed_pct": 32.92746274889132,
+     "gross": 2.1265960893505302,
+     "gross_when_changed": 6.458426832240918,
+     "plain_mean_when_changed": 6.414706671163574,
+     "gains": 1.0443500751423842,
+     "losses": -1.0822460142081463,
+     "net": -0.03789593906576225,
+     "stages": [
+      2.1265960893505302,
+      1.6698169615845133,
+      0.3310077491349259,
+      0.03789593906576225
+     ],
+     "cancels": {
+      "unique_id": 0.4567791277660169,
+      "season": 1.3388092124495874,
+      "crop": 0.29311181006916365
+     },
+     "share_pct": {
+      "unique_id": 21.47935520306157,
+      "season": 62.95550053693855,
+      "crop": 13.783144412659999,
+      "net": 1.7819998473398775
+     }
+    }
+   },
+   "D - M": {
+    "states, crops, harvests": {
+     "sales": 1768,
+     "changed": 365,
+     "better": 214,
+     "worse": 151,
+     "weighted_share_changed_pct": 20.257896865039722,
+     "gross": 1.3755630813243964,
+     "gross_when_changed": 6.79025611833521,
+     "plain_mean_when_changed": 6.683492463013699,
+     "gains": 0.6822466599668849,
+     "losses": -0.6933164213575115,
+     "net": -0.011069761390626582,
+     "stages": [
+      1.3755630813243964,
+      1.0862399712865507,
+      0.848179833840333,
+      0.011069761390626582
+     ],
+     "cancels": {
+      "unique_id": 0.2893231100378457,
+      "crop": 0.23806013744621768,
+      "season": 0.8371100724497065
+     },
+     "share_pct": {
+      "unique_id": 21.033067400971866,
+      "crop": 17.306377343088666,
+      "season": 60.85581125394368,
+      "net": 0.8047440019957923
+     }
+    },
+    "states, harvests, crops": {
+     "sales": 1768,
+     "changed": 365,
+     "better": 214,
+     "worse": 151,
+     "weighted_share_changed_pct": 20.257896865039722,
+     "gross": 1.3755630813243966,
+     "gross_when_changed": 6.79025611833521,
+     "plain_mean_when_changed": 6.683492463013699,
+     "gains": 0.6822466599668849,
+     "losses": -0.6933164213575115,
+     "net": -0.011069761390626565,
+     "stages": [
+      1.3755630813243966,
+      1.086239971286551,
+      0.15752143503596275,
+      0.011069761390626565
+     ],
+     "cancels": {
+      "unique_id": 0.2893231100378457,
+      "season": 0.9287185362505882,
+      "crop": 0.14645167364533618
+     },
+     "share_pct": {
+      "unique_id": 21.033067400971863,
+      "season": 67.51551774393472,
+      "crop": 10.64667085309763,
+      "net": 0.8047440019957909
+     }
+    }
+   }
+  },
+  "by crop": {
+   "R - D": {
+    "wheat": {
+     "sales": 535,
+     "changed": 134,
+     "better": 44,
+     "worse": 90,
+     "weighted_share_changed_pct": 24.941724941724942,
+     "gross": 1.708932948884449,
+     "gross_when_changed": 6.851703131508677,
+     "plain_mean_when_changed": 6.839248022388059,
+     "gains": 0.5777887082917083,
+     "losses": -1.1311442405927405,
+     "net": -0.5533555323010322,
+     "stages": [
+      1.708932948884449,
+      1.2950697960372959,
+      0.5533555323010322
+     ],
+     "cancels": {
+      "unique_id": 0.413863152847153,
+      "season": 0.7417142637362637
+     },
+     "share_pct": {
+      "unique_id": 24.217635520300146,
+      "season": 43.40218638890644,
+      "net": 32.380178090793414
+     }
+    },
+    "corn": {
+     "sales": 670,
+     "changed": 275,
+     "better": 139,
+     "worse": 136,
+     "weighted_share_changed_pct": 41.011904761904766,
+     "gross": 2.357965958531746,
+     "gross_when_changed": 5.749467068698596,
+     "plain_mean_when_changed": 5.746573839999999,
+     "gains": 1.3665099978174602,
+     "losses": -0.9914559607142857,
+     "net": 0.3750540371031746,
+     "stages": [
+      2.357965958531746,
+      1.7099989478174602,
+      0.3750540371031746
+     ],
+     "cancels": {
+      "unique_id": 0.6479670107142859,
+      "season": 1.3349449107142857
+     },
+     "share_pct": {
+      "unique_id": 27.479913709940103,
+      "season": 56.61425712632114,
+      "net": 15.905829163738757
+     }
+    },
+    "soybeans": {
+     "sales": 563,
+     "changed": 184,
+     "better": 90,
+     "worse": 94,
+     "weighted_share_changed_pct": 32.82875854304426,
+     "gross": 2.3128893606353964,
+     "gross_when_changed": 7.045314727947428,
+     "plain_mean_when_changed": 7.104097907608696,
+     "gains": 1.1887515193179838,
+     "losses": -1.1241378413174128,
+     "net": 0.06461367800057101,
+     "stages": [
+      2.3128893606353964,
+      2.0043821408987834,
+      0.06461367800057101
+     ],
+     "cancels": {
+      "unique_id": 0.308507219736613,
+      "season": 1.9397684628982124
+     },
+     "share_pct": {
+      "unique_id": 13.338606895223903,
+      "season": 83.86775848047135,
+      "net": 2.793634624304742
+     }
+    }
+   },
+   "D - M": {
+    "wheat": {
+     "sales": 535,
+     "changed": 84,
+     "better": 49,
+     "worse": 35,
+     "weighted_share_changed_pct": 15.684315684315683,
+     "gross": 1.2024038694638695,
+     "gross_when_changed": 7.666281995753716,
+     "plain_mean_when_changed": 7.67479280952381,
+     "gains": 0.6211021193806194,
+     "losses": -0.5813017500832499,
+     "net": 0.039800369297369395,
+     "stages": [
+      1.2024038694638695,
+      1.1044844448884448,
+      0.039800369297369395
+     ],
+     "cancels": {
+      "unique_id": 0.09791942457542469,
+      "season": 1.0646840755910754
+     },
+     "share_pct": {
+      "unique_id": 8.143638511333569,
+      "season": 88.5462948539744,
+      "net": 3.310066634692025
+     }
+    },
+    "corn": {
+     "sales": 670,
+     "changed": 170,
+     "better": 105,
+     "worse": 65,
+     "weighted_share_changed_pct": 25.337301587301585,
+     "gross": 1.3633811000992064,
+     "gross_when_changed": 5.380924623727487,
+     "plain_mean_when_changed": 5.382816635294118,
+     "gains": 0.7716291206349207,
+     "losses": -0.5917519794642858,
+     "net": 0.1798771411706349,
+     "stages": [
+      1.3633811000992064,
+      0.8469925096230161,
+      0.1798771411706349
+     ],
+     "cancels": {
+      "unique_id": 0.5163885904761903,
+      "season": 0.6671153684523812
+     },
+     "share_pct": {
+      "unique_id": 37.87558668948949,
+      "season": 48.93095323118668,
+      "net": 13.193460079323833
+     }
+    },
+    "soybeans": {
+     "sales": 563,
+     "changed": 111,
+     "better": 60,
+     "worse": 51,
+     "weighted_share_changed_pct": 19.752073323501897,
+     "gross": 1.5609042744101136,
+     "gross_when_changed": 7.902483191741093,
+     "plain_mean_when_changed": 7.925345270270269,
+     "gains": 0.654008739885115,
+     "losses": -0.9068955345249987,
+     "net": -0.25288679463988395,
+     "stages": [
+      1.5609042744101136,
+      1.3072429593481913,
+      0.25288679463988395
+     ],
+     "cancels": {
+      "unique_id": 0.25366131506192224,
+      "season": 1.0543561647083073
+     },
+     "share_pct": {
+      "unique_id": 16.250920650325224,
+      "season": 67.54777868148015,
+      "net": 16.20130066819461
+     }
+    }
+   }
+  }
+ },
+ "us_burden": {
+  "own fallback": {
+   "D - M": {
+    "share below, percentage points": -7.071741089598234,
+    "average distance, points": 0.7682764439470252,
+    "loss": {
+     "0": {
+      "mean": 0.7682764439470252,
+      "ci90": [
+       0.2202784793727106,
+       1.3166541094709383
+      ],
+      "harvests with a lower loss": 12,
+      "harvests with a higher loss": 20
+     },
+     "5": {
+      "mean": 0.4146893894671136,
+      "ci90": [
+       -0.1772078087136155,
+       1.004661166407336
+      ],
+      "harvests with a lower loss": 14,
+      "harvests with a higher loss": 18
+     },
+     "10": {
+      "mean": 0.06110233498720191,
+      "ci90": [
+       -0.597292328087389,
+       0.7188021175114917
+      ],
+      "harvests with a lower loss": 18,
+      "harvests with a higher loss": 14
+     },
+     "15": {
+      "mean": -0.29248471949270965,
+      "ci90": [
+       -1.0415314051727718,
+       0.4519518943556443
+      ],
+      "harvests with a lower loss": 19,
+      "harvests with a higher loss": 13
+     },
+     "20": {
+      "mean": -0.6460717739726212,
+      "ci90": [
+       -1.4976084197509159,
+       0.19959581656807218
+      ],
+      "harvests with a lower loss": 19,
+      "harvests with a higher loss": 13
+     }
+    },
+    "equal at": 10.86403523846591
+   },
+   "R - M": {
+    "share below, percentage points": -6.587664980522123,
+    "average distance, points": 0.644806479483314,
+    "loss": {
+     "0": {
+      "mean": 0.644806479483314,
+      "ci90": [
+       0.1640509641500692,
+       1.1214420802152911
+      ],
+      "harvests with a lower loss": 14,
+      "harvests with a higher loss": 18
+     },
+     "5": {
+      "mean": 0.3154232304572081,
+      "ci90": [
+       -0.203584502343709,
+       0.8302627040253935
+      ],
+      "harvests with a lower loss": 16,
+      "harvests with a higher loss": 16
+     },
+     "10": {
+      "mean": -0.013960018568898128,
+      "ci90": [
+       -0.5976337389989912,
+       0.5642934018695589
+      ],
+      "harvests with a lower loss": 17,
+      "harvests with a higher loss": 15
+     },
+     "15": {
+      "mean": -0.3433432675950043,
+      "ci90": [
+       -1.009810887654232,
+       0.31823721318525205
+      ],
+      "harvests with a lower loss": 18,
+      "harvests with a higher loss": 14
+     },
+     "20": {
+      "mean": -0.6727265166211106,
+      "ci90": [
+       -1.4350883872259685,
+       0.08368854875016951
+      ],
+      "harvests with a lower loss": 19,
+      "harvests with a higher loss": 13
+     }
+    },
+    "equal at": 9.78808851679352
+   }
+  },
+  "shared fallback": {
+   "D - M": {
+    "share below, percentage points": -3.5778242921100065,
+    "average distance, points": -0.2124415808611693,
+    "loss": {
+     "0": {
+      "mean": -0.2124415808611693,
+      "ci90": [
+       -0.32713128517428336,
+       -0.0979348000565611
+      ],
+      "harvests with a lower loss": 17,
+      "harvests with a higher loss": 0
+     },
+     "5": {
+      "mean": -0.3913327954666696,
+      "ci90": [
+       -0.5882844416019537,
+       -0.19618786016085366
+      ],
+      "harvests with a lower loss": 17,
+      "harvests with a higher loss": 0
+     },
+     "10": {
+      "mean": -0.5702240100721699,
+      "ci90": [
+       -0.8543035358682984,
+       -0.28915534542294125
+      ],
+      "harvests with a lower loss": 17,
+      "harvests with a higher loss": 0
+     },
+     "15": {
+      "mean": -0.7491152246776702,
+      "ci90": [
+       -1.1215946032830473,
+       -0.38148938610646604
+      ],
+      "harvests with a lower loss": 17,
+      "harvests with a higher loss": 0
+     },
+     "20": {
+      "mean": -0.9280064392831704,
+      "ci90": [
+       -1.389735397080281,
+       -0.4736839422218407
+      ],
+      "harvests with a lower loss": 17,
+      "harvests with a higher loss": 0
+     }
+    },
+    "equal at": null
+   },
+   "R - M": {
+    "share below, percentage points": -3.367964707250421,
+    "average distance, points": -0.2037385098141607,
+    "loss": {
+     "0": {
+      "mean": -0.2037385098141607,
+      "ci90": [
+       -0.31254283426968865,
+       -0.09553558978574336
+      ],
+      "harvests with a lower loss": 15,
+      "harvests with a higher loss": 0
+     },
+     "5": {
+      "mean": -0.37213674517668177,
+      "ci90": [
+       -0.5611427056277056,
+       -0.18515340313072345
+      ],
+      "harvests with a lower loss": 15,
+      "harvests with a higher loss": 0
+     },
+     "10": {
+      "mean": -0.5405349805392028,
+      "ci90": [
+       -0.8150346871284164,
+       -0.26989666306180593
+      ],
+      "harvests with a lower loss": 15,
+      "harvests with a higher loss": 0
+     },
+     "15": {
+      "mean": -0.7089332159017239,
+      "ci90": [
+       -1.06965326113994,
+       -0.35360657077119306
+      ],
+      "harvests with a lower loss": 15,
+      "harvests with a higher loss": 0
+     },
+     "20": {
+      "mean": -0.8773314512642449,
+      "ci90": [
+       -1.3249501559460215,
+       -0.43690103907801137
+      ],
+      "harvests with a lower loss": 15,
+      "harvests with a higher loss": 0
+     }
+    },
+    "equal at": null
+   }
+  }
+ },
+ "us_years": {
+  "weights": {
+   "registered: every crop a third": {
+    "mean": -0.03789593906576231,
+    "ci90": [
+     -0.48527854009432614,
+     0.4117226602801787
+    ],
+    "positive": 18,
+    "negative": 24,
+    "harvests": 42
+   },
+   "wheat a half, corn and soybeans a quarter each": {
+    "mean": -0.16676083737457975,
+    "ci90": [
+     -0.5589243154181234,
+     0.22974685840740697
+    ],
+    "positive": 17,
+    "negative": 25,
+    "harvests": 42
+   },
+   "every state-season the same": {
+    "mean": 0.004184207013574655,
+    "ci90": [
+     -0.4568142621483375,
+     0.46850126385746593
+    ],
+    "positive": 19,
+    "negative": 23,
+    "harvests": 42
+   }
+  },
+  "harvests 2013 to 2025": {
+   "Pakistan, wheat, seven models": {
+    "mean": 1.607634946153849,
+    "ci90": [
+     -0.3501030399999962,
+     3.822027650000013
+    ],
+    "positive": 3,
+    "negative": 4,
+    "harvests": 13
+   },
+   "United States, wheat": {
+    "mean": -0.8725935540613232,
+    "ci90": [
+     -1.395258986013986,
+     -0.35987625074925117
+    ],
+    "positive": 1,
+    "negative": 10,
+    "harvests": 13
+   },
+   "United States, three crops": {
+    "mean": -0.38927037061229375,
+    "ci90": [
+     -1.1707738503163505,
+     0.3415504644105897
+    ],
+    "positive": 4,
+    "negative": 9,
+    "harvests": 13
+   }
+  },
+  "all 42 harvests": {
+   "United States, wheat": {
+    "mean": -0.5533555323010322,
+    "ci90": [
+     -1.060408407434671,
+     -0.04360543656343632
+    ],
+    "positive": 11,
+    "negative": 25,
+    "harvests": 42
+   }
+  },
+  "rows": [
+   {
+    "harvest": 1984,
+    "state_seasons": 43,
+    "main": -1.180264,
+    "main_wheat": 0.886439,
+    "main_corn": -1.028314,
+    "main_soybeans": -3.398917,
+    "U1": 0.222161,
+    "U2": -0.55295,
+    "U3": 2.083333,
+    "U4": 2.083333
+   },
+   {
+    "harvest": 1985,
+    "state_seasons": 43,
+    "main": -0.427136,
+    "main_wheat": 0.343099,
+    "main_corn": -0.834218,
+    "main_soybeans": -0.790289,
+    "U1": -0.284486,
+    "U2": -0.827093,
+    "U3": 0.0,
+    "U4": 0.0
+   },
+   {
+    "harvest": 1986,
+    "state_seasons": 43,
+    "main": 0.119014,
+    "main_wheat": -0.578988,
+    "main_corn": 0.831484,
+    "main_soybeans": 0.104547,
+    "U1": -0.010333,
+    "U2": 0.120015,
+    "U3": 0.0,
+    "U4": 0.0
+   },
+   {
+    "harvest": 1987,
+    "state_seasons": 43,
+    "main": 1.142806,
+    "main_wheat": -2.616117,
+    "main_corn": -0.494811,
+    "main_soybeans": 6.539344,
+    "U1": -2.158519,
+    "U2": -0.976985,
+    "U3": 23.809524,
+    "U4": 2.380952
+   },
+   {
+    "harvest": 1988,
+    "state_seasons": 43,
+    "main": -4.213498,
+    "main_wheat": -3.194886,
+    "main_corn": 1.557412,
+    "main_soybeans": -11.00302,
+    "U1": 2.048846,
+    "U2": 0.862921,
+    "U3": 8.333333,
+    "U4": 8.333333
+   },
+   {
+    "harvest": 1989,
+    "state_seasons": 43,
+    "main": -0.311897,
+    "main_wheat": -1.740105,
+    "main_corn": 1.097381,
+    "main_soybeans": -0.292969,
+    "U1": 0.488843,
+    "U2": -0.224005,
+    "U3": 2.380952,
+    "U4": 2.380952
+   },
+   {
+    "harvest": 1990,
+    "state_seasons": 43,
+    "main": -0.475526,
+    "main_wheat": -1.312719,
+    "main_corn": 0.370266,
+    "main_soybeans": -0.484125,
+    "U1": 0.04938,
+    "U2": -0.335199,
+    "U3": 4.464286,
+    "U4": 0.0
+   },
+   {
+    "harvest": 1991,
+    "state_seasons": 43,
+    "main": 0.753266,
+    "main_wheat": 1.951382,
+    "main_corn": 0.308416,
+    "main_soybeans": 0.0,
+    "U1": -0.753266,
+    "U2": 0.0,
+    "U3": 25.641026,
+    "U4": 0.0
+   },
+   {
+    "harvest": 1992,
+    "state_seasons": 43,
+    "main": 0.238609,
+    "main_wheat": -0.004034,
+    "main_corn": 0.145606,
+    "main_soybeans": 0.574256,
+    "U1": 0.177036,
+    "U2": 0.333376,
+    "U3": 9.409341,
+    "U4": 4.647436
+   },
+   {
+    "harvest": 1993,
+    "state_seasons": 43,
+    "main": 0.187288,
+    "main_wheat": 3.618438,
+    "main_corn": -1.821943,
+    "main_soybeans": -1.23463,
+    "U1": -1.300329,
+    "U2": 0.232865,
+    "U3": 9.775641,
+    "U4": 7.211538
+   },
+   {
+    "harvest": 1994,
+    "state_seasons": 43,
+    "main": 0.621337,
+    "main_wheat": -0.091195,
+    "main_corn": 1.955207,
+    "main_soybeans": 0.0,
+    "U1": -0.258372,
+    "U2": 0.738769,
+    "U3": 25.0,
+    "U4": 0.0
+   },
+   {
+    "harvest": 1995,
+    "state_seasons": 43,
+    "main": -2.810507,
+    "main_wheat": 0.075536,
+    "main_corn": -9.187836,
+    "main_soybeans": 0.68078,
+    "U1": -0.140726,
+    "U2": -4.040202,
+    "U3": 0.0,
+    "U4": 0.0
+   },
+   {
+    "harvest": 1996,
+    "state_seasons": 43,
+    "main": 0.489451,
+    "main_wheat": -1.332768,
+    "main_corn": 1.918467,
+    "main_soybeans": 0.882655,
+    "U1": 1.954046,
+    "U2": 1.811461,
+    "U3": 4.166667,
+    "U4": 4.166667
+   },
+   {
+    "harvest": 1997,
+    "state_seasons": 43,
+    "main": 1.928294,
+    "main_wheat": 0.0,
+    "main_corn": 1.30186,
+    "main_soybeans": 4.483021,
+    "U1": 2.558919,
+    "U2": 5.184883,
+    "U3": 41.14011,
+    "U4": 38.576007
+   },
+   {
+    "harvest": 1998,
+    "state_seasons": 43,
+    "main": -0.064012,
+    "main_wheat": 0.0,
+    "main_corn": 0.241192,
+    "main_soybeans": -0.433228,
+    "U1": 0.319507,
+    "U2": 0.255495,
+    "U3": 0.0,
+    "U4": 0.0
+   },
+   {
+    "harvest": 1999,
+    "state_seasons": 43,
+    "main": -0.582864,
+    "main_wheat": -1.614444,
+    "main_corn": 0.047138,
+    "main_soybeans": -0.181288,
+    "U1": 0.723002,
+    "U2": -0.176329,
+    "U3": 0.0,
+    "U4": 0.0
+   },
+   {
+    "harvest": 2000,
+    "state_seasons": 43,
+    "main": -0.443372,
+    "main_wheat": 0.141684,
+    "main_corn": -0.33716,
+    "main_soybeans": -1.134639,
+    "U1": 0.224201,
+    "U2": -0.36691,
+    "U3": 0.0,
+    "U4": 0.0
+   },
+   {
+    "harvest": 2001,
+    "state_seasons": 43,
+    "main": -0.279988,
+    "main_wheat": -0.214506,
+    "main_corn": -1.117535,
+    "main_soybeans": 0.492078,
+    "U1": -0.05243,
+    "U2": -0.617535,
+    "U3": 8.814103,
+    "U4": 2.564103
+   },
+   {
+    "harvest": 2002,
+    "state_seasons": 42,
+    "main": -0.371333,
+    "main_wheat": 1.483351,
+    "main_corn": -2.335822,
+    "main_soybeans": -0.261529,
+    "U1": -0.626775,
+    "U2": -0.777327,
+    "U3": 0.0,
+    "U4": 0.0
+   },
+   {
+    "harvest": 2003,
+    "state_seasons": 42,
+    "main": 4.15738,
+    "main_wheat": -0.002089,
+    "main_corn": 3.351494,
+    "main_soybeans": 9.122735,
+    "U1": -3.436247,
+    "U2": 0.762336,
+    "U3": 0.0,
+    "U4": 0.0
+   },
+   {
+    "harvest": 2004,
+    "state_seasons": 42,
+    "main": -0.763871,
+    "main_wheat": -0.395224,
+    "main_corn": -0.087413,
+    "main_soybeans": -1.808976,
+    "U1": -1.207957,
+    "U2": -1.971828,
+    "U3": 17.777778,
+    "U4": 15.555556
+   },
+   {
+    "harvest": 2005,
+    "state_seasons": 43,
+    "main": 0.542012,
+    "main_wheat": 2.165445,
+    "main_corn": -0.673239,
+    "main_soybeans": 0.13383,
+    "U1": 0.188056,
+    "U2": 0.854,
+    "U3": 8.928571,
+    "U4": 6.845238
+   },
+   {
+    "harvest": 2006,
+    "state_seasons": 43,
+    "main": -0.353139,
+    "main_wheat": -1.518514,
+    "main_corn": 0.459097,
+    "main_soybeans": 0.0,
+    "U1": -0.305199,
+    "U2": -0.071751,
+    "U3": 0.0,
+    "U4": 0.0
+   },
+   {
+    "harvest": 2007,
+    "state_seasons": 40,
+    "main": 3.007947,
+    "main_wheat": 0.307619,
+    "main_corn": 6.552721,
+    "main_soybeans": 2.1635,
+    "U1": -1.540208,
+    "U2": 2.35879,
+    "U3": 0.0,
+    "U4": 0.0
+   },
+   {
+    "harvest": 2008,
+    "state_seasons": 41,
+    "main": 0.670724,
+    "main_wheat": 3.933053,
+    "main_corn": -0.428591,
+    "main_soybeans": -1.492289,
+    "U1": -0.241286,
+    "U2": 0.10266,
+    "U3": 0.0,
+    "U4": 0.0
+   },
+   {
+    "harvest": 2009,
+    "state_seasons": 43,
+    "main": 1.064259,
+    "main_wheat": 0.0,
+    "main_corn": 0.853491,
+    "main_soybeans": 2.339285,
+    "U1": 2.292992,
+    "U2": 3.35725,
+    "U3": 2.564103,
+    "U4": 0.0
+   },
+   {
+    "harvest": 2010,
+    "state_seasons": 43,
+    "main": 4.202189,
+    "main_wheat": 0.0,
+    "main_corn": 12.616885,
+    "main_soybeans": -0.010319,
+    "U1": -3.053074,
+    "U2": 0.848192,
+    "U3": 10.25641,
+    "U4": 0.0
+   },
+   {
+    "harvest": 2011,
+    "state_seasons": 43,
+    "main": -0.174903,
+    "main_wheat": -4.651975,
+    "main_corn": 0.5723,
+    "main_soybeans": 3.554966,
+    "U1": 1.124389,
+    "U2": -0.394555,
+    "U3": 0.0,
+    "U4": 0.0
+   },
+   {
+    "harvest": 2012,
+    "state_seasons": 41,
+    "main": -3.20338,
+    "main_wheat": -7.535697,
+    "main_corn": -2.653645,
+    "main_soybeans": 0.579203,
+    "U1": 0.571702,
+    "U2": -3.00299,
+    "U3": 0.0,
+    "U4": 0.0
+   },
+   {
+    "harvest": 2013,
+    "state_seasons": 43,
+    "main": -0.377317,
+    "main_wheat": -2.474657,
+    "main_corn": -0.709479,
+    "main_soybeans": 2.052187,
+    "U1": 0.075263,
+    "U2": 0.047891,
+    "U3": 5.128205,
+    "U4": 5.128205
+   },
+   {
+    "harvest": 2014,
+    "state_seasons": 43,
+    "main": 0.159263,
+    "main_wheat": -1.463349,
+    "main_corn": 2.508016,
+    "main_soybeans": -0.566878,
+    "U1": 0.826381,
+    "U2": 0.985644,
+    "U3": 10.25641,
+    "U4": 10.25641
+   },
+   {
+    "harvest": 2015,
+    "state_seasons": 42,
+    "main": -0.633533,
+    "main_wheat": -1.571923,
+    "main_corn": 0.828347,
+    "main_soybeans": -1.157022,
+    "U1": 0.511835,
+    "U2": -0.213206,
+    "U3": 0.0,
+    "U4": 0.0
+   },
+   {
+    "harvest": 2016,
+    "state_seasons": 42,
+    "main": 1.093793,
+    "main_wheat": 0.0,
+    "main_corn": 0.065517,
+    "main_soybeans": 3.215863,
+    "U1": 0.159146,
+    "U2": 1.298329,
+    "U3": 0.0,
+    "U4": 0.0
+   },
+   {
+    "harvest": 2017,
+    "state_seasons": 40,
+    "main": -0.206655,
+    "main_wheat": -2.568204,
+    "main_corn": 1.433536,
+    "main_soybeans": 0.514704,
+    "U1": 0.13501,
+    "U2": -0.172901,
+    "U3": 0.0,
+    "U4": 0.0
+   },
+   {
+    "harvest": 2018,
+    "state_seasons": 41,
+    "main": -0.719342,
+    "main_wheat": -0.390085,
+    "main_corn": 0.572521,
+    "main_soybeans": -2.340461,
+    "U1": 0.100375,
+    "U2": -0.618966,
+    "U3": 37.5,
+    "U4": 13.888889
+   },
+   {
+    "harvest": 2019,
+    "state_seasons": 41,
+    "main": -1.182448,
+    "main_wheat": -0.043334,
+    "main_corn": -2.464757,
+    "main_soybeans": -1.039254,
+    "U1": 0.300974,
+    "U2": -1.868397,
+    "U3": 17.916667,
+    "U4": 14.583333
+   },
+   {
+    "harvest": 2020,
+    "state_seasons": 40,
+    "main": 2.433007,
+    "main_wheat": -1.800756,
+    "main_corn": 3.220834,
+    "main_soybeans": 5.878944,
+    "U1": -1.100127,
+    "U2": 1.6996,
+    "U3": 13.333333,
+    "U4": 3.333333
+   },
+   {
+    "harvest": 2021,
+    "state_seasons": 42,
+    "main": -0.103411,
+    "main_wheat": -0.402768,
+    "main_corn": 0.0,
+    "main_soybeans": 0.092535,
+    "U1": -1.574907,
+    "U2": -1.539405,
+    "U3": 0.0,
+    "U4": 0.0
+   },
+   {
+    "harvest": 2022,
+    "state_seasons": 38,
+    "main": -0.940354,
+    "main_wheat": -1.188111,
+    "main_corn": 0.912704,
+    "main_soybeans": -2.545654,
+    "U1": 1.27208,
+    "U2": 0.167182,
+    "U3": 0.0,
+    "U4": 0.0
+   },
+   {
+    "harvest": 2023,
+    "state_seasons": 40,
+    "main": -4.52128,
+    "main_wheat": -0.110483,
+    "main_corn": -3.394438,
+    "main_soybeans": -10.058918,
+    "U1": 0.972257,
+    "U2": -3.534656,
+    "U3": 8.333333,
+    "U4": 8.333333
+   },
+   {
+    "harvest": 2024,
+    "state_seasons": 38,
+    "main": -0.321792,
+    "main_wheat": 0.0,
+    "main_corn": -0.464643,
+    "main_soybeans": -0.500732,
+    "U1": 0.089719,
+    "U2": -0.232073,
+    "U3": 0.0,
+    "U4": 0.0
+   },
+   {
+    "harvest": 2025,
+    "state_seasons": 41,
+    "main": 0.259552,
+    "main_wheat": 0.669955,
+    "main_corn": 0.06422,
+    "main_soybeans": 0.04448,
+    "U1": 0.193192,
+    "U2": 0.368837,
+    "U3": 0.0,
+    "U4": 0.0
+   }
+  ]
+ },
+ "evidence_trail": {
+  "registered files": {
+   "external_us/PROTOCOL.md": "same",
+   "external_us/us_config.py": "same",
+   "external_us/us_panel.py": "same",
+   "external_us/us_forecast.py": "same",
+   "external_us/us_test.py": "same",
+   "external_us/run_us.sh": "same",
+   "external_us/bridge_pakistan.py": "same",
+   "external_us/us_power.py": "same",
+   "external_us/make_synthetic.py": "same",
+   "code/paired_tests.py": "same",
+   "code/safety_first_log.py": "same",
+   "code/safety_first.py": "same",
+   "code/decisions_v3.py": "same",
+   "code/execution_lag.py": "same",
+   "code/point_risk.py": "same",
+   "code/score_benchmark.py": "same",
+   "code/benchmark_local.py": "same",
+   "code/rebuild_ways.py": "same",
+   "code/paths.py": "same",
+   "requirements.txt": "same",
+   "tests/test_us.py": "same"
+  },
+  "downloaded files": {
+   "external_us/data/nass_prices_received_corn.csv": "same",
+   "external_us/data/nass_prices_received_soybeans.csv": "same",
+   "external_us/data/nass_prices_received_wheat.csv": "same",
+   "external_us/data/fedfunds.csv": "same"
+  },
+  "results of the run": {
+   "external_us/results/us_forecasts_corn.csv.gz": "not stored",
+   "external_us/results/us_forecasts_soybeans.csv.gz": "not stored",
+   "external_us/results/us_forecasts_wheat.csv.gz": "not stored",
+   "external_us/results/us_points.csv.gz": "same",
+   "external_us/results/us_rows.csv.gz": "same",
+   "external_us/results/us_results.json": "same"
+  },
+  "events": [
+   {
+    "event": "Protocol and code registered on OSF",
+    "date": "December 25, 2026",
+    "time": "20:38",
+    "minutes after the registration": 0
+   },
+   {
+    "event": "First price file saved",
+    "date": "December 25, 2026",
+    "time": "21:30",
+    "minutes after the registration": 52
+   },
+   {
+    "event": "Registered test started",
+    "date": "December 25, 2026",
+    "time": "21:45",
+    "minutes after the registration": 68
+   },
+   {
+    "event": "Registered test ended",
+    "date": "December 26, 2026",
+    "time": "00:22",
+    "minutes after the registration": 225
+   }
+  ],
+  "commit of the run": "117017721dd477d77b8d7caa6f703a763614a045",
+  "filed on OSF": {
+   "OSF_Registration_US_Test_v2c.pdf": "b6c9959f5abf864587e3be1adf74d67c1190eff49db44dd018e5041fe8b56982",
+   "OSF_US_Test_Code_v2d.zip": "735ce266b729a36a6995dacca77d9e88be8793209155a5922885aa226ae51d90"
   }
  },
  "prospective_2026_status": {

@@ -1,0 +1,70 @@
+{
+ "registered files": {
+  "external_us/PROTOCOL.md": "same",
+  "external_us/us_config.py": "same",
+  "external_us/us_panel.py": "same",
+  "external_us/us_forecast.py": "same",
+  "external_us/us_test.py": "same",
+  "external_us/run_us.sh": "same",
+  "external_us/bridge_pakistan.py": "same",
+  "external_us/us_power.py": "same",
+  "external_us/make_synthetic.py": "same",
+  "code/paired_tests.py": "same",
+  "code/safety_first_log.py": "same",
+  "code/safety_first.py": "same",
+  "code/decisions_v3.py": "same",
+  "code/execution_lag.py": "same",
+  "code/point_risk.py": "same",
+  "code/score_benchmark.py": "same",
+  "code/benchmark_local.py": "same",
+  "code/rebuild_ways.py": "same",
+  "code/paths.py": "same",
+  "requirements.txt": "same",
+  "tests/test_us.py": "same"
+ },
+ "downloaded files": {
+  "external_us/data/nass_prices_received_corn.csv": "same",
+  "external_us/data/nass_prices_received_soybeans.csv": "same",
+  "external_us/data/nass_prices_received_wheat.csv": "same",
+  "external_us/data/fedfunds.csv": "same"
+ },
+ "results of the run": {
+  "external_us/results/us_forecasts_corn.csv.gz": "not stored",
+  "external_us/results/us_forecasts_soybeans.csv.gz": "not stored",
+  "external_us/results/us_forecasts_wheat.csv.gz": "not stored",
+  "external_us/results/us_points.csv.gz": "same",
+  "external_us/results/us_rows.csv.gz": "same",
+  "external_us/results/us_results.json": "same"
+ },
+ "events": [
+  {
+   "event": "Protocol and code registered on OSF",
+   "date": "December 25, 2026",
+   "time": "20:38",
+   "minutes after the registration": 0
+  },
+  {
+   "event": "First price file saved",
+   "date": "December 25, 2026",
+   "time": "21:30",
+   "minutes after the registration": 52
+  },
+  {
+   "event": "Registered test started",
+   "date": "December 25, 2026",
+   "time": "21:45",
+   "minutes after the registration": 68
+  },
+  {
+   "event": "Registered test ended",
+   "date": "December 26, 2026",
+   "time": "00:22",
+   "minutes after the registration": 225
+  }
+ ],
+ "commit of the run": "117017721dd477d77b8d7caa6f703a763614a045",
+ "filed on OSF": {
+  "OSF_Registration_US_Test_v2c.pdf": "b6c9959f5abf864587e3be1adf74d67c1190eff49db44dd018e5041fe8b56982",
+  "OSF_US_Test_Code_v2d.zip": "735ce266b729a36a6995dacca77d9e88be8793209155a5922885aa226ae51d90"
+ }
+}
