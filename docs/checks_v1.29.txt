@@ -1226,7 +1226,7 @@ v1.24 networks, tft: change between two starts (%) independent 6.238441794497795
 v1.24 headline number 60 (market-seasons: five markets, 2013 to 2025 (Quetta from 2018) independent         60.0  paper file         60.0  OK
 v1.24 headline number 13 (harvests with a complete selling season) independent         13.0  paper file         13.0  OK
 v1.24 headline number 22 (percent by which the recalibrated distribution scores better) independent         22.0  paper file         22.0  OK
-v1.24 headline number 52 (market-seasons in which the distribution and the median sell) independent         52.0  paper file         52.0  OK
+v1.24 headline number 8 (market-seasons in which the distribution and the median sell) independent          8.0  paper file          8.0  OK
 v1.24 headline number −0.36 (planned test: distribution minus median, points of the harve) independent        -0.36  paper file        -0.36  OK
 v1.24 headline number −2.48 (lower end of its 90 percent interval) independent        -2.48  paper file        -2.48  OK
 v1.24 headline number +1.76 (upper end of its 90 percent interval) independent         1.76  paper file         1.76  OK
@@ -1240,6 +1240,8 @@ v1.24 headline number −0.01 (registered test: distribution minus median (in wo
 v1.24 headline number −0.35 (lower end of its combined 90 percent interval) independent        -0.35  paper file        -0.35  OK
 v1.24 headline number +0.31 (upper end of its combined 90 percent interval) independent         0.31  paper file         0.31  OK
 v1.24 headline number 33 (percent of U.S. state-seasons in which recent errors and dis) independent         33.0  paper file         33.0  OK
+v1.24 headline number −1.8 (the same difference in single states, mean over up to 42 har) independent         -1.8  paper file         -1.8  OK
+v1.24 headline number +2.0 (the highest)       independent          2.0  paper file          2.0  OK
 v1.24 headline number 49 (percent of U.S. sales below the reference price, safety-firs) independent         49.0  paper file         49.0  OK
 v1.24 headline number 42 (the same with the distribution) independent         42.0  paper file         42.0  OK
 v1.24 headline number 45 (the same with the distribution when all methods share one fa) independent         45.0  paper file         45.0  OK
@@ -1249,7 +1251,6 @@ v1.24 headline number 11.3 (the same with the distribution and a shared fallback
 v1.24 headline number 9 (sales below the cost of production in Pakistan, safety-first) independent          9.0  paper file          9.0  OK
 v1.24 headline number 2 (the same with the distribution (and with the recent errors)) independent          2.0  paper file          2.0  OK
 v1.24 headline number 7 (the same when all methods share one fallback) independent          7.0  paper file          7.0  OK
-v1.24 headline number 94 (percent of the world-price model's gain over SARIMA that com) independent         94.0  paper file         94.0  OK
 v1.25 runs                                     independent           15  paper file           15  OK
 v1.25 refits without an error                  independent            0  paper file            0  OK
 v1.25 second program: sales compared           independent         9720  paper file         9720  OK
@@ -6010,17 +6011,558 @@ v1.28 2013 to 2025, United States, three crops: end 1 independent 0.341550464493
 v1.28 registered files with their checksum     independent           21  paper file           21  OK
 v1.28 registered files as listed               independent           21  paper file           21  OK
 v1.28 minutes from the registration to the first price file and to the start independent         True  paper file         True  OK
+v1.29 same inputs: sales that differ between the two programs, of 1,620 independent            0  paper file            0  OK
+v1.29 eleven, trees stored, R - D: mean        independent 2.2353496768840637  paper file 2.235349653846153  OK
+v1.29 eleven, trees stored, R - D: gross       independent 4.601151060566074  paper file 4.601151038461539  OK
+v1.29 eleven, trees stored, R - D: without 2025 independent 0.5246004043149678  paper file 0.524600391666666  OK
+v1.29 eleven, trees stored, R - D: better      independent            9  paper file            9  OK
+v1.29 eleven, trees stored, R - D: worse       independent            9  paper file            9  OK
+v1.29 eleven, trees stored, R - D: sales that differ independent           18  paper file           18  OK
+v1.29 eleven, trees stored, R - D: end 0       independent -1.3837611603060747  paper file -1.3837611875000009  OK
+v1.29 eleven, trees stored, R - D: end 1       independent 6.002648001461583  paper file 6.002647964285714  OK
+v1.29 eleven, trees stored, D - M: mean        independent -0.36297504248695456  paper file -0.3629750307692307  OK
+v1.29 eleven, trees stored, D - M: gross       independent 2.415816585826405  paper file    2.4158166  OK
+v1.29 eleven, trees stored, D - M: without 2025 independent 0.23200041924236822  paper file 0.2320004333333332  OK
+v1.29 eleven, trees stored, D - M: better      independent            4  paper file            4  OK
+v1.29 eleven, trees stored, D - M: worse       independent            4  paper file            4  OK
+v1.29 eleven, trees stored, D - M: sales that differ independent            8  paper file            8  OK
+v1.29 eleven, trees stored, D - M: end 0       independent -2.47722666014054  paper file -2.4772266571428574  OK
+v1.29 eleven, trees stored, D - M: end 1       independent 1.7581749661399086  paper file     1.758175  OK
+v1.29 eleven, trees stored, R - M: mean        independent 1.8723746343971088  paper file 1.8723746230769223  OK
+v1.29 eleven, trees stored, R - M: gross       independent 2.8063536841590793  paper file 2.806353669230769  OK
+v1.29 eleven, trees stored, R - M: without 2025 independent 0.7566008235573358  paper file 0.7566008249999995  OK
+v1.29 eleven, trees stored, R - M: better      independent            8  paper file            8  OK
+v1.29 eleven, trees stored, R - M: worse       independent            6  paper file            6  OK
+v1.29 eleven, trees stored, R - M: sales that differ independent           14  paper file           14  OK
+v1.29 eleven, trees stored, R - M: end 0       independent -0.32897999123287297  paper file -0.32898004166666667  OK
+v1.29 eleven, trees stored, R - M: end 1       independent 4.205271317927426  paper file 4.205271237499999  OK
+v1.29 seven, trees stored, R - D: mean         independent 1.607634921426939  paper file 1.6076349461538457  OK
+v1.29 seven, trees stored, R - D: gross        independent 2.5034540447369977  paper file 2.5034540384615385  OK
+v1.29 seven, trees stored, R - D: without 2025 independent 1.7579076098588298  paper file 1.7579076416666661  OK
+v1.29 seven, trees stored, R - D: better       independent            7  paper file            7  OK
+v1.29 seven, trees stored, R - D: worse        independent            6  paper file            6  OK
+v1.29 seven, trees stored, R - D: sales that differ independent           13  paper file           13  OK
+v1.29 seven, trees stored, R - D: end 0        independent -0.35010306363281346  paper file  -0.35010304  OK
+v1.29 seven, trees stored, R - D: end 1        independent 3.822027618560558  paper file   3.82202765  OK
+v1.29 seven, trees stored, D - M: mean         independent -0.12642573275193636  paper file -0.12642573846153857  OK
+v1.29 seven, trees stored, D - M: gross        independent 0.7684508459027886  paper file 0.7684508769230768  OK
+v1.29 seven, trees stored, D - M: without 2025 independent -0.15326432212757704  paper file -0.1532643333333334  OK
+v1.29 seven, trees stored, D - M: better       independent            3  paper file            3  OK
+v1.29 seven, trees stored, D - M: worse        independent            3  paper file            3  OK
+v1.29 seven, trees stored, D - M: sales that differ independent            6  paper file            6  OK
+v1.29 seven, trees stored, D - M: end 0        independent -0.3900299619052591  paper file -0.39003000000000015  OK
+v1.29 seven, trees stored, D - M: end 1        independent 0.09781867012787619  paper file 0.0978186999999997  OK
+v1.29 seven, trees stored, R - M: mean         independent 1.4812091886750027  paper file 1.4812092076923071  OK
+v1.29 seven, trees stored, R - M: gross        independent 2.1298671723012634  paper file 2.1298671615384617  OK
+v1.29 seven, trees stored, R - M: without 2025 independent 1.604643287731253  paper file 1.6046433083333327  OK
+v1.29 seven, trees stored, R - M: better       independent            7  paper file            7  OK
+v1.29 seven, trees stored, R - M: worse        independent            6  paper file            6  OK
+v1.29 seven, trees stored, R - M: sales that differ independent           13  paper file           13  OK
+v1.29 seven, trees stored, R - M: end 0        independent -0.556436821334267  paper file -0.5564368285714287  OK
+v1.29 seven, trees stored, R - M: end 1        independent 3.82020747069207  paper file 3.8202074833333324  OK
+v1.29 nine, trees stored, R - D: mean          independent 0.2883245414900126  paper file 0.28832453846153777  OK
+v1.29 nine, trees stored, R - D: gross         independent 3.0793624047986325  paper file 3.079362415384616  OK
+v1.29 nine, trees stored, R - D: without 2025  independent 0.32865469826049293  paper file 0.32865469999999924  OK
+v1.29 nine, trees stored, R - D: better        independent           11  paper file           11  OK
+v1.29 nine, trees stored, R - D: worse         independent            7  paper file            7  OK
+v1.29 nine, trees stored, R - D: sales that differ independent           18  paper file           18  OK
+v1.29 nine, trees stored, R - D: end 0         independent -2.309896805550299  paper file -2.3098968083333347  OK
+v1.29 nine, trees stored, R - D: end 1         independent 2.8742757514451847  paper file 2.8742757357142854  OK
+v1.29 nine, trees stored, D - M: mean          independent 0.42582122169817327  paper file 0.4258212307692307  OK
+v1.29 nine, trees stored, D - M: gross         independent 1.1710753672042435  paper file 1.1710753538461538  OK
+v1.29 nine, trees stored, D - M: without 2025  independent 0.4450032118600417  paper file 0.44500321666666665  OK
+v1.29 nine, trees stored, D - M: better        independent            4  paper file            4  OK
+v1.29 nine, trees stored, D - M: worse         independent            5  paper file            5  OK
+v1.29 nine, trees stored, D - M: sales that differ independent            9  paper file            9  OK
+v1.29 nine, trees stored, D - M: end 0         independent -0.6267956407946367  paper file -0.6267956400000003  OK
+v1.29 nine, trees stored, D - M: end 1         independent 1.882120464056636  paper file   1.88212044  OK
+v1.29 nine, trees stored, R - M: mean          independent 0.714145763188186  paper file 0.7141457692307688  OK
+v1.29 nine, trees stored, R - M: gross         independent 1.9089415054879997  paper file 1.9089415230769236  OK
+v1.29 nine, trees stored, R - M: without 2025  independent 0.7736579101205349  paper file 0.7736579166666662  OK
+v1.29 nine, trees stored, R - M: better        independent            8  paper file            8  OK
+v1.29 nine, trees stored, R - M: worse         independent            4  paper file            4  OK
+v1.29 nine, trees stored, R - M: sales that differ independent           12  paper file           12  OK
+v1.29 nine, trees stored, R - M: end 0         independent -1.0669502935563533  paper file -1.0669502857142865  OK
+v1.29 nine, trees stored, R - M: end 1         independent 2.4396376440046943  paper file 2.4396376333333336  OK
+v1.29 eleven, trees A, R - D: mean             independent 0.8739743578872792  paper file 0.873974396153846  OK
+v1.29 eleven, trees A, R - D: gross            independent 2.00918429502253  paper file 2.009184334615385  OK
+v1.29 eleven, trees A, R - D: without 2025     independent 0.9631086660241984  paper file 0.9631087124999996  OK
+v1.29 eleven, trees A, R - D: better           independent            9  paper file            9  OK
+v1.29 eleven, trees A, R - D: worse            independent            6  paper file            6  OK
+v1.29 eleven, trees A, R - D: sales that differ independent           15  paper file           15  OK
+v1.29 eleven, trees A, R - D: end 0            independent -0.6666216285258297  paper file -0.6666216000000003  OK
+v1.29 eleven, trees A, R - D: end 1            independent 2.3993047639602683  paper file   2.39930483  OK
+v1.29 eleven, trees A, D - M: mean             independent -0.11968893467480991  paper file -0.11968893846153843  OK
+v1.29 eleven, trees A, D - M: gross            independent 0.7419718764362782  paper file 0.7419718923076921  OK
+v1.29 eleven, trees A, D - M: without 2025     independent -0.1296630125643774  paper file -0.12966301666666663  OK
+v1.29 eleven, trees A, D - M: better           independent            3  paper file            3  OK
+v1.29 eleven, trees A, D - M: worse            independent            5  paper file            5  OK
+v1.29 eleven, trees A, D - M: sales that differ independent            8  paper file            8  OK
+v1.29 eleven, trees A, D - M: end 0            independent -0.5699118034014884  paper file -0.5699118000000003  OK
+v1.29 eleven, trees A, D - M: end 1            independent 0.3125249328987789  paper file 0.3125249599999997  OK
+v1.29 eleven, trees A, R - M: mean             independent 0.7542854232124692  paper file 0.7542854576923078  OK
+v1.29 eleven, trees A, R - M: gross            independent 1.859306214088472  paper file 1.8593062576923078  OK
+v1.29 eleven, trees A, R - M: without 2025     independent 0.833445653459821  paper file 0.8334456958333334  OK
+v1.29 eleven, trees A, R - M: better           independent            9  paper file            9  OK
+v1.29 eleven, trees A, R - M: worse            independent            6  paper file            6  OK
+v1.29 eleven, trees A, R - M: sales that differ independent           15  paper file           15  OK
+v1.29 eleven, trees A, R - M: end 0            independent -0.5807973351293693  paper file -0.5807973416666671  OK
+v1.29 eleven, trees A, R - M: end 1            independent 2.0738502874174025  paper file 2.073850350000001  OK
+v1.29 eleven, trees A: sales that move, median independent            9  paper file            9  OK
+v1.29 eleven, trees A: sales that move, recal  independent           11  paper file           11  OK
+v1.29 eleven, trees A: sales that move, pr36   independent           12  paper file           12  OK
+v1.29 eleven, trees A: sales that move, R and D differ in both independent           12  paper file           12  OK
+v1.29 eleven, trees A: sales that move, only with the stored trees independent            6  paper file            6  OK
+v1.29 eleven, trees A: sales that move, only with the refitted trees independent            3  paper file            3  OK
+v1.29 seven, trees A, R - D: mean              independent 1.5092732876907478  paper file 1.509273323076923  OK
+v1.29 seven, trees A, R - D: gross             independent 1.5092732876907478  paper file 1.509273323076923  OK
+v1.29 seven, trees A, R - D: without 2025      independent 1.635046061664977  paper file    1.6350461  OK
+v1.29 seven, trees A, R - D: better            independent           13  paper file           13  OK
+v1.29 seven, trees A, R - D: worse             independent            0  paper file            0  OK
+v1.29 seven, trees A, R - D: sales that differ independent           13  paper file           13  OK
+v1.29 seven, trees A, R - D: end 0             independent 0.22641490401706446  paper file 0.226414942857143  OK
+v1.29 seven, trees A, R - D: end 1             independent 2.6747446503559544  paper file 2.674744692857143  OK
+v1.29 seven, trees A, D - M: mean              independent -0.3768639338538036  paper file -0.37686395384615423  OK
+v1.29 seven, trees A, D - M: gross             independent 0.7208177051865328  paper file 0.7208177230769233  OK
+v1.29 seven, trees A, D - M: without 2025      independent -0.4082692616749539  paper file -0.40826928333333373  OK
+v1.29 seven, trees A, D - M: better            independent            1  paper file            1  OK
+v1.29 seven, trees A, D - M: worse             independent            8  paper file            8  OK
+v1.29 seven, trees A, D - M: sales that differ independent            9  paper file            9  OK
+v1.29 seven, trees A, D - M: end 0             independent -1.2125096155280521  paper file  -1.21250967  OK
+v1.29 seven, trees A, D - M: end 1             independent 0.34691898716308117  paper file 0.3469189499999997  OK
+v1.29 seven, trees A, R - M: mean              independent 1.1324093538369444  paper file 1.1324093692307688  OK
+v1.29 seven, trees A, R - M: gross             independent 1.1324093538369444  paper file 1.1324093692307688  OK
+v1.29 seven, trees A, R - M: without 2025      independent 1.226776799990023  paper file 1.2267768166666662  OK
+v1.29 seven, trees A, R - M: better            independent            7  paper file            7  OK
+v1.29 seven, trees A, R - M: worse             independent            0  paper file            0  OK
+v1.29 seven, trees A, R - M: sales that differ independent            7  paper file            7  OK
+v1.29 seven, trees A, R - M: end 0             independent 0.06673327805914685  paper file 0.06673329999999977  OK
+v1.29 seven, trees A, R - M: end 1             independent 2.21472266730755  paper file 2.214722679999999  OK
+v1.29 seven, trees A: sales that move, median  independent           13  paper file           13  OK
+v1.29 seven, trees A: sales that move, recal   independent           14  paper file           14  OK
+v1.29 seven, trees A: sales that move, pr36    independent           15  paper file           15  OK
+v1.29 seven, trees A: sales that move, R and D differ in both independent            6  paper file            6  OK
+v1.29 seven, trees A: sales that move, only with the stored trees independent            7  paper file            7  OK
+v1.29 seven, trees A: sales that move, only with the refitted trees independent            7  paper file            7  OK
+v1.29 nine, trees A, R - D: mean               independent 1.2806239843477398  paper file 1.2806240076923072  OK
+v1.29 nine, trees A, R - D: gross              independent 1.7815325611843873  paper file 1.7815325923076926  OK
+v1.29 nine, trees A, R - D: without 2025       independent 1.3873426497100514  paper file 1.3873426749999995  OK
+v1.29 nine, trees A, R - D: better             independent           13  paper file           13  OK
+v1.29 nine, trees A, R - D: worse              independent            2  paper file            2  OK
+v1.29 nine, trees A, R - D: sales that differ  independent           15  paper file           15  OK
+v1.29 nine, trees A, R - D: end 0              independent 0.038828970456425534  paper file 0.03882895999999869  OK
+v1.29 nine, trees A, R - D: end 1              independent 2.578313370440222  paper file 2.578313359999999  OK
+v1.29 nine, trees A, D - M: mean               independent -0.27190654100077477  paper file -0.27190652307692287  OK
+v1.29 nine, trees A, D - M: gross              independent 0.9042357994178775  paper file 0.9042357846153843  OK
+v1.29 nine, trees A, D - M: without 2025       independent -0.29456541941750597  paper file -0.29456539999999976  OK
+v1.29 nine, trees A, D - M: better             independent            4  paper file            4  OK
+v1.29 nine, trees A, D - M: worse              independent            4  paper file            4  OK
+v1.29 nine, trees A, D - M: sales that differ  independent            8  paper file            8  OK
+v1.29 nine, trees A, D - M: end 0              independent -1.2035999249753828  paper file -1.2035998799999996  OK
+v1.29 nine, trees A, D - M: end 1              independent 0.48810170654000334  paper file 0.4881017142857141  OK
+v1.29 nine, trees A, R - M: mean               independent 1.008717443346965  paper file 1.0087174846153846  OK
+v1.29 nine, trees A, R - M: gross              independent 2.0614511843897123  paper file 2.0614512384615384  OK
+v1.29 nine, trees A, R - M: without 2025       independent 1.0927772302925454  paper file 1.0927772749999998  OK
+v1.29 nine, trees A, R - M: better             independent           13  paper file           13  OK
+v1.29 nine, trees A, R - M: worse              independent            2  paper file            2  OK
+v1.29 nine, trees A, R - M: sales that differ  independent           15  paper file           15  OK
+v1.29 nine, trees A, R - M: end 0              independent -0.5071532128953719  paper file -0.5071532000000009  OK
+v1.29 nine, trees A, R - M: end 1              independent 2.532152175657596  paper file 2.5321522500000007  OK
+v1.29 nine, trees A: sales that move, median   independent            9  paper file            9  OK
+v1.29 nine, trees A: sales that move, recal    independent           12  paper file           12  OK
+v1.29 nine, trees A: sales that move, pr36     independent            8  paper file            8  OK
+v1.29 nine, trees A: sales that move, R and D differ in both independent           11  paper file           11  OK
+v1.29 nine, trees A: sales that move, only with the stored trees independent            7  paper file            7  OK
+v1.29 nine, trees A: sales that move, only with the refitted trees independent            4  paper file            4  OK
+v1.29 eleven, trees B, R - D: mean             independent 0.8583449633498034  paper file 0.8583450153846152  OK
+v1.29 eleven, trees B, R - D: gross            independent 2.2053703684687394  paper file    2.2053704  OK
+v1.29 eleven, trees B, R - D: without 2025     independent 0.946176821941933  paper file 0.946176883333333  OK
+v1.29 eleven, trees B, R - D: better           independent            8  paper file            8  OK
+v1.29 eleven, trees B, R - D: worse            independent            6  paper file            6  OK
+v1.29 eleven, trees B, R - D: sales that differ independent           14  paper file           14  OK
+v1.29 eleven, trees B, R - D: end 0            independent -0.8602952521823685  paper file -0.8602952333333338  OK
+v1.29 eleven, trees B, R - D: end 1            independent 2.530930466438697  paper file   2.53093056  OK
+v1.29 eleven, trees B, D - M: mean             independent -0.23673315362795863  paper file -0.23673315384615357  OK
+v1.29 eleven, trees B, D - M: gross            independent 1.4221642232799838  paper file 1.422164261538461  OK
+v1.29 eleven, trees B, D - M: without 2025     independent -0.2564609164302885  paper file -0.25646091666666637  OK
+v1.29 eleven, trees B, D - M: better           independent            3  paper file            3  OK
+v1.29 eleven, trees B, D - M: worse            independent            4  paper file            4  OK
+v1.29 eleven, trees B, D - M: sales that differ independent            7  paper file            7  OK
+v1.29 eleven, trees B, D - M: end 0            independent -1.5409604591981176  paper file  -1.54096048  OK
+v1.29 eleven, trees B, D - M: end 1            independent 0.9971151489550018  paper file 0.9971151714285715  OK
+v1.29 eleven, trees B, R - M: mean             independent 0.6216118097218448  paper file 0.6216118615384618  OK
+v1.29 eleven, trees B, R - M: gross            independent 1.427983180199211  paper file 1.4279832153846155  OK
+v1.29 eleven, trees B, R - M: without 2025     independent 0.6897159055116445  paper file 0.6897159666666669  OK
+v1.29 eleven, trees B, R - M: better           independent            7  paper file            7  OK
+v1.29 eleven, trees B, R - M: worse            independent            6  paper file            6  OK
+v1.29 eleven, trees B, R - M: sales that differ independent           13  paper file           13  OK
+v1.29 eleven, trees B, R - M: end 0            independent -0.23382552832771986  paper file -0.23382552500000098  OK
+v1.29 eleven, trees B, R - M: end 1            independent 1.5451594894122211  paper file 1.5451595800000006  OK
+v1.29 eleven, trees B: sales that move, median independent            8  paper file            8  OK
+v1.29 eleven, trees B: sales that move, recal  independent            6  paper file            6  OK
+v1.29 eleven, trees B: sales that move, pr36   independent           14  paper file           14  OK
+v1.29 eleven, trees B: sales that move, R and D differ in both independent           10  paper file           10  OK
+v1.29 eleven, trees B: sales that move, only with the stored trees independent            8  paper file            8  OK
+v1.29 eleven, trees B: sales that move, only with the refitted trees independent            4  paper file            4  OK
+v1.29 seven, trees B, R - D: mean              independent 2.0542499860802432  paper file 2.054250015384615  OK
+v1.29 seven, trees B, R - D: gross             independent 2.0619028502791164  paper file 2.0619028615384614  OK
+v1.29 seven, trees B, R - D: without 2025      independent 2.2254374849202634  paper file 2.2254375166666662  OK
+v1.29 seven, trees B, R - D: better            independent            6  paper file            6  OK
+v1.29 seven, trees B, R - D: worse             independent            1  paper file            1  OK
+v1.29 seven, trees B, R - D: sales that differ independent            7  paper file            7  OK
+v1.29 seven, trees B, R - D: end 0             independent -8.333417101365971e-11  paper file          0.0  OK
+v1.29 seven, trees B, R - D: end 1             independent 5.096553766804914  paper file 5.096553799999998  OK
+v1.29 seven, trees B, D - M: mean              independent -0.06837035344021944  paper file -0.06837036153846168  OK
+v1.29 seven, trees B, D - M: gross             independent 0.07602321763909288  paper file 0.07602320769230811  OK
+v1.29 seven, trees B, D - M: without 2025      independent -0.07406788289357105  paper file -0.07406789166666682  OK
+v1.29 seven, trees B, D - M: better            independent            1  paper file            1  OK
+v1.29 seven, trees B, D - M: worse             independent            1  paper file            1  OK
+v1.29 seven, trees B, D - M: sales that differ independent            2  paper file            2  OK
+v1.29 seven, trees B, D - M: end 0             independent -0.18771164250310607  paper file -0.18771164000000073  OK
+v1.29 seven, trees B, D - M: end 1             independent 0.009948723558535507  paper file 0.009948700000000366  OK
+v1.29 seven, trees B, R - M: mean              independent 1.9858796326400237  paper file 1.9858796538461532  OK
+v1.29 seven, trees B, R - M: gross             independent 1.9858796326400237  paper file 1.9858796538461532  OK
+v1.29 seven, trees B, R - M: without 2025      independent 2.1513696020266924  paper file 2.151369624999999  OK
+v1.29 seven, trees B, R - M: better            independent            5  paper file            5  OK
+v1.29 seven, trees B, R - M: worse             independent            0  paper file            0  OK
+v1.29 seven, trees B, R - M: sales that differ independent            5  paper file            5  OK
+v1.29 seven, trees B, R - M: end 0             independent -1.0000000795170314e-10  paper file          0.0  OK
+v1.29 seven, trees B, R - M: end 1             independent 5.096553766804914  paper file 5.096553799999998  OK
+v1.29 seven, trees B: sales that move, median  independent           13  paper file           13  OK
+v1.29 seven, trees B: sales that move, recal   independent           13  paper file           13  OK
+v1.29 seven, trees B: sales that move, pr36    independent           14  paper file           14  OK
+v1.29 seven, trees B: sales that move, R and D differ in both independent            5  paper file            5  OK
+v1.29 seven, trees B: sales that move, only with the stored trees independent            8  paper file            8  OK
+v1.29 seven, trees B: sales that move, only with the refitted trees independent            2  paper file            2  OK
+v1.29 nine, trees B, R - D: mean               independent 0.0643498344617926  paper file 0.06434987307692278  OK
+v1.29 nine, trees B, R - D: gross              independent 1.6253616584854316  paper file 1.6253616884615385  OK
+v1.29 nine, trees B, R - D: without 2025       independent 0.06971232066694198  paper file 0.06971236249999968  OK
+v1.29 nine, trees B, R - D: better             independent            9  paper file            9  OK
+v1.29 nine, trees B, R - D: worse              independent            4  paper file            4  OK
+v1.29 nine, trees B, R - D: sales that differ  independent           13  paper file           13  OK
+v1.29 nine, trees B, R - D: end 0              independent -0.9374281026256176  paper file -0.9374281000000002  OK
+v1.29 nine, trees B, R - D: end 1              independent 1.0908631453411737  paper file 1.0908632250000003  OK
+v1.29 nine, trees B, D - M: mean               independent -0.46243887016189633  paper file -0.46243886923076843  OK
+v1.29 nine, trees B, D - M: gross              independent 1.5474468978565812  paper file 1.5474468999999995  OK
+v1.29 nine, trees B, D - M: without 2025       independent -0.5009754426753877  paper file -0.5009754416666657  OK
+v1.29 nine, trees B, D - M: better             independent            4  paper file            4  OK
+v1.29 nine, trees B, D - M: worse              independent            6  paper file            6  OK
+v1.29 nine, trees B, D - M: sales that differ  independent           10  paper file           10  OK
+v1.29 nine, trees B, D - M: end 0              independent -1.9889005411924052  paper file -1.9889005749999988  OK
+v1.29 nine, trees B, D - M: end 1              independent 0.9420745284183577  paper file 0.9420745000000006  OK
+v1.29 nine, trees B, R - M: mean               independent -0.3980890357001035  paper file -0.3980889961538457  OK
+v1.29 nine, trees B, R - M: gross              independent 1.9071902107751992  paper file 1.907190265384616  OK
+v1.29 nine, trees B, R - M: without 2025       independent -0.43126312200844547  paper file -0.4312630791666661  OK
+v1.29 nine, trees B, R - M: better             independent            9  paper file            9  OK
+v1.29 nine, trees B, R - M: worse              independent            3  paper file            3  OK
+v1.29 nine, trees B, R - M: sales that differ  independent           12  paper file           12  OK
+v1.29 nine, trees B, R - M: end 0              independent -2.313418861131275  paper file -2.3134188666666664  OK
+v1.29 nine, trees B, R - M: end 1              independent 1.1461103572042026  paper file 1.1461104250000007  OK
+v1.29 nine, trees B: sales that move, median   independent           10  paper file           10  OK
+v1.29 nine, trees B: sales that move, recal    independent            9  paper file            9  OK
+v1.29 nine, trees B: sales that move, pr36     independent           12  paper file           12  OK
+v1.29 nine, trees B: sales that move, R and D differ in both independent           10  paper file           10  OK
+v1.29 nine, trees B: sales that move, only with the stored trees independent            8  paper file            8  OK
+v1.29 nine, trees B: sales that move, only with the refitted trees independent            3  paper file            3  OK
+v1.29 Lahore 2025, median of eleven, risk of eleven: R - D independent 52.844510345413376  paper file 52.844509999999985  OK
+v1.29 Multan 2025, median of eleven, risk of eleven: R - D independent 60.9771943931527  paper file 60.97719399999999  OK
+v1.29 Lahore 2025, median of eleven, risk of seven: R - D independent 52.844510345413376  paper file 52.844509999999985  OK
+v1.29 Multan 2025, median of eleven, risk of seven: R - D independent 13.749861937114405  paper file 13.74986199999999  OK
+v1.29 Lahore 2025, median of eleven, risk of seven A: R - D independent -4.573977205411406  paper file -4.573976999999996  OK
+v1.29 Multan 2025, median of eleven, risk of seven A: R - D independent -0.9781866987787602  paper file -0.978186999999997  OK
+v1.29 Lahore 2025, median of eleven, risk of seven B: R - D independent 52.844510345413376  paper file 52.844509999999985  OK
+v1.29 Multan 2025, median of eleven, risk of seven B: R - D independent -0.9781866987787602  paper file -0.978186999999997  OK
+v1.29 Lahore 2025, median of seven, risk of eleven: R - D independent          0.0  paper file          0.0  OK
+v1.29 Multan 2025, median of seven, risk of eleven: R - D independent -0.9781866987787602  paper file -0.978186999999997  OK
+v1.29 Lahore 2025, median of seven, risk of seven: R - D independent          0.0  paper file          0.0  OK
+v1.29 Multan 2025, median of seven, risk of seven: R - D independent -0.9781866987787602  paper file -0.978186999999997  OK
+v1.29 Lahore 2025, median of seven, risk of seven A: R - D independent          0.0  paper file          0.0  OK
+v1.29 Multan 2025, median of seven, risk of seven A: R - D independent -0.9781866987787602  paper file -0.978186999999997  OK
+v1.29 Lahore 2025, median of seven, risk of seven B: R - D independent          0.0  paper file          0.0  OK
+v1.29 Multan 2025, median of seven, risk of seven B: R - D independent -0.9781866987787602  paper file -0.978186999999997  OK
+v1.29 Lahore 2025, median of seven A, risk of eleven: R - D independent          0.0  paper file          0.0  OK
+v1.29 Multan 2025, median of seven A, risk of eleven: R - D independent          0.0  paper file          0.0  OK
+v1.29 Lahore 2025, median of seven A, risk of seven: R - D independent          0.0  paper file          0.0  OK
+v1.29 Multan 2025, median of seven A, risk of seven: R - D independent          0.0  paper file          0.0  OK
+v1.29 Lahore 2025, median of seven A, risk of seven A: R - D independent          0.0  paper file          0.0  OK
+v1.29 Multan 2025, median of seven A, risk of seven A: R - D independent          0.0  paper file          0.0  OK
+v1.29 Lahore 2025, median of seven A, risk of seven B: R - D independent          0.0  paper file          0.0  OK
+v1.29 Multan 2025, median of seven A, risk of seven B: R - D independent          0.0  paper file          0.0  OK
+v1.29 Lahore 2025, median of seven B, risk of eleven: R - D independent          0.0  paper file          0.0  OK
+v1.29 Multan 2025, median of seven B, risk of eleven: R - D independent          0.0  paper file          0.0  OK
+v1.29 Lahore 2025, median of seven B, risk of seven: R - D independent          0.0  paper file          0.0  OK
+v1.29 Multan 2025, median of seven B, risk of seven: R - D independent          0.0  paper file          0.0  OK
+v1.29 Lahore 2025, median of seven B, risk of seven A: R - D independent          0.0  paper file          0.0  OK
+v1.29 Multan 2025, median of seven B, risk of seven A: R - D independent          0.0  paper file          0.0  OK
+v1.29 Lahore 2025, median of seven B, risk of seven B: R - D independent          0.0  paper file          0.0  OK
+v1.29 Multan 2025, median of seven B, risk of seven B: R - D independent          0.0  paper file          0.0  OK
+v1.29 Lahore and Multan in 2025: sale months that differ between the two programs, of 96 independent            0  paper file            0  OK
+v1.29 Pakistan, R - D, eleven: months stored   independent 3.1269230769230774  paper file 3.126923076923077  OK
+v1.29 Pakistan, R - D, eleven: months stored, the other independent 2.2192307692307693  paper file 2.2192307692307693  OK
+v1.29 Pakistan, R - D, eleven: more months     independent 0.907692307692308  paper file 0.9076923076923076  OK
+v1.29 Pakistan, R - D, eleven: one point more a month independent -0.7992786399581243  paper file -0.7992786399581244  OK
+v1.29 Pakistan, R - D, eleven: own price, independent independent 0.5299667165189715  paper file 0.5299667166395431  OK
+v1.29 Pakistan, R - D, eleven: own price, one shock a month independent 0.6675626610032777  paper file 0.6675626610501313  OK
+v1.29 Pakistan, R - D, eleven: single places, harvests, largest difference independent            0  paper file            0  OK
+v1.29 Pakistan, R - D, eleven: single places, different_pct, largest difference independent          0.0  paper file            0  OK
+v1.29 Pakistan, R - D, eleven: single places, gross, largest difference independent 7.331966234147558e-08  paper file            0  OK
+v1.29 Pakistan, R - D, eleven: single places, net, largest difference independent 6.142509079154479e-08  paper file            0  OK
+v1.29 Pakistan, R - D, eleven: single places, different_pct, min independent         12.5  paper file         12.5  OK
+v1.29 Pakistan, R - D, eleven: single places, different_pct, q25 independent 15.384615384615385  paper file 15.384615384615385  OK
+v1.29 Pakistan, R - D, eleven: single places, different_pct, middle independent 30.76923076923077  paper file 30.76923076923077  OK
+v1.29 Pakistan, R - D, eleven: single places, different_pct, q75 independent 38.46153846153847  paper file 38.46153846153847  OK
+v1.29 Pakistan, R - D, eleven: single places, different_pct, max independent 46.15384615384615  paper file 46.15384615384615  OK
+v1.29 Pakistan, R - D, eleven: single places, gross, min independent 1.7771349460090087  paper file 1.7771350000000008  OK
+v1.29 Pakistan, R - D, eleven: single places, gross, q25 independent 2.5728570375371906  paper file 2.572857000000001  OK
+v1.29 Pakistan, R - D, eleven: single places, gross, middle independent 4.003032996396586  paper file 4.0030329230769235  OK
+v1.29 Pakistan, R - D, eleven: single places, gross, q75 independent 5.457576656390445  paper file 5.457576615384614  OK
+v1.29 Pakistan, R - D, eleven: single places, gross, max independent 9.954852707251563  paper file 9.954852692307693  OK
+v1.29 Pakistan, R - D, eleven: single places, net, min independent -2.5728570375371906  paper file -2.572857000000001  OK
+v1.29 Pakistan, R - D, eleven: single places, net, q25 independent 0.4322114789236917  paper file 0.4322114615384607  OK
+v1.29 Pakistan, R - D, eleven: single places, net, middle independent 1.2782787947591734  paper file 1.278278769230768  OK
+v1.29 Pakistan, R - D, eleven: single places, net, q75 independent 4.741598369117399  paper file 4.741598307692308  OK
+v1.29 Pakistan, R - D, eleven: single places, net, max independent 6.078095021806136  paper file 6.078094999999999  OK
+v1.29 Pakistan, R - D, eleven: standard error  independent 2.1353176154112425  paper file 2.1353176089843284  OK
+v1.29 Pakistan, D - M, eleven: months stored   independent 2.2192307692307693  paper file 2.2192307692307693  OK
+v1.29 Pakistan, D - M, eleven: months stored, the other independent 2.7423076923076923  paper file 2.742307692307693  OK
+v1.29 Pakistan, D - M, eleven: more months     independent -0.523076923076923  paper file -0.5230769230769234  OK
+v1.29 Pakistan, D - M, eleven: one point more a month independent 0.45259177113297827  paper file 0.4525917711329783  OK
+v1.29 Pakistan, D - M, eleven: own price, independent independent 0.3463058336780475  paper file 0.3463058339294917  OK
+v1.29 Pakistan, D - M, eleven: own price, one shock a month independent 0.3562398536634528  paper file 0.3562398538485592  OK
+v1.29 Pakistan, D - M, eleven: single places, harvests, largest difference independent            0  paper file            0  OK
+v1.29 Pakistan, D - M, eleven: single places, different_pct, largest difference independent          0.0  paper file            0  OK
+v1.29 Pakistan, D - M, eleven: single places, gross, largest difference independent 9.084357621702566e-08  paper file            0  OK
+v1.29 Pakistan, D - M, eleven: single places, net, largest difference independent 7.795036816027334e-08  paper file            0  OK
+v1.29 Pakistan, D - M, eleven: single places, different_pct, min independent          0.0  paper file          0.0  OK
+v1.29 Pakistan, D - M, eleven: single places, different_pct, q25 independent 7.6923076923076925  paper file 7.6923076923076925  OK
+v1.29 Pakistan, D - M, eleven: single places, different_pct, middle independent         12.5  paper file         12.5  OK
+v1.29 Pakistan, D - M, eleven: single places, different_pct, q75 independent 23.076923076923077  paper file 23.076923076923077  OK
+v1.29 Pakistan, D - M, eleven: single places, different_pct, max independent 23.076923076923077  paper file 23.076923076923077  OK
+v1.29 Pakistan, D - M, eleven: single places, gross, min independent          0.0  paper file          0.0  OK
+v1.29 Pakistan, D - M, eleven: single places, gross, q25 independent 0.10982116234833703  paper file 0.10982115384615346  OK
+v1.29 Pakistan, D - M, eleven: single places, gross, middle independent 2.5728570375371906  paper file 2.572857000000001  OK
+v1.29 Pakistan, D - M, eleven: single places, gross, q75 independent 4.496074755310268  paper file 4.496074846153844  OK
+v1.29 Pakistan, D - M, eleven: single places, gross, max independent 5.8898903729889955  paper file 5.889890384615385  OK
+v1.29 Pakistan, D - M, eleven: single places, net, min independent -2.0131326875435684  paper file -2.013132692307692  OK
+v1.29 Pakistan, D - M, eleven: single places, net, q25 independent -1.275218001027292  paper file -1.2752179230769238  OK
+v1.29 Pakistan, D - M, eleven: single places, net, middle independent -0.10982116234833703  paper file -0.10982115384615346  OK
+v1.29 Pakistan, D - M, eleven: single places, net, q75 independent          0.0  paper file          0.0  OK
+v1.29 Pakistan, D - M, eleven: single places, net, max independent 2.5728570375371906  paper file 2.572857000000001  OK
+v1.29 Pakistan, D - M, eleven: standard error  independent 1.161475309067491  paper file 1.1614753202777346  OK
+v1.29 Pakistan, R - M, eleven: months stored   independent 3.1269230769230774  paper file 3.126923076923077  OK
+v1.29 Pakistan, R - M, eleven: months stored, the other independent 2.7423076923076923  paper file 2.742307692307693  OK
+v1.29 Pakistan, R - M, eleven: more months     independent 0.384615384615385  paper file 0.38461538461538414  OK
+v1.29 Pakistan, R - M, eleven: one point more a month independent -0.34668686882514604  paper file -0.34668686882514604  OK
+v1.29 Pakistan, R - M, eleven: own price, independent independent 0.4599339117243056  paper file 0.4599339117644347  OK
+v1.29 Pakistan, R - M, eleven: own price, one shock a month independent 0.5514629853930431  paper file 0.5514629854832782  OK
+v1.29 Pakistan, R - M, eleven: single places, harvests, largest difference independent            0  paper file            0  OK
+v1.29 Pakistan, R - M, eleven: single places, different_pct, largest difference independent          0.0  paper file            0  OK
+v1.29 Pakistan, R - M, eleven: single places, gross, largest difference independent 8.182184707550277e-08  paper file            0  OK
+v1.29 Pakistan, R - M, eleven: single places, net, largest difference independent 2.657026065833179e-08  paper file            0  OK
+v1.29 Pakistan, R - M, eleven: single places, different_pct, min independent          0.0  paper file          0.0  OK
+v1.29 Pakistan, R - M, eleven: single places, different_pct, q25 independent 7.6923076923076925  paper file 7.6923076923076925  OK
+v1.29 Pakistan, R - M, eleven: single places, different_pct, middle independent 15.384615384615385  paper file 15.384615384615385  OK
+v1.29 Pakistan, R - M, eleven: single places, different_pct, q75 independent 38.46153846153847  paper file 38.46153846153847  OK
+v1.29 Pakistan, R - M, eleven: single places, different_pct, max independent 46.15384615384615  paper file 46.15384615384615  OK
+v1.29 Pakistan, R - M, eleven: single places, gross, min independent          0.0  paper file          0.0  OK
+v1.29 Pakistan, R - M, eleven: single places, gross, q25 independent 1.7771349460090087  paper file 1.7771350000000008  OK
+v1.29 Pakistan, R - M, eleven: single places, gross, middle independent 3.846955623480553  paper file 3.8469556153846156  OK
+v1.29 Pakistan, R - M, eleven: single places, gross, q75 independent 4.064962334262567  paper file 4.064962307692307  OK
+v1.29 Pakistan, R - M, eleven: single places, gross, max independent 4.112854158744923  paper file 4.112854076923076  OK
+v1.29 Pakistan, R - M, eleven: single places, net, min independent          0.0  paper file          0.0  OK
+v1.29 Pakistan, R - M, eleven: single places, net, q25 independent 0.4322114789236917  paper file 0.4322114615384607  OK
+v1.29 Pakistan, R - M, eleven: single places, net, middle independent 1.1684576324108362  paper file 1.1684576153846147  OK
+v1.29 Pakistan, R - M, eleven: single places, net, q75 independent 3.4663803680901064  paper file 3.4663803846153836  OK
+v1.29 Pakistan, R - M, eleven: single places, net, max independent 4.064962334262567  paper file 4.064962307692307  OK
+v1.29 Pakistan, R - M, eleven: standard error  independent 1.3245675270233626  paper file 1.3245675203369232  OK
+v1.29 Pakistan, R - D, seven: months stored    independent 3.5269230769230773  paper file 3.526923076923077  OK
+v1.29 Pakistan, R - D, seven: months stored, the other independent          3.0  paper file          3.0  OK
+v1.29 Pakistan, R - D, seven: more months      independent 0.5269230769230773  paper file 0.5269230769230768  OK
+v1.29 Pakistan, R - D, seven: one point more a month independent -0.49197495565241706  paper file -0.49197495565241706  OK
+v1.29 Pakistan, R - D, seven: own price, independent independent 0.43974876725945716  paper file 0.4397487672848873  OK
+v1.29 Pakistan, R - D, seven: own price, one shock a month independent 0.42287438832928076  paper file 0.4228743884161391  OK
+v1.29 Pakistan, R - D, seven: single places, harvests, largest difference independent            0  paper file            0  OK
+v1.29 Pakistan, R - D, seven: single places, different_pct, largest difference independent          0.0  paper file            0  OK
+v1.29 Pakistan, R - D, seven: single places, gross, largest difference independent 7.069126350955912e-08  paper file            0  OK
+v1.29 Pakistan, R - D, seven: single places, net, largest difference independent 1.1069571526078903e-07  paper file            0  OK
+v1.29 Pakistan, R - D, seven: single places, different_pct, min independent         12.5  paper file         12.5  OK
+v1.29 Pakistan, R - D, seven: single places, different_pct, q25 independent 15.384615384615385  paper file 15.384615384615385  OK
+v1.29 Pakistan, R - D, seven: single places, different_pct, middle independent 15.384615384615385  paper file 15.384615384615385  OK
+v1.29 Pakistan, R - D, seven: single places, different_pct, q75 independent 23.076923076923077  paper file 23.076923076923077  OK
+v1.29 Pakistan, R - D, seven: single places, different_pct, max independent 38.46153846153847  paper file 38.46153846153847  OK
+v1.29 Pakistan, R - D, seven: single places, gross, min independent 1.119825059510178  paper file 1.1198250000000007  OK
+v1.29 Pakistan, R - D, seven: single places, gross, q25 independent 1.7851130131720103  paper file 1.7851130000000015  OK
+v1.29 Pakistan, R - D, seven: single places, gross, middle independent 2.50382237838357  paper file 2.5038223076923063  OK
+v1.29 Pakistan, R - D, seven: single places, gross, q75 independent 3.2348774842488046  paper file 3.2348775384615376  OK
+v1.29 Pakistan, R - D, seven: single places, gross, max independent 4.3005078022364405  paper file 4.300507846153845  OK
+v1.29 Pakistan, R - D, seven: single places, net, min independent -1.119825059510178  paper file -1.1198250000000007  OK
+v1.29 Pakistan, R - D, seven: single places, net, q25 independent 1.3951839662273615  paper file 1.3951840769230768  OK
+v1.29 Pakistan, R - D, seven: single places, net, middle independent 1.6262631942947814  paper file 1.6262632307692308  OK
+v1.29 Pakistan, R - D, seven: single places, net, q75 independent 2.50382237838357  paper file 2.5038223076923063  OK
+v1.29 Pakistan, R - D, seven: single places, net, max independent 3.205854613873144  paper file 3.205854615384615  OK
+v1.29 Pakistan, R - D, seven: standard error   independent 1.2876775526463937  paper file 1.2876775473964501  OK
+v1.29 Pakistan, D - M, seven: months stored    independent          3.0  paper file          3.0  OK
+v1.29 Pakistan, D - M, seven: months stored, the other independent 3.0423076923076926  paper file 3.0423076923076926  OK
+v1.29 Pakistan, D - M, seven: more months      independent -0.0423076923076926  paper file -0.0423076923076926  OK
+v1.29 Pakistan, D - M, seven: one point more a month independent 0.0615781397536337  paper file 0.0615781397536337  OK
+v1.29 Pakistan, D - M, seven: own price, independent independent 0.2692866117846645  paper file 0.26928661150871663  OK
+v1.29 Pakistan, D - M, seven: own price, one shock a month independent 0.2692866117846645  paper file 0.26928661150871663  OK
+v1.29 Pakistan, D - M, seven: single places, harvests, largest difference independent            0  paper file            0  OK
+v1.29 Pakistan, D - M, seven: single places, different_pct, largest difference independent          0.0  paper file            0  OK
+v1.29 Pakistan, D - M, seven: single places, gross, largest difference independent 1.2175166497208068e-07  paper file            0  OK
+v1.29 Pakistan, D - M, seven: single places, net, largest difference independent 7.540993607335622e-08  paper file            0  OK
+v1.29 Pakistan, D - M, seven: single places, different_pct, min independent          0.0  paper file          0.0  OK
+v1.29 Pakistan, D - M, seven: single places, different_pct, q25 independent          0.0  paper file          0.0  OK
+v1.29 Pakistan, D - M, seven: single places, different_pct, middle independent 7.6923076923076925  paper file 7.6923076923076925  OK
+v1.29 Pakistan, D - M, seven: single places, different_pct, q75 independent 15.384615384615385  paper file 15.384615384615385  OK
+v1.29 Pakistan, D - M, seven: single places, different_pct, max independent 23.076923076923077  paper file 23.076923076923077  OK
+v1.29 Pakistan, D - M, seven: single places, gross, min independent          0.0  paper file          0.0  OK
+v1.29 Pakistan, D - M, seven: single places, gross, q25 independent          0.0  paper file          0.0  OK
+v1.29 Pakistan, D - M, seven: single places, gross, middle independent 0.7085906221406899  paper file 0.7085906153846154  OK
+v1.29 Pakistan, D - M, seven: single places, gross, q75 independent 1.4912785825556392  paper file 1.4912786153846151  OK
+v1.29 Pakistan, D - M, seven: single places, gross, max independent 1.6038459551714117  paper file 1.6038460769230767  OK
+v1.29 Pakistan, D - M, seven: single places, net, min independent -1.4533556938208332  paper file -1.4533557692307693  OK
+v1.29 Pakistan, D - M, seven: single places, net, q25 independent -0.7085906221406899  paper file -0.7085906153846154  OK
+v1.29 Pakistan, D - M, seven: single places, net, middle independent          0.0  paper file          0.0  OK
+v1.29 Pakistan, D - M, seven: single places, net, q75 independent          0.0  paper file          0.0  OK
+v1.29 Pakistan, D - M, seven: single places, net, max independent 1.4912785825556392  paper file 1.4912786153846151  OK
+v1.29 Pakistan, D - M, seven: standard error   independent 0.15193070669077616  paper file 0.15193071007703307  OK
+v1.29 Pakistan, R - M, seven: months stored    independent 3.5269230769230773  paper file 3.526923076923077  OK
+v1.29 Pakistan, R - M, seven: months stored, the other independent 3.0423076923076926  paper file 3.0423076923076926  OK
+v1.29 Pakistan, R - M, seven: more months      independent 0.48461538461538467  paper file 0.4846153846153842  OK
+v1.29 Pakistan, R - M, seven: one point more a month independent -0.43039681589878337  paper file -0.43039681589878337  OK
+v1.29 Pakistan, R - M, seven: own price, independent independent 0.45255687356811136  paper file 0.45255687350751594  OK
+v1.29 Pakistan, R - M, seven: own price, one shock a month independent 0.46501381129481884  paper file 0.4650138111981311  OK
+v1.29 Pakistan, R - M, seven: single places, harvests, largest difference independent            0  paper file            0  OK
+v1.29 Pakistan, R - M, seven: single places, different_pct, largest difference independent          0.0  paper file            0  OK
+v1.29 Pakistan, R - M, seven: single places, gross, largest difference independent 7.069126350955912e-08  paper file            0  OK
+v1.29 Pakistan, R - M, seven: single places, net, largest difference independent 7.069126350955912e-08  paper file            0  OK
+v1.29 Pakistan, R - M, seven: single places, different_pct, min independent         12.5  paper file         12.5  OK
+v1.29 Pakistan, R - M, seven: single places, different_pct, q25 independent 15.384615384615385  paper file 15.384615384615385  OK
+v1.29 Pakistan, R - M, seven: single places, different_pct, middle independent 15.384615384615385  paper file 15.384615384615385  OK
+v1.29 Pakistan, R - M, seven: single places, different_pct, q75 independent 30.76923076923077  paper file 30.76923076923077  OK
+v1.29 Pakistan, R - M, seven: single places, different_pct, max independent 30.76923076923077  paper file 30.76923076923077  OK
+v1.29 Pakistan, R - M, seven: single places, gross, min independent 0.3530149845924685  paper file 0.35301492307692534  OK
+v1.29 Pakistan, R - M, seven: single places, gross, q25 independent 1.119825059510178  paper file 1.1198250000000007  OK
+v1.29 Pakistan, R - M, seven: single places, gross, middle independent 2.50382237838357  paper file 2.5038223076923063  OK
+v1.29 Pakistan, R - M, seven: single places, gross, q75 independent 3.1175417768504206  paper file 3.117541846153846  OK
+v1.29 Pakistan, R - M, seven: single places, gross, max independent 3.943468106389494  paper file 3.943468153846154  OK
+v1.29 Pakistan, R - M, seven: single places, net, min independent -1.119825059510178  paper file -1.1198250000000007  OK
+v1.29 Pakistan, R - M, seven: single places, net, q25 independent -0.05817172759347182  paper file -0.058171692307692396  OK
+v1.29 Pakistan, R - M, seven: single places, net, middle independent 2.4972639917324537  paper file 2.4972639999999995  OK
+v1.29 Pakistan, R - M, seven: single places, net, q75 independent 2.50382237838357  paper file 2.5038223076923063  OK
+v1.29 Pakistan, R - M, seven: single places, net, max independent 3.1175417768504206  paper file 3.117541846153846  OK
+v1.29 Pakistan, R - M, seven: standard error   independent 1.3110493253243054  paper file 1.3110493216457393  OK
+v1.29 U.S., R - D: months stored               independent 2.6774196042053187  paper file 2.677419604205318  OK
+v1.29 U.S., R - D: months stored, the other    independent 2.4111032486032484  paper file 2.4111032486032484  OK
+v1.29 U.S., R - D: more months                 independent 0.26631635560207023  paper file 0.2663163556020698  OK
+v1.29 U.S., R - D: one point more a month      independent -0.2540711128594594  paper file -0.2540711128594594  OK
+v1.29 U.S., R - D: own price, independent      independent 0.09922896192532553  paper file 0.09922896192532553  OK
+v1.29 U.S., R - D: own price, one shock a month independent 0.16705224759640902  paper file 0.16705224759640902  OK
+v1.29 U.S., R - D: single places, harvests, largest difference independent            0  paper file            0  OK
+v1.29 U.S., R - D: single places, different_pct, largest difference independent          0.0  paper file            0  OK
+v1.29 U.S., R - D: single places, gross, largest difference independent 4.440892098500626e-16  paper file            0  OK
+v1.29 U.S., R - D: single places, net, largest difference independent 2.220446049250313e-16  paper file            0  OK
+v1.29 U.S., R - D: single places, different_pct, min independent 11.904761904761903  paper file 11.904761904761903  OK
+v1.29 U.S., R - D: single places, different_pct, q25 independent 24.099883855981417  paper file 24.099883855981417  OK
+v1.29 U.S., R - D: single places, different_pct, middle independent 33.33333333333333  paper file 33.33333333333333  OK
+v1.29 U.S., R - D: single places, different_pct, q75 independent 40.476190476190474  paper file 40.476190476190474  OK
+v1.29 U.S., R - D: single places, different_pct, max independent 54.761904761904766  paper file 54.761904761904766  OK
+v1.29 U.S., R - D: single places, gross, min   independent 0.4109879047619048  paper file 0.4109879047619048  OK
+v1.29 U.S., R - D: single places, gross, q25   independent 1.362081144599303  paper file 1.3620811445993033  OK
+v1.29 U.S., R - D: single places, gross, middle independent 2.1176341190476173  paper file 2.1176341190476173  OK
+v1.29 U.S., R - D: single places, gross, q75   independent 2.6830725357142855  paper file 2.6830725357142855  OK
+v1.29 U.S., R - D: single places, gross, max   independent 5.0892700714285715  paper file 5.0892700714285715  OK
+v1.29 U.S., R - D: single places, net, min     independent -1.805002023809524  paper file -1.805002023809524  OK
+v1.29 U.S., R - D: single places, net, q25     independent -0.5737576663763061  paper file -0.573757666376306  OK
+v1.29 U.S., R - D: single places, net, middle  independent -0.12374549999999929  paper file -0.1237454999999993  OK
+v1.29 U.S., R - D: single places, net, q75     independent 0.5743281328320802  paper file 0.5743281328320802  OK
+v1.29 U.S., R - D: single places, net, max     independent 1.9969691190476186  paper file 1.9969691190476186  OK
+v1.29 U.S., R - D: standard error              independent 0.26681451642674425  paper file 0.26681451611061024  OK
+v1.29 U.S., R - D: settings                    independent           21  paper file           21  OK
+v1.29 U.S., R - D: within the margin           independent           21  paper file           21  OK
+v1.29 U.S., R - D: lowest end                  independent -0.7855256128232215  paper file -0.7855256128232215  OK
+v1.29 U.S., R - D: highest end                 independent 0.7696896054770237  paper file 0.7696896054770237  OK
+v1.29 U.S., R - D: settings without zero       independent            0  paper file            0  OK
+v1.29 U.S., D - M: months stored               independent 2.4111032486032484  paper file 2.4111032486032484  OK
+v1.29 U.S., D - M: months stored, the other    independent 2.903813481492053  paper file 2.903813481492053  OK
+v1.29 U.S., D - M: more months                 independent -0.49271023288880444  paper file -0.49271023288880444  OK
+v1.29 U.S., D - M: one point more a month      independent 0.4730113422602998  paper file 0.4730113422602998  OK
+v1.29 U.S., D - M: own price, independent      independent 0.07865491708345572  paper file 0.07865491708345572  OK
+v1.29 U.S., D - M: own price, one shock a month independent 0.1146522234786853  paper file 0.1146522234786853  OK
+v1.29 U.S., D - M: single places, harvests, largest difference independent            0  paper file            0  OK
+v1.29 U.S., D - M: single places, different_pct, largest difference independent          0.0  paper file            0  OK
+v1.29 U.S., D - M: single places, gross, largest difference independent 4.440892098500626e-16  paper file            0  OK
+v1.29 U.S., D - M: single places, net, largest difference independent 1.1102230246251565e-16  paper file            0  OK
+v1.29 U.S., D - M: single places, different_pct, min independent 4.761904761904762  paper file 4.761904761904762  OK
+v1.29 U.S., D - M: single places, different_pct, q25 independent 16.666666666666664  paper file 16.666666666666664  OK
+v1.29 U.S., D - M: single places, different_pct, middle independent         20.0  paper file         20.0  OK
+v1.29 U.S., D - M: single places, different_pct, q75 independent 26.190476190476193  paper file 26.190476190476193  OK
+v1.29 U.S., D - M: single places, different_pct, max independent         37.5  paper file         37.5  OK
+v1.29 U.S., D - M: single places, gross, min   independent 0.07980099999999972  paper file 0.07980099999999972  OK
+v1.29 U.S., D - M: single places, gross, q25   independent 0.938138011904762  paper file 0.938138011904762  OK
+v1.29 U.S., D - M: single places, gross, middle independent 1.2954660952380948  paper file 1.295466095238095  OK
+v1.29 U.S., D - M: single places, gross, q75   independent 1.5923601309523805  paper file 1.5923601309523805  OK
+v1.29 U.S., D - M: single places, gross, max   independent 4.568012973684211  paper file 4.568012973684211  OK
+v1.29 U.S., D - M: single places, net, min     independent -1.870717394736842  paper file -1.870717394736842  OK
+v1.29 U.S., D - M: single places, net, q25     independent -0.29249554761904795  paper file -0.29249554761904795  OK
+v1.29 U.S., D - M: single places, net, middle  independent 0.06550709523809609  paper file 0.06550709523809609  OK
+v1.29 U.S., D - M: single places, net, q75     independent 0.43778644599303146  paper file 0.43778644599303146  OK
+v1.29 U.S., D - M: single places, net, max     independent 1.0498621666666665  paper file 1.0498621666666665  OK
+v1.29 U.S., D - M: standard error              independent 0.19040140349151455  paper file 0.19040140356285729  OK
+v1.29 U.S., D - M: settings                    independent           17  paper file           17  OK
+v1.29 U.S., D - M: within the margin           independent           16  paper file           16  OK
+v1.29 U.S., D - M: lowest end                  independent -1.1280543540396253  paper file -1.1280543540396253  OK
+v1.29 U.S., D - M: highest end                 independent 0.757074843811442  paper file 0.757074843811442  OK
+v1.29 U.S., D - M: settings without zero       independent            0  paper file            0  OK
+v1.29 U.S., R - M: months stored               independent 2.6774196042053187  paper file 2.677419604205318  OK
+v1.29 U.S., R - M: months stored, the other    independent 2.903813481492053  paper file 2.903813481492053  OK
+v1.29 U.S., R - M: more months                 independent -0.2263938772867342  paper file -0.22639387728673466  OK
+v1.29 U.S., R - M: one point more a month      independent 0.2189402294008404  paper file 0.2189402294008404  OK
+v1.29 U.S., R - M: own price, independent      independent 0.09799896396419228  paper file 0.09799896396419228  OK
+v1.29 U.S., R - M: own price, one shock a month independent 0.17672440102431367  paper file 0.17672440102431367  OK
+v1.29 U.S., R - M: single places, harvests, largest difference independent            0  paper file            0  OK
+v1.29 U.S., R - M: single places, different_pct, largest difference independent          0.0  paper file            0  OK
+v1.29 U.S., R - M: single places, gross, largest difference independent 4.440892098500626e-16  paper file            0  OK
+v1.29 U.S., R - M: single places, net, largest difference independent 4.440892098500626e-16  paper file            0  OK
+v1.29 U.S., R - M: single places, different_pct, min independent 9.75609756097561  paper file 9.75609756097561  OK
+v1.29 U.S., R - M: single places, different_pct, q25 independent 26.50987224157956  paper file 26.50987224157956  OK
+v1.29 U.S., R - M: single places, different_pct, middle independent 35.714285714285715  paper file 35.714285714285715  OK
+v1.29 U.S., R - M: single places, different_pct, q75 independent 39.473684210526315  paper file 39.473684210526315  OK
+v1.29 U.S., R - M: single places, different_pct, max independent         50.0  paper file         50.0  OK
+v1.29 U.S., R - M: single places, gross, min   independent 0.299223048780488  paper file 0.299223048780488  OK
+v1.29 U.S., R - M: single places, gross, q25   independent 1.6587606001742161  paper file 1.6587606001742161  OK
+v1.29 U.S., R - M: single places, gross, middle independent 2.0495214285714294  paper file 2.0495214285714294  OK
+v1.29 U.S., R - M: single places, gross, q75   independent 2.7650943508771926  paper file 2.7650943508771926  OK
+v1.29 U.S., R - M: single places, gross, max   independent 4.619213904761905  paper file 4.619213904761905  OK
+v1.29 U.S., R - M: single places, net, min     independent -1.7828740476190472  paper file -1.7828740476190468  OK
+v1.29 U.S., R - M: single places, net, q25     independent -0.4538853571428571  paper file -0.4538853571428571  OK
+v1.29 U.S., R - M: single places, net, middle  independent -0.10915228571428492  paper file -0.10915228571428491  OK
+v1.29 U.S., R - M: single places, net, q75     independent 0.32140447619047674  paper file 0.32140447619047685  OK
+v1.29 U.S., R - M: single places, net, max     independent 2.1375602857142852  paper file 2.1375602857142852  OK
+v1.29 U.S., R - M: standard error              independent 0.23409551388743569  paper file 0.23409551289427022  OK
+v1.29 U.S., R - M: settings                    independent           20  paper file           20  OK
+v1.29 U.S., R - M: within the margin           independent           19  paper file           19  OK
+v1.29 U.S., R - M: lowest end                  independent -1.0512648085340297  paper file -1.0512648085340297  OK
+v1.29 U.S., R - M: highest end                 independent 0.6466848737220159  paper file 0.6466848737220159  OK
+v1.29 U.S., R - M: settings without zero       independent            0  paper file            0  OK
+v1.29 perfect choice, D - M, eleven            independent 1.02642077166972  paper file 1.0264207846153846  OK
+v1.29 perfect choice, D - M, seven             independent 0.32101255657541117  paper file 0.3210125692307691  OK
+v1.29 perfect choice, D - M, U.S.              independent 0.6822466599668786  paper file 0.6822466599668849  OK
+v1.29 perfect choice, R - D, eleven            independent 1.1829006918410272  paper file 1.1829006923076928  OK
+v1.29 perfect choice, R - D, seven             independent 0.44790956165502394  paper file 0.44790954615384637  OK
+v1.29 perfect choice, R - D, U.S.              independent 1.0443500751423898  paper file 1.0443500751423842  OK
 
-ALL MATCH (6008/6008)
+ALL MATCH (6550/6550)
 
 ==> unit tests
-.....................................................                    [100%]
+.........................................................                [100%]
 =============================== warnings summary ===============================
 tests/test_us.py::test_no_look_ahead
 tests/test_us.py::test_no_look_ahead
-  /usr/local/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=7228) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  /usr/local/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=20048) is multi-threaded, use of fork() may lead to deadlocks in the child.
     self.pid = os.fork()
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-53 passed, 2 warnings in 56.89s
+57 passed, 2 warnings in 81.70s (0:01:21)
 exit 0
