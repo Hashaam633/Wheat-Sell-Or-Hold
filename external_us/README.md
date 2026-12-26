@@ -20,6 +20,7 @@ downloaded. Status: registered on December 25, 2026 (https://osf.io/wr69y, embar
 | `us_gross_net.py` | how often two ways of advice sell in different months, how far apart the two sales then are, and where gains and losses cancel (v1.28, exploratory) |
 | `us_burden.py` | the average loss below the reference price if every shortfall also carries a fixed burden (v1.28, exploratory) |
 | `us_carry.py` | how far the results carry: months stored by each way and what a dearer month would change, a farmer's own price around the monthly average, all 43 state series, and the settings within one point (v1.29, described) |
+| `us_utility.py` | every sale scored by the utility that chose it, for risk aversion 1 to 5, next to average revenue; one discount for risk instead of a distribution; a random shift of the forecast as a noise level; a rule with the option to decide again (v1.30, exploratory; the protocol lists expected utility for risk aversion 2 as a description) |
 | `check_trail.py`, `registered_checksums.txt` | compares the registered files, the downloads and the stored results with the checksums that were written down at each step, and the order of the times; lists what a person has to check (v1.28) |
 | `RESULT.md`, `us_result_note.py` | the short report of the test, and the program that writes it from the result files; the update of the registration on OSF carries the same numbers |
 | `LOG.md` | when the protocol was registered, when the first price file was opened, when the test ran, and every departure from the protocol |
