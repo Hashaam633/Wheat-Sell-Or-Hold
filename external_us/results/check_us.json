@@ -141,6 +141,19 @@
   "pr36": 1.1373446071517328
  },
  "one_number_same_month": 1756,
+ "edge": {
+  "sales_compared": 5292,
+  "different": 0,
+  "mean": 0.020392572428623024,
+  "combined": [
+   -0.45088863930685324,
+   0.4849976466021213
+  ],
+  "case": 1,
+  "mean with 24 months": 0.08518239471281687,
+  "mean with 48 months": -0.3349941542528492,
+  "mean with 60 months": -0.33107106493150984
+ },
  "screen": {
   "decision_months": 10704,
   "flagged": 3530,

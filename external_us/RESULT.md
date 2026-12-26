@@ -10,10 +10,11 @@ The simple method (the median forecast with the spread of its own recent errors)
 
 ## 2. What was done, and when (Pakistan time, UTC+5)
 
-- The protocol and the code were filed on December 25, 2026, before 20:39, and approved by email before 20:50.
+- The protocol and the code were registered on December 25, 2026, at 20:38, and approved by email before 20:50.
 - The first price file was saved at 21:30. The Quick Stats site refused the authors’ usual connection, so the three files were exported through a virtual private network (VPN). They are the site’s own exports. The interest rate was downloaded from FRED at 21:44.
 - The test ran once, from 21:45 to 00:22 on December 26. No model failed to fit and no program stopped.
 - A second program, which shares no code with the registered one and was written before any result was known, found the same month and value for all 19,412 sales that it compared.
+- On December 26 the main numbers of this report were added to the registration as an update.
 - The filed PDF is version 2c and the filed code archive version 2d. They differ only in the words of the protocol that say whether the code repository is public. The PDF counts as the registered text. The repository is private while the paper is under review and will be public when the paper is published.
 
 ## 3. The main test
@@ -50,6 +51,8 @@ The simple method (the median forecast with the spread of its own recent errors)
 Single crops: wheat −0.55 (−1.10 to −0.04), corn +0.38 (−0.40 to +1.24), soybeans +0.06 (−0.90 to +0.96). In all other settings that Section 7 of the protocol lists (expected utility, decisions one month earlier, doubled storage cost, γ of 0, 1 and 4, both halves of the period, errors of 24, 48 and 60 months and all errors, each of the seven models alone) the interval of the main difference includes zero. The online supplement of the paper gives every one of these results, with the states, the scores, the fixed selling month and the screen.
 
 Added after the result was known: the safety-first rule makes shortfalls rarer, not smaller. With the rule’s own fallback the sales that still fell below the reference price missed it by 29.2 percent of the harvest price with the distribution and by 23.4 with the median, and the average shortfall over all sales rose from 11.5 to 12.2 percent. With the shared fallback it fell to 11.3 percent.
+
+The protocol’s words “the previous 36 months” can be read in two ways. The registered program counts forecasts issued at most 35 months before the decision. With those issued exactly 36 months before counted as well, the main difference is +0.02 points (−0.45 to +0.49), again case 1; 96 of 1,768 sales fall in another month, and for wheat alone the difference is −0.37 (−0.98 to +0.18).
 
 ## 6. Checksums (SHA-256)
 

@@ -10,6 +10,8 @@ exactly zero): each simulated season differs with the observed share pi of seaso
 those seasons carry the effect (nonzero differences drawn from the observed ones, centred, plus delta / pi, so the
 average effect over all seasons is delta). With k nonzero seasons the exact one-sided test cannot give p below 2^-k, so
 it can reject at 5% only if k >= 5; power is then capped at P(k >= 5).
+v1.27 (after an outside audit): H1 also for the mean realized value, the plan's statistic read literally, with the same random draws as H1
+in certainty equivalents. The effect that is found 80 percent of the time is 3.0 points there and 2.7 in certainty equivalents.
 Output: benchmark/power_curves.csv, key_numbers_power.json
 """
 import itertools
@@ -32,9 +34,14 @@ def sce(m, f):
     return d.groupby('season').V.apply(lambda v: 100 * (u_inv(u(v.to_numpy(), 2).mean(), 2) - 1))
 
 
+def mean_value(m, f):
+    return X[(X.model == m) & (X.form == f)].groupby('season').V.mean() * 100
+
+
 contrasts = {'H1: ens+R prob - point': sce('ens+R', 'prob') - sce('ens+R', 'point'),
              'H6: M5 - SARIMA (prob)': sce('m5', 'prob') - sce('sarima', 'prob'),
-             'M5+R prob - M0+R prob': sce('m5+R', 'prob') - sce('m0+R', 'prob')}
+             'M5+R prob - M0+R prob': sce('m5+R', 'prob') - sce('m0+R', 'prob'),
+             'H1: ens+R prob - point, mean value': mean_value('ens+R', 'prob') - mean_value('ens+R', 'point')}
 n = 13
 SG = np.array(list(itertools.product([-1.0, 1.0], repeat=n)))           # 8192 x 13
 
@@ -51,6 +58,8 @@ rng = np.random.default_rng(7)
 rows, kn = [], {}
 deltas = np.round(np.arange(0, 12.01, 0.5), 2)
 for lab, d in contrasts.items():
+    if lab.endswith('mean value'):
+        rng = np.random.default_rng(7)                                   # the draws of the first contrast
     d = d.dropna().to_numpy(); c = d - d.mean()
     idx = rng.integers(0, n, (4000, n))
     base = c[idx]

@@ -35,7 +35,7 @@ echo "code version $VERSION"
 
 say "Step 3 of 5: Python and its libraries"
 [ -x .venv/bin/python ] || uv venv --quiet --python 3.13 .venv || stop "Python could not be installed."
-uv pip install --quiet -r requirements.txt pytest || stop "the libraries could not be installed."
+uv pip install --quiet -r requirements.txt -r requirements-tests.txt || stop "the libraries could not be installed."
 . .venv/bin/activate
 starts() { python -c "import lightgbm" >/dev/null 2>&1; }
 if ! starts && command -v install_name_tool >/dev/null; then                                # LightGBM looks for the library libomp, which

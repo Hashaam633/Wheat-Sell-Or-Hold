@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Rerun the analysis from the panels in data/derived to the numbers in results/paper_numbers.json.
 #
-#   bash run_all.sh                    full run (about 77 minutes on 2 CPU cores)
+#   bash run_all.sh                    full run (about 69 minutes on 2 CPU cores)
 #   SKIP_FORECASTS=1 bash run_all.sh   keep the stored local forecasts (saves about 8 minutes)
 #   REBUILD_PANELS=1 bash run_all.sh   first rebuild the panels from the raw files (download them first, see data/README.md)
 #
@@ -71,7 +71,8 @@ step deep_refits.py                # DeepAR and the transformer trained again 15
 step second_chain_networks.py      # the same 15 runs computed a second time by the second program (v1.25)
 step rerun_differences.py          # the analysis on a co-author's Apple computer, compared entry by entry (v1.25)
 step ../external_us/us_extra.py    # descriptive numbers on the registered U.S. test, from its stored sales (v1.26; the test itself: external_us/run_us.sh)
-step ../external_us/check_us.py    # the second program for the U.S. test, from the stored average forecast to every sale and both intervals (v1.26)
+step ../external_us/us_edge.py     # the U.S. sales with the forecasts issued exactly 36 months before counted as recent errors too, about 4 minutes (exploratory, v1.27)
+step ../external_us/check_us.py    # the second program for the U.S. test, from the stored average forecast to every sale and both intervals (v1.26, v1.27)
 step unit_check_networks.py        # the same row and the two neural networks, from their stored refits results/network_row_refits.csv.gz (exploratory, v1.24)
 step forecast_audit.py             # misses by side and lead, cut tails, payoffs of zero or less, foundation models on a common window (exploratory, v1.22)
 if [ "${OPENBLAS_CORETYPE:-}" = "SkylakeX" ]; then
@@ -86,6 +87,8 @@ step worked_decisions.py           # two decisions written out in rupees (v1.22)
 step decision_trace.py           # one decision from its inputs to the sale; the threshold grid; the sales that cut tails change (v1.23)
 step threshold_trace.py            # the waiting threshold sale by sale; Lahore and Multan in 2025 (exploratory, v1.24)
 step model_sets.py                 # which sales change with the seven models of the U.S. test instead of eleven (exploratory, v1.24)
+step window_edge.py                # the month at the edge of the window of recent errors (exploratory, v1.27)
+step advice_stability.py           # advice that changes with the random start of the networks, and close calls (exploratory, v1.27)
 step placebo_world_price.py        # placebo world prices with scrambled timing (exploratory; about 20 minutes)
 step gap_predictive_test.py        # does the price gap predict price changes? all 16 series (exploratory)
 step world_price_checks.py         # concentration of the world-price gain, placebo ranks, resampled pull coefficients (exploratory, v1.22)

@@ -44,6 +44,21 @@
   "hurdle_power_at_mde80": 0.796,
   "power_cap": 0.9999999493790125
  },
+ "H1: ens+R prob - point, mean value": {
+  "observed_mean_pp": -0.3629750307692304,
+  "sd_pp": 4.187758822447329,
+  "mde80_signflip_pp": 3.0,
+  "mde80_normal_theory_pp": 3.083597165949472,
+  "power_at_observed": 0.12390300451282045,
+  "size_at_zero": 0.0765,
+  "n_nonzero": 5,
+  "share_nonzero": 0.38461538461538464,
+  "hurdle_power_max": 0.605,
+  "hurdle_power_at_observed": 0.021723127307692276,
+  "hurdle_mde80_pp": null,
+  "hurdle_power_at_mde80": 0.605,
+  "power_cap": 0.6033622141622357
+ },
  "stake": {
   "oracle_mean_gain_pp": 15.809326783333333,
   "ens_R_prob_ce_pp": 2.2389318582334505

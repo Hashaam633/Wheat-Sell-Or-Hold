@@ -1,0 +1,214 @@
+{
+ "runs": {
+  "five": 5,
+  "fifteen": 15
+ },
+ "change": {
+  "median": {
+   "five": {
+    "market_seasons": 12,
+    "most_months": 3,
+    "difference_when_changing": 8.2868859,
+    "difference_all": 1.65737718,
+    "range_when_changing": 17.07544966666666,
+    "largest_range": 41.805374
+   },
+   "fifteen": {
+    "market_seasons": 33,
+    "most_months": 6,
+    "difference_when_changing": 5.966882781529581,
+    "difference_all": 3.28178552984127,
+    "range_when_changing": 18.514546666666664,
+    "largest_range": 72.58462500000002
+   }
+  },
+  "recal": {
+   "five": {
+    "market_seasons": 12,
+    "most_months": 3,
+    "difference_when_changing": 3.4158984500000003,
+    "difference_all": 0.68317969,
+    "range_when_changing": 7.762655750000001,
+    "largest_range": 25.198925000000003
+   },
+   "fifteen": {
+    "market_seasons": 25,
+    "most_months": 6,
+    "difference_when_changing": 4.080923251809524,
+    "difference_all": 1.7003846882539686,
+    "range_when_changing": 12.75533652,
+    "largest_range": 72.58462500000002
+   }
+  },
+  "pr36": {
+   "five": {
+    "market_seasons": 13,
+    "most_months": 3,
+    "difference_when_changing": 9.777575446153847,
+    "difference_all": 2.1184746800000003,
+    "range_when_changing": 19.728155076923073,
+    "largest_range": 48.58355800000001
+   },
+   "fifteen": {
+    "market_seasons": 33,
+    "most_months": 4,
+    "difference_when_changing": 6.233057200000001,
+    "difference_all": 3.4281814600000002,
+    "range_when_changing": 17.9390693030303,
+    "largest_range": 60.977194
+   }
+  }
+ },
+ "close calls": {
+  "median": {
+   "0.5 percent": {
+    "close": 18,
+    "other": 42,
+    "five": {
+     "changing_if_close": 10,
+     "changing_if_not": 2
+    },
+    "fifteen": {
+     "changing_if_close": 16,
+     "changing_if_not": 17
+    }
+   },
+   "1 percent": {
+    "close": 34,
+    "other": 26,
+    "five": {
+     "changing_if_close": 12,
+     "changing_if_not": 0
+    },
+    "fifteen": {
+     "changing_if_close": 28,
+     "changing_if_not": 5
+    }
+   },
+   "2 percent": {
+    "close": 44,
+    "other": 16,
+    "five": {
+     "changing_if_close": 12,
+     "changing_if_not": 0
+    },
+    "fifteen": {
+     "changing_if_close": 32,
+     "changing_if_not": 1
+    }
+   },
+   "median closest call, changing / not, five": [
+    0.3926415644771031,
+    1.2689573717367286
+   ]
+  },
+  "recal": {
+   "0.5 percent": {
+    "close": 18,
+    "other": 42,
+    "five": {
+     "changing_if_close": 10,
+     "changing_if_not": 2
+    },
+    "fifteen": {
+     "changing_if_close": 15,
+     "changing_if_not": 10
+    }
+   },
+   "1 percent": {
+    "close": 28,
+    "other": 32,
+    "five": {
+     "changing_if_close": 12,
+     "changing_if_not": 0
+    },
+    "fifteen": {
+     "changing_if_close": 21,
+     "changing_if_not": 4
+    }
+   },
+   "2 percent": {
+    "close": 43,
+    "other": 17,
+    "five": {
+     "changing_if_close": 12,
+     "changing_if_not": 0
+    },
+    "fifteen": {
+     "changing_if_close": 24,
+     "changing_if_not": 1
+    }
+   },
+   "median closest call, changing / not, five": [
+    0.24630811170290867,
+    1.4498721046517948
+   ]
+  },
+  "pr36": {
+   "0.5 percent": {
+    "close": 21,
+    "other": 39,
+    "five": {
+     "changing_if_close": 9,
+     "changing_if_not": 4
+    },
+    "fifteen": {
+     "changing_if_close": 20,
+     "changing_if_not": 13
+    }
+   },
+   "1 percent": {
+    "close": 25,
+    "other": 35,
+    "five": {
+     "changing_if_close": 11,
+     "changing_if_not": 2
+    },
+    "fifteen": {
+     "changing_if_close": 23,
+     "changing_if_not": 10
+    }
+   },
+   "2 percent": {
+    "close": 48,
+    "other": 12,
+    "five": {
+     "changing_if_close": 13,
+     "changing_if_not": 0
+    },
+    "fifteen": {
+     "changing_if_close": 32,
+     "changing_if_not": 1
+    }
+   },
+   "median closest call, changing / not, five": [
+    0.35625654113662364,
+    1.2240606565925738
+   ]
+  }
+ },
+ "two ways in the run of the paper": {
+  "recal - median": {
+   "different": 8,
+   "better": 4,
+   "worse": 4,
+   "mean_absolute": 19.628509875,
+   "first_season": 2020
+  },
+  "pr36 - recal": {
+   "different": 18,
+   "better": 9,
+   "worse": 9,
+   "mean_absolute": 16.449256666666667,
+   "first_season": 2014
+  },
+  "pr36 - median": {
+   "different": 14,
+   "better": 8,
+   "worse": 6,
+   "mean_absolute": 12.816056499999998,
+   "first_season": 2014
+  }
+ },
+ "runs in which distribution and median differ before 2020": 10
+}

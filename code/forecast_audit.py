@@ -6,9 +6,12 @@ Coverage uses the evaluation rows of Table 2 (primary panel, origins from April 
 (pr36) and all past errors (pr) are built on the same rows as in point_risk.py.
 Tails: the paper extends the outer quantiles linearly beyond the 5 and 95 percent levels (decisions_v3.to100); the alternative
 holds them flat at those levels.
+Added in v1.27 (docs/analysis_spec_v1.27.md, part 4): forecast levels at or below zero, which have no logarithm. DeepAR forecasts in rupees and
+can issue them. The script stops if one of them belongs to a forecast that is scored or enters a decision.
 Outputs: results/forecast_audit.json, results/coverage_by_side_and_lead.csv, results/nonpositive_payoffs.csv,
 results/flat_tails.csv, results/pretrained_windows.csv
 """
+import glob
 import json
 
 import numpy as np
@@ -44,6 +47,23 @@ def flat100(q):
     return np.vstack([np.interp(DV.TAU, QL, row) for row in q])              # np.interp holds the end values
 
 
+def levels_at_or_below_zero():
+    """In the stored forecasts of the paper, and in the refits of the networks (there every level below 1 percent of the price of the origin
+    month is set to it, deep_refits.as_log_ratios)."""
+    out = {'forecasts': 0, 'affected': []}
+    _, price, _ = DV.load(); F = SB.load(); known = {(m, u, str(o), h) for m, u, o, h in F[~F.masked & F.y.notna()][['model', 'unique_id', 'o', 'h']].itertuples(index=False)}
+    for f in ('local_forecasts.csv.gz', 'colab_forecasts.csv.gz'):
+        X = pd.read_csv(RESULTS + f); out['forecasts'] += len(X); low = X[QC].to_numpy() <= 0
+        for r, n in zip(X[low.any(axis=1)].itertuples(index=False), low[low.any(axis=1)].sum(axis=1)):
+            out['affected'].append(dict(model=r.model, series=r.unique_id, origin=r.origin, lead=int(r.h), levels=int(n), outcome_known=(r.model, r.unique_id, r.origin, r.h) in known))
+    assert not any(a['outcome_known'] for a in out['affected']), out                     # none is scored, is a past error, or enters a decision
+    n = low = 0
+    for f in sorted(glob.glob(RESULTS + 'deep_refits/*_seed?.csv.xz')):
+        X = pd.read_csv(f); X = X[X.unique_id.isin(DV.PRIMARY)]; p0 = np.array([price[(u, pd.Period(o, 'M'))] for u, o in zip(X.unique_id, X.origin)])
+        n += len(X); low += int((X[QC].to_numpy() / p0[:, None] < 0.01).any(axis=1).sum())
+    return {**out, 'refits of the networks': {'forecasts': n, 'with a level below 1 percent of the price': low}}
+
+
 def season_diff(X, a, b, stat):
     f = (lambda v: 100 * v.mean()) if stat == 'mean' else (lambda v: 100 * DV.u_inv(DV.u(v.to_numpy(float), 2).mean(), 2))
     x = X[X.way == a].groupby('season').V.apply(f) - X[X.way == b].groupby('season').V.apply(f)
@@ -51,7 +71,7 @@ def season_diff(X, a, b, stat):
 
 
 def main():
-    J = {}
+    J = {'levels at or below zero': levels_at_or_below_zero()}
     F = evaluation_rows(); P = F[F.unique_id.isin(DV.PRIMARY)]
     S = pd.read_csv(RESULTS + 'scores_by_tier_regime.csv'); S = S[(S.tier == 'primary') & (S.regime == 'All')].set_index('model')
     # ---- 1. misses by side and lead
@@ -133,7 +153,7 @@ def main():
     J['pretrained'] = {'families': len(set(fam.values())), 'variants': len(fam), 'distinct_windows': len(set(win.values()))}
     json.dump(J, open(RESULTS + 'forecast_audit.json', 'w'), indent=1)
     print(C[C.model.isin(['ens', 'ens+R', 'pr36', 'sarima+R', 'm5+R'])].round(1).to_string(index=False)); print(pd.DataFrame(eight).round(3).to_string(index=False))
-    print({k: v for k, v in J['nonpositive'].items()}); print(J['flat_tails']); print(W.round(3).to_string(index=False)); print(J['pretrained'])
+    print(J['levels at or below zero']); print({k: v for k, v in J['nonpositive'].items()}); print(J['flat_tails']); print(W.round(3).to_string(index=False)); print(J['pretrained'])
 
 
 if __name__ == '__main__':

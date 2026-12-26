@@ -16,7 +16,8 @@ average, the ensemble, is kept (results/us_ensemble.csv.xz, written by this prog
 program starts from the stored ensemble and writes check_us_from_ensemble.json instead of check_us.json; run_all.sh does this. The stored
 ensemble has six decimals, so one month of 14,144 with a tie closer than the rounding falls the other way; no sale changes.
 Added on December 26, 2026, after the result was known: the comparison of the scores, of the fixed selling month, of the version with one
-number for each waiting time and of the screen (from "the other reported results" on).
+number for each waiting time and of the screen (from "the other reported results" on); and, after an outside audit, the sales with the
+forecasts issued exactly 36 months before the decision counted as recent errors too (us_edge.py).
 Usage: python external_us/check_us.py [--store]     Output: results/check_us.json or results/check_us_from_ensemble.json
 """
 import csv
@@ -141,7 +142,7 @@ class Crop:
         q = self.Q[(u, o, h)]; med = q[9]
         if way == 'median':
             return np.array([math.exp(med)])
-        z = q if way == 'raw' else med + self.factor[(u, o, h)] * (q - med) if way == 'recal' else med + self.spread(o, h, {'pr': None, 'pr36': 36}[way])
+        z = q if way == 'raw' else med + self.factor[(u, o, h)] * (q - med) if way == 'recal' else med + self.spread(o, h, {'pr': None, 'pr36': 36, 'pr24+': 25, 'pr36+': 37, 'pr48+': 49, 'pr60+': 61}[way])
         return np.exp(LINES @ np.sort(z))
 
     def cells(self):
@@ -362,11 +363,29 @@ if __name__ == '__main__':
     G = {**V, **F}; out['calendar'] = {w: float(np.mean(yearly(G, (w,), ('calendar',)))) for w in ('median', 'recal', 'pr36')}
     assert all(abs(v - J['calendar'][f'{w} - calendar']['mean']) < 1e-4 for w, v in out['calendar'].items())
     same = sum(one_number(C, u, s) == stored[('B', 'pr36', u, s)][0] for c, C in crops.items() for u, s in cells[c]); out['one_number_same_month'] = same; assert same == J['one_number_markdown']['same_month_as_pr36']
+    with opened(os.path.join(RES, 'us_edge_rows.csv.gz')) as f:            # the other reading of "the previous 36 months": the month at the edge counts as well
+        theirs = {(r['rule'] if r['rule'] == 'B' else r['variant'], r['unique_id'], int(r['season'])): (int(float(r['k'])), float(r['V'])) for r in csv.DictReader(f)}
+    E, wrong, n = {}, [], 0
+    for c, C in crops.items():
+        for u, s in cells[c]:
+            mine = {'B': monthly(C, 'pr36+', u, s)}
+            if C.reference(u, s) is not None:
+                mine |= {name: safety(C, 'pr36+', u, s, shared)[:2] for name, shared in (('base', False), ('common fallback', True))}
+            E[('pr36+', c, u, s)] = mine['B'][1]; n += len(mine)
+            wrong += [(name, u, s) for name, (k, v) in mine.items() if theirs[(name, u, s)][0] != k or abs(theirs[(name, u, s)][1] - v) > 2e-6]
+    x = yearly({**V, **E}, ('pr36+',), ('recal',)); a, b = intervals(x); g = json.load(open(os.path.join(RES, 'us_edge.json')))['main comparison']['36']['with the month at the edge']
+    out['edge'] = dict(sales_compared=n, different=len(wrong), mean=float(x.mean()), combined=[min(a[0], b[0]), max(a[1], b[1])]); out['edge']['case'] = row_of_table(*out['edge']['combined'])
+    for w in (24, 48, 60):                                                # the means of the other windows
+        Z = {(f'pr{w}+', c, u, s): monthly(C, f'pr{w}+', u, s)[1] for c, C in crops.items() for u, s in cells[c]}
+        out['edge'][f'mean with {w} months'] = float(yearly({**V, **Z}, (f'pr{w}+',), ('recal',)).mean())
+        assert abs(out['edge'][f'mean with {w} months'] - json.load(open(os.path.join(RES, 'us_edge.json')))['main comparison'][str(w)]['with the month at the edge']['mean']) < 1e-4
+    assert n == len(theirs) and not wrong and abs(x.mean() - g['mean']) < 1e-4 and out['edge']['case'] == g['case'], (wrong[:5], out['edge'])
     out['screen'], W = screen(crops, cells); far = out['screen']['advice_different']; whole = os.path.exists(os.path.join(RES, 'us_forecasts_wheat.csv.gz'))
     out['started_from'] = 'the forecasts of the single models' if whole else 'the stored ensemble (six decimals)'
     assert len(far) <= (0 if whole else 2) and all(x[-1] < 1e-6 for x in far), far          # the stored ensemble is rounded, so a tie within the rounding may fall the other way
     assert all(abs(out['screen'][k] - J['screening'][k]) <= len(far) for k in out['screen'] if k != 'advice_different'), (out['screen'], J['screening'])
     out['screen']['screened_minus_recal'] = float(np.mean(yearly(W, ('screened',), ('recal',), range(1994, 2026)))); assert abs(out['screen']['screened_minus_recal'] - J['screening']['screened_minus_recal']['mean']) < 1e-4
+    print('with the forecasts issued exactly 36 months before:', out['edge'])
     print('scores, fixed selling month, one number per waiting time and screen agree too:', {w: round(v['qs'], 3) for w, v in out['scores'].items()}, out['calendar'], same, out['screen'])
     json.dump(out, open(os.path.join(RES, 'check_us.json' if whole else 'check_us_from_ensemble.json'), 'w'), indent=1)
     assert not different and abs(d.mean() - p['mean']) < 1e-4 and f"case {out['case']}:" in p['verdict']
