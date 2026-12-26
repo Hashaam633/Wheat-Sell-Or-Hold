@@ -78,6 +78,7 @@ assert len(S) == 1768
 D = {key: 100 * (x['pr36'][1] - x['recal'][1]) if x['pr36'][0] != x['recal'][0] else 0.0 for key, x in S.items()}
 W = [key for key in S if key[0] == 'wheat']; gains, losses = [sorted((key for key in W if s * D[key] > 0), key=lambda q: (D[q], q)) for s in (1, -1)]; same = sorted(key for key in W if S[key]['pr36'][0] == S[key]['recal'][0] >= 2)
 cases = [('A gain', gains[len(gains) // 2]), ('A loss', losses[len(losses) // 2]), ('An unchanged sale', same[len(same) // 2])]
+assert all(key[0] == 'wheat' for _, key in cases)                                        # the instructions name the wheat file
 PRICE = {}
 for crop in CROPS:
     with open(os.path.join(US, 'data', f'nass_prices_received_{crop}.csv'), encoding='utf-8-sig', newline='') as f:
@@ -89,7 +90,7 @@ END = {(crop, s.lower().replace(' ', '_')): m - 1 for crop in CROPS for s, m in 
 
 # ---------------------------------------------------------------- 1 three sales
 w1 = sheet('1 Three sales', '1  Three sales of the main comparison', [30, 24, 20, 20, 20, 20, 16])
-text(w1, 'A2', 'For each sale, open external_us/data/nass_prices_received_<crop>.csv, filter State, Year and Period, and type the price (column Value, dollars per bushel) into the yellow cells. The interest rate is in external_us/data/fedfunds.csv. '
+text(w1, 'A2', 'For each sale, open nass_prices_received_wheat.csv (folder external_us/data of the repository), filter State, Year and Period (JUL for July), and type the price (column Value, dollars per bushel) into the yellow cells. The interest rate is in fedfunds.csv in the same folder (2000-07-01 for July 2000). '
      'Value of a sale after k months: V = (price in the month of sale / price in the harvest month x 0.997^k - 0.003 k) / (1 + r)^(k/12), with r = federal funds rate + 5 points (Section 6.1, Equation 3).', 'G2', height=58)
 top, first = 4, {}
 for name, key in cases:
@@ -115,7 +116,7 @@ for name, key in cases:
 # ---------------------------------------------------------------- 2 one harvest, 3 all harvests
 year = cases[0][1][2]; Y = list(csv.DictReader(open(os.path.join(US, 'results', 'us_years.csv')))); yr = {int(r['harvest']): r for r in Y}
 w2 = sheet('2 One harvest', f'2  From the states to the yearly number: harvest {year}', [14, 26, 24, 24, 24, 16])
-text(w2, 'A2', f"The difference of every state of the harvest {year} (recent errors minus distribution, points; from results/us_rows.csv.gz). The yearly number is the average over the states of a crop and then over the three crops. Type the number of {year} from the supplement's table of the 42 yearly numbers (column Main).", 'F2', height=44)
+text(w2, 'A2', f"The difference of every state of the harvest {year} (recent errors minus distribution, points; from external_us/results/us_rows.csv.gz). The yearly number is the average over the states of a crop and then over the three crops. Type the number of {year} from the supplement's table of the 42 yearly numbers (column Main).", 'F2', height=44)
 for i, h in enumerate(['Crop', 'State', 'Difference'], 1):
     put(w2, f'{get_column_letter(i)}4', h, 'head')
 L = sorted((key for key in S if key[2] == year), key=lambda q: (CROPS.index(q[0]), q[1]))
@@ -126,7 +127,7 @@ for i, c in enumerate(CROPS):
     put(w2, f'D{5 + i}', f'=AVERAGEIF(A5:A{last},"{c}",C5:C{last})', fmt=f'"{c}: "+0.000;"{c}: "-0.000;"{c}: "0.000')
 put(w2, 'E5', '=AVERAGE(D5:D7)', fmt='+0.000;-0.000;0.000'); put(w2, 'D9', 'You type (two decimals)', 'head'); put(w2, 'E9', 'Check', 'head'); put(w2, 'D10', None, 'you', '+0.00;-0.00;0.00'); put(w2, 'E10', '=IF(ISNUMBER(D10),IF(ABS(D10-E5)<0.0051,"OK","DIFFERENT"),"to do")'); flag(w2, 'E10')
 w3 = sheet('3 All harvests', '3  From the 42 yearly numbers to Table 9', [14, 24, 34, 22, 22, 16])
-text(w3, 'A2', 'The 42 yearly numbers of the main comparison (results/us_years.csv). Type the numbers of the first row of Table 9.', 'F2', height=30); put(w3, 'A4', 'Harvest', 'head'); put(w3, 'B4', 'Yearly number, points', 'head')
+text(w3, 'A2', 'The 42 yearly numbers of the main comparison (external_us/results/us_years.csv). Type the numbers of the first row of Table 9.', 'F2', height=30); put(w3, 'A4', 'Harvest', 'head'); put(w3, 'B4', 'Yearly number, points', 'head')
 for i, r_ in enumerate(Y):
     put(w3, f'A{5 + i}', r_['harvest'], 'label'); put(w3, f'B{5 + i}', float(r_['main']), 'paper', '+0.00;-0.00;0.00')
 for i, h in enumerate(['', 'Calculated here', 'You type (Table 9)', 'Check'], 3):

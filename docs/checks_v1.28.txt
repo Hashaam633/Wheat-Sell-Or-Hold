@@ -1239,12 +1239,13 @@ v1.24 headline number +0.41 (upper end of its combined 90 percent interval (belo
 v1.24 headline number −0.01 (registered test: distribution minus median (in words: equiva) independent        -0.01  paper file        -0.01  OK
 v1.24 headline number −0.35 (lower end of its combined 90 percent interval) independent        -0.35  paper file        -0.35  OK
 v1.24 headline number +0.31 (upper end of its combined 90 percent interval) independent         0.31  paper file         0.31  OK
+v1.24 headline number 33 (percent of U.S. state-seasons in which recent errors and dis) independent         33.0  paper file         33.0  OK
 v1.24 headline number 49 (percent of U.S. sales below the reference price, safety-firs) independent         49.0  paper file         49.0  OK
 v1.24 headline number 42 (the same with the distribution) independent         42.0  paper file         42.0  OK
 v1.24 headline number 45 (the same with the distribution when all methods share one fa) independent         45.0  paper file         45.0  OK
-v1.24 headline number 23.4 (distance of these sales below the reference, percent of the ) independent         23.4  paper file         23.4  OK
-v1.24 headline number 29.2 (the same with the distribution) independent         29.2  paper file         29.2  OK
-v1.24 headline number 24.9 (the same with the distribution and a shared fallback) independent         24.9  paper file         24.9  OK
+v1.24 headline number 11.5 (average shortfall over all U.S. sales, percent of the harves) independent         11.5  paper file         11.5  OK
+v1.24 headline number 12.2 (the same with the distribution and its own fallback) independent         12.2  paper file         12.2  OK
+v1.24 headline number 11.3 (the same with the distribution and a shared fallback) independent         11.3  paper file         11.3  OK
 v1.24 headline number 9 (sales below the cost of production in Pakistan, safety-first) independent          9.0  paper file          9.0  OK
 v1.24 headline number 2 (the same with the distribution (and with the recent errors)) independent          2.0  paper file          2.0  OK
 v1.24 headline number 7 (the same when all methods share one fallback) independent          7.0  paper file          7.0  OK
@@ -5310,17 +5311,716 @@ v1.27 Multan 2025: contribution to distribution minus median independent -0.5771
 v1.27 Multan 2025: contribution to recent errors minus distribution independent 0.9381106769230769  paper file     0.938111  OK
 v1.27 the contributions add up to H1           independent    -0.362975  paper file -0.3629750307692295  OK
 v1.27 sales behind H1                          independent            8  paper file            8  OK
+v1.28 first close call before: all cases       independent           11  paper file           11  OK
+v1.28 first close call before: median          independent            2  paper file            2  OK
+v1.28 first close call before: recal           independent            6  paper file            6  OK
+v1.28 first close call before: pr36            independent            3  paper file            3  OK
+v1.28 first close call same month: all cases   independent           23  paper file           23  OK
+v1.28 first close call same month: median      independent            9  paper file            9  OK
+v1.28 first close call same month: recal       independent            6  paper file            6  OK
+v1.28 first close call same month: pr36        independent            8  paper file            8  OK
+v1.28 first close call after: all cases        independent            1  paper file            1  OK
+v1.28 first close call after: median           independent            1  paper file            1  OK
+v1.28 first close call after: recal            independent            0  paper file            0  OK
+v1.28 first close call after: pr36             independent            0  paper file            0  OK
+v1.28 first close call never: all cases        independent            2  paper file            2  OK
+v1.28 first close call never: median           independent            0  paper file            0  OK
+v1.28 first close call never: recal            independent            0  paper file            0  OK
+v1.28 first close call never: pr36             independent            2  paper file            2  OK
+v1.28 cases                                    independent           37  paper file           37  OK
+v1.28 market-seasons behind the cases          independent           24  paper file           24  OK
+v1.28 close calls                              independent           87  paper file           87  OK
+v1.28 close calls that did not change          independent           52  paper file           52  OK
+v1.28 market-seasons with a close call         independent           35  paper file           35  OK
+v1.28 close calls in May                       independent           49  paper file           49  OK
+v1.28 close calls in May: changing             independent           16  paper file           16  OK
+v1.28 paper, median: difference between two trainings, market_seasons_equal independent 1.6573771799999997  paper file 1.6573771799999997  OK
+v1.28 paper, median: difference between two trainings, harvests_equal independent 1.530343538461538  paper file 1.530343538461538  OK
+v1.28 paper, median: difference between two trainings, without_2025 independent 1.2207460666666663  paper file 1.2207460666666663  OK
+v1.28 paper, recal: difference between two trainings, market_seasons_equal independent   0.68317969  paper file   0.68317969  OK
+v1.28 paper, recal: difference between two trainings, harvests_equal independent   0.63741334  paper file 0.6374133399999999  OK
+v1.28 paper, recal: difference between two trainings, without_2025 independent 0.6905311183333334  paper file 0.6905311183333332  OK
+v1.28 paper, pr36: difference between two trainings, market_seasons_equal independent 2.1184746800000003  paper file 2.1184746800000003  OK
+v1.28 paper, pr36: difference between two trainings, harvests_equal independent 2.0018007415384615  paper file 2.001800741538462  OK
+v1.28 paper, pr36: difference between two trainings, without_2025 independent 0.9829433333333334  paper file 0.9829433333333335  OK
+v1.28 paper: harvests without which the distribution is not the steadiest independent         True  paper file         True  OK
+v1.28 larger, median: difference between two trainings, market_seasons_equal independent    4.1350018  paper file    4.1350018  OK
+v1.28 larger, median: difference between two trainings, harvests_equal independent 3.873833884615385  paper file 3.873833884615385  OK
+v1.28 larger, median: difference between two trainings, without_2025 independent 2.534863778333334  paper file 2.5348637783333334  OK
+v1.28 larger, recal: difference between two trainings, market_seasons_equal independent 2.279492383333334  paper file 2.279492383333334  OK
+v1.28 larger, recal: difference between two trainings, harvests_equal independent 2.1612519992307697  paper file 2.1612519992307697  OK
+v1.28 larger, recal: difference between two trainings, without_2025 independent 2.3413563325000006  paper file 2.3413563325000006  OK
+v1.28 larger, pr36: difference between two trainings, market_seasons_equal independent 3.6450498266666664  paper file 3.6450498266666664  OK
+v1.28 larger, pr36: difference between two trainings, harvests_equal independent 3.4494636061538464  paper file 3.449463606153846  OK
+v1.28 larger, pr36: difference between two trainings, without_2025 independent   2.01631427  paper file   2.01631427  OK
+v1.28 larger: harvests without which the distribution is not the steadiest independent         True  paper file         True  OK
+v1.28 no_average, median: difference between two trainings, market_seasons_equal independent 1.078719643333333  paper file 1.078719643333333  OK
+v1.28 no_average, median: difference between two trainings, harvests_equal independent 0.9962242984615381  paper file 0.9962242984615381  OK
+v1.28 no_average, median: difference between two trainings, without_2025 independent 0.570520983333333  paper file 0.570520983333333  OK
+v1.28 no_average, recal: difference between two trainings, market_seasons_equal independent 0.6855035699999998  paper file 0.6855035699999998  OK
+v1.28 no_average, recal: difference between two trainings, harvests_equal independent 0.6339339523076922  paper file 0.6339339523076922  OK
+v1.28 no_average, recal: difference between two trainings, without_2025 independent 0.6867617816666666  paper file 0.6867617816666666  OK
+v1.28 no_average, pr36: difference between two trainings, market_seasons_equal independent 1.6784051799999997  paper file 1.6784051799999995  OK
+v1.28 no_average, pr36: difference between two trainings, harvests_equal independent 1.6092435299999996  paper file 1.6092435299999996  OK
+v1.28 no_average, pr36: difference between two trainings, without_2025 independent 1.1655898041666664  paper file 1.1655898041666664  OK
+v1.28 no_average: harvests without which the distribution is not the steadiest independent         True  paper file         True  OK
+v1.28 pairs of trainings, median: pairs in different months independent           68  paper file           68  OK
+v1.28 pairs of trainings, median: share_pct    independent 10.615384615384617  paper file 10.615384615384617  OK
+v1.28 pairs of trainings, median: months apart when different independent 3.6811594202898545  paper file 3.681159420289854  OK
+v1.28 pairs of trainings, median: points apart when different independent 14.416279710144922  paper file 14.416279710144922  OK
+v1.28 pairs of trainings, median: points apart, all pairs independent 1.530343538461538  paper file 1.530343538461538  OK
+v1.28 pairs of trainings, median: months stored independent 2.891538461538462  paper file 2.891538461538462  OK
+v1.28 sales that one training moves, median    independent            9  paper file            9  OK
+v1.28 pairs of trainings, recal: pairs in different months independent           69  paper file           69  OK
+v1.28 pairs of trainings, recal: share_pct     independent 10.923076923076923  paper file 10.923076923076923  OK
+v1.28 pairs of trainings, recal: months apart when different independent 2.830985915492958  paper file 2.8309859154929575  OK
+v1.28 pairs of trainings, recal: points apart when different independent 5.83547423943662  paper file 5.835474239436619  OK
+v1.28 pairs of trainings, recal: points apart, all pairs independent   0.63741334  paper file 0.6374133399999999  OK
+v1.28 pairs of trainings, recal: months stored independent 2.266153846153846  paper file 2.2661538461538457  OK
+v1.28 sales that one training moves, recal     independent            8  paper file            8  OK
+v1.28 pairs of trainings, pr36: pairs in different months independent           72  paper file           72  OK
+v1.28 pairs of trainings, pr36: share_pct      independent 11.538461538461538  paper file 11.538461538461538  OK
+v1.28 pairs of trainings, pr36: months apart when different independent          3.6  paper file          3.6  OK
+v1.28 pairs of trainings, pr36: points apart when different independent  17.34893976  paper file 17.348939760000004  OK
+v1.28 pairs of trainings, pr36: points apart, all pairs independent 2.0018007415384615  paper file 2.001800741538462  OK
+v1.28 pairs of trainings, pr36: months stored  independent 3.2015384615384614  paper file 3.201538461538462  OK
+v1.28 sales that one training moves, pr36      independent           12  paper file           12  OK
+v1.28 share of the differences, first close call before independent 12.604331650157901  paper file 12.604331650157903  OK
+v1.28 share of the differences, first close call same month independent 67.06560435836062  paper file 67.06560435836063  OK
+v1.28 share of the differences, first close call after independent 1.051311382192957  paper file 1.0513113821929572  OK
+v1.28 share of the differences, first close call never independent 19.278752609288528  paper file 19.278752609288528  OK
+v1.28 paper_seed1: sale months of the second program independent            0  paper file            0  OK
+v1.28 share of the differences, warning from paper_seed1, before independent 9.498497588888275  paper file 9.498497588888275  OK
+v1.28 share of the differences, warning from paper_seed1, same month independent 67.40895329822455  paper file 67.40895329822453  OK
+v1.28 share of the differences, warning from paper_seed1, after independent          0.0  paper file          0.0  OK
+v1.28 share of the differences, warning from paper_seed1, never independent 23.092549112887177  paper file 23.092549112887177  OK
+v1.28 paper_seed2: sale months of the second program independent            0  paper file            0  OK
+v1.28 share of the differences, warning from paper_seed2, before independent 17.949385475672745  paper file 17.94938547567274  OK
+v1.28 share of the differences, warning from paper_seed2, same month independent 57.80769146259048  paper file 57.807691462590476  OK
+v1.28 share of the differences, warning from paper_seed2, after independent 3.2288781982727026  paper file 3.2288781982727026  OK
+v1.28 share of the differences, warning from paper_seed2, never independent 21.01404486346407  paper file 21.014044863464065  OK
+v1.28 paper_seed3: sale months of the second program independent            0  paper file            0  OK
+v1.28 share of the differences, warning from paper_seed3, before independent 19.669215576279075  paper file 19.669215576279075  OK
+v1.28 share of the differences, warning from paper_seed3, same month independent 54.71644281859708  paper file 54.71644281859707  OK
+v1.28 share of the differences, warning from paper_seed3, after independent 25.614341605123855  paper file 25.61434160512385  OK
+v1.28 share of the differences, warning from paper_seed3, never independent          0.0  paper file          0.0  OK
+v1.28 paper_seed4: sale months of the second program independent            0  paper file            0  OK
+v1.28 share of the differences, warning from paper_seed4, before independent 3.4590004242965566  paper file 3.459000424296556  OK
+v1.28 share of the differences, warning from paper_seed4, same month independent 90.76218664662795  paper file 90.76218664662794  OK
+v1.28 share of the differences, warning from paper_seed4, after independent 1.273542773549058  paper file 1.2735427735490579  OK
+v1.28 share of the differences, warning from paper_seed4, never independent 4.505270155526428  paper file 4.505270155526427  OK
+v1.28 paper_seed5: sale months of the second program independent            0  paper file            0  OK
+v1.28 share of the differences, warning from paper_seed5, before independent 11.401954959141008  paper file 11.40195495914101  OK
+v1.28 share of the differences, warning from paper_seed5, same month independent 83.20132107332938  paper file 83.20132107332938  OK
+v1.28 share of the differences, warning from paper_seed5, after independent 4.152114991117951  paper file 4.152114991117952  OK
+v1.28 share of the differences, warning from paper_seed5, never independent 1.2446089764116557  paper file 1.244608976411656  OK
+v1.28 D - M, eleven: stored rows agree         independent         True  paper file         True  OK
+v1.28 D - M, eleven: changed                   independent            8  paper file            8  OK
+v1.28 D - M, eleven: weighted_share_changed_pct independent 12.307692307692308  paper file 12.307692307692307  OK
+v1.28 D - M, eleven: gross                     independent 2.415816585826405  paper file    2.4158166  OK
+v1.28 D - M, eleven: gross_when_changed        independent 19.62850975983954  paper file 19.628509875  OK
+v1.28 D - M, eleven: plain_mean_when_changed   independent 19.62850975983954  paper file 19.628509875  OK
+v1.28 D - M, eleven: gains                     independent 1.0264207716697251  paper file 1.0264207846153846  OK
+v1.28 D - M, eleven: losses                    independent -1.3893958141566798  paper file -1.389395815384615  OK
+v1.28 D - M, eleven: net                       independent -0.36297504248695456  paper file -0.3629750307692307  OK
+v1.28 D - M, eleven: better                    independent            4  paper file            4  OK
+v1.28 D - M, eleven: worse                     independent            4  paper file            4  OK
+v1.28 D - M, eleven: percent, unique_id        independent 4.59509517266937  paper file 4.595095377814545  OK
+v1.28 D - M, eleven: percent, season           independent 80.37996275943819  paper file 80.37996312748628  OK
+v1.28 D - M, eleven: percent, net              independent 15.024942067892445  paper file 15.024941494699172  OK
+v1.28 D - M, eleven without 2013: percent that cancels independent 84.97505793210756  paper file 84.97505850530082  OK
+v1.28 D - M, eleven without 2014: percent that cancels independent 84.97505793210756  paper file 84.97505850530082  OK
+v1.28 D - M, eleven without 2015: percent that cancels independent 84.97505793210756  paper file 84.97505850530082  OK
+v1.28 D - M, eleven without 2016: percent that cancels independent 84.97505793210756  paper file 84.97505850530082  OK
+v1.28 D - M, eleven without 2017: percent that cancels independent 84.97505793210756  paper file 84.97505850530082  OK
+v1.28 D - M, eleven without 2018: percent that cancels independent 84.97505793210756  paper file 84.97505850530082  OK
+v1.28 D - M, eleven without 2019: percent that cancels independent 84.97505793210756  paper file 84.97505850530082  OK
+v1.28 D - M, eleven without 2020: percent that cancels independent 90.89602264460596  paper file 90.89602274881128  OK
+v1.28 D - M, eleven without 2021: percent that cancels independent 84.97505793210756  paper file 84.97505850530082  OK
+v1.28 D - M, eleven without 2022: percent that cancels independent 87.4007414732536  paper file 87.40074043197184  OK
+v1.28 D - M, eleven without 2023: percent that cancels independent 68.33851598816855  paper file 68.33851700521178  OK
+v1.28 D - M, eleven without 2024: percent that cancels independent 40.2621922106407  paper file 40.262192171576864  OK
+v1.28 D - M, eleven without 2025: percent that cancels independent 88.35287370725567  paper file 88.35287308146157  OK
+v1.28 D - M, eleven: one left out, smallest    independent -1.1257958652108293  paper file -1.1257958666666665  OK
+v1.28 D - M, eleven: one left out, largest     independent 0.24884389526334835  paper file 0.24884391666666664  OK
+v1.28 D - M, eleven: one left out, positive    independent            2  paper file            2  OK
+v1.28 D - M, eleven: two left out, smallest    independent -1.5764169654985254  paper file -1.5764169636363639  OK
+v1.28 D - M, eleven: two left out, largest     independent 0.9535279387635462  paper file 0.9535279636363634  OK
+v1.28 D - M, eleven: two left out, positive    independent           19  paper file           19  OK
+v1.28 D - M, eleven: sign-flip interval, end 0 independent -2.47722666014054  paper file -2.4772266571428574  OK
+v1.28 D - M, eleven: sign-flip interval, end 1 independent 1.7581749661399086  paper file     1.758175  OK
+v1.28 D - M, eleven: blocks of 1, end 0, other draws independent -2.2090025585584128  paper file -2.209002569230769  OK
+v1.28 D - M, eleven: blocks of 1, end 1, other draws independent 1.4830524735845036  paper file 1.4800942769230725  OK
+v1.28 D - M, eleven: blocks of 2, end 0, other draws independent -1.7959581861365308  paper file -1.7959581846153847  OK
+v1.28 D - M, eleven: blocks of 2, end 1, other draws independent 1.2997101583287896  paper file 1.3156806923076922  OK
+v1.28 D - M, eleven: blocks of 3, end 0, other draws independent -1.5172335937544663  paper file -1.5172335846153842  OK
+v1.28 D - M, eleven: blocks of 3, end 1, other draws independent 0.7720260967367173  paper file 0.7564782769230772  OK
+v1.28 D - M, eleven: blocks of 4, end 0, other draws independent -1.4177190497778558  paper file -1.452524292307692  OK
+v1.28 D - M, eleven: blocks of 4, end 1, other draws independent 0.6729342315858932  paper file 0.6762211538461538  OK
+v1.28 D - M, eleven: Lahore and Multan 2025, share of the net difference independent 158.99971294982302  paper file 158.9997184379328  OK
+v1.28 D - M, eleven: Lahore and Multan 2025, share of the gross difference independent 23.889614758826195  paper file 23.88961467203582  OK
+v1.28 R - D, eleven: stored rows agree         independent         True  paper file         True  OK
+v1.28 R - D, eleven: changed                   independent           18  paper file           18  OK
+v1.28 R - D, eleven: weighted_share_changed_pct independent 28.46153846153846  paper file 28.46153846153846  OK
+v1.28 R - D, eleven: gross                     independent 4.601151060566074  paper file 4.601151038461539  OK
+v1.28 R - D, eleven: gross_when_changed        independent 16.166206429015936  paper file 16.166206351351352  OK
+v1.28 R - D, eleven: plain_mean_when_changed   independent 16.449256737717576  paper file 16.449256666666667  OK
+v1.28 R - D, eleven: gains                     independent 3.4182503687250687  paper file 3.4182503461538456  OK
+v1.28 R - D, eleven: losses                    independent -1.1829006918410054  paper file -1.1829006923076928  OK
+v1.28 R - D, eleven: net                       independent 2.2353496768840637  paper file 2.235349653846153  OK
+v1.28 R - D, eleven: better                    independent            9  paper file            9  OK
+v1.28 R - D, eleven: worse                     independent            9  paper file            9  OK
+v1.28 R - D, eleven: percent, unique_id        independent 3.642426231019343  paper file 3.6424263637643137  OK
+v1.28 R - D, eleven: percent, season           independent 47.7751723772504  paper file 47.77517251180804  OK
+v1.28 R - D, eleven: percent, net              independent 48.58240139173026  paper file 48.58240112442765  OK
+v1.28 R - D, eleven without 2013: percent that cancels independent 51.41759860826974  paper file 51.41759887557236  OK
+v1.28 R - D, eleven without 2014: percent that cancels independent 52.884226653461575  paper file 52.88422685405198  OK
+v1.28 R - D, eleven without 2015: percent that cancels independent 52.58630573418959  paper file 52.586305952023395  OK
+v1.28 R - D, eleven without 2016: percent that cancels independent 51.41759860826974  paper file 51.41759887557236  OK
+v1.28 R - D, eleven without 2017: percent that cancels independent 51.41759860826974  paper file 51.41759887557236  OK
+v1.28 R - D, eleven without 2018: percent that cancels independent 50.740169606969566  paper file 50.740170191675425  OK
+v1.28 R - D, eleven without 2019: percent that cancels independent 51.41759860826974  paper file 51.41759887557236  OK
+v1.28 R - D, eleven without 2020: percent that cancels independent 61.1707779715662  paper file 61.17077806561172  OK
+v1.28 R - D, eleven without 2021: percent that cancels independent 51.250788651092094  paper file 51.250788686551005  OK
+v1.28 R - D, eleven without 2022: percent that cancels independent 57.84682049864676  paper file 57.84682128949851  OK
+v1.28 R - D, eleven without 2023: percent that cancels independent 30.234089542740527  paper file 30.23408916297778  OK
+v1.28 R - D, eleven without 2024: percent that cancels independent 33.13661826303316  paper file 33.13661870392987  OK
+v1.28 R - D, eleven without 2025: percent that cancels independent 83.00917941642948  paper file 83.00917976204488  OK
+v1.28 R - D, eleven: one left out, smallest    independent 0.5246004043149677  paper file 0.524600391666666  OK
+v1.28 R - D, eleven: one left out, largest     independent 3.0436082353383576  paper file 3.0436082249999994  OK
+v1.28 R - D, eleven: one left out, positive    independent           13  paper file           13  OK
+v1.28 R - D, eleven: two left out, smallest    independent -0.3450317005430861  paper file -0.3450317000000008  OK
+v1.28 R - D, eleven: two left out, largest     independent 3.916038300041363  paper file 3.916038281818181  OK
+v1.28 R - D, eleven: two left out, positive    independent           76  paper file           76  OK
+v1.28 R - D, eleven: sign-flip interval, end 0 independent -1.3837611603060747  paper file -1.3837611875000009  OK
+v1.28 R - D, eleven: sign-flip interval, end 1 independent 6.002648001461583  paper file 6.002647964285714  OK
+v1.28 R - D, eleven: blocks of 1, end 0, other draws independent -0.8426791196504809  paper file -0.8584891680769243  OK
+v1.28 R - D, eleven: blocks of 1, end 1, other draws independent 5.840870446609367  paper file 5.844075440384615  OK
+v1.28 R - D, eleven: blocks of 2, end 0, other draws independent -0.5876313515644017  paper file -0.5915192000000007  OK
+v1.28 R - D, eleven: blocks of 2, end 1, other draws independent 5.17583521312486  paper file 5.1669325115384614  OK
+v1.28 R - D, eleven: blocks of 3, end 0, other draws independent 0.022472744730257475  paper file 0.03984401538461373  OK
+v1.28 R - D, eleven: blocks of 3, end 1, other draws independent 4.694533822333481  paper file 4.70485943076923  OK
+v1.28 R - D, eleven: blocks of 4, end 0, other draws independent 0.2676455284615929  paper file 0.25754298461538355  OK
+v1.28 R - D, eleven: blocks of 4, end 1, other draws independent 4.445919280849468  paper file 4.445919253846152  OK
+v1.28 R - D, eleven: Lahore and Multan 2025, share of the net difference independent 78.33687802550071  paper file 78.3368783245423  OK
+v1.28 R - D, eleven: Lahore and Multan 2025, share of the gross difference independent 38.05793652009889  paper file 38.057936455983956  OK
+v1.28 D - M, seven: stored rows agree          independent         True  paper file         True  OK
+v1.28 D - M, seven: changed                    independent            6  paper file            6  OK
+v1.28 D - M, seven: weighted_share_changed_pct independent 9.615384615384617  paper file 9.615384615384617  OK
+v1.28 D - M, seven: gross                      independent 0.7684508459027886  paper file 0.7684508769230768  OK
+v1.28 D - M, seven: gross_when_changed         independent 7.991888797389  paper file 7.991889119999998  OK
+v1.28 D - M, seven: plain_mean_when_changed    independent 8.241382846380104  paper file 8.241383166666667  OK
+v1.28 D - M, seven: gains                      independent 0.32101255657542604  paper file 0.32101256923076915  OK
+v1.28 D - M, seven: losses                     independent -0.44743828932736246  paper file -0.44743830769230775  OK
+v1.28 D - M, seven: net                        independent -0.12642573275193636  paper file -0.12642573846153857  OK
+v1.28 D - M, seven: better                     independent            3  paper file            3  OK
+v1.28 D - M, seven: worse                      independent            3  paper file            3  OK
+v1.28 D - M, seven: percent, unique_id         independent 69.60092821031157  paper file 69.60092559442316  OK
+v1.28 D - M, seven: percent, season            independent 13.947045817433901  paper file 13.947048354444632  OK
+v1.28 D - M, seven: percent, net               independent 16.45202597225452  paper file 16.45202605113222  OK
+v1.28 D - M, seven without 2013: percent that cancels independent 83.54797402774548  paper file 83.54797394886779  OK
+v1.28 D - M, seven without 2014: percent that cancels independent 83.54797402774548  paper file 83.54797394886779  OK
+v1.28 D - M, seven without 2015: percent that cancels independent 77.39935047435809  paper file 77.39934943035371  OK
+v1.28 D - M, seven without 2016: percent that cancels independent 83.54797402774548  paper file 83.54797394886779  OK
+v1.28 D - M, seven without 2017: percent that cancels independent 83.54797402774548  paper file 83.54797394886779  OK
+v1.28 D - M, seven without 2018: percent that cancels independent 83.54797402774548  paper file 83.54797394886779  OK
+v1.28 D - M, seven without 2019: percent that cancels independent 83.54797402774548  paper file 83.54797394886779  OK
+v1.28 D - M, seven without 2020: percent that cancels independent 83.54797402774548  paper file 83.54797394886779  OK
+v1.28 D - M, seven without 2021: percent that cancels independent 85.45794989457427  paper file 85.4579505700506  OK
+v1.28 D - M, seven without 2022: percent that cancels independent 83.54797402774548  paper file 83.54797394886779  OK
+v1.28 D - M, seven without 2023: percent that cancels independent 97.55998192655078  paper file 97.55998317918798  OK
+v1.28 D - M, seven without 2024: percent that cancels independent 50.44036176013829  paper file 50.44036872214543  OK
+v1.28 D - M, seven without 2025: percent that cancels independent 81.22187189160095  paper file 81.22187117631779  OK
+v1.28 D - M, seven: one left out, smallest     independent -0.1787118692646502  paper file -0.17871188333333346  OK
+v1.28 D - M, seven: one left out, largest      independent 0.016566757649218427  paper file 0.016566749999999894  OK
+v1.28 D - M, seven: one left out, positive     independent            1  paper file            1  OK
+v1.28 D - M, seven: two left out, smallest     independent -0.21274361553923224  paper file -0.21274363636363647  OK
+v1.28 D - M, seven: two left out, largest      independent 0.04303390368972285  paper file 0.04303390909090896  OK
+v1.28 D - M, seven: two left out, positive     independent           11  paper file           11  OK
+v1.28 D - M, seven: sign-flip interval, end 0  independent -0.3900299619052591  paper file -0.39003000000000015  OK
+v1.28 D - M, seven: sign-flip interval, end 1  independent 0.09781867012787619  paper file 0.0978186999999997  OK
+v1.28 D - M, seven: blocks of 1, end 0, other draws independent -0.4037900962973986  paper file -0.40379009230769236  OK
+v1.28 D - M, seven: blocks of 1, end 1, other draws independent 0.07100625398159091  paper file 0.07282661538461517  OK
+v1.28 D - M, seven: blocks of 2, end 0, other draws independent -0.41380810039489685  paper file -0.41010533846153857  OK
+v1.28 D - M, seven: blocks of 2, end 1, other draws independent 0.07707813929240462  paper file 0.07707815384615385  OK
+v1.28 D - M, seven: blocks of 3, end 0, other draws independent -0.4138081003948969  paper file -0.40986198461538476  OK
+v1.28 D - M, seven: blocks of 3, end 1, other draws independent 0.08368614805137585  paper file 0.08126763076923063  OK
+v1.28 D - M, seven: blocks of 4, end 0, other draws independent -0.36002765706639295  paper file -0.3600276923076925  OK
+v1.28 D - M, seven: blocks of 4, end 1, other draws independent 0.09212716542746247  paper file 0.09212718461538458  OK
+v1.28 D - M, seven: Lahore and Multan 2025, share of the net difference independent -11.903451779540786  paper file -11.90345490749019  OK
+v1.28 D - M, seven: Lahore and Multan 2025, share of the gross difference independent 1.9583589783648436  paper file 1.9583595023650624  OK
+v1.28 R - D, seven: stored rows agree          independent         True  paper file         True  OK
+v1.28 R - D, seven: changed                    independent           13  paper file           13  OK
+v1.28 R - D, seven: weighted_share_changed_pct independent 20.384615384615387  paper file 20.384615384615383  OK
+v1.28 R - D, seven: gross                      independent 2.5034540447369977  paper file 2.5034540384615385  OK
+v1.28 R - D, seven: gross_when_changed         independent 12.281095313804139  paper file 12.281095283018868  OK
+v1.28 R - D, seven: plain_mean_when_changed    independent 12.51344379158555  paper file 12.513443769230769  OK
+v1.28 R - D, seven: gains                      independent 2.0555444830819685  paper file 2.0555444923076918  OK
+v1.28 R - D, seven: losses                     independent -0.4479095616550292  paper file -0.4479095461538463  OK
+v1.28 R - D, seven: net                        independent 1.607634921426939  paper file 1.6076349461538457  OK
+v1.28 R - D, seven: better                     independent            7  paper file            7  OK
+v1.28 R - D, seven: worse                      independent            6  paper file            6  OK
+v1.28 R - D, seven: percent, unique_id         independent 21.364439371784886  paper file 21.36443948480104  OK
+v1.28 R - D, seven: percent, season            independent 14.418886677013019  paper file 14.418885415311983  OK
+v1.28 R - D, seven: percent, net               independent 64.2166739512021  paper file 64.21667509988697  OK
+v1.28 R - D, seven without 2013: percent that cancels independent 35.7833260487979  paper file 35.783324900113016  OK
+v1.28 R - D, seven without 2014: percent that cancels independent 35.7833260487979  paper file 35.783324900113016  OK
+v1.28 R - D, seven without 2015: percent that cancels independent 35.7833260487979  paper file 35.783324900113016  OK
+v1.28 R - D, seven without 2016: percent that cancels independent 35.7833260487979  paper file 35.783324900113016  OK
+v1.28 R - D, seven without 2017: percent that cancels independent 35.53194302306528  paper file 35.53194246564543  OK
+v1.28 R - D, seven without 2018: percent that cancels independent 34.40197884633774  paper file 34.401978338395935  OK
+v1.28 R - D, seven without 2019: percent that cancels independent 35.7833260487979  paper file 35.783324900113016  OK
+v1.28 R - D, seven without 2020: percent that cancels independent 47.36419308686045  paper file 47.36419157402183  OK
+v1.28 R - D, seven without 2021: percent that cancels independent 26.002380669298507  paper file 26.00237957749522  OK
+v1.28 R - D, seven without 2022: percent that cancels independent 66.42751032855749  paper file 66.4275082442388  OK
+v1.28 R - D, seven without 2023: percent that cancels independent 35.7833260487979  paper file 35.783324900113016  OK
+v1.28 R - D, seven without 2024: percent that cancels independent 18.535205551479695  paper file 18.53520406771743  OK
+v1.28 R - D, seven without 2025: percent that cancels independent 34.79019952814318  paper file 34.790198062335605  OK
+v1.28 R - D, seven: one left out, smallest     independent 0.4904762794670252  paper file 0.49047630833333294  OK
+v1.28 R - D, seven: one left out, largest      independent 1.894058650437904  paper file 1.8940586749999995  OK
+v1.28 R - D, seven: one left out, positive     independent           13  paper file           13  OK
+v1.28 R - D, seven: two left out, smallest     independent -0.18833949658135393  paper file -0.18833946363636384  OK
+v1.28 R - D, seven: two left out, largest      independent 2.090925393881182  paper file 2.0909254090909086  OK
+v1.28 R - D, seven: two left out, positive     independent           77  paper file           77  OK
+v1.28 R - D, seven: sign-flip interval, end 0  independent -0.35010306363281346  paper file  -0.35010304  OK
+v1.28 R - D, seven: sign-flip interval, end 1  independent 3.822027618560558  paper file   3.82202765  OK
+v1.28 R - D, seven: blocks of 1, end 0, other draws independent -0.18225419694021247  paper file -0.1804850846153848  OK
+v1.28 R - D, seven: blocks of 1, end 1, other draws independent 3.9176482730615527  paper file 3.9324591461538456  OK
+v1.28 R - D, seven: blocks of 2, end 0, other draws independent -0.027614420492724837  paper file -0.026290100000000448  OK
+v1.28 R - D, seven: blocks of 2, end 1, other draws independent 3.4460254799344203  paper file 3.455685615384615  OK
+v1.28 R - D, seven: blocks of 3, end 0, other draws independent -0.03975819111435224  paper file -0.03951997692307715  OK
+v1.28 R - D, seven: blocks of 3, end 1, other draws independent 3.720102584652522  paper file 3.730000907692307  OK
+v1.28 R - D, seven: blocks of 4, end 0, other draws independent -0.03952001254833837  paper file -0.03951997692307715  OK
+v1.28 R - D, seven: blocks of 4, end 1, other draws independent 3.696835377562741  paper file    3.6968354  OK
+v1.28 R - D, seven: Lahore and Multan 2025, share of the net difference independent -0.9360972403921353  paper file -0.9360975142543697  OK
+v1.28 R - D, seven: Lahore and Multan 2025, share of the gross difference independent 0.601130512728818  paper file 0.6011306993468468  OK
+v1.28 median of eleven, risk of eleven, R - D: mean independent 2.2353496768840637  paper file 2.235349653846153  OK
+v1.28 median of eleven, risk of eleven, R - D: without 2025 independent 0.5246004043149678  paper file 0.524600391666666  OK
+v1.28 median of eleven, risk of eleven, R - D: 2025 independent 22.764340947713215  paper file 22.764340799999996  OK
+v1.28 median of eleven, risk of eleven, R - D: sales that differ independent           18  paper file           18  OK
+v1.28 median of eleven, risk of eleven, D - M: mean independent -0.36297504248695456  paper file -0.3629750307692307  OK
+v1.28 median of eleven, risk of eleven, D - M: without 2025 independent 0.23200041924236822  paper file 0.2320004333333332  OK
+v1.28 median of eleven, risk of eleven, D - M: 2025 independent -7.502680583238828  paper file -7.502680599999998  OK
+v1.28 median of eleven, risk of eleven, D - M: sales that differ independent            8  paper file            8  OK
+v1.28 median of eleven, risk of seven, R - D: mean independent 2.51733679575436  paper file 2.5173367999999994  OK
+v1.28 median of eleven, risk of seven, R - D: without 2025 independent 1.6172086573584268  paper file 1.6172086666666663  OK
+v1.28 median of eleven, risk of seven, R - D: 2025 independent 13.318874456505558  paper file 13.318874399999995  OK
+v1.28 median of eleven, risk of seven, R - D: sales that differ independent           13  paper file           13  OK
+v1.28 median of eleven, risk of seven, D - M: mean independent -1.0000476192962453  paper file -1.0000476307692308  OK
+v1.28 median of eleven, risk of seven, D - M: without 2025 independent -0.4581615389676969  paper file -0.4581615500000001  OK
+v1.28 median of eleven, risk of seven, D - M: 2025 independent -7.502680583238828  paper file -7.502680599999998  OK
+v1.28 median of eleven, risk of seven, D - M: sales that differ independent            5  paper file            5  OK
+v1.28 median of seven, risk of eleven, R - D: mean independent 0.6717513331476267  paper file 0.6717513153846149  OK
+v1.28 median of seven, risk of eleven, R - D: without 2025 independent 0.7440337225562416  paper file 0.7440337083333327  OK
+v1.28 median of seven, risk of eleven, R - D: 2025 independent -0.19563733975575204  paper file -0.1956373999999994  OK
+v1.28 median of seven, risk of eleven, R - D: sales that differ independent           14  paper file           14  OK
+v1.28 median of seven, risk of eleven, D - M: mean independent 0.38857045698962034  paper file 0.38857047692307695  OK
+v1.28 median of seven, risk of eleven, D - M: without 2025 independent 0.4046482167591094  paper file 0.40464823333333344  OK
+v1.28 median of seven, risk of eleven, D - M: 2025 independent 0.19563733975575204  paper file 0.1956373999999994  OK
+v1.28 median of seven, risk of eleven, D - M: sales that differ independent            4  paper file            4  OK
+v1.28 median of seven, risk of seven, R - D: mean independent 1.607634921426939  paper file 1.6076349461538457  OK
+v1.28 median of seven, risk of seven, R - D: without 2025 independent 1.7579076098588298  paper file 1.7579076416666661  OK
+v1.28 median of seven, risk of seven, R - D: 2025 independent -0.19563733975575204  paper file -0.1956373999999994  OK
+v1.28 median of seven, risk of seven, R - D: sales that differ independent           13  paper file           13  OK
+v1.28 median of seven, risk of seven, D - M: mean independent -0.12642573275193636  paper file -0.12642573846153857  OK
+v1.28 median of seven, risk of seven, D - M: without 2025 independent -0.15326432212757704  paper file -0.1532643333333334  OK
+v1.28 median of seven, risk of seven, D - M: 2025 independent 0.19563733975575204  paper file 0.1956373999999994  OK
+v1.28 median of seven, risk of seven, D - M: sales that differ independent            6  paper file            6  OK
+v1.28 crossed forecasts: sales that differ between the two programs, of 720 independent            0  paper file            0  OK
+v1.28 U.S., R - D, states, crops, harvests: sales independent         1768  paper file         1768  OK
+v1.28 U.S., R - D, states, crops, harvests: changed independent          593  paper file          593  OK
+v1.28 U.S., R - D, states, crops, harvests: better independent          273  paper file          273  OK
+v1.28 U.S., R - D, states, crops, harvests: worse independent          320  paper file          320  OK
+v1.28 U.S., R - D, states, crops, harvests: weighted_share_changed_pct independent 32.92746274889132  paper file 32.92746274889132  OK
+v1.28 U.S., R - D, states, crops, harvests: gross independent 2.1265960893505302  paper file 2.1265960893505307  OK
+v1.28 U.S., R - D, states, crops, harvests: gross_when_changed independent 6.458426832240918  paper file 6.45842683224092  OK
+v1.28 U.S., R - D, states, crops, harvests: plain_mean_when_changed independent 6.414706671163575  paper file 6.414706671163574  OK
+v1.28 U.S., R - D, states, crops, harvests: gains independent 1.0443500751423842  paper file 1.0443500751423842  OK
+v1.28 U.S., R - D, states, crops, harvests: losses independent -1.0822460142081465  paper file -1.0822460142081465  OK
+v1.28 U.S., R - D, states, crops, harvests: net independent -0.03789593906576222  paper file -0.03789593906576225  OK
+v1.28 U.S., R - D, states, crops, harvests: percent, unique_id independent 21.47935520306157  paper file 21.479355203061584  OK
+v1.28 U.S., R - D, states, crops, harvests: percent, crop independent 25.079538359656663  paper file 25.07953835965665  OK
+v1.28 U.S., R - D, states, crops, harvests: percent, season independent 51.65910658994189  paper file 51.65910658994189  OK
+v1.28 U.S., R - D, states, crops, harvests: percent left independent 1.781999847339876  paper file 1.781999847339877  OK
+v1.28 U.S., R - D, states, harvests, crops: sales independent         1768  paper file         1768  OK
+v1.28 U.S., R - D, states, harvests, crops: changed independent          593  paper file          593  OK
+v1.28 U.S., R - D, states, harvests, crops: better independent          273  paper file          273  OK
+v1.28 U.S., R - D, states, harvests, crops: worse independent          320  paper file          320  OK
+v1.28 U.S., R - D, states, harvests, crops: weighted_share_changed_pct independent 32.92746274889132  paper file 32.92746274889132  OK
+v1.28 U.S., R - D, states, harvests, crops: gross independent 2.1265960893505302  paper file 2.1265960893505302  OK
+v1.28 U.S., R - D, states, harvests, crops: gross_when_changed independent 6.458426832240918  paper file 6.458426832240918  OK
+v1.28 U.S., R - D, states, harvests, crops: plain_mean_when_changed independent 6.414706671163575  paper file 6.414706671163574  OK
+v1.28 U.S., R - D, states, harvests, crops: gains independent 1.0443500751423842  paper file 1.0443500751423842  OK
+v1.28 U.S., R - D, states, harvests, crops: losses independent -1.0822460142081463  paper file -1.0822460142081463  OK
+v1.28 U.S., R - D, states, harvests, crops: net independent -0.03789593906576225  paper file -0.03789593906576225  OK
+v1.28 U.S., R - D, states, harvests, crops: percent, unique_id independent 21.47935520306157  paper file 21.47935520306157  OK
+v1.28 U.S., R - D, states, harvests, crops: percent, season independent 62.95550053693855  paper file 62.95550053693855  OK
+v1.28 U.S., R - D, states, harvests, crops: percent, crop independent 13.783144412660002  paper file 13.783144412659999  OK
+v1.28 U.S., R - D, states, harvests, crops: percent left independent 1.7819998473398775  paper file 1.7819998473398775  OK
+v1.28 U.S., R - D, wheat: gross                independent 1.708932948884449  paper file 1.708932948884449  OK
+v1.28 U.S., R - D, wheat: net                  independent -0.5533555323010323  paper file -0.5533555323010322  OK
+v1.28 U.S., R - D, wheat: changed              independent          134  paper file          134  OK
+v1.28 U.S., R - D, corn: gross                 independent 2.3579659585317456  paper file 2.357965958531746  OK
+v1.28 U.S., R - D, corn: net                   independent 0.37505403710317453  paper file 0.3750540371031746  OK
+v1.28 U.S., R - D, corn: changed               independent          275  paper file          275  OK
+v1.28 U.S., R - D, soybeans: gross             independent 2.3128893606353964  paper file 2.3128893606353964  OK
+v1.28 U.S., R - D, soybeans: net               independent 0.06461367800057101  paper file 0.06461367800057101  OK
+v1.28 U.S., R - D, soybeans: changed           independent          184  paper file          184  OK
+v1.28 U.S., D - M, states, crops, harvests: sales independent         1768  paper file         1768  OK
+v1.28 U.S., D - M, states, crops, harvests: changed independent          365  paper file          365  OK
+v1.28 U.S., D - M, states, crops, harvests: better independent          214  paper file          214  OK
+v1.28 U.S., D - M, states, crops, harvests: worse independent          151  paper file          151  OK
+v1.28 U.S., D - M, states, crops, harvests: weighted_share_changed_pct independent 20.257896865039722  paper file 20.257896865039722  OK
+v1.28 U.S., D - M, states, crops, harvests: gross independent 1.3755630813243964  paper file 1.3755630813243964  OK
+v1.28 U.S., D - M, states, crops, harvests: gross_when_changed independent 6.7902561183352095  paper file 6.79025611833521  OK
+v1.28 U.S., D - M, states, crops, harvests: plain_mean_when_changed independent 6.683492463013699  paper file 6.683492463013699  OK
+v1.28 U.S., D - M, states, crops, harvests: gains independent 0.6822466599668849  paper file 0.6822466599668849  OK
+v1.28 U.S., D - M, states, crops, harvests: losses independent -0.6933164213575115  paper file -0.6933164213575115  OK
+v1.28 U.S., D - M, states, crops, harvests: net independent -0.011069761390626556  paper file -0.011069761390626582  OK
+v1.28 U.S., D - M, states, crops, harvests: percent, unique_id independent 21.033067400971866  paper file 21.033067400971866  OK
+v1.28 U.S., D - M, states, crops, harvests: percent, crop independent 17.306377343088684  paper file 17.306377343088666  OK
+v1.28 U.S., D - M, states, crops, harvests: percent, season independent 60.85581125394366  paper file 60.85581125394368  OK
+v1.28 U.S., D - M, states, crops, harvests: percent left independent 0.8047440019957903  paper file 0.8047440019957923  OK
+v1.28 U.S., D - M, states, harvests, crops: sales independent         1768  paper file         1768  OK
+v1.28 U.S., D - M, states, harvests, crops: changed independent          365  paper file          365  OK
+v1.28 U.S., D - M, states, harvests, crops: better independent          214  paper file          214  OK
+v1.28 U.S., D - M, states, harvests, crops: worse independent          151  paper file          151  OK
+v1.28 U.S., D - M, states, harvests, crops: weighted_share_changed_pct independent 20.257896865039722  paper file 20.257896865039722  OK
+v1.28 U.S., D - M, states, harvests, crops: gross independent 1.3755630813243966  paper file 1.3755630813243966  OK
+v1.28 U.S., D - M, states, harvests, crops: gross_when_changed independent 6.79025611833521  paper file 6.79025611833521  OK
+v1.28 U.S., D - M, states, harvests, crops: plain_mean_when_changed independent 6.683492463013699  paper file 6.683492463013699  OK
+v1.28 U.S., D - M, states, harvests, crops: gains independent 0.6822466599668849  paper file 0.6822466599668849  OK
+v1.28 U.S., D - M, states, harvests, crops: losses independent -0.6933164213575115  paper file -0.6933164213575115  OK
+v1.28 U.S., D - M, states, harvests, crops: net independent -0.011069761390626551  paper file -0.011069761390626565  OK
+v1.28 U.S., D - M, states, harvests, crops: percent, unique_id independent 21.033067400971863  paper file 21.033067400971863  OK
+v1.28 U.S., D - M, states, harvests, crops: percent, season independent 67.51551774393472  paper file 67.51551774393472  OK
+v1.28 U.S., D - M, states, harvests, crops: percent, crop independent 10.64667085309763  paper file 10.64667085309763  OK
+v1.28 U.S., D - M, states, harvests, crops: percent left independent 0.8047440019957899  paper file 0.8047440019957909  OK
+v1.28 U.S., D - M, wheat: gross                independent 1.2024038694638695  paper file 1.2024038694638695  OK
+v1.28 U.S., D - M, wheat: net                  independent 0.03980036929736941  paper file 0.039800369297369395  OK
+v1.28 U.S., D - M, wheat: changed              independent           84  paper file           84  OK
+v1.28 U.S., D - M, corn: gross                 independent 1.3633811000992064  paper file 1.3633811000992064  OK
+v1.28 U.S., D - M, corn: net                   independent 0.17987714117063489  paper file 0.1798771411706349  OK
+v1.28 U.S., D - M, corn: changed               independent          170  paper file          170  OK
+v1.28 U.S., D - M, soybeans: gross             independent 1.5609042744101138  paper file 1.5609042744101136  OK
+v1.28 U.S., D - M, soybeans: net               independent -0.25288679463988395  paper file -0.25288679463988395  OK
+v1.28 U.S., D - M, soybeans: changed           independent          111  paper file          111  OK
+v1.28 U.S., own fallback, D - M: share below   independent -7.071741089598234  paper file -7.071741089598234  OK
+v1.28 U.S., own fallback, D - M: average distance independent 0.7682764439470252  paper file 0.7682764439470252  OK
+v1.28 U.S., own fallback, D - M: equal at      independent 10.86403523846591  paper file 10.86403523846591  OK
+v1.28 U.S., own fallback, D - M, burden 0      independent 0.7682764439470252  paper file 0.7682764439470252  OK
+v1.28 U.S., own fallback, D - M, burden 0: end 0, other draws independent 0.2192049155130952  paper file 0.2202784793727106  OK
+v1.28 U.S., own fallback, D - M, burden 0: end 1, other draws independent 1.3137486929918523  paper file 1.3166541094709383  OK
+v1.28 U.S., own fallback, D - M, burden 5      independent 0.4146893894671136  paper file 0.4146893894671136  OK
+v1.28 U.S., own fallback, D - M, burden 5: end 0, other draws independent -0.17836926245849422  paper file -0.1772078087136155  OK
+v1.28 U.S., own fallback, D - M, burden 5: end 1, other draws independent 1.0028907283501147  paper file 1.004661166407336  OK
+v1.28 U.S., own fallback, D - M, burden 10     independent 0.061102334987201946  paper file 0.06110233498720191  OK
+v1.28 U.S., own fallback, D - M, burden 10: end 0, other draws independent -0.5977082214447216  paper file -0.597292328087389  OK
+v1.28 U.S., own fallback, D - M, burden 10: end 1, other draws independent 0.7177475542491045  paper file 0.7188021175114917  OK
+v1.28 U.S., own fallback, D - M, burden 15     independent -0.2924847194927097  paper file -0.29248471949270965  OK
+v1.28 U.S., own fallback, D - M, burden 15: end 0, other draws independent -1.0371790765466917  paper file -1.0415314051727718  OK
+v1.28 U.S., own fallback, D - M, burden 15: end 1, other draws independent 0.4531598641615425  paper file 0.4519518943556443  OK
+v1.28 U.S., own fallback, D - M, burden 20     independent -0.6460717739726213  paper file -0.6460717739726212  OK
+v1.28 U.S., own fallback, D - M, burden 20: end 0, other draws independent -1.4896770999474005  paper file -1.4976084197509159  OK
+v1.28 U.S., own fallback, D - M, burden 20: end 1, other draws independent 0.19942929030459156  paper file 0.19959581656807218  OK
+v1.28 U.S., own fallback, R - M: share below   independent -6.587664980522123  paper file -6.587664980522123  OK
+v1.28 U.S., own fallback, R - M: average distance independent 0.6448064794833142  paper file 0.644806479483314  OK
+v1.28 U.S., own fallback, R - M: equal at      independent 9.788088516793522  paper file 9.78808851679352  OK
+v1.28 U.S., own fallback, R - M, burden 0      independent 0.6448064794833142  paper file 0.644806479483314  OK
+v1.28 U.S., own fallback, R - M, burden 0: end 0, other draws independent 0.16408368507762774  paper file 0.1640509641500692  OK
+v1.28 U.S., own fallback, R - M, burden 0: end 1, other draws independent 1.1226969673266785  paper file 1.1214420802152911  OK
+v1.28 U.S., own fallback, R - M, burden 5      independent 0.31542323045720805  paper file 0.3154232304572081  OK
+v1.28 U.S., own fallback, R - M, burden 5: end 0, other draws independent -0.2017516127745616  paper file -0.203584502343709  OK
+v1.28 U.S., own fallback, R - M, burden 5: end 1, other draws independent 0.8326625335839223  paper file 0.8302627040253935  OK
+v1.28 U.S., own fallback, R - M, burden 10     independent -0.013960018568898143  paper file -0.013960018568898128  OK
+v1.28 U.S., own fallback, R - M, burden 10: end 0, other draws independent -0.5941397284016254  paper file -0.5976337389989912  OK
+v1.28 U.S., own fallback, R - M, burden 10: end 1, other draws independent 0.5669971842032624  paper file 0.5642934018695589  OK
+v1.28 U.S., own fallback, R - M, burden 15     independent -0.34334326759500433  paper file -0.3433432675950043  OK
+v1.28 U.S., own fallback, R - M, burden 15: end 0, other draws independent -1.0053244981710088  paper file -1.009810887654232  OK
+v1.28 U.S., own fallback, R - M, burden 15: end 1, other draws independent 0.3192420010013875  paper file 0.31823721318525205  OK
+v1.28 U.S., own fallback, R - M, burden 20     independent -0.6727265166211105  paper file -0.6727265166211106  OK
+v1.28 U.S., own fallback, R - M, burden 20: end 0, other draws independent -1.428574206222226  paper file -1.4350883872259685  OK
+v1.28 U.S., own fallback, R - M, burden 20: end 1, other draws independent 0.08346388249533551  paper file 0.08368854875016951  OK
+v1.28 U.S., shared fallback, D - M: share below independent -3.5778242921100065  paper file -3.5778242921100065  OK
+v1.28 U.S., shared fallback, D - M: average distance independent -0.21244158086116927  paper file -0.2124415808611693  OK
+v1.28 U.S., shared fallback, D - M: equal at   independent           -1  paper file           -1  OK
+v1.28 U.S., shared fallback, D - M, burden 0   independent -0.21244158086116927  paper file -0.2124415808611693  OK
+v1.28 U.S., shared fallback, D - M, burden 0: end 0, other draws independent -0.3258523635048645  paper file -0.32713128517428336  OK
+v1.28 U.S., shared fallback, D - M, burden 0: end 1, other draws independent -0.097245344585222  paper file -0.0979348000565611  OK
+v1.28 U.S., shared fallback, D - M, burden 5   independent -0.3913327954666696  paper file -0.3913327954666696  OK
+v1.28 U.S., shared fallback, D - M, burden 5: end 0, other draws independent -0.585384503657161  paper file -0.5882844416019537  OK
+v1.28 U.S., shared fallback, D - M, burden 5: end 1, other draws independent -0.1945871570602045  paper file -0.19618786016085366  OK
+v1.28 U.S., shared fallback, D - M, burden 10  independent -0.5702240100721698  paper file -0.5702240100721699  OK
+v1.28 U.S., shared fallback, D - M, burden 10: end 0, other draws independent -0.8504311139531268  paper file -0.8543035358682984  OK
+v1.28 U.S., shared fallback, D - M, burden 10: end 1, other draws independent -0.2877581196673581  paper file -0.28915534542294125  OK
+v1.28 U.S., shared fallback, D - M, burden 15  independent -0.7491152246776702  paper file -0.7491152246776702  OK
+v1.28 U.S., shared fallback, D - M, burden 15: end 0, other draws independent -1.1171617756504437  paper file -1.1215946032830473  OK
+v1.28 U.S., shared fallback, D - M, burden 15: end 1, other draws independent -0.37982213678188215  paper file -0.38148938610646604  OK
+v1.28 U.S., shared fallback, D - M, burden 20  independent -0.9280064392831706  paper file -0.9280064392831704  OK
+v1.28 U.S., shared fallback, D - M, burden 20: end 0, other draws independent -1.3840703046784513  paper file -1.389735397080281  OK
+v1.28 U.S., shared fallback, D - M, burden 20: end 1, other draws independent -0.4712620664449071  paper file -0.4736839422218407  OK
+v1.28 U.S., shared fallback, R - M: share below independent -3.367964707250422  paper file -3.367964707250421  OK
+v1.28 U.S., shared fallback, R - M: average distance independent -0.2037385098141607  paper file -0.2037385098141607  OK
+v1.28 U.S., shared fallback, R - M: equal at   independent           -1  paper file           -1  OK
+v1.28 U.S., shared fallback, R - M, burden 0   independent -0.2037385098141607  paper file -0.2037385098141607  OK
+v1.28 U.S., shared fallback, R - M, burden 0: end 0, other draws independent -0.31135932821766854  paper file -0.31254283426968865  OK
+v1.28 U.S., shared fallback, R - M, burden 0: end 1, other draws independent -0.09474883566169365  paper file -0.09553558978574336  OK
+v1.28 U.S., shared fallback, R - M, burden 5   independent -0.37213674517668177  paper file -0.37213674517668177  OK
+v1.28 U.S., shared fallback, R - M, burden 5: end 0, other draws independent -0.5587055727176508  paper file -0.5611427056277056  OK
+v1.28 U.S., shared fallback, R - M, burden 5: end 1, other draws independent -0.18348904185433357  paper file -0.18515340313072345  OK
+v1.28 U.S., shared fallback, R - M, burden 10  independent -0.5405349805392029  paper file -0.5405349805392028  OK
+v1.28 U.S., shared fallback, R - M, burden 10: end 0, other draws independent -0.8122314259089363  paper file -0.8150346871284164  OK
+v1.28 U.S., shared fallback, R - M, burden 10: end 1, other draws independent -0.26837855830988255  paper file -0.26989666306180593  OK
+v1.28 U.S., shared fallback, R - M, burden 15  independent -0.708933215901724  paper file -0.7089332159017239  OK
+v1.28 U.S., shared fallback, R - M, burden 15: end 0, other draws independent -1.0669053566830626  paper file -1.06965326113994  OK
+v1.28 U.S., shared fallback, R - M, burden 15: end 1, other draws independent -0.3518684153132754  paper file -0.35360657077119306  OK
+v1.28 U.S., shared fallback, R - M, burden 20  independent -0.8773314512642449  paper file -0.8773314512642449  OK
+v1.28 U.S., shared fallback, R - M, burden 20: end 0, other draws independent -1.321957076887899  paper file -1.3249501559460215  OK
+v1.28 U.S., shared fallback, R - M, burden 20: end 1, other draws independent -0.4347684827579974  paper file -0.43690103907801137  OK
+v1.28 U.S. 1984: main test                     independent -1.1802641449175821  paper file    -1.180264  OK
+v1.28 U.S. 1984: state-seasons                 independent           43  paper file           43  OK
+v1.28 U.S. 1984: wheat                         independent 0.8864385384615391  paper file     0.886439  OK
+v1.28 U.S. 1984: corn                          independent -1.0283136875  paper file    -1.028314  OK
+v1.28 U.S. 1984: soybeans                      independent -3.3989172857142855  paper file    -3.398917  OK
+v1.28 U.S. 1985: main test                     independent -0.4271360773809522  paper file    -0.427136  OK
+v1.28 U.S. 1985: state-seasons                 independent           43  paper file           43  OK
+v1.28 U.S. 1985: wheat                         independent 0.34309900000000054  paper file     0.343099  OK
+v1.28 U.S. 1985: corn                          independent -0.8342183749999996  paper file    -0.834218  OK
+v1.28 U.S. 1985: soybeans                      independent -0.7902888571428576  paper file    -0.790289  OK
+v1.28 U.S. 1986: main test                     independent 0.11901442445055012  paper file     0.119014  OK
+v1.28 U.S. 1986: state-seasons                 independent           43  paper file           43  OK
+v1.28 U.S. 1986: wheat                         independent -0.5789879230769209  paper file    -0.578988  OK
+v1.28 U.S. 1986: corn                          independent 0.8314841250000002  paper file     0.831484  OK
+v1.28 U.S. 1986: soybeans                      independent 0.10454707142857107  paper file     0.104547  OK
+v1.28 U.S. 1987: main test                     independent 1.1428055725732615  paper file     1.142806  OK
+v1.28 U.S. 1987: state-seasons                 independent           43  paper file           43  OK
+v1.28 U.S. 1987: wheat                         independent -2.6161170769230755  paper file    -2.616117  OK
+v1.28 U.S. 1987: corn                          independent -0.49481056249999905  paper file    -0.494811  OK
+v1.28 U.S. 1987: soybeans                      independent 6.539344357142859  paper file     6.539344  OK
+v1.28 U.S. 1988: main test                     independent -4.213498017628205  paper file    -4.213498  OK
+v1.28 U.S. 1988: state-seasons                 independent           43  paper file           43  OK
+v1.28 U.S. 1988: wheat                         independent -3.1948856153846164  paper file    -3.194886  OK
+v1.28 U.S. 1988: corn                          independent 1.5574120624999994  paper file     1.557412  OK
+v1.28 U.S. 1988: soybeans                      independent  -11.0030205  paper file    -11.00302  OK
+v1.28 U.S. 1989: main test                     independent -0.31189744436813194  paper file    -0.311897  OK
+v1.28 U.S. 1989: state-seasons                 independent           43  paper file           43  OK
+v1.28 U.S. 1989: wheat                         independent -1.7401045384615388  paper file    -1.740105  OK
+v1.28 U.S. 1989: corn                          independent 1.0973810625000002  paper file     1.097381  OK
+v1.28 U.S. 1989: soybeans                      independent -0.29296885714285725  paper file    -0.292969  OK
+v1.28 U.S. 1990: main test                     independent -0.47552636744505494  paper file    -0.475526  OK
+v1.28 U.S. 1990: state-seasons                 independent           43  paper file           43  OK
+v1.28 U.S. 1990: wheat                         independent -1.3127193076923083  paper file    -1.312719  OK
+v1.28 U.S. 1990: corn                          independent 0.3702655625000003  paper file     0.370266  OK
+v1.28 U.S. 1990: soybeans                      independent -0.4841253571428568  paper file    -0.484125  OK
+v1.28 U.S. 1991: main test                     independent 0.753266134615385  paper file     0.753266  OK
+v1.28 U.S. 1991: state-seasons                 independent           43  paper file           43  OK
+v1.28 U.S. 1991: wheat                         independent 1.9513821538461542  paper file     1.951382  OK
+v1.28 U.S. 1991: corn                          independent 0.30841625000000084  paper file     0.308416  OK
+v1.28 U.S. 1991: soybeans                      independent          0.0  paper file          0.0  OK
+v1.28 U.S. 1992: main test                     independent 0.2386094352106222  paper file     0.238609  OK
+v1.28 U.S. 1992: state-seasons                 independent           43  paper file           43  OK
+v1.28 U.S. 1992: wheat                         independent -0.004033846153846003  paper file    -0.004034  OK
+v1.28 U.S. 1992: corn                          independent 0.14560643749999827  paper file     0.145606  OK
+v1.28 U.S. 1992: soybeans                      independent 0.5742557142857143  paper file     0.574256  OK
+v1.28 U.S. 1993: main test                     independent 0.18728809569597024  paper file     0.187288  OK
+v1.28 U.S. 1993: state-seasons                 independent           43  paper file           43  OK
+v1.28 U.S. 1993: wheat                         independent 3.618437769230769  paper file     3.618438  OK
+v1.28 U.S. 1993: corn                          independent -1.8219431250000016  paper file    -1.821943  OK
+v1.28 U.S. 1993: soybeans                      independent -1.2346303571428567  paper file     -1.23463  OK
+v1.28 U.S. 1994: main test                     independent 0.6213373141025648  paper file     0.621337  OK
+v1.28 U.S. 1994: state-seasons                 independent           43  paper file           43  OK
+v1.28 U.S. 1994: wheat                         independent -0.09119530769230615  paper file    -0.091195  OK
+v1.28 U.S. 1994: corn                          independent 1.9552072500000004  paper file     1.955207  OK
+v1.28 U.S. 1994: soybeans                      independent          0.0  paper file          0.0  OK
+v1.28 U.S. 1995: main test                     independent -2.8105067042124556  paper file    -2.810507  OK
+v1.28 U.S. 1995: state-seasons                 independent           43  paper file           43  OK
+v1.28 U.S. 1995: wheat                         independent 0.07553592307692267  paper file     0.075536  OK
+v1.28 U.S. 1995: corn                          independent -9.187835750000001  paper file    -9.187836  OK
+v1.28 U.S. 1995: soybeans                      independent 0.6807797142857127  paper file      0.68078  OK
+v1.28 U.S. 1996: main test                     independent 0.48945142696886473  paper file     0.489451  OK
+v1.28 U.S. 1996: state-seasons                 independent           43  paper file           43  OK
+v1.28 U.S. 1996: wheat                         independent -1.332767692307691  paper file    -1.332768  OK
+v1.28 U.S. 1996: corn                          independent 1.9184666874999998  paper file     1.918467  OK
+v1.28 U.S. 1996: soybeans                      independent 0.8826552857142852  paper file     0.882655  OK
+v1.28 U.S. 1997: main test                     independent 1.9282937500000006  paper file     1.928294  OK
+v1.28 U.S. 1997: state-seasons                 independent           43  paper file           43  OK
+v1.28 U.S. 1997: wheat                         independent          0.0  paper file          0.0  OK
+v1.28 U.S. 1997: corn                          independent 1.3018602499999996  paper file      1.30186  OK
+v1.28 U.S. 1997: soybeans                      independent 4.483021000000002  paper file     4.483021  OK
+v1.28 U.S. 1998: main test                     independent -0.0640121458333331  paper file    -0.064012  OK
+v1.28 U.S. 1998: state-seasons                 independent           43  paper file           43  OK
+v1.28 U.S. 1998: wheat                         independent          0.0  paper file          0.0  OK
+v1.28 U.S. 1998: corn                          independent 0.24119156249999968  paper file     0.241192  OK
+v1.28 U.S. 1998: soybeans                      independent -0.433227999999999  paper file    -0.433228  OK
+v1.28 U.S. 1999: main test                     independent -0.5828643493589745  paper file    -0.582864  OK
+v1.28 U.S. 1999: state-seasons                 independent           43  paper file           43  OK
+v1.28 U.S. 1999: wheat                         independent -1.6144439230769239  paper file    -1.614444  OK
+v1.28 U.S. 1999: corn                          independent 0.04713837500000051  paper file     0.047138  OK
+v1.28 U.S. 1999: soybeans                      independent -0.18128749999999996  paper file    -0.181288  OK
+v1.28 U.S. 2000: main test                     independent -0.44337153182234407  paper file    -0.443372  OK
+v1.28 U.S. 2000: state-seasons                 independent           43  paper file           43  OK
+v1.28 U.S. 2000: wheat                         independent 0.14168353846153878  paper file     0.141684  OK
+v1.28 U.S. 2000: corn                          independent -0.33715956249999934  paper file     -0.33716  OK
+v1.28 U.S. 2000: soybeans                      independent -1.1346385714285716  paper file    -1.134639  OK
+v1.28 U.S. 2001: main test                     independent -0.27998777083333254  paper file    -0.279988  OK
+v1.28 U.S. 2001: state-seasons                 independent           43  paper file           43  OK
+v1.28 U.S. 2001: wheat                         independent -0.21450599999999892  paper file    -0.214506  OK
+v1.28 U.S. 2001: corn                          independent -1.117534812499999  paper file    -1.117535  OK
+v1.28 U.S. 2001: soybeans                      independent 0.49207750000000045  paper file     0.492078  OK
+v1.28 U.S. 2002: main test                     independent -0.37133347596153815  paper file    -0.371333  OK
+v1.28 U.S. 2002: state-seasons                 independent           42  paper file           42  OK
+v1.28 U.S. 2002: wheat                         independent 1.4833505384615384  paper file     1.483351  OK
+v1.28 U.S. 2002: corn                          independent -2.3358218124999994  paper file    -2.335822  OK
+v1.28 U.S. 2002: soybeans                      independent -0.26152915384615344  paper file    -0.261529  OK
+v1.28 U.S. 2003: main test                     independent 4.157380105982907  paper file      4.15738  OK
+v1.28 U.S. 2003: state-seasons                 independent           42  paper file           42  OK
+v1.28 U.S. 2003: wheat                         independent -0.0020886153846151503  paper file    -0.002089  OK
+v1.28 U.S. 2003: corn                          independent 3.3514939333333333  paper file     3.351494  OK
+v1.28 U.S. 2003: soybeans                      independent     9.122735  paper file     9.122735  OK
+v1.28 U.S. 2004: main test                     independent -0.7638711703296702  paper file    -0.763871  OK
+v1.28 U.S. 2004: state-seasons                 independent           42  paper file           42  OK
+v1.28 U.S. 2004: wheat                         independent -0.3952241538461537  paper file    -0.395224  OK
+v1.28 U.S. 2004: corn                          independent -0.0874129999999999  paper file    -0.087413  OK
+v1.28 U.S. 2004: soybeans                      independent -1.808976357142857  paper file    -1.808976  OK
+v1.28 U.S. 2005: main test                     independent 0.5420116886446885  paper file     0.542012  OK
+v1.28 U.S. 2005: state-seasons                 independent           43  paper file           43  OK
+v1.28 U.S. 2005: wheat                         independent 2.165444923076922  paper file     2.165445  OK
+v1.28 U.S. 2005: corn                          independent -0.6732394999999989  paper file    -0.673239  OK
+v1.28 U.S. 2005: soybeans                      independent 0.13382964285714247  paper file      0.13383  OK
+v1.28 U.S. 2006: main test                     independent -0.35313889262820525  paper file    -0.353139  OK
+v1.28 U.S. 2006: state-seasons                 independent           43  paper file           43  OK
+v1.28 U.S. 2006: wheat                         independent -1.5185136153846153  paper file    -1.518514  OK
+v1.28 U.S. 2006: corn                          independent 0.45909693749999964  paper file     0.459097  OK
+v1.28 U.S. 2006: soybeans                      independent          0.0  paper file          0.0  OK
+v1.28 U.S. 2007: main test                     independent 3.0079465689102562  paper file     3.007947  OK
+v1.28 U.S. 2007: state-seasons                 independent           40  paper file           40  OK
+v1.28 U.S. 2007: wheat                         independent 0.3076187692307689  paper file     0.307619  OK
+v1.28 U.S. 2007: corn                          independent 6.552720937499999  paper file     6.552721  OK
+v1.28 U.S. 2007: soybeans                      independent 2.163500000000001  paper file       2.1635  OK
+v1.28 U.S. 2008: main test                     independent 0.6707243285256399  paper file     0.670724  OK
+v1.28 U.S. 2008: state-seasons                 independent           41  paper file           41  OK
+v1.28 U.S. 2008: wheat                         independent 3.9330529230769224  paper file     3.933053  OK
+v1.28 U.S. 2008: corn                          independent -0.4285906875000002  paper file    -0.428591  OK
+v1.28 U.S. 2008: soybeans                      independent -1.4922892500000025  paper file    -1.492289  OK
+v1.28 U.S. 2009: main test                     independent 1.064258630952381  paper file     1.064259  OK
+v1.28 U.S. 2009: state-seasons                 independent           43  paper file           43  OK
+v1.28 U.S. 2009: wheat                         independent          0.0  paper file          0.0  OK
+v1.28 U.S. 2009: corn                          independent 0.8534912499999998  paper file     0.853491  OK
+v1.28 U.S. 2009: soybeans                      independent 2.339284642857143  paper file     2.339285  OK
+v1.28 U.S. 2010: main test                     independent 4.2021885625  paper file     4.202189  OK
+v1.28 U.S. 2010: state-seasons                 independent           43  paper file           43  OK
+v1.28 U.S. 2010: wheat                         independent          0.0  paper file          0.0  OK
+v1.28 U.S. 2010: corn                          independent 12.6168851875  paper file    12.616885  OK
+v1.28 U.S. 2010: soybeans                      independent -0.010319500000000101  paper file    -0.010319  OK
+v1.28 U.S. 2011: main test                     independent -0.17490290682234397  paper file    -0.174903  OK
+v1.28 U.S. 2011: state-seasons                 independent           43  paper file           43  OK
+v1.28 U.S. 2011: wheat                         independent -4.65197546153846  paper file    -4.651975  OK
+v1.28 U.S. 2011: corn                          independent 0.5723003124999994  paper file       0.5723  OK
+v1.28 U.S. 2011: soybeans                      independent 3.554966428571429  paper file     3.554966  OK
+v1.28 U.S. 2012: main test                     independent -3.2033796623931643  paper file     -3.20338  OK
+v1.28 U.S. 2012: state-seasons                 independent           41  paper file           41  OK
+v1.28 U.S. 2012: wheat                         independent -7.535697153846157  paper file    -7.535697  OK
+v1.28 U.S. 2012: corn                          independent -2.6536452500000007  paper file    -2.653645  OK
+v1.28 U.S. 2012: soybeans                      independent 0.5792034166666654  paper file     0.579203  OK
+v1.28 U.S. 2013: main test                     independent -0.377316509615385  paper file    -0.377317  OK
+v1.28 U.S. 2013: state-seasons                 independent           43  paper file           43  OK
+v1.28 U.S. 2013: wheat                         independent -2.474657153846155  paper file    -2.474657  OK
+v1.28 U.S. 2013: corn                          independent -0.7094793749999995  paper file    -0.709479  OK
+v1.28 U.S. 2013: soybeans                      independent 2.0521869999999995  paper file     2.052187  OK
+v1.28 U.S. 2014: main test                     independent 0.15926284867216153  paper file     0.159263  OK
+v1.28 U.S. 2014: state-seasons                 independent           43  paper file           43  OK
+v1.28 U.S. 2014: wheat                         independent -1.463349230769231  paper file    -1.463349  OK
+v1.28 U.S. 2014: corn                          independent 2.508015562500001  paper file     2.508016  OK
+v1.28 U.S. 2014: soybeans                      independent -0.5668777857142855  paper file    -0.566878  OK
+v1.28 U.S. 2015: main test                     independent -0.6335327916666668  paper file    -0.633533  OK
+v1.28 U.S. 2015: state-seasons                 independent           42  paper file           42  OK
+v1.28 U.S. 2015: wheat                         independent -1.5719230769230772  paper file    -1.571923  OK
+v1.28 U.S. 2015: corn                          independent 0.8283466249999989  paper file     0.828347  OK
+v1.28 U.S. 2015: soybeans                      independent -1.1570219230769219  paper file    -1.157022  OK
+v1.28 U.S. 2016: main test                     independent 1.0937933461538456  paper file     1.093793  OK
+v1.28 U.S. 2016: state-seasons                 independent           42  paper file           42  OK
+v1.28 U.S. 2016: wheat                         independent          0.0  paper file          0.0  OK
+v1.28 U.S. 2016: corn                          independent 0.0655174999999987  paper file     0.065517  OK
+v1.28 U.S. 2016: soybeans                      independent 3.215862538461538  paper file     3.215863  OK
+v1.28 U.S. 2017: main test                     independent -0.2066546789044287  paper file    -0.206655  OK
+v1.28 U.S. 2017: state-seasons                 independent           40  paper file           40  OK
+v1.28 U.S. 2017: wheat                         independent -2.5682043636363634  paper file    -2.568204  OK
+v1.28 U.S. 2017: corn                          independent 1.433536249999999  paper file     1.433536  OK
+v1.28 U.S. 2017: soybeans                      independent 0.5147040769230782  paper file     0.514704  OK
+v1.28 U.S. 2018: main test                     independent -0.7193416228632487  paper file    -0.719342  OK
+v1.28 U.S. 2018: state-seasons                 independent           41  paper file           41  OK
+v1.28 U.S. 2018: wheat                         independent -0.39008507692307715  paper file    -0.390085  OK
+v1.28 U.S. 2018: corn                          independent 0.5725208749999982  paper file     0.572521  OK
+v1.28 U.S. 2018: soybeans                      independent -2.340460666666667  paper file    -2.340461  OK
+v1.28 U.S. 2019: main test                     independent -1.1824484063852816  paper file    -1.182448  OK
+v1.28 U.S. 2019: state-seasons                 independent           41  paper file           41  OK
+v1.28 U.S. 2019: wheat                         independent -0.04333427272727301  paper file    -0.043334  OK
+v1.28 U.S. 2019: corn                          independent -2.464756875  paper file    -2.464757  OK
+v1.28 U.S. 2019: soybeans                      independent -1.0392540714285716  paper file    -1.039254  OK
+v1.28 U.S. 2020: main test                     independent 2.4330074842657345  paper file     2.433007  OK
+v1.28 U.S. 2020: state-seasons                 independent           40  paper file           40  OK
+v1.28 U.S. 2020: wheat                         independent -1.80075618181818  paper file    -1.800756  OK
+v1.28 U.S. 2020: corn                          independent   3.22083425  paper file     3.220834  OK
+v1.28 U.S. 2020: soybeans                      independent 5.878944384615385  paper file     5.878944  OK
+v1.28 U.S. 2021: main test                     independent -0.10341112820512827  paper file    -0.103411  OK
+v1.28 U.S. 2021: state-seasons                 independent           42  paper file           42  OK
+v1.28 U.S. 2021: wheat                         independent -0.40276830769230876  paper file    -0.402768  OK
+v1.28 U.S. 2021: corn                          independent          0.0  paper file          0.0  OK
+v1.28 U.S. 2021: soybeans                      independent 0.09253492307692397  paper file     0.092535  OK
+v1.28 U.S. 2022: main test                     independent -0.9403538636363628  paper file    -0.940354  OK
+v1.28 U.S. 2022: state-seasons                 independent           38  paper file           38  OK
+v1.28 U.S. 2022: wheat                         independent -1.1881113636363623  paper file    -1.188111  OK
+v1.28 U.S. 2022: corn                          independent 0.9127035000000006  paper file     0.912704  OK
+v1.28 U.S. 2022: soybeans                      independent -2.545653727272726  paper file    -2.545654  OK
+v1.28 U.S. 2023: main test                     independent -4.521279587121211  paper file     -4.52128  OK
+v1.28 U.S. 2023: state-seasons                 independent           40  paper file           40  OK
+v1.28 U.S. 2023: wheat                         independent -0.11048263636363616  paper file    -0.110483  OK
+v1.28 U.S. 2023: corn                          independent -3.394438125  paper file    -3.394438  OK
+v1.28 U.S. 2023: soybeans                      independent -10.058917999999998  paper file   -10.058918  OK
+v1.28 U.S. 2024: main test                     independent -0.3217915416666664  paper file    -0.321792  OK
+v1.28 U.S. 2024: state-seasons                 independent           38  paper file           38  OK
+v1.28 U.S. 2024: wheat                         independent          0.0  paper file          0.0  OK
+v1.28 U.S. 2024: corn                          independent -0.4646426249999988  paper file    -0.464643  OK
+v1.28 U.S. 2024: soybeans                      independent -0.5007320000000004  paper file    -0.500732  OK
+v1.28 U.S. 2025: main test                     independent 0.25955163301282086  paper file     0.259552  OK
+v1.28 U.S. 2025: state-seasons                 independent           41  paper file           41  OK
+v1.28 U.S. 2025: wheat                         independent 0.6699554615384612  paper file     0.669955  OK
+v1.28 U.S. 2025: corn                          independent 0.06421993750000063  paper file      0.06422  OK
+v1.28 U.S. 2025: soybeans                      independent 0.044479500000000706  paper file      0.04448  OK
+v1.28 U.S. yearly numbers of U1: largest difference independent 4.839743587004008e-07  paper file            0  OK
+v1.28 U.S. yearly numbers of U2: largest difference independent 4.967948719070137e-07  paper file            0  OK
+v1.28 U.S. yearly numbers of U3: largest difference independent 4.3589743548011484e-07  paper file            0  OK
+v1.28 U.S. yearly numbers of U4: largest difference independent 4.615384625594743e-07  paper file            0  OK
+v1.28 U.S., wheat a half                       independent -0.16676083737457972  paper file -0.16676083737457975  OK
+v1.28 U.S., wheat a half: end 0, other draws   independent -0.5596689655901852  paper file -0.5589243154181234  OK
+v1.28 U.S., wheat a half: end 1, other draws   independent 0.22749074229389793  paper file 0.22974685840740697  OK
+v1.28 U.S., all state-seasons the same         independent 0.004184207013574727  paper file 0.004184207013574655  OK
+v1.28 U.S., all state-seasons the same: end 0, other draws independent -0.4575616934662159  paper file -0.4568142621483375  OK
+v1.28 U.S., all state-seasons the same: end 1, other draws independent 0.4667257735748756  paper file 0.46850126385746593  OK
+v1.28 U.S., plain mean of 1,768                independent 0.004184207013574704  paper file 0.004184207013574655  OK
+v1.28 U.S. wheat, 2013 to 2025                 independent -0.8725935540613233  paper file -0.8725935540613232  OK
+v1.28 U.S. three crops, 2013 to 2025           independent -0.3892703706122936  paper file -0.38927037061229375  OK
+v1.28 Pakistan with the seven models           independent 1.6076349214269412  paper file 1.607634946153849  OK
+v1.28 2013 to 2025, Pakistan, wheat, seven models: end 0 independent -0.3501030636328143  paper file -0.3501030399999962  OK
+v1.28 2013 to 2025, Pakistan, wheat, seven models: end 1 independent 3.822027618560558  paper file 3.822027650000013  OK
+v1.28 2013 to 2025, United States, wheat: end 0 independent -1.3952589860854145  paper file -1.395258986013986  OK
+v1.28 2013 to 2025, United States, wheat: end 1 independent -0.3598762506778224  paper file -0.35987625074925117  OK
+v1.28 2013 to 2025, United States, three crops: end 0 independent -1.1707738503996834  paper file -1.1707738503163505  OK
+v1.28 2013 to 2025, United States, three crops: end 1 independent 0.34155046449392307  paper file 0.3415504644105897  OK
+v1.28 registered files with their checksum     independent           21  paper file           21  OK
+v1.28 registered files as listed               independent           21  paper file           21  OK
+v1.28 minutes from the registration to the first price file and to the start independent         True  paper file         True  OK
 
-ALL MATCH (5308/5308)
+ALL MATCH (6008/6008)
 
 ==> unit tests
-...............................................                          [100%]
+.....................................................                    [100%]
 =============================== warnings summary ===============================
 tests/test_us.py::test_no_look_ahead
 tests/test_us.py::test_no_look_ahead
-  /usr/local/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=3568) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  /usr/local/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=7228) is multi-threaded, use of fork() may lead to deadlocks in the child.
     self.pid = os.fork()
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-47 passed, 2 warnings in 74.65s (0:01:14)
+53 passed, 2 warnings in 56.89s
 exit 0
