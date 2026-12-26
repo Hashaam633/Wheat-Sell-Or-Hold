@@ -7,7 +7,7 @@ The definitions and the functions are in code/utility_value.py. The forecasts ar
 second program (check_us.py), with its recalibration factors and past errors. For gamma 1, 2 and 4 the sales are those of the registered run
 (results/us_rows.csv.gz); computed again here they are the same but for ties closer than the rounding of the stored average. Averages are taken as in the test: the states of a crop, then the three crops, then the 42 harvests. The intervals are the combined ones of
 the protocol. The protocol lists "expected utility instead of the mean value" at gamma 2 among the comparisons reported without a test; the other rows are new.
-Added to it: how often the safety-first rule finds no safe month (from results/us_extra.json).
+Added to it: how often the safety-first rule finds no safe month (from results/us_extra.json). For gamma 0 the mean difference is compared with the registered output.
 Outputs: results/us_utility.json, results/us_utility_sales.csv.gz
 """
 import json
@@ -75,7 +75,9 @@ def main():
     reg = json.load(open(os.path.join(RES, 'us_results.json')))['all crops']; eu = reg['robustness']
     for lab, (a, b) in (('D - M', ('recal', 'median')), ('R - D', ('pr36', 'recal')), ('R - M', ('pr36', 'median'))):
         assert abs(J['gamma']['2']['utility'][lab]['mean'] - eu[f'expected utility, gamma 2|{a} - {b}']['mean']) < 1e-6 and abs(J['gamma']['2']['money'][lab]['mean'] - eu[f'base|{a} - {b}']['mean']) < 1e-6
+    assert abs(J['planned grid']['gamma 0']['mean'] - eu['gamma 0|recal - median']['mean']) < 1e-5
     E = json.load(open(os.path.join(RES, 'us_extra.json')))['shortfall']['base']['ways']; J['no safe month, percent of state-seasons'] = {w: E[w]['fallback_pct'] for w in ('median', 'recal', 'pr36')}
+    i = ((S.index.group == 'wheat') & (S.index.season == 2008)).to_numpy(); J['wheat, harvest of 2008, gamma 4: money over a harvest sale'] = {'states': int(i.sum()), **{w: 100 * float(S.sales(w, 4)[1][i].mean() - 1) for w in ('median', 'recal', 'pr36', 'one number')}}
     J['registered sales compared'] = same
     rows.to_csv(os.path.join(RES, 'us_utility_sales.csv.gz'), index=False, float_format='%.8f', compression={'method': 'gzip', 'mtime': 0}); json.dump(J, open(os.path.join(RES, 'us_utility.json'), 'w'), indent=1); UV.show(J)
     print('no safe month (percent of state-seasons):', {w: round(v, 1) for w, v in J['no safe month, percent of state-seasons'].items()})

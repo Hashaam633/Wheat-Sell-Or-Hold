@@ -13,6 +13,8 @@ V = 1, so a hundredth of utility is worth about one point of the harvest price.
   spread      the spread of the distribution as issued, multiplied by 0 to 3
   noise       D against D with all quantiles shifted by a random number for each place and month
   option      a rule that knows that it may decide again next month: a random walk through the forecast's own quantiles, solved backward on a grid
+  after a third review (part 7 of the file named above): sure amounts with samples of whole harvests, the choice of a month apart from its value, the gain at
+              gamma 4 minus the gain at gamma 2, the planned grid with gamma 0, one place at a time, the discount against the distribution, every gain without one harvest
 The functions are also used by external_us/us_utility.py. Nothing is fitted and no price is downloaded.
 Outputs: results/utility_value.json, results/utility_value_sales.csv
 """
@@ -37,6 +39,7 @@ KL, JL = np.array([k for k, _ in LAGGED]), np.array([j for _, j in LAGGED])
 CONTRASTS = {'D - M': ('recal', 'median'), 'R - M': ('pr36', 'median'), 'R - D': ('pr36', 'recal'), 'raw - M': ('raw', 'median'),
              'S - M': ('one number', 'median'), 'S - D': ('one number', 'recal'), 'S - R': ('one number', 'pr36')}
 TOL = 1e-9
+SAMPLES, CHOSEN = 50000, (1, 2, 4)
 
 
 def util(v, g):
@@ -147,6 +150,44 @@ def tails(S, V, share=0.2):
             'share below a harvest sale': 100 * float((S.w * (V < 1 - TOL)).sum())}
 
 
+def inverse(m, g):
+    """The sure value of a sale with the mean utility m."""
+    return np.exp(m) if g == 1 else (1 + (1 - g) * m) ** (1 / (1 - g))
+
+
+def sure(S, sold, blocks):
+    """Sure amounts over all harvests: differences in points, with the 5th and 95th percentile of samples of whole harvests (blocks of neighboring harvests; the last is followed by the first)."""
+    n = len(S.years); Y = {k: S.annual(util(v, k[1])) for k, (_, v) in sold.items()}; o = {str(g): {} for g in GAMMAS}; pairs = {k: v for k, v in CONTRASTS.items() if k != 'S - R'}
+    for g in GAMMAS:
+        for lab, (a, b) in pairs.items():
+            o[str(g)][lab] = {'difference': 100 * float(inverse(Y[a, g].mean(), g) - inverse(Y[b, g].mean(), g)), 'range': {}}
+    for size in blocks:
+        rng = np.random.default_rng(SEED); i = ((rng.integers(0, n, (SAMPLES, -(-n // size), 1)) + np.arange(size)).reshape(SAMPLES, -1)[:, :n]) % n; m = {k: inverse(y[i].mean(1), k[1]) for k, y in Y.items()}
+        for g in GAMMAS:
+            for lab, (a, b) in pairs.items():
+                o[str(g)][lab]['range'][str(size)] = [float(x) for x in np.percentile(100 * (m[a, g] - m[b, g]), (5, 95))]
+    return o
+
+
+def third(S, sold, combined):
+    """Part 7 of docs/analysis_spec_v1.30.md."""
+    score = lambda w, a, b: 100 * util(sold[w, a][1], b); gain = lambda a, b: S.annual(score('recal', a, b) - score('median', a, b)); J = {}
+    J['sure amounts'] = sure(S, sold, (1, 2, 3, 5, 7) if len(S.years) > 20 else (1, 2, 3))
+    J['chosen at (first), valued at (second)'] = {f'{a}, {b}': line(gain(a, b), S.years, combined) for a in CHOSEN for b in CHOSEN}
+    J['advice of gamma 4 minus advice of gamma 2, valued at 4'] = line(gain(4, 4) - gain(2, 4), S.years, combined); J['gain at gamma 4 minus gain at gamma 2'] = line(gain(4, 4) - gain(2, 2), S.years, combined)
+    zero = {w: S.sales(w, 0) for w in ('median', 'recal')}; grid = (0, 1, 2, 4); x = np.array(grid) - np.mean(grid)
+    y = np.array([S.annual(100 * (zero['recal'][1] - zero['median'][1]))] + [gain(g, g) for g in grid[1:]])
+    J['planned grid'] = {'gamma 0': line(y[0], S.years, combined), 'slope over gamma 0, 1, 2, 4': line(x @ y / (x @ x), S.years, combined)}
+    at = S.index.assign(i=np.arange(len(S.r))).groupby(['group', 'place']).i.apply(np.array); ce = lambda w, g: at.apply(lambda i: 100 * inverse(util(sold[w, g][1][i], g).mean(), g)).groupby('group').mean().mean()
+    J['one place at a time'] = {str(g): {lab: float(ce(a, g) - ce(b, g)) for lab, (a, b) in CONTRASTS.items() if lab in ('D - M', 'R - M', 'S - M')} for g in CHOSEN}
+    y = {g: gain(g, g) for g in GAMMAS}; i = int(np.argmax(np.abs(y[4] - y[4].mean()))); J['D - M without the harvest that matters most at gamma 4'] = {'harvest': int(S.years[i]), **{str(g): float(np.delete(y[g], i).mean()) for g in GAMMAS}}
+    J['discount against distribution'] = {}
+    for g in GAMMAS:
+        (ka, va), (kb, vb) = sold['one number', g], sold['recal', g]; share, size = gross(S, ka, kb, va, vb)
+        J['discount against distribution'][str(g)] = {'sales in different months': int((ka != kb).sum()), 'different, percent': share, 'gross': size, 'distance when different': 100 * size / share if share else 0.0, 'net': 100 * float((S.w * (va - vb)).sum())}
+    return J
+
+
 def gross(S, V, W, a, b):
     """Share of sales in different months and gross difference in points, with the weights of the test."""
     return 100 * float((S.w * (V != W)).sum()), 100 * float((S.w * np.abs(a - b)).sum())
@@ -209,6 +250,7 @@ def analyse(S, combined):
         T = {w: S.option(w, g) for w in ('recal', 'pr36')}; J['option'][str(g)] = {'same month': {w: 100 * float(np.mean(T[w][0] == sold[w, g][0])) for w in T}}
         for lab, w in (('D - M', 'recal'), ('R - M', 'pr36')):
             J['option'][str(g)][lab] = {'utility': line(S.annual(100 * util(T[w][1], g) - U['median', g]), S.years, combined), 'money': line(S.annual(100 * (T[w][1] - sold['median', g][1])), S.years, combined)}
+    J.update(third(S, sold, combined))
     rows = pd.concat([S.index[['group', 'place', 'season']].assign(gamma=g, way=w, k=sold[w, g][0], V=sold[w, g][1]) for (w, g) in sold], ignore_index=True)
     return J, rows
 

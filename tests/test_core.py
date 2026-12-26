@@ -535,3 +535,29 @@ def test_one_test_over_all_risk_aversions_changes_the_signs_of_whole_harvests():
 def test_the_hundred_levels_are_those_of_the_paper():
     import utility_value as UV
     q = np.sort(np.random.default_rng(6).normal(size=(5, 19)), axis=1); assert np.allclose(q @ UV.HUNDRED.T, DV.to100(q))
+
+
+def test_sure_amounts_undo_the_utility_and_equal_ways_differ_by_nothing():
+    UV, S = small_study(4, n=20); v = np.array([0.9, 1.0, 1.3])
+    assert all(UV.inverse(UV.util(v, g), g) == pytest.approx(v) for g in (0, 1, 2, 4))
+    sold = {(w, g): S.sales(w, g) for w in ('median', 'recal', 'pr36', 'raw', 'one number') for g in UV.GAMMAS if (w != 'raw')} | {('raw', g): S.sales('recal', g) for g in UV.GAMMAS}
+    o = UV.sure(S, sold, (1, 2)); assert all(o[str(g)]['R - D'] == {'difference': 0, 'range': {'1': [0, 0], '2': [0, 0]}} for g in UV.GAMMAS)          # the same quantiles in this study
+    lo, hi = o['4']['D - M']['range']['1']; assert lo <= o['4']['D - M']['difference'] <= hi and o['1']['S - M']['difference'] == pytest.approx(0)
+
+
+def test_the_choice_of_the_month_and_its_value_are_kept_apart():
+    """The median's advice is the same for every risk aversion, so scoring the advice of one level with the utility of another changes only the distribution's part."""
+    UV, S = small_study(7, n=30); sold = {(w, g): S.sales(w, g) for w in ('median', 'recal', 'pr36', 'one number') for g in UV.GAMMAS} | {('raw', g): S.sales('recal', g) for g in UV.GAMMAS}
+    T = UV.third(S, sold, False)['chosen at (first), valued at (second)']; assert all((sold['median', g][0] == sold['median', 1][0]).all() for g in UV.GAMMAS)
+    v, m = sold['recal', 2][1], sold['median', 1][1]; assert T['2, 4']['mean'] == pytest.approx(100 * float((S.w * (UV.util(v, 4) - UV.util(m, 4))).sum()))
+
+
+def test_no_spread_means_no_discount():
+    UV, S = small_study(8, n=20); S.s2 = 0 * S.s2; assert all((S.sales('one number', g)[0] == S.sales('median', g)[0]).all() for g in UV.GAMMAS)
+
+
+def test_a_missing_file_of_the_us_test_is_an_error():
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'external_us'))
+    import check_trail as CT
+    parts = [{'external_us/data/fedfunds.csv': 'not stored', 'a': 'same'}, {'external_us/results/us_rows.csv.gz': 'not stored', 'external_us/results/us_forecasts_corn.csv.gz': 'not stored'}]
+    assert CT.missing(parts) == ['external_us/data/fedfunds.csv', 'external_us/results/us_rows.csv.gz']

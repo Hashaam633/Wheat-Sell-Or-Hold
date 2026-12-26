@@ -68,3 +68,21 @@ the monthly rule, and the gains over M by utility.
 - The noise level stands next to the gross difference.
 - The World Food Programme's label of the Pakistani prices ("retail") is named in the main text.
 - Corrections of wording from both reviews; a comparison with Landman et al. (2026), now read in full; neutral words for farmers and advisers; shorter headings, as the journal asks.
+
+## 7. Additions after a third review (December 27, 2026, 01:13 Pakistan time)
+
+A third review of v1.29 arrived while v1.30 was being written (8.2 of 10). It agrees with the second one on the yardstick and prints its own numbers, computed from our files, for most of
+what follows. This part was written before the additions to the programs. The status of all of it is the same: exploratory, after the result of the test, from sales already seen.
+
+- (a) Sure amounts. The mean utility of a way over all its sales, with the weights of the test, turned back into the sure value of a sale with the same utility (the certainty equivalent
+  over all harvests). Differences between ways in points. Intervals: the 5th and the 95th percentile of 50,000 samples of whole harvests drawn with replacement, the same harvests for both ways;
+  for the United States also in blocks of 2, 3, 5 and 7 neighboring harvests (the last is followed by the first), because shocks can last longer than a year. All block lengths are reported.
+- (b) The choice and its value apart. The distribution's advice for risk aversion a, scored with risk aversion b, against the median, for a and b in 1, 2, 4. The median's advice is the same for every a.
+- (c) From gamma 2 to 4: the yearly gain at 4 minus the yearly gain at 2, with the intervals of part 1. One interval that includes zero and one that does not are not a comparison of the two.
+- (d) The planned grid. H3 is a slope over gamma 0, 1, 2 and 4 in the seasonal certainty equivalent. The same slope is computed by utility over all harvests. At gamma 0 the distribution acts through its mean.
+  H3 keeps its planned reading and its p-value.
+- (e) Place by place. The sure amount of every market or state over its own harvests first, then averaged over the places of a crop and the crops, for a farmer who stays in one place.
+- (f) The discount against the distribution: how often they sell in different months, how far apart the sales then are, and what is left on average.
+- (g) `external_us/check_trail.py` must fail if a file that belongs to the repository is missing; so far it only counted such files as "not stored". Only the forecasts of the single models may be missing.
+- (h) The gain at every gamma without the harvest that matters most at gamma 4 (the review names 2024 for Pakistan and 2008 for the United States), and wheat in the U.S. harvest of 2008 as an example,
+  chosen because it is the worst case, not a typical one. Written down after (a) to (g) had been computed.
