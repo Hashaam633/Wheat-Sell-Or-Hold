@@ -391,3 +391,59 @@ def test_a_value_exactly_at_the_cost_is_not_below_it(monkeypatch):
     ten, at = np.r_[np.full(10, 0.8), np.full(90, 1.2)], np.r_[np.full(10, 0.8), b, np.full(89, 1.2)]
     assert month(ten) > 0 and month(at) > 0                                 # ten levels below, and one more exactly at the cost: still safe, so he waits
     assert month(np.r_[np.full(11, 0.8), np.full(89, 1.2)]) == 0            # eleven below: not safe, and selling now is
+
+
+def test_where_gains_and_losses_cancel():
+    import gross_net as GN
+    i = pd.MultiIndex.from_tuples([(2013, 'A'), (2013, 'B'), (2014, 'A'), (2014, 'B')], names=['season', 'unique_id']); order = ['unique_id', 'season']
+    all_ = pd.Series(True, index=i)
+    o = GN.decompose(pd.Series([4.0, -4.0, 2.0, 2.0], index=i), all_, order)                           # the markets of 2013 cancel
+    assert (o['gross'], o['net'], o['cancels']['unique_id'], o['cancels']['season']) == (3.0, 1.0, 2.0, 0.0) and (o['gains'], o['losses']) == (2.0, -1.0)
+    o = GN.decompose(pd.Series([3.0, 3.0, -3.0, -3.0], index=i), all_, order)                          # the two harvests cancel: the same average, never the same value
+    assert (o['gross'], o['net'], o['cancels']['unique_id'], o['cancels']['season']) == (3.0, 0.0, 0.0, 3.0) and o['share_pct'] == {'unique_id': 0.0, 'season': 100.0, 'net': 0.0}
+    o = GN.decompose(pd.Series([8.0, 0.0, 0.0, 1e-9], index=i), pd.Series([True, False, False, False], index=i), order)     # rounding in a sale of the same month does not count
+    assert (o['changed'], o['better'], o['worse']) == (1, 1, 0) and (o['gross'], o['gross_when_changed'], o['weighted_share_changed_pct']) == (2.0, 8.0, 25.0)
+
+
+def test_the_order_of_averaging_moves_the_split_but_not_the_gross_or_the_net_difference():
+    import gross_net as GN
+    r = np.random.default_rng(3); i = pd.MultiIndex.from_tuples([(f'{c}{s}', c, y) for c, n in (('w', 4), ('c', 2), ('s', 3)) for s in range(n) for y in range(2000, 2007)], names=['unique_id', 'crop', 'season'])
+    d = pd.Series(r.normal(0.2, 3, len(i)), index=i); ch = pd.Series(r.random(len(i)) < 0.6, index=i); d[~ch] = 0.0
+    a, b = [GN.decompose(d, ch, o) for o in (['unique_id', 'crop', 'season'], ['unique_id', 'season', 'crop'])]
+    hand = np.mean([np.mean([d.xs((c, y), level=('crop', 'season')).mean() for c in 'wcs']) for y in range(2000, 2007)])           # states of a crop, crops, harvests
+    assert a['net'] == pytest.approx(hand) and b['net'] == pytest.approx(hand) and a['gross'] == pytest.approx(b['gross']) and a['gains'] + a['losses'] == pytest.approx(hand)
+    assert a['cancels']['unique_id'] == pytest.approx(b['cancels']['unique_id']) and a['cancels']['crop'] != pytest.approx(b['cancels']['crop'])
+    for o in (a, b):
+        assert sum(o['share_pct'].values()) == pytest.approx(100) and min(o['cancels'].values()) >= 0
+
+
+def test_a_close_call_is_placed_against_the_month_in_which_the_trainings_part():
+    import advice_stability as AS
+    assert [AS.label(*x) for x in ((-1, 3), (0, 3), (3, 3), (4, 3))] == ['never', 'before', 'same month', 'after']
+    T = pd.DataFrame({'way': 'median', 'season': [2013, 2013, 2014], 'months_five': [2, 1, 3], 'difference_paper': [4.0, 0.0, 6.0]})
+    s = AS.shares(T, ['before', 'never', 'same month'])                                                # 2013 has two markets, so its case counts half
+    assert s == {'before': 25.0, 'same month': 75.0, 'after': 0.0, 'never': 0.0}
+
+
+def test_the_moved_risk_keeps_its_shape_and_takes_the_other_median():
+    import crossed_forecasts as CF
+    q = np.linspace(-0.3, 0.6, 19); row = lambda x: pd.DataFrame([['a', pd.Period('2020-05', 'M'), 1, *x]], columns=['unique_id', 'o', 'h'] + DV.QC)
+    out = CF.move(row(q), row(np.linspace(-0.1, 0.1, 19)))[DV.QC].to_numpy(float)[0]
+    assert out[9] == pytest.approx(0.0) and np.allclose(np.diff(out), np.diff(q))
+
+
+def test_yearly_numbers_average_the_states_of_a_crop_and_then_the_three_crops():
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'external_us'))
+    import us_years as UY
+    a = {('wheat', 's1', 2000): (1.10, None), ('wheat', 's2', 2000): (1.30, None), ('corn', 's1', 2000): (1.00, None), ('soybeans', 's1', 2000): (0.90, None)}; b = {k: (1.0, None) for k in a}
+    y, crop, n = UY.yearly(a, b, lambda x: 100 * x[0])
+    assert y[2000] == pytest.approx((20 + 0 - 10) / 3) and crop[2000, 'wheat'] == pytest.approx(20) and n == {2000: 4}
+
+
+@pytest.mark.stored_results
+def test_the_trail_of_evidence_fits_and_a_changed_file_is_found(tmp_path, monkeypatch):
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'external_us'))
+    import check_trail as CT
+    pairs = CT.listed('registered_checksums.txt'); assert len(pairs) == 21 and set(CT.compare(pairs).values()) == {'same'}
+    (tmp_path / 'code').mkdir(); (tmp_path / 'code' / 'paths.py').write_text('changed'); monkeypatch.setattr(CT, 'ROOT', str(tmp_path))
+    out = CT.compare(pairs); assert out['code/paths.py'] == 'DIFFERENT' and list(out.values()).count('not stored') == 20

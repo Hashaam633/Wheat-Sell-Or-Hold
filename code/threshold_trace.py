@@ -44,9 +44,11 @@ def sale(path, tol):
     return next((km for km, (now, wait, _) in enumerate(path) if now * (1 + tol) >= wait), 8)
 
 
-def paths():
-    """{(season, series): (value of a sale in every month, {way: gains})}"""
-    F = SB.load(); _, price, pol = DV.load(); Q = RW.quantiles(F); RW.check(RW.sales(Q, price, pol)); out = {}
+def paths(Q=None, price=None, pol=None):
+    """{(season, series): (value of a sale in every month, {way: gains})}, for the paper's own run or for other forecasts Q (rebuild_ways.quantiles)."""
+    if Q is None:
+        F = SB.load(); _, price, pol = DV.load(); Q = RW.quantiles(F); RW.check(RW.sales(Q, price, pol))
+    out = {}
     cases = {w: DV.build_cases(Q[q].assign(model=w), price) for w, q in (('raw', 'raw'), (D, 'recal'), (R, 'pr36'))}
     for (_, u, s) in sorted(cases['raw']):
         r = pol.get(pd.Period(f'{s}-05', 'M')) + SPREAD; Rk = cases['raw'][('raw', u, s)][0]

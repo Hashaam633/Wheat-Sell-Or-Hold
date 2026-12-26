@@ -1,6 +1,7 @@
 """
 Added in v1.24 (docs/analysis_spec_v1.24.md, part 5; no new analysis): where every number of the abstract and of the conclusion comes from.
-Since v1.26 the list follows the new abstract and conclusion, with the registered U.S. test (external_us/).
+Since v1.26 the list follows the new abstract and conclusion, with the registered U.S. test (external_us/); since v1.28 also how often two methods
+agree and the average shortfall.
 
 For each number: how it is printed, what it is, the result file, the entry in that file and the script that writes the file. The script
 opens the file, rounds the entry as the paper does and stops if the result is not the printed number.
@@ -23,6 +24,7 @@ share = lambda v: f'{100 * v:.0f}'
 one = lambda v: f'{v:.1f}'
 
 RP, AD, SP, US = 'risk_pair.json', 'decision_accounting.json', 'safety_proceeds.json', 'external_us/results/us_results.json'
+GN, UX = 'external_us/results/us_gross_net.json', 'external_us/results/us_extra.json'
 PR, S1, T4 = ['all crops', 'primary'], ['all crops', 'secondary', 'S1'], ['all crops', 'table4']
 # (printed, format, where, what it is, file, path to the entry, script)
 ROWS = [
@@ -42,12 +44,13 @@ ROWS = [
     ('−0.01', signed, AC, 'registered test: distribution minus median (in words: equivalent within one point)', US, S1 + ['mean'], 'us_test.py'),
     ('−0.35', signed, AC, 'lower end of its combined 90 percent interval', US, S1 + ['wide90', 0], 'us_test.py'),
     ('+0.31', signed, AC, 'upper end of its combined 90 percent interval', US, S1 + ['wide90', 1], 'us_test.py'),
-    ('49', pct, AC, 'percent of U.S. sales below the reference price, safety-first rule, median', US, T4 + ['SF|base|median', 'below_reference_pct'], 'us_test.py'),
-    ('42', pct, AC, 'the same with the distribution', US, T4 + ['SF|base|recal', 'below_reference_pct'], 'us_test.py'),
-    ('45', pct, AC, 'the same with the distribution when all methods share one fallback', US, T4 + ['SF|common fallback|recal', 'below_reference_pct'], 'us_test.py'),
-    ('23.4', one, AC, 'distance of these sales below the reference, percent of the harvest price, median (in words: the remaining shortfalls became deeper)', US, T4 + ['SF|base|median', 'depth_when_below_pct'], 'us_test.py'),
-    ('29.2', one, AC, 'the same with the distribution', US, T4 + ['SF|base|recal', 'depth_when_below_pct'], 'us_test.py'),
-    ('24.9', one, AC, 'the same with the distribution and a shared fallback', US, T4 + ['SF|common fallback|recal', 'depth_when_below_pct'], 'us_test.py'),
+    ('33', pct, AC, 'percent of U.S. state-seasons in which recent errors and distribution chose different months, with the weights of the test', GN, ['comparisons', 'R - D', 'states, crops, harvests', 'weighted_share_changed_pct'], 'us_gross_net.py'),
+    ('49', pct, C, 'percent of U.S. sales below the reference price, safety-first rule, median (abstract, in words: the distribution made them rarer)', US, T4 + ['SF|base|median', 'below_reference_pct'], 'us_test.py'),
+    ('42', pct, C, 'the same with the distribution', US, T4 + ['SF|base|recal', 'below_reference_pct'], 'us_test.py'),
+    ('45', pct, C, 'the same with the distribution when all methods share one fallback', US, T4 + ['SF|common fallback|recal', 'below_reference_pct'], 'us_test.py'),
+    ('11.5', one, AC, 'average shortfall over all U.S. sales, percent of the harvest price, median (in words: not always smaller; depended on the fallback)', UX, ['shortfall', 'base', 'ways', 'median', 'average'], 'us_extra.py'),
+    ('12.2', one, AC, 'the same with the distribution and its own fallback', UX, ['shortfall', 'base', 'ways', 'recal', 'average'], 'us_extra.py'),
+    ('11.3', one, AC, 'the same with the distribution and a shared fallback', UX, ['shortfall', 'common fallback', 'ways', 'recal', 'average'], 'us_extra.py'),
     ('9', count, C, 'sales below the cost of production in Pakistan, safety-first rule, median', SP, ['own', 'all', 'ways', 'median', 'below'], 'safety_proceeds.py'),
     ('2', count, C, 'the same with the distribution (and with the recent errors)', SP, ['own', 'all', 'ways', 'recal', 'below'], 'safety_proceeds.py'),
     ('7', count, C, 'the same when all methods share one fallback', SP, ['shared', 'all', 'ways', 'recal', 'below'], 'safety_proceeds.py'),

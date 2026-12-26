@@ -1,0 +1,7 @@
+comparison,sample,sales,sales_that_differ,share_that_differs_pct,distance_when_different_pp,gains_pp,losses_pp,net_pp,gross_pp,cancels_between_markets_or_states_pp,cancels_between_crops_pp,cancels_between_harvests_pp
+Distribution minus median,"Pakistan, eleven models",60,8,12.3077,19.6285,1.02642,-1.3894,-0.362975,2.41582,0.111009,,1.94183
+Distribution minus median,"Pakistan, seven models",60,6,9.61538,7.99189,0.321013,-0.447438,-0.126426,0.768451,0.534849,,0.107176
+Distribution minus median,"United States, seven models",1768,365,20.2579,6.79026,0.682247,-0.693316,-0.0110698,1.37556,0.289323,0.23806,0.83711
+Recent errors minus distribution,"Pakistan, eleven models",60,18,28.4615,16.1662,3.41825,-1.1829,2.23535,4.60115,0.167594,,2.19821
+Recent errors minus distribution,"Pakistan, seven models",60,13,20.3846,12.2811,2.05554,-0.44791,1.60763,2.50345,0.534849,,0.36097
+Recent errors minus distribution,"United States, seven models",1768,593,32.9275,6.45843,1.04435,-1.08225,-0.0378959,2.1266,0.456779,0.53334,1.09858

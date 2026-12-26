@@ -1,0 +1,78 @@
+{
+ "weights": {
+  "registered: every crop a third": {
+   "mean": -0.03789593906576231,
+   "ci90": [
+    -0.48527854009432614,
+    0.4117226602801787
+   ],
+   "positive": 18,
+   "negative": 24,
+   "harvests": 42
+  },
+  "wheat a half, corn and soybeans a quarter each": {
+   "mean": -0.16676083737457975,
+   "ci90": [
+    -0.5589243154181234,
+    0.22974685840740697
+   ],
+   "positive": 17,
+   "negative": 25,
+   "harvests": 42
+  },
+  "every state-season the same": {
+   "mean": 0.004184207013574655,
+   "ci90": [
+    -0.4568142621483375,
+    0.46850126385746593
+   ],
+   "positive": 19,
+   "negative": 23,
+   "harvests": 42
+  }
+ },
+ "harvests 2013 to 2025": {
+  "Pakistan, wheat, seven models": {
+   "mean": 1.607634946153849,
+   "ci90": [
+    -0.3501030399999962,
+    3.822027650000013
+   ],
+   "positive": 3,
+   "negative": 4,
+   "harvests": 13
+  },
+  "United States, wheat": {
+   "mean": -0.8725935540613232,
+   "ci90": [
+    -1.395258986013986,
+    -0.35987625074925117
+   ],
+   "positive": 1,
+   "negative": 10,
+   "harvests": 13
+  },
+  "United States, three crops": {
+   "mean": -0.38927037061229375,
+   "ci90": [
+    -1.1707738503163505,
+    0.3415504644105897
+   ],
+   "positive": 4,
+   "negative": 9,
+   "harvests": 13
+  }
+ },
+ "all 42 harvests": {
+  "United States, wheat": {
+   "mean": -0.5533555323010322,
+   "ci90": [
+    -1.060408407434671,
+    -0.04360543656343632
+   ],
+   "positive": 11,
+   "negative": 25,
+   "harvests": 42
+  }
+ }
+}

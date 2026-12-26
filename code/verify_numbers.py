@@ -1485,6 +1485,142 @@ for q in q_all:
     chk(f'v1.27 {lab}: contribution to recent errors minus distribution', (v['pr36'] - v['recal']) / nm_[q['season']] / 13, q['contribution_r_minus_d'], tol=1e-5)
 chk('v1.27 the contributions add up to H1', sum(q['contribution_d_minus_m'] for q in q_all), mv(hv_), tol=1e-4); chk('v1.27 sales behind H1', sum(q['contribution_d_minus_m'] != 0 for q in q_all), 8, tol=0.5)
 
+# ---- v1.28: after the review of v1.27 and the roadmap (docs/analysis_spec_v1.28.md)
+# (a) the first close call against the month in which the five trainings part; the paths come from the second program
+def path28(P, way, m, s_):
+    # relative gain (percent) of the best later month over selling now, month by month until the sale
+    may = P.month(f'{s_}-05'); r = P.policy[may] + 0.05; p0 = P.price[(m, may)]; g_ = []
+    for k in range(8):
+        now = P.price[(m, may + k)] / p0; v = float(P.net(now, k, r)); best = max(1 / float((1 / P.net(now * P.ratios(way, m, may + k, j - k), j, r).clip(min=1e-6)).mean()) for j in range(k + 1, 9))
+        g_.append(100 * (best / v - 1))
+        if v >= best: break
+    return g_
+def when28(first, parts): return 'never' if first is None else 'before' if first < parts else 'same month' if first == parts else 'after'
+W3 = ('median', 'recal', 'pr36'); path0 = {(w, c): path28(SCM, w, *c) for w in W3 for c in cells}; first28 = lambda g_: next((i_ for i_, x in enumerate(g_) if abs(x) < 1), None)
+def table28(source, others):
+    # source: {(way, case): path of the run that gives the warning}; others: the runs whose sale months are compared
+    out = []
+    for w in W3:
+        for c in cells:
+            ks_ = [drs[(r_, w, *c)][0] for r_ in others]; vs_ = [100 * drs[(r_, w, *c)][1] for r_ in others]; pr_ = list(itertools.combinations(range(len(others)), 2))
+            out.append((w, c, len(set(ks_)) > 1, when28(first28(source[(w, c)]), min(ks_)), mv([abs(vs_[a] - vs_[b_]) for a, b_ in pr_]), sum(ks_[a] != ks_[b_] for a, b_ in pr_), sum(abs(ks_[a] - ks_[b_]) for a, b_ in pr_), mv(ks_)))
+    return out
+even28 = lambda f_: mv([mv([v for c, v in f_.items() if c[1] == s_]) for s_ in S]); T28 = table28(path0, run5); TM_ = AS_['timing of the first close call']; LB_ = ('before', 'same month', 'after', 'never')
+for lb in LB_:
+    chk(f'v1.28 first close call {lb}: all cases', sum(x[2] and x[3] == lb for x in T28), TM_['all'][lb], tol=0.5)
+    for w in W3: chk(f'v1.28 first close call {lb}: {w}', sum(x[2] and x[3] == lb and x[0] == w for x in T28), TM_[w][lb], tol=0.5)
+for q_, v in (('cases', sum(x[2] for x in T28)), ('market-seasons behind the cases', len({x[1] for x in T28 if x[2]})), ('close calls', sum(x[3] != 'never' for x in T28)), ('close calls that did not change', sum(x[3] != 'never' and not x[2] for x in T28)), ('market-seasons with a close call', len({x[1] for x in T28 if x[3] != 'never'}))): chk(f'v1.28 {q_}', v, TM_[q_], tol=0.5)
+may28 = {k: abs(g_[0]) < 1 for k, g_ in path0.items()}; chk('v1.28 close calls in May', sum(may28.values()), TM_['May alone']['close calls'], tol=0.5); chk('v1.28 close calls in May: changing', sum(may28[(x[0], x[1])] and x[2] for x in T28), TM_['May alone']['changing'], tol=0.5)
+# (b) the weight of the changes, for the three settings, and over pairs of trainings
+for set_, lab in (('paper', 'paper'), ('larger', 'larger'), ('no_average', 'no_average')):
+    X_ = table28(path0, [f'{set_}_seed{i_}' for i_ in range(1, 6)]); by_ = {w: {x[1]: x[4] for x in X_ if x[0] == w} for w in W3}; t = AS_['weight of the changes'][lab]; ys_ = {w: [mv([v for c, v in by_[w].items() if c[1] == s_]) for s_ in S] for w in W3}
+    for w in W3:
+        for q_, v in (('market_seasons_equal', mv(list(by_[w].values()))), ('harvests_equal', mv(ys_[w])), ('without_2025', mv(ys_[w][:-1]))): chk(f'v1.28 {lab}, {w}: difference between two trainings, {q_}', v, t[w][q_], tol=1e-4)
+    chk(f'v1.28 {lab}: harvests without which the distribution is not the steadiest', [s_ for i_, s_ in enumerate(S) if min(sum(ys_[w]) - ys_[w][i_] for w in ('median', 'pr36')) <= sum(ys_['recal']) - ys_['recal'][i_]] == t['harvests without which the distribution is not the steadiest'], True, tol=0.5)
+for w in W3:
+    x = [z for z in T28 if z[0] == w]; p_ = even28({z[1]: z[5] / 10 for z in x}); t = AS_['pairs of trainings'][w]
+    for q_, v in (('pairs in different months', sum(z[5] for z in x)), ('share_pct', 100 * p_), ('months apart when different', even28({z[1]: z[6] / 10 for z in x}) / p_), ('points apart when different', even28({z[1]: z[4] for z in x}) / p_), ('points apart, all pairs', even28({z[1]: z[4] for z in x})), ('months stored', even28({z[1]: z[7] for z in x}))): chk(f'v1.28 pairs of trainings, {w}: {q_}', v, t[q_], tol=1e-4)
+    chk(f'v1.28 sales that one training moves, {w}', max(sum(drs[(r_, w, *c)][0] != drs[('stored', w, *c)][0] for c in cells) for r_ in run5), max(AS_['sales that one training moves against the run of the paper'][w]), tol=0.5)
+# (c) the share of the differences that a warning covers; the warning from the paper's run and from each training in turn (their paths from the second program)
+def cover28(X_):
+    z = {lb: sum(even28({x[1]: x[4] * (x[2] and x[3] == lb) for x in X_ if x[0] == w}) for w in W3) for lb in LB_}; tot = sum(z.values()); return {lb: 100 * v / tot for lb, v in z.items()}
+for lb, v in cover28(T28).items(): chk(f'v1.28 share of the differences, first close call {lb}', v, AS_['share of the differences']['warning from the run of the paper'][lb], tol=1e-3)
+for r_ in run5:
+    mem = {k: dict(v) for k, v in SCM.members.items()}
+    for k, m_, q in SN.read(B + f'deep_refits/{r_}.csv.xz'):
+        if k in mem and m_ in mem[k]: mem[k][m_] = q
+    P_ = SN.program_with(mem); src28 = {(w, c): path28(P_, w, *c) for w in W3 for c in cells}; chk(f'v1.28 {r_}: sale months of the second program', sum((len(g_) - 1 if g_[-1] <= 0 else 8) != drs[(r_, w, *c)][0] for (w, c), g_ in src28.items()), 0, tol=0.5)
+    for lb, v in cover28(table28(src28, [x for x in run5 if x != r_])).items(): chk(f'v1.28 share of the differences, warning from {r_}, {lb}', v, AS_['share of the differences']['warning from one training for the other four'][r_][lb], tol=1e-3)
+# (d) where the differences go, in Pakistan: values from the second program (eleven and seven models)
+GN_ = N['gross_net']; ROWS_ = {}
+for r in csv.DictReader(open(B + 'gross_net_rows.csv')): ROWS_.setdefault(r['comparison'], {})[(r['market'], int(r['season']))] = float(r['difference'])
+def parts28(d, moved, groups):
+    # d: {case: difference}; groups: functions that give the key of every step of averaging, from the case to the harvest
+    lev, g_ = d, []
+    mean_abs = lambda f_, rest: abs(f_['all']) if set(f_) == {'all'} else None
+    def up(f_, key):
+        o_ = {}
+        for k, v in f_.items(): o_.setdefault(key(k), []).append(v)
+        return {k: mv(v) for k, v in o_.items()}
+    def full(f_, fs):
+        for key in fs: f_ = up(f_, key)
+        return f_['all']
+    st = [full({k: abs(v) for k, v in d.items()}, groups)]; cur = d
+    for i_, key in enumerate(groups): cur = up(cur, key); st.append(full({k: abs(v) for k, v in cur.items()}, groups[i_ + 1:]))
+    return st, 100 * full({k: float(k in moved) for k in d}, groups), full({k: max(v, 0) for k, v in d.items()}, groups), full({k: min(v, 0) for k, v in d.items()}, groups), full(d, groups)
+def block28(x, b_, seed=5):
+    g_ = SCM.np.random.default_rng(seed); n = len(x); k = -(-n // b_); a = g_.integers(0, n, (60000, k)); m_ = SCM.np.zeros(60000); xx = SCM.np.array(x)
+    for i_ in range(n): m_ += xx[(a[:, i_ // b_] + i_ % b_) % n]
+    return SCM.np.quantile(m_ / n, [0.05, 0.95])
+GP_ = [lambda c: c[1], lambda s_: 'all']
+for set_, KS_ in (('eleven', K11), ('seven', K7)):
+    for lab, a_, b_ in (('D - M', 'recal', 'median'), ('R - D', 'pr36', 'recal')):
+        key28 = f'{lab}, {set_}'; d = {c: 100 * (KS_[a_][c][1] - KS_[b_][c][1]) for c in cells}; d = {c: v if abs(v) > 1e-6 else 0.0 for c, v in d.items()}; mvd = {c for c in cells if KS_[a_][c][0] != KS_[b_][c][0]}; st, q, up_, dn_, net_ = parts28(d, mvd, GP_); t = GN_['comparisons'][key28]
+        chk(f'v1.28 {key28}: stored rows agree', max(abs(ROWS_[key28][c] - d[c]) for c in cells) < 1e-4, True, tol=0.5)
+        for q_, v in (('changed', len(mvd)), ('weighted_share_changed_pct', q), ('gross', st[0]), ('gross_when_changed', st[0] / (q / 100)), ('plain_mean_when_changed', mv([abs(d[c]) for c in mvd])), ('gains', up_), ('losses', dn_), ('net', net_), ('better', sum(v > 0 for v in d.values())), ('worse', sum(v < 0 for v in d.values()))): chk(f'v1.28 {key28}: {q_}', v, t[q_], tol=1e-4)
+        for q_, v in (('unique_id', 100 * (st[0] - st[1]) / st[0]), ('season', 100 * (st[1] - st[2]) / st[0]), ('net', 100 * st[2] / st[0])): chk(f'v1.28 {key28}: percent, {q_}', v, t['share_pct'][q_], tol=1e-3)
+        less = []
+        for s_ in S:
+            e_ = {c: v for c, v in d.items() if c[1] != s_}; z = parts28(e_, mvd, GP_)[0]; less.append(100 * (1 - z[2] / z[0])); chk(f'v1.28 {key28} without {s_}: percent that cancels', less[-1], t['one harvest left out'][str(s_)]['cancels_pct'], tol=1e-3)
+        y = [mv([d[c] for c in cells if c[1] == s_]) for s_ in S]; one_ = [(sum(y) - v) / 12 for v in y]; two_ = [(sum(y) - y[i_] - y[j_]) / 11 for i_ in range(13) for j_ in range(i_)]; t2 = GN_['influence'][key28]
+        for q_, v in (('one', one_), ('two', two_)): chk(f'v1.28 {key28}: {q_} left out, smallest', min(v), t2[q_]['min'], tol=1e-4); chk(f'v1.28 {key28}: {q_} left out, largest', max(v), t2[q_]['max'], tol=1e-4); chk(f'v1.28 {key28}: {q_} left out, positive', sum(z > 1e-6 for z in v), t2[q_]['n_positive'], tol=0.5)
+        iv = SCM.interval(y); t2 = GN_['intervals'][key28]; two = sum(d.get((m_, 2025), 0) for m_ in ('Lahore', 'Multan')) / 5 / 13; g2 = sum(abs(d.get((m_, 2025), 0)) for m_ in ('Lahore', 'Multan')) / 5 / 13
+        for i_ in (0, 1): chk(f'v1.28 {key28}: sign-flip interval, end {i_}', iv[i_], t2['sign flips'][i_], tol=2e-3)
+        for b2 in (1, 2, 3, 4):
+            e_ = block28(y, b2)
+            for i_ in (0, 1): chk(f'v1.28 {key28}: blocks of {b2}, end {i_}, other draws', e_[i_], t2[f'blocks of {b2}'][i_], tol=0.08)
+        chk(f'v1.28 {key28}: Lahore and Multan 2025, share of the net difference', 100 * two / net_, t['Lahore and Multan in 2025']['share_of_net_pct'], tol=1e-2); chk(f'v1.28 {key28}: Lahore and Multan 2025, share of the gross difference', 100 * g2 / st[0], t['Lahore and Multan in 2025']['share_of_gross_pct'], tol=1e-3)
+# (e) the median of one ensemble with the risk around the median of the other, by the second program
+CF_ = N['crossed_forecasts']; cr_ = {(r['median'], r['risk'], r['way'], r['market'], int(r['season'])): (int(r['month']), float(r['value'])) for r in csv.DictReader(open(B + 'crossed_forecasts_rows.csv'))}; two_p = {'eleven': SCM, 'seven': SC7}; far_ = 0
+for c0, r0 in itertools.product(two_p, repeat=2):
+    A_, R_ = two_p[c0], two_p[r0]; mid = lambda P, m_, o, h: float(P.ratios('median', m_, o, h)[0]); old_ = A_.ratios; new_ = {}
+    for w in W3:
+        A_.ratios = (lambda way, m_, o, h, w=w: old_('median', m_, o, h)) if w == 'median' else (lambda way, m_, o, h, w=w: (R_.ratios if R_ is not A_ else old_)(w, m_, o, h) * float(old_('median', m_, o, h)[0]) / float((R_.ratios if R_ is not A_ else old_)('median', m_, o, h)[0]))
+        for c in cells: new_[(w, c)] = A_.monthly_rule(w, *c); far_ += new_[(w, c)][0] != cr_[(c0, r0, w, *c)][0] or abs(new_[(w, c)][1] - cr_[(c0, r0, w, *c)][1]) > 1e-6
+    A_.ratios = old_
+    for lab, a_, b_ in (('R - D', 'pr36', 'recal'), ('D - M', 'recal', 'median')):
+        y = [mv([100 * (new_[(a_, c)][1] - new_[(b_, c)][1]) for c in cells if c[1] == s_]) for s_ in S]; t = CF_['combinations'][f'median of {c0}, risk of {r0}'][lab]
+        for q_, v in (('mean', mv(y)), ('without 2025', mv(y[:-1])), ('2025', y[-1]), ('sales that differ', sum(new_[(a_, c)][0] != new_[(b_, c)][0] for c in cells))): chk(f'v1.28 median of {c0}, risk of {r0}, {lab}: {q_}', v, t[q_], tol=1e-4)
+chk('v1.28 crossed forecasts: sales that differ between the two programs, of 720', far_, 0, tol=0.5)
+# (f) the U.S. test: where the differences go, the burden, the weights and the same harvests; from the stored sales with plain Python
+UG_, UB_, UW_ = N['us_gross_net'], N['us_burden'], N['us_years']; GO_ = {'states, crops, harvests': [lambda k: (k[0], k[2]), lambda k: k[1], lambda s_: 'all'], 'states, harvests, crops': [lambda k: (k[0], k[2]), lambda k: k[0], lambda c_: 'all']}
+for lab, a, b_ in (('R - D', mE_, mD_), ('D - M', mD_, mM_)):
+    d = {k: v if abs(v) > 1e-6 else 0.0 for k, v in diff_us(a, b_).items()}; mvd = {k for k in a if a[k][1] != b_[k][1]}
+    for o_, g_ in GO_.items():
+        st, q, up_, dn_, net_ = parts28(d, mvd, g_); t = UG_['comparisons'][lab][o_]; nm = ('unique_id', 'crop', 'season') if o_.endswith('harvests') else ('unique_id', 'season', 'crop')
+        for q_, v in (('sales', len(d)), ('changed', len(mvd)), ('better', sum(v > 0 for v in d.values())), ('worse', sum(v < 0 for v in d.values())), ('weighted_share_changed_pct', q), ('gross', st[0]), ('gross_when_changed', st[0] / (q / 100)), ('plain_mean_when_changed', mv([abs(d[k]) for k in mvd])), ('gains', up_), ('losses', dn_), ('net', net_)): chk(f'v1.28 U.S., {lab}, {o_}: {q_}', v, t[q_], tol=1e-4)
+        for i_, n_ in enumerate(nm): chk(f'v1.28 U.S., {lab}, {o_}: percent, {n_}', 100 * (st[i_] - st[i_ + 1]) / st[0], t['share_pct'][n_], tol=1e-3)
+        chk(f'v1.28 U.S., {lab}, {o_}: percent left', 100 * st[3] / st[0], t['share_pct']['net'], tol=1e-3)
+    for c_ in CR_:
+        e_ = {k: v for k, v in d.items() if k[0] == c_}; st, q, *_, net_ = parts28(e_, mvd, [lambda k: k[2], lambda s_: 'all']); t = UG_['by crop'][lab][c_]; chk(f'v1.28 U.S., {lab}, {c_}: gross', st[0], t['gross'], tol=1e-4); chk(f'v1.28 U.S., {lab}, {c_}: net', net_, t['net'], tol=1e-4); chk(f'v1.28 U.S., {lab}, {c_}: changed', len(mvd & set(e_)), t['changed'], tol=0.5)
+import importlib.util as il_
+sp_ = il_.spec_from_file_location('check_us_', UF_ + 'check_us.py'); CU_ = il_.module_from_spec(sp_); sp_.loader.exec_module(CU_)                      # its intervals use other random signs and bisection
+def described28(lab, x, t, key='ci90'):
+    chk(f'v1.28 U.S., {lab}', mv(x), t['mean'], tol=1e-4); e_ = CU_.intervals(x)[0]
+    for i_ in (0, 1): chk(f'v1.28 U.S., {lab}: end {i_}, other draws', e_[i_], t[key][i_], tol=0.03)
+for var, lab in (('base', 'own fallback'), ('common fallback', 'shared fallback')):
+    sf_ = {w: ur_[('ens', 'SF', var, '', w)] for w in W3}; lo_ = {w: {k: float(z[0] < z[2] - 1e-12) for k, z in f_.items()} for w, f_ in sf_.items()}; dp_ = {w: {k: 100 * max(z[2] - z[0], 0) for k, z in f_.items()} for w, f_ in sf_.items()}
+    for n_, a in (('D - M', 'recal'), ('R - M', 'pr36')):
+        t = UB_[lab][n_]; f28 = yearly_us({k: lo_[a][k] - lo_['median'][k] for k in lo_[a]}); z28 = yearly_us({k: dp_[a][k] - dp_['median'][k] for k in dp_[a]}); chk(f'v1.28 U.S., {lab}, {n_}: share below', 100 * mv(f28), t['share below, percentage points'], tol=1e-4); chk(f'v1.28 U.S., {lab}, {n_}: average distance', mv(z28), t['average distance, points'], tol=1e-4)
+        chk(f'v1.28 U.S., {lab}, {n_}: equal at', -mv(z28) / mv(f28) if mv(z28) > 0 else -1, t['equal at'] if t['equal at'] is not None else -1, tol=1e-3)
+        for b2 in (0, 5, 10, 15, 20): described28(f'{lab}, {n_}, burden {b2}', [u_ + b2 * v_ for u_, v_ in zip(z28, f28)], t['loss'][str(b2)])
+d = diff_us(mE_, mD_); cy_ = {c_: yearly_us({k: v for k, v in d.items() if k[0] == c_}, (c_,)) for c_ in CR_}; all_ = yearly_us(d); rows28 = {r['harvest']: r for r in UW_['rows']}
+for i_, s_ in enumerate(YR_):
+    r = rows28[s_]; chk(f'v1.28 U.S. {s_}: main test', all_[i_], r['main'], tol=1e-5); chk(f'v1.28 U.S. {s_}: state-seasons', sum(k[2] == s_ for k in d), r['state_seasons'], tol=0.5)
+    for c_ in CR_: chk(f'v1.28 U.S. {s_}: {c_}', cy_[c_][i_], r[f'main_{c_}'], tol=1e-5)
+for n_, x in (('U1', yearly_us(diff_us(mD_, mM_))), ('U2', yearly_us(diff_us(mE_, main_us('pr')))), ('U3', None), ('U4', None)):
+    if x is None: sf_ = {w: ur_[('ens', 'SF', 'base' if n_ == 'U3' else 'common fallback', '', w)] for w in ('median', 'recal')}; x = yearly_us({k: 100.0 * ((sf_['median'][k][0] < sf_['median'][k][2] - 1e-12) - (sf_['recal'][k][0] < sf_['recal'][k][2] - 1e-12)) for k in sf_['median']})
+    chk(f'v1.28 U.S. yearly numbers of {n_}: largest difference', max(abs(v - rows28[s_][n_]) for v, s_ in zip(x, YR_)), 0, tol=1e-5)
+described28('wheat a half', [0.5 * a + 0.25 * b_ + 0.25 * c_ for a, b_, c_ in zip(*(cy_[c_] for c_ in CR_))], UW_['weights']['wheat a half, corn and soybeans a quarter each']); described28('all state-seasons the same', [42 / 1768 * sum(v for k, v in d.items() if k[2] == s_) for s_ in YR_], UW_['weights']['every state-season the same']); chk('v1.28 U.S., plain mean of 1,768', mv(list(d.values())), UW_['weights']['every state-season the same']['mean'], tol=1e-5)
+H13 = UW_['harvests 2013 to 2025']; chk('v1.28 U.S. wheat, 2013 to 2025', mv(cy_['wheat'][-13:]), H13['United States, wheat']['mean'], tol=1e-5); chk('v1.28 U.S. three crops, 2013 to 2025', mv(all_[-13:]), H13['United States, three crops']['mean'], tol=1e-5); chk('v1.28 Pakistan with the seven models', mv(sy(K7, 'pr36', 'recal')), H13['Pakistan, wheat, seven models']['mean'], tol=1e-4)
+for n_, x in (('Pakistan, wheat, seven models', sy(K7, 'pr36', 'recal')), ('United States, wheat', cy_['wheat'][-13:]), ('United States, three crops', all_[-13:])):
+    e_ = SCM.interval([v if abs(v) > 1e-6 else 0.0 for v in x])
+    for i_ in (0, 1): chk(f'v1.28 2013 to 2025, {n_}: end {i_}', e_[i_], H13[n_]['ci90'][i_], tol=3e-3)
+# (g) the trail of evidence: the registered checksums once more with another tool, and the order of the times
+import hashlib
+reg28 = [x.split() for x in open(UF_ + 'registered_checksums.txt')]; chk('v1.28 registered files with their checksum', sum(hashlib.sha256(open(B + '../' + f_, 'rb').read()).hexdigest() == h_ for h_, f_ in reg28), 21, tol=0.5); chk('v1.28 registered files as listed', sum(v == 'same' for v in N['evidence_trail']['registered files'].values()), 21, tol=0.5)
+chk('v1.28 minutes from the registration to the first price file and to the start', [e['minutes after the registration'] for e in N['evidence_trail']['events']][1:3] == [52, 68], True, tol=0.5)
+
 print('\nALL MATCH' if ok_all and all(ok_all) else '\nSOME MISMATCH', f'({sum(ok_all)}/{len(ok_all)})')
 if not ok_all or not all(ok_all):                              # since v1.27 a failed check, or no check at all, stops run_all.sh
     raise SystemExit(1)

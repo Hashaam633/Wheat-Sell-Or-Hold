@@ -210,5 +210,192 @@
    "first_season": 2014
   }
  },
- "runs in which distribution and median differ before 2020": 10
+ "runs in which distribution and median differ before 2020": 10,
+ "timing of the first close call": {
+  "median": {
+   "before": 2,
+   "same month": 9,
+   "after": 1,
+   "never": 0
+  },
+  "recal": {
+   "before": 6,
+   "same month": 6,
+   "after": 0,
+   "never": 0
+  },
+  "pr36": {
+   "before": 3,
+   "same month": 8,
+   "after": 0,
+   "never": 2
+  },
+  "all": {
+   "before": 11,
+   "same month": 23,
+   "after": 1,
+   "never": 2
+  },
+  "cases": 37,
+  "market-seasons behind the cases": 24,
+  "close calls": 87,
+  "close calls that did not change": 52,
+  "market-seasons with a close call": 35,
+  "May alone": {
+   "close calls": 49,
+   "changing": 16
+  }
+ },
+ "weight of the changes": {
+  "paper": {
+   "median": {
+    "market_seasons_equal": 1.6573771799999997,
+    "harvests_equal": 1.530343538461538,
+    "without_2025": 1.2207460666666663
+   },
+   "recal": {
+    "market_seasons_equal": 0.68317969,
+    "harvests_equal": 0.6374133399999999,
+    "without_2025": 0.6905311183333332
+   },
+   "pr36": {
+    "market_seasons_equal": 2.1184746800000003,
+    "harvests_equal": 2.001800741538462,
+    "without_2025": 0.9829433333333335
+   },
+   "harvests without which the distribution is not the steadiest": []
+  },
+  "larger": {
+   "median": {
+    "market_seasons_equal": 4.1350018,
+    "harvests_equal": 3.873833884615385,
+    "without_2025": 2.5348637783333334
+   },
+   "recal": {
+    "market_seasons_equal": 2.279492383333334,
+    "harvests_equal": 2.1612519992307697,
+    "without_2025": 2.3413563325000006
+   },
+   "pr36": {
+    "market_seasons_equal": 3.6450498266666664,
+    "harvests_equal": 3.449463606153846,
+    "without_2025": 2.01631427
+   },
+   "harvests without which the distribution is not the steadiest": [
+    2025
+   ]
+  },
+  "no_average": {
+   "median": {
+    "market_seasons_equal": 1.078719643333333,
+    "harvests_equal": 0.9962242984615381,
+    "without_2025": 0.570520983333333
+   },
+   "recal": {
+    "market_seasons_equal": 0.6855035699999998,
+    "harvests_equal": 0.6339339523076922,
+    "without_2025": 0.6867617816666666
+   },
+   "pr36": {
+    "market_seasons_equal": 1.6784051799999995,
+    "harvests_equal": 1.6092435299999996,
+    "without_2025": 1.1655898041666664
+   },
+   "harvests without which the distribution is not the steadiest": [
+    2025
+   ]
+  }
+ },
+ "pairs of trainings": {
+  "median": {
+   "pairs in different months": 68,
+   "of": 600,
+   "share_pct": 10.615384615384617,
+   "months apart when different": 3.681159420289854,
+   "points apart when different": 14.416279710144922,
+   "points apart, all pairs": 1.530343538461538,
+   "months stored": 2.891538461538462
+  },
+  "recal": {
+   "pairs in different months": 69,
+   "of": 600,
+   "share_pct": 10.923076923076923,
+   "months apart when different": 2.8309859154929575,
+   "points apart when different": 5.835474239436619,
+   "points apart, all pairs": 0.6374133399999999,
+   "months stored": 2.2661538461538457
+  },
+  "pr36": {
+   "pairs in different months": 72,
+   "of": 600,
+   "share_pct": 11.538461538461538,
+   "months apart when different": 3.6,
+   "points apart when different": 17.348939760000004,
+   "points apart, all pairs": 2.001800741538462,
+   "months stored": 3.201538461538462
+  }
+ },
+ "share of the differences": {
+  "warning from the run of the paper": {
+   "before": 12.604331650157903,
+   "same month": 67.06560435836063,
+   "after": 1.0513113821929572,
+   "never": 19.278752609288528
+  },
+  "warning from one training for the other four": {
+   "paper_seed1": {
+    "before": 9.498497588888275,
+    "same month": 67.40895329822453,
+    "after": 0.0,
+    "never": 23.092549112887177
+   },
+   "paper_seed2": {
+    "before": 17.94938547567274,
+    "same month": 57.807691462590476,
+    "after": 3.2288781982727026,
+    "never": 21.014044863464065
+   },
+   "paper_seed3": {
+    "before": 19.669215576279075,
+    "same month": 54.71644281859707,
+    "after": 25.61434160512385,
+    "never": 0.0
+   },
+   "paper_seed4": {
+    "before": 3.459000424296556,
+    "same month": 90.76218664662794,
+    "after": 1.2735427735490579,
+    "never": 4.505270155526427
+   },
+   "paper_seed5": {
+    "before": 11.40195495914101,
+    "same month": 83.20132107332938,
+    "after": 4.152114991117952,
+    "never": 1.244608976411656
+   }
+  }
+ },
+ "sales that one training moves against the run of the paper": {
+  "median": [
+   3,
+   9,
+   7,
+   6,
+   8
+  ],
+  "recal": [
+   2,
+   4,
+   8,
+   6,
+   7
+  ],
+  "pr36": [
+   12,
+   10,
+   12,
+   9,
+   12
+  ]
+ }
 }
