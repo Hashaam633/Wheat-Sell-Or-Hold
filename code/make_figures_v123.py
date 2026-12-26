@@ -216,14 +216,15 @@ def figure_gap():
 
 
 def figure_us():
-    """The registered U.S. test: 42 yearly differences (a); its estimates and combined intervals next to those of the Pakistani sample (b)."""
+    """The registered U.S. test: 42 yearly differences (a); its estimates and combined intervals next to those of the Pakistani sample (b).
+    v1.29: a third Pakistani row with the inputs of the U.S. test for the two tree models; the comparison U2 is in the table only."""
     U = json.load(open(B + '../external_us/results/us_results.json')); K = json.load(open(B + '../external_us/results/bridge_pakistan.json')); A = U['all crops']; P = A['primary']
-    pk = lambda q: [(f'Pakistan, 13 harvests, {n}', 'pk', K[k][q]['mean']['mean'], *K[k][q]['mean']['ci90']) for n, k in (('eleven models', 'eleven models (paper)'), ('seven models', 'seven price-only models'))]
+    S = json.load(open(B + 'same_inputs.json'))['contrasts']['seven']['A']                          # v1.29: the seven model families with the inputs of the U.S. test
+    pk = lambda q, r: [(f'Pakistan, {n}', 'pk', K[k][q]['mean']['mean'], *K[k][q]['mean']['ci90']) for n, k in (('eleven models', 'eleven models (paper)'), ('seven models, own inputs', 'seven price-only models'))] + [('Pakistan, seven models, U.S. inputs', 'pk', S[r]['mean'], *S[r]['ci90'])]
     us = lambda lab, d, kind='us': (lab, kind, d['mean'], *d['wide90']); crops = [us(f'     {c} alone', U[c]['primary'], 'crop') for c in ('wheat', 'corn', 'soybeans')]
-    G = [('Recent errors minus the distribution (main test)', pk('pr36 - recal') + [us('United States, 42 harvests', P)] + crops),
-         ('Distribution minus the median (U1)', pk('recal - median') + [us('United States, 42 harvests', A['secondary']['S1'])]),
-         ('Recent errors minus all past errors (U2)', pk('pr36 - pr') + [us('United States, 42 harvests', A['secondary']['S2'])])]
-    fig, (a, b) = plt.subplots(2, 1, figsize=(W, 5.7), gridspec_kw={'height_ratios': [1, 2.05]}); yr = sorted(P['by_season']); d = np.array([P['by_season'][y] for y in yr]); x = np.arange(len(yr))
+    G = [('Recent errors minus the distribution (main test)', pk('pr36 - recal', 'R - D') + [us('United States, seven models', P)] + crops),
+         ('Distribution minus the median (H1 and U1)', pk('recal - median', 'D - M') + [us('United States, seven models', A['secondary']['S1'])])]
+    fig, (a, b) = plt.subplots(2, 1, figsize=(W, 5.2), gridspec_kw={'height_ratios': [1, 1.62]}); yr = sorted(P['by_season']); d = np.array([P['by_season'][y] for y in yr]); x = np.arange(len(yr))
     a.bar(x, d, width=0.7, color=[C['blue'] if v > 0 else C['grey'] for v in d], zorder=3); a.axhline(0, color=C['grey'], lw=0.8, zorder=4)
     a.set_xticks([i for i, y in enumerate(yr) if int(y) % 5 == 0]); a.set_xticklabels([y for y in yr if int(y) % 5 == 0]); a.set_ylabel('Points of the harvest price'); a.grid(False, axis='x'); a.set_ylim(-5.4, 5.4); a.set_xlim(-0.8, len(yr) - 0.2)
     a.text(0.4, 5.1, 'recent errors earned more', fontsize=7.5, color=C['blue'], va='top'); a.text(0.4, -5.1, 'distribution earned more', fontsize=7.5, color=C['ink2'], va='bottom'); title(a, 'a', 'The 42 U.S. harvests: recent errors minus the distribution')
@@ -238,9 +239,9 @@ def figure_us():
             b.text(LX + 0.03, y, lab, transform=b.get_yaxis_transform(), fontsize=7.5, va='center', ha='left', color=C['ink2']); rows.append((head, lab.strip(), m, lo, hi)); y -= 1
         y -= 0.45
     b.set_ylim(y + 0.7, 0.8); b.set_xlim(-3, 6.4); b.set_yticks([]); b.grid(False); b.grid(True, axis='x'); b.spines['left'].set_visible(False); b.set_xlabel('Points of the harvest price')
-    b.set_title('(b) Estimates from Pakistan and from the United States', fontsize=8.5, color=C['ink'], loc='left', x=LX); b.text(1.12, 0, 'gray band: margin of one point', fontsize=7, color=C['ink2'], ha='left', va='center', bbox=dict(facecolor='white', edgecolor='none', pad=1.2))
+    b.set_title('(b) Pakistan, 13 harvests, and the United States, 42 harvests', fontsize=8.5, color=C['ink'], loc='left', x=LX); b.text(1.12, 0, 'gray band: margin of one point', fontsize=7, color=C['ink2'], ha='left', va='center', bbox=dict(facecolor='white', edgecolor='none', pad=1.2))
     data('figure5_us_test_by_harvest', pd.DataFrame({'harvest': yr, 'recent_errors_minus_distribution_pp': d})); data('figure5_us_test_intervals', pd.DataFrame(rows, columns=['comparison', 'sample', 'mean_pp', 'lower_90', 'upper_90']))
-    fig.subplots_adjust(left=0.07, right=0.985, top=0.965, bottom=0.08, hspace=0.27); q = b.get_position(); b.set_position([L, q.y0, WD, q.height]); fig.savefig(OUT + 'fig_us_test.png'); return fig
+    fig.subplots_adjust(left=0.07, right=0.985, top=0.957, bottom=0.085, hspace=0.27); q = b.get_position(); b.set_position([L, q.y0, WD, q.height]); fig.savefig(OUT + 'fig_us_test.png'); return fig
 
 
 def figure_same_average():

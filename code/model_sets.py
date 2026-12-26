@@ -1,6 +1,7 @@
 """
 Exploratory (added in v1.24; defined in docs/analysis_spec_v1.24.md, part 3, before it was run): which sales change when the ensemble has
-the seven price-only models of the U.S. test instead of the paper's eleven?
+the seven model families of the U.S. test instead of the paper's eleven? (In the U.S. test all seven use prices alone; in Pakistan LightGBM
+and the quantile forest also use the gap to the world price, the policy rate and the type of market: corrected in v1.29, see same_inputs.py.)
 
 M = the median treated as certain, D = the recalibrated distribution, R = the median plus the errors of the last 36 months; rule B, gamma 2,
 60 market-seasons. The rows, markets, costs, rule and window of errors are the same; only the averaged models differ, and with them the
@@ -9,7 +10,7 @@ median, its past errors and the recalibration, each rebuilt from what was known 
 (a) harvest by harvest: each contrast with seven models less the same with eleven, split into the change of each way's own sales
 (b) sale by sale: months, values and contributions
 (c) sales that change, and quantile scores on the same 8,586 forecasts
-(d) two more sets, each without one family (the two networks; the two models with world-price information). They run only after the U.S.
+(d) two more sets, each without two models (the two networks; ECM and M5, the two built on the world price). They run only after the U.S.
     protocol is registered: the script looks for the OSF link in external_us/registration.txt, as external_us/run_us.sh does.
 Outputs: results/model_sets.json, results/model_sets_sales.csv
 """

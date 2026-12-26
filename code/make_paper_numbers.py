@@ -461,7 +461,7 @@ for k_ in ('three_way_cases', 'window_split', 'safety_cases', 'switch_errors_mon
     N[k_] = recs(pd.read_csv(B + k_ + '.csv'))
 N['gap_by_harvest']['rows'] = recs(pd.read_csv(B + 'gap_by_harvest.csv'))
 N['screen_payoff']['milliseconds per decision month'] = json.load(open(B + 'screen_timing.json'))          # measured once and kept (differs from run to run)
-N['bridge'] = json.load(open(B + '../external_us/results/bridge_pakistan.json'))              # seven price-only models in Pakistan, run before the U.S. protocol was written
+N['bridge'] = json.load(open(B + '../external_us/results/bridge_pakistan.json'))              # the seven model families of the U.S. test in Pakistan (two of them with more inputs there), run before the U.S. protocol was written
 # ---------------------------------------------------------------- v1.24: checks after the review of v1.23 (docs/analysis_spec_v1.24.md)
 for k_ in ('threshold_trace', 'model_sets', 'unit_check_networks'):
     N[k_] = json.load(open(B + k_ + '.json'))
@@ -502,6 +502,10 @@ for k_ in ('gross_net', 'crossed_forecasts'):
 for k_ in ('us_gross_net', 'us_burden', 'us_years', 'evidence_trail'):
     N[k_] = json.load(open(B + f'../external_us/results/{k_}.json'))
 N['us_years']['rows'] = recs(pd.read_csv(B + '../external_us/results/us_years.csv'))
+# ---------------------------------------------------------------- v1.29: after the review of v1.28 (docs/analysis_spec_v1.29.md)
+for k_ in ('same_inputs', 'carry'):
+    N[k_] = json.load(open(B + k_ + '.json'))
+N['us_carry'] = json.load(open(B + '../external_us/results/us_carry.json'))
 # status of the registered 2026 decisions at the registration cutoff, by forecaster and form (sold before the cutoff or still open)
 _st = json.load(open(B + 'prospective_2026_registration.json'))['status']
 N['prospective_2026_status'] = {f"{m}|{f}": {k: sum(1 for x in _st if x['model'] == m and x['form'] == f and x['status'] == k) for k in ['sold', 'open']}

@@ -12,6 +12,8 @@ of the study: the markets of a harvest count equally, then the 13 harvests.
 Comparisons: recalibrated distribution minus median treated as certain (D - M) and median plus recent errors minus distribution (R - D),
 with the paper's eleven models and with the seven of the U.S. test; rule B, gamma 2, 60 market-seasons. Also with one harvest left out.
 Part 7: the sign-flip interval of the paper next to circular block bootstrap intervals with blocks of one to four harvests.
+Added in v1.29 (docs/analysis_spec_v1.29.md, part 4): 'perfect choice' = (gross - |net|) / 2, what an adviser would gain over the better of the
+two ways if he knew in advance, sale by sale, which of them would earn more.
 decompose() is also used by external_us/us_gross_net.py.
 Output: results/gross_net.json, results/gross_net_rows.csv (one row per comparison and sale)
 """
@@ -51,9 +53,10 @@ def decompose(d, changed, order):
     d = d.where(d.abs() > TOL, 0.0); assert (d[~changed] == 0).all()                       # the same month gives the same value
     s = stages(d, order); q = nested(changed.astype(float), order); net = nested(d, order); parts = [a - b for a, b in zip(s, s[1:])]
     assert min(parts) > -1e-9 and abs(s[-1] - abs(net)) < 1e-9 and abs(sum(parts) + abs(net) - s[0]) < 1e-9
+    assert abs(nested(d.clip(lower=0), order) - max(net, 0) - (s[0] - abs(net)) / 2) < 1e-9                    # the better way every time, less the better fixed way
     return {'sales': len(d), 'changed': int(changed.sum()), 'better': int((d > 0).sum()), 'worse': int((d < 0).sum()), 'weighted_share_changed_pct': 100 * q,
             'gross': s[0], 'gross_when_changed': s[0] / q, 'plain_mean_when_changed': float(d[changed].abs().mean()), 'gains': nested(d.clip(lower=0), order),
-            'losses': nested(d.clip(upper=0), order), 'net': net, 'stages': s, 'cancels': dict(zip(order, parts)),
+            'losses': nested(d.clip(upper=0), order), 'net': net, 'perfect choice': (s[0] - abs(net)) / 2, 'stages': s, 'cancels': dict(zip(order, parts)),
             'share_pct': {**{k: 100 * v / s[0] for k, v in zip(order, parts)}, 'net': 100 * abs(net) / s[0]}}
 
 

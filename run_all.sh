@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Rerun the analysis from the panels in data/derived to the numbers in results/paper_numbers.json.
 #
-#   bash run_all.sh                    full run (about 67 minutes on 2 CPU cores)
+#   bash run_all.sh                    full run (about 90 minutes on 2 CPU cores)
 #   SKIP_FORECASTS=1 bash run_all.sh   keep the stored local forecasts (saves about 8 minutes)
 #   REBUILD_PANELS=1 bash run_all.sh   first rebuild the panels from the raw files (download them first, see data/README.md)
 #
@@ -76,6 +76,7 @@ step ../external_us/check_us.py    # the second program for the U.S. test, from 
 step ../external_us/us_years.py    # the 42 yearly numbers of the U.S. test, other crop weights, the harvests of 2013 to 2025 in both countries (described, v1.28)
 step ../external_us/us_gross_net.py  # do the two ways agree in the U.S. test, or do their gains and losses cancel? (exploratory, v1.28)
 step ../external_us/us_burden.py   # a shortfall that costs something each time (exploratory, v1.28)
+step ../external_us/us_carry.py    # how far the U.S. results carry: other costs, other prices, single states, the settings within one point (described, v1.29)
 step ../external_us/check_trail.py # registered files, downloads and results against their recorded checksums; the order of the times (v1.28)
 step unit_check_networks.py        # the same row and the two neural networks, from their stored refits results/network_row_refits.csv.gz (exploratory, v1.24)
 step forecast_audit.py             # misses by side and lead, cut tails, payoffs of zero or less, foundation models on a common window (exploratory, v1.22)
@@ -95,6 +96,8 @@ step window_edge.py                # the month at the edge of the window of rece
 step advice_stability.py           # advice that changes with the random start of the networks, and when close calls come (exploratory, v1.27, v1.28)
 step gross_net.py                  # how often and how much two ways differ, where gains and losses cancel, other intervals (exploratory, v1.28)
 step crossed_forecasts.py          # the median of one ensemble with the risk around the median of the other (exploratory, v1.28)
+step same_inputs.py                # LightGBM and the forest fitted again with the inputs of the U.S. test, about 5 minutes (exploratory, v1.29)
+step carry.py                      # how far the Pakistani results carry: other costs, other prices, single markets (described, v1.29)
 step placebo_world_price.py        # placebo world prices with scrambled timing (exploratory; about 20 minutes)
 step gap_predictive_test.py        # does the price gap predict price changes? all 16 series (exploratory)
 step world_price_checks.py         # concentration of the world-price gain, placebo ranks, resampled pull coefficients (exploratory, v1.22)
