@@ -1,0 +1,51 @@
+panel,risk_aversion,way,gain_over_the_median_in_utility_pp,lower_90,upper_90,gain_in_average_revenue_pp,mean_over_a_harvest_sale_pp
+United States,1,full distribution,-0.0206006,-0.185076,0.194083,-0.0112243,
+United States,2,full distribution,0.193372,-0.112875,0.497442,-0.0110698,
+United States,3,full distribution,0.51588,-0.0475588,1.07794,-0.0551849,
+United States,4,full distribution,1.0168,0.143895,2.15208,-0.0513327,
+United States,5,full distribution,1.52201,0.341389,3.31695,-0.112208,
+United States,1,median with recent errors,-0.238465,-0.795082,0.277102,-0.199083,
+United States,2,median with recent errors,0.0163595,-0.403466,0.463741,-0.0489657,
+United States,3,median with recent errors,0.378357,-0.097861,0.940872,0.0692549,
+United States,4,median with recent errors,0.705874,0.0956148,1.41442,0.0961541,
+United States,5,median with recent errors,1.26082,0.470179,2.22542,0.213598,
+United States,1,median with a risk discount,-9.0503e-09,-1.80171e-08,-1.09112e-10,-9.56837e-09,
+United States,2,median with a risk discount,0.289548,-0.0324052,0.601188,0.0918577,
+United States,3,median with a risk discount,0.637128,0.0735095,1.19893,0.0447965,
+United States,4,median with a risk discount,0.967097,0.173193,1.82028,-0.0392086,
+United States,5,median with a risk discount,1.47736,0.42344,2.81645,-0.0861942,
+Pakistan,1,full distribution,-0.550957,-1.8372,0.832545,-0.546788,
+Pakistan,2,full distribution,0.437673,-1.53339,2.48169,-0.362975,
+Pakistan,3,full distribution,0.335077,-2.20015,3.00675,-1.16424,
+Pakistan,4,full distribution,1.15487,-2.07502,4.51995,-0.802193,
+Pakistan,5,full distribution,1.30946,-1.98858,4.87467,-1.38813,
+Pakistan,1,median with recent errors,2.33005,-1.08824,6.33265,3.03079,
+Pakistan,2,median with recent errors,1.39256,-0.220171,3.06674,1.87237,
+Pakistan,3,median with recent errors,0.692819,-0.793661,2.1101,0.36758,
+Pakistan,4,median with recent errors,0.812789,-0.68692,2.31095,0.36579,
+Pakistan,5,median with recent errors,2.14725,-0.0569434,4.5034,0.836591,
+Pakistan,1,median with a risk discount,0,0,0,0,
+Pakistan,2,median with a risk discount,-0.548156,-1.78571,0.767704,-0.942648,
+Pakistan,3,median with a risk discount,0.505914,-1.91643,3.0912,-0.93514,
+Pakistan,4,median with a risk discount,0.849229,-1.78639,3.73299,-1.10371,
+Pakistan,5,median with a risk discount,1.18701,-1.80087,4.45339,-1.38584,
+"United States, worst fifth of sales",1,median treated as certain,,,,,-10.4245
+"United States, worst fifth of sales",2,median treated as certain,,,,,-10.4245
+"United States, worst fifth of sales",3,median treated as certain,,,,,-10.4245
+"United States, worst fifth of sales",4,median treated as certain,,,,,-10.4245
+"United States, worst fifth of sales",5,median treated as certain,,,,,-10.4245
+"United States, worst fifth of sales",1,full distribution,,,,,-10.6457
+"United States, worst fifth of sales",2,full distribution,,,,,-8.77179
+"United States, worst fifth of sales",3,full distribution,,,,,-7.07088
+"United States, worst fifth of sales",4,full distribution,,,,,-5.55359
+"United States, worst fifth of sales",5,full distribution,,,,,-4.23613
+"United States, worst fifth of sales",1,median with recent errors,,,,,-11.4426
+"United States, worst fifth of sales",2,median with recent errors,,,,,-10.0176
+"United States, worst fifth of sales",3,median with recent errors,,,,,-8.62255
+"United States, worst fifth of sales",4,median with recent errors,,,,,-7.56354
+"United States, worst fifth of sales",5,median with recent errors,,,,,-6.00845
+"United States, worst fifth of sales",1,median with a risk discount,,,,,-10.4245
+"United States, worst fifth of sales",2,median with a risk discount,,,,,-8.56076
+"United States, worst fifth of sales",3,median with a risk discount,,,,,-6.74146
+"United States, worst fifth of sales",4,median with a risk discount,,,,,-5.48128
+"United States, worst fifth of sales",5,median with a risk discount,,,,,-4.12385

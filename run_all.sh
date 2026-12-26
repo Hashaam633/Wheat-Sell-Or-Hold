@@ -98,6 +98,8 @@ step gross_net.py                  # how often and how much two ways differ, whe
 step crossed_forecasts.py          # the median of one ensemble with the risk around the median of the other (exploratory, v1.28)
 step same_inputs.py                # LightGBM and the forest fitted again with the inputs of the U.S. test, about 5 minutes (exploratory, v1.29)
 step carry.py                      # how far the Pakistani results carry: other costs, other prices, single markets (described, v1.29)
+step utility_value.py              # the sales scored by the utility that chose them, for risk aversion 1 to 5; one number instead of a distribution; a noise level (exploratory, v1.30)
+step ../external_us/us_utility.py  # the same for the U.S. sales, about 2 minutes (exploratory, v1.30)
 step placebo_world_price.py        # placebo world prices with scrambled timing (exploratory; about 20 minutes)
 step gap_predictive_test.py        # does the price gap predict price changes? all 16 series (exploratory)
 step world_price_checks.py         # concentration of the world-price gain, placebo ranks, resampled pull coefficients (exploratory, v1.22)
@@ -115,8 +117,8 @@ step floor_access.py               # sell-or-hold with access to the support pri
 step cash_credit_farmgate.py       # cash needs with or without credit; farm-gate margins (exploratory, v1.11)
 step prospective_2026.py evaluate  # scores the registered 2026/2027 forecasts once new prices are in the panel (pending until then)
 step prospective_2027.py evaluate  # second addendum: the trade-aware M5's 2027 forecasts and the 2027 season (pending until then)
-step make_figures_v3.py            # figures/fig2-fig9 (fig2 is in the main text; the others are in the supplement or older)
-step make_figures_v123.py          # figures of the main text in draft v1.23 (1, 3, 4, 5, 6) and the gap figure of the supplement
+step make_figures_v3.py            # figures/fig2-fig9 (in the supplement or older)
+step make_figures_v123.py          # the six figures of the main text and three of the supplement
 step headline_numbers.py           # docs/headline_numbers.csv: file and entry behind every number of the abstract and the conclusion (v1.24)
 step make_paper_numbers.py         # results/paper_numbers.json (every number in the paper)
 step verify_numbers.py             # independent recomputation of key numbers

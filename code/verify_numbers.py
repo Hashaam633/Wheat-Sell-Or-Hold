@@ -1694,6 +1694,107 @@ for lab, a_, b_ in (('D - M', 'recal', 'median'), ('R - D', 'pr36', 'recal')):
         lev = lambda f_: 100 * mv([mv([f_(c) for c in cells if c[1] == s_]) for s_ in S]); chk(f'v1.29 perfect choice, {lab}, {set_}', lev(lambda c: max(KS_[a_][c][1], KS_[b_][c][1])) - max(lev(lambda c: KS_[a_][c][1]), lev(lambda c: KS_[b_][c][1])), GN_['comparisons'][f'{lab}, {set_}']['perfect choice'], tol=1e-4)
     a, b2 = main_us(a_), main_us(b_); lev = lambda f_: 100 * mv(yearly_us({k: f_(k) for k in a})); chk(f'v1.29 perfect choice, {lab}, U.S.', lev(lambda k: max(a[k][0], b2[k][0])) - max(lev(lambda k: a[k][0]), lev(lambda k: b2[k][0])), UG_['comparisons'][lab]['states, crops, harvests']['perfect choice'], tol=1e-4)
 
+# ---- v1.30: after two reviews of v1.29 (docs/analysis_spec_v1.30.md): the sales scored by the utility that chose them. Pakistan: every sale found again by the
+# second program (second_chain.py) with a rule written here for any risk aversion. United States: gamma 1, 2 and 4 from the registered sales, gamma 3 and 5 and the discount
+# rule by the second program (check_us.py). Yearly means, spreads and shares with plain Python; the U.S. intervals with other random signs and draws
+UV30, UU30, np30 = N['utility'], N['us_utility'], SCM.np; G30 = (1, 2, 3, 4, 5); CON30 = (('D - M', 'recal', 'median'), ('R - M', 'pr36', 'median'), ('R - D', 'pr36', 'recal'), ('raw - M', 'raw', 'median'), ('S - M', 'one number', 'median'), ('S - D', 'one number', 'recal'))
+def u30(v, g): return math.log(v) if g == 1 else (v ** (1 - g) - 1) / (1 - g)
+def rule30(now, later, g):                                                       # now[k]: value of a sale in month k; later(k, j): values of waiting from k to j
+    for k in range(8):
+        if u30(now[k], g) >= max(float(np30.mean([u30(max(x, 1e-6), g) for x in later(k, j)])) if j is None else float(np30.mean((lambda z: np30.log(z) if g == 1 else (z ** (1 - g) - 1) / (1 - g))(np30.maximum(later(k, j), 1e-6)))) for j in range(k + 1, 9)): return k, now[k]
+    return 8, now[8]
+var30 = {}
+def discount30(errs, o, h, g):                                                    # the discount rule: the variance of the errors of the last 36 months at this waiting time
+    if (id(errs), o, h) not in var30: e = errs(o, h); m = sum(e) / len(e); var30[(id(errs), o, h)] = sum((x - m) ** 2 for x in e) / (len(e) - 1)
+    return math.exp(-(g - 1) * var30[(id(errs), o, h)] / 2)
+ePK = lambda o, h: [x for a, b_, x in SCM.errors[h] if b_ <= o and a > o - 36]
+def pk30(way, m, s_, g):
+    may = SCM.month(f'{s_}-05'); r = SCM.policy[may] + 0.05; R_ = [SCM.price[(m, may + k)] / SCM.price[(m, may)] for k in range(9)]; now = [float(SCM.net(R_[k], k, r)) for k in range(9)]
+    q_ = (lambda o, h: SCM.ratios('median', m, o, h) * discount30(ePK, o, h, g)) if way == 'one number' else (lambda o, h: SCM.ratios(way, m, o, h))
+    return rule30(now, lambda k, j: SCM.net(R_[k] * q_(may + k, j - k), j, r), g)
+kept30 = {}
+for r in csv.DictReader(open(B + 'utility_value_sales.csv')): kept30[(r['way'], int(r['gamma']), r['place'].replace('wfp_wheat_', ''), int(r['season']))] = (int(r['k']), float(r['V']))
+P30 = {(w, g): {c: pk30(w, *c, g) for c in cells} for w in ('median', 'recal', 'pr36', 'raw', 'one number') for g in G30}
+chk('v1.30 Pakistan: sales that differ between the two programs, of 1,500', sum(z[0] != kept30[(w, g, *c)][0] or abs(z[1] - kept30[(w, g, *c)][1]) > 1e-6 for (w, g), d in P30.items() for c, z in d.items()), 0, tol=0.5)
+usC = {c_: CU_.Crop(c_) for c_ in CR_}; keptU = {}
+with gzip_.open(UF_ + 'results/us_utility_sales.csv.gz', 'rt', newline='') as f_:
+    for r in csv_.DictReader(f_): keptU.setdefault((r['way'], int(r['gamma'])), {})[(r['group'], r['place'], int(r['season']))] = (int(r['k']), float(r['V']))
+eUS = {c_: (lambda C: lambda o, h: [float(x) for a, x in zip(*C.err[h]) if a + h <= o and a > o - 36])(C) for c_, C in usC.items()}
+def us30(way, key, g):
+    c_, u_, s_ = key; C = usC[c_]; t = 12 * s_ + C.harvest[u_] - 1; r = CU_.RATE[t]; R_ = [C.price[(u_, t + k)] / C.price[(u_, t)] for k in range(9)]; now = [float(CU_.net(R_[k], k, r)) for k in range(9)]
+    q_ = (lambda o, h: C.ratios('median', u_, o, h) * discount30(eUS[c_], o, h, g)) if way == 'one number' else (lambda o, h: C.ratios(way, u_, o, h))
+    return rule30(now, lambda k, j: CU_.net(R_[k] * q_(t + k, j - k), j, r), g)
+for g in (1, 2, 4):
+    for w in ('median', 'recal', 'pr36', 'raw'):
+        a = ur_[('ens', 'B', 'base', str(g), w)]; chk(f'v1.30 U.S., gamma {g}, {w}: sales that are not the registered ones', sum(keptU[(w, g)][k][0] != v[1] or abs(keptU[(w, g)][k][1] - v[0]) > 1e-7 for k, v in a.items()), 0, tol=0.5)
+far30 = sum(us30(w, k, g)[0] != keptU[(w, g)][k][0] for w, g in (('median', 3), ('recal', 3), ('pr36', 3), ('one number', 3), ('recal', 5), ('pr36', 5), ('one number', 5), ('one number', 2), ('one number', 4)) for k in keptU[(w, g)]); chk('v1.30 U.S.: sale months that differ between the two programs, of 15,912', far30, 0, tol=1.5)
+yPK = lambda f_: [mv([f_[c] for c in cells if c[1] == s_]) for s_ in S]; K30 = {'Pakistan': (UV30, {k: d for k, d in P30.items()}, yPK), 'U.S.': (UU30, keptU, yearly_us)}
+def tail30(d, w_):                                                                # weighted worst fifth and standard deviation
+    left, tot = 0.2, 0.0
+    for v, k in sorted((z[1], k) for k, z in d.items()):
+        t = min(left, w_[k]); tot += t * v; left -= t
+        if left <= 0: break
+    m = sum(w_[k] * z[1] for k, z in d.items()); return 100 * (tot / 0.2 - 1), 100 * math.sqrt(sum(w_[k] * (z[1] - m) ** 2 for k, z in d.items()))
+wPK = {c: 1 / (13 * nm29[c]) for c in cells}; wUS = {k: 1 / (42 * 3 * n29[(k[0], k[2])]) for k in keys29}
+for land, (J30, D30, yr) in K30.items():
+    y30 = {}
+    for g in G30:
+        t = J30['gamma'][str(g)]
+        for lab, a_, b_ in CON30:
+            a, b2 = D30[(a_, g)], D30[(b_, g)]; x = yr({k: 100 * (u30(a[k][1], g) - u30(b2[k][1], g)) for k in a}); m = yr({k: 100 * (a[k][1] - b2[k][1]) for k in a}); y30[(lab, g)] = [0.0 if abs(v) < 1e-9 else v for v in x]
+            chk(f'v1.30 {land}, gamma {g}, {lab}: utility', mv(x), t['utility'][lab]['mean'], tol=1e-4); chk(f'v1.30 {land}, gamma {g}, {lab}: money', mv(m), t['money'][lab]['mean'], tol=1e-4)
+            chk(f'v1.30 {land}, gamma {g}, {lab}: earlier', sum(a[k][0] < b2[k][0] for k in a), t['months'][lab]['earlier'], tol=0.5); chk(f'v1.30 {land}, gamma {g}, {lab}: later', sum(a[k][0] > b2[k][0] for k in a), t['months'][lab]['later'], tol=0.5)
+            if any(y30[(lab, g)]):
+                if land == 'Pakistan': ends = SCM.interval(y30[(lab, g)]); key_, tol_ = 'ci90', 3e-3
+                else: e1, e2 = CU_.intervals(y30[(lab, g)]); ends = [min(e1[0], e2[0]), max(e1[1], e2[1])]; key_, tol_ = 'wide90', 0.03 + 0.03 * abs(t['utility'][lab]['wide90'][1])
+                for i_ in (0, 1): chk(f'v1.30 {land}, gamma {g}, {lab}: end {i_}', ends[i_], t['utility'][lab][key_][i_], tol=tol_)
+            q_ = sum(y30[(lab, g)]); n_ = len(x); two = [(q_ - x[i_] - x[j_]) / (n_ - 2) for i_ in range(n_) for j_ in range(i_)]; chk(f'v1.30 {land}, gamma {g}, {lab}: lowest mean without two harvests', min(two), t['utility'][lab]['without two harvests'][0], tol=1e-4); chk(f'v1.30 {land}, gamma {g}, {lab}: highest', max(two), t['utility'][lab]['without two harvests'][1], tol=1e-4)
+        for w in ('median', 'recal', 'pr36', 'raw', 'one number'):
+            tl, sd = tail30(D30[(w, g)], wPK if land == 'Pakistan' else wUS); chk(f'v1.30 {land}, gamma {g}, {w}: worst fifth', tl, t['tails'][w]['worst fifth'], tol=1e-4); chk(f'v1.30 {land}, gamma {g}, {w}: standard deviation', sd, t['tails'][w]['sd'], tol=1e-4)
+            chk(f'v1.30 {land}, gamma {g}, {w}: utility over a harvest sale', mv(yr({k: 100 * u30(z[1], g) for k, z in D30[(w, g)].items()})), t['over a harvest sale'][w]['utility']['mean'], tol=1e-4)
+    # one test over all five values: the signs of whole harvests change together
+    np_ = np30; S_ = np_.array(list(itertools.product((1.0, -1.0), repeat=13))) if land == 'Pakistan' else np_.vstack([np_.ones(42), np_.random.default_rng(99).choice([-1.0, 1.0], size=(199999, 42))])
+    for lab in ('D - M', 'R - M', 'R - D', 'S - M'):
+        Y = np_.array([y30[(lab, g)] for g in G30 if any(y30[(lab, g)])]).T; n_ = len(Y); M30 = S_ @ Y / n_; T30 = M30 / np_.sqrt(((Y ** 2).sum(0) - n_ * M30 ** 2) / (n_ - 1) / n_); t = J30['one test over gamma 1 to 5'][lab]
+        if Y.shape[1] == 5: chk(f'v1.30 {land}, one test over gamma, {lab}: p, average', float((T30.mean(1) >= T30[0].mean() - 1e-9).mean()), t['p, average'], tol=0.004); chk(f'v1.30 {land}, one test over gamma, {lab}: p, largest', float((T30.max(1) >= T30[0].max() - 1e-9).mean()), t['p, largest'], tol=0.004)
+    for g in ('2', '4'):
+        for lab in ('D - M', 'R - M', 'R - D'):
+            x = y30[(lab, int(g))]; i_ = max(range(len(x)), key=lambda z: abs(x[z] - mv(x))); o = J30['parts'][g][lab]; chk(f'v1.30 {land}, gamma {g}, {lab}: without the harvest farthest from the mean', mv(x[:i_] + x[i_ + 1:]), o['without the harvest farthest from the mean']['mean'], tol=1e-4)
+            if land == 'U.S.':
+                chk(f'v1.30 U.S., gamma {g}, {lab}: 1984 to 2004', mv(x[:21]), o['1984 to 2004']['mean'], tol=1e-4); chk(f'v1.30 U.S., gamma {g}, {lab}: 2005 to 2025', mv(x[21:]), o['2005 to 2025']['mean'], tol=1e-4); a_, b_ = {c30[0]: c30[1:] for c30 in CON30}[lab]
+                for c_ in CR_: chk(f'v1.30 U.S., gamma {g}, {lab}: {c_}', mv(yearly_us({k: 100 * (u30(D30[(a_, int(g))][k][1], int(g)) - u30(D30[(b_, int(g))][k][1], int(g))) for k in keys29 if k[0] == c_}, (c_,))), o[c_]['mean'], tol=1e-4)
+# benchmarks without a forecast, the spread times a factor, the noise level and the score of a normal distribution
+def path30(key):
+    if len(key) == 2: may = SCM.month(f'{key[1]}-05'); return [float(SCM.net(SCM.price[(key[0], may + k)] / SCM.price[(key[0], may)], k, SCM.policy[may] + 0.05)) for k in range(9)]
+    C = usC[key[0]]; t = 12 * key[2] + C.harvest[key[1]] - 1; return [float(CU_.net(C.price[(key[1], t + k)] / C.price[(key[1], t)], k, CU_.RATE[t])) for k in range(9)]
+for land, (J30, D30, yr) in K30.items():
+    V30 = {k: path30(k) for k in D30[('median', 2)]}
+    for name, f_ in (('thirds', lambda v: (v[0] + v[4] + v[8]) / 3), ('equal parts', lambda v: sum(v) / 9)):
+        for g in G30: chk(f'v1.30 {land}, {name}, gamma {g}: utility', mv(yr({k: 100 * u30(f_(v), g) for k, v in V30.items()})), J30['gamma'][str(g)]['benchmarks'][name]['over a harvest sale']['utility']['mean'], tol=1e-4)
+        chk(f'v1.30 {land}, {name}: money', mv(yr({k: 100 * (f_(v) - 1) for k, v in V30.items()})), J30['gamma']['2']['benchmarks'][name]['over a harvest sale']['money']['mean'], tol=1e-4)
+cal30 = {(c_, u_, s_): V[1] for (c_, u_, s_), V in {k: (0, path30(k)[US_['all crops']['calendar']['month_by_season'][k[0]][str(k[2])]]) for k in keys29}.items()}
+for g in G30: chk(f'v1.30 U.S., best past month, gamma {g}: utility', mv(yearly_us({k: 100 * u30(v, g) for k, v in cal30.items()})), UU30['gamma'][str(g)]['benchmarks']['best past month']['over a harvest sale']['utility']['mean'], tol=1e-4)
+lagM = ur_[('ens', 'B', 'lag', '2', 'median')]; chk('v1.30 U.S., median a month before over the best past month', mv(yearly_us({k: 100 * (lagM[k][0] - cal30[k]) for k in keys29})), UU30['median a month before the sale']['best past month']['money']['mean'], tol=1e-4); chk('v1.30 U.S., median a month before over a harvest sale', mv(yearly_us({k: 100 * (lagM[k][0] - 1) for k in keys29})), UU30['median a month before the sale']['harvest sale']['money']['mean'], tol=1e-4)
+def wide30(m, s_, g, c30):
+    may = SCM.month(f'{s_}-05'); r = SCM.policy[may] + 0.05; R_ = [SCM.price[(m, may + k)] / SCM.price[(m, may)] for k in range(9)]
+    def later(k, j): q = SCM.np.round(SCM.Q[(m, may + k, j - k)], 5); return SCM.net(R_[k] * SCM.np.exp(SCM.hundred(q[9] + c30 * (q - q[9]))), j, r)
+    return rule30([float(SCM.net(R_[k], k, r)) for k in range(9)], later, g)
+for c30 in (0.5, 1.25, 2):
+    for g in (2, 4): d = {c: wide30(*c, g, c30) for c in cells}; chk(f'v1.30 Pakistan, spread times {c30}, gamma {g}', mv(yPK({c: 100 * (u30(d[c][1], g) - u30(P30[("median", g)][c][1], g)) for c in cells})), UV30['spread'][f'{c30:g}'][str(g)]['mean'], tol=1e-4)
+rng30 = np30.random.default_rng(5); sh30 = []
+for _ in range(60):
+    e30 = {}; n30 = lambda key: e30.setdefault(key, float(rng30.normal(0, 0.01)))
+    def shifted(m, s_):
+        may = SCM.month(f'{s_}-05'); r = SCM.policy[may] + 0.05; R_ = [SCM.price[(m, may + k)] / SCM.price[(m, may)] for k in range(9)]
+        return rule30([float(SCM.net(R_[k], k, r)) for k in range(9)], lambda k, j: SCM.net(R_[k] * math.exp(n30((m, may + k))) * SCM.ratios('recal', m, may + k, j - k), j, r), 2)
+    d = {c: shifted(*c) for c in cells}; b2 = P30[('recal', 2)]; sh30.append((100 * mv(yPK({c: float(d[c][0] != b2[c][0]) for c in cells})), 100 * mv(yPK({c: abs(d[c][1] - b2[c][1]) for c in cells}))))
+chk('v1.30 Pakistan, noise of one percent, other draws: percent that differ', mv([x[0] for x in sh30]), UV30['noise']['0.01']['different, percent'], tol=3); chk('v1.30 Pakistan, noise of one percent, other draws: gross', mv([x[1] for x in sh30]), UV30['noise']['0.01']['gross'], tol=0.35)
+for land, (J30, D30, yr) in K30.items():
+    a, b2 = D30[('pr36', 2)], D30[('recal', 2)]; chk(f'v1.30 {land}, R - D next to the noise: percent that differ', 100 * mv(yr({k: float(a[k][0] != b2[k][0]) for k in a})), J30['noise']['R - D']['different, percent'], tol=1e-4); chk(f'v1.30 {land}, R - D next to the noise: gross', 100 * mv(yr({k: abs(a[k][1] - b2[k][1]) for k in a})), J30['noise']['R - D']['gross'], tol=1e-4)
+g3 = np30.random.default_rng(3).standard_normal(400000)
+for c30, v in UU30['score of a normal distribution over its median, percent better'].items():                # simulated instead of computed
+    z30 = [st_.NormalDist().inv_cdf(p_) for p_ in SCM.LEVELS]; s30 = mv([2 * float(np30.mean(np30.maximum(p_ * (g3 - float(c30) * z), (p_ - 1) * (g3 - float(c30) * z)))) for p_, z in zip(SCM.LEVELS, z30)]); chk(f'v1.30 score of a normal distribution with {c30} times the right spread', 100 * (1 - s30 / float(np30.mean(np30.abs(g3)))), v, tol=0.3)
+
 print('\nALL MATCH' if ok_all and all(ok_all) else '\nSOME MISMATCH', f'({sum(ok_all)}/{len(ok_all)})')
 if not ok_all or not all(ok_all):                              # since v1.27 a failed check, or no check at all, stops run_all.sh
     raise SystemExit(1)

@@ -1,12 +1,12 @@
 comparison,sample,mean_pp,lower_90,upper_90
 Recent errors minus the distribution (main test),"Pakistan, eleven models",2.23535,-1.38376,6.00265
-Recent errors minus the distribution (main test),"Pakistan, seven models, own inputs",1.60763,-0.350103,3.82203
+Recent errors minus the distribution (main test),"Pakistan, seven models, original inputs",1.60763,-0.350103,3.82203
 Recent errors minus the distribution (main test),"Pakistan, seven models, U.S. inputs",1.50927,0.226415,2.67474
 Recent errors minus the distribution (main test),"United States, seven models",-0.0378959,-0.492923,0.411723
 Recent errors minus the distribution (main test),wheat alone,-0.553356,-1.10377,-0.0436055
 Recent errors minus the distribution (main test),corn alone,0.375054,-0.400016,1.23634
 Recent errors minus the distribution (main test),soybeans alone,0.0646137,-0.901475,0.960676
 Distribution minus the median (H1 and U1),"Pakistan, eleven models",-0.362975,-2.47723,1.75818
-Distribution minus the median (H1 and U1),"Pakistan, seven models, own inputs",-0.126426,-0.39003,0.0978187
+Distribution minus the median (H1 and U1),"Pakistan, seven models, original inputs",-0.126426,-0.39003,0.0978187
 Distribution minus the median (H1 and U1),"Pakistan, seven models, U.S. inputs",-0.376864,-1.21251,0.346919
 Distribution minus the median (H1 and U1),"United States, seven models",-0.0110698,-0.351219,0.309618
