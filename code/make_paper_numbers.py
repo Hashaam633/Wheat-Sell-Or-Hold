@@ -54,6 +54,10 @@ for c in ['Lahore', 'Multan', 'Peshawar']:
     j = pd.concat([a, b], axis=1, keys=['w', 'p']).dropna()
     cmp[c] = dict(premium_pct=r(100 * (j.w / j.p - 1).mean()), corr_dlog=r(np.log(j).diff().corr().iloc[0, 1]), months=len(j))
 N['data']['wfp_vs_pbs'] = cmp
+_w = pd.read_csv(DERIVED + 'pbs_wholesale_wheat.csv'); N['data']['wfp_vs_pbs_all_months'] = {}         # every month that both sources publish, also before the gaps that end the series of the models
+for c in ['Lahore', 'Multan', 'Peshawar']:
+    j = pd.concat([panel[panel.unique_id == f'wfp_wheat_{c}'].set_index('ym').y, _w[_w.market == c].assign(ym=lambda d: pd.PeriodIndex(d.month, freq='M')).set_index('ym').rs40], axis=1, keys=['w', 'p']).dropna()
+    N['data']['wfp_vs_pbs_all_months'][c] = dict(mean=r(100 * (j.w / j.p - 1).mean()), median=r(100 * (j.w / j.p - 1).median()), months=len(j))
 rep = {}
 for c in ['Lahore', 'Multan', 'Karachi', 'Peshawar', 'Quetta']:
     s = panel[panel.unique_id == f'wfp_wheat_{c}'].y.reset_index(drop=True)
@@ -506,6 +510,9 @@ N['us_years']['rows'] = recs(pd.read_csv(B + '../external_us/results/us_years.cs
 for k_ in ('same_inputs', 'carry'):
     N[k_] = json.load(open(B + k_ + '.json'))
 N['us_carry'] = json.load(open(B + '../external_us/results/us_carry.json'))
+# ---------------------------------------------------------------- v1.30: after three reviews of v1.29 (docs/analysis_spec_v1.30.md)
+N['utility'] = json.load(open(B + 'utility_value.json'))
+N['us_utility'] = json.load(open(B + '../external_us/results/us_utility.json'))
 # status of the registered 2026 decisions at the registration cutoff, by forecaster and form (sold before the cutoff or still open)
 _st = json.load(open(B + 'prospective_2026_registration.json'))['status']
 N['prospective_2026_status'] = {f"{m}|{f}": {k: sum(1 for x in _st if x['model'] == m and x['form'] == f and x['status'] == k) for k in ['sold', 'open']}

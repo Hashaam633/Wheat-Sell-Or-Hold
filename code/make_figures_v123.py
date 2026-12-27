@@ -1,10 +1,12 @@
 """
-Main-text figures 1, 3, 4, 5 and 6 (figure 2 comes from make_figures_v3.py) and three supplement figures. Data: results of the scripts named in each part.
+The six main-text figures and three supplement figures (the figure of scores and coverage by model, in the supplement since v1.30, comes from make_figures_v3.py).
+Data: results of the scripts named in each part.
   fig1_prices.png              prices, support price and world price; the policy events of 2024-2026 by date
-  fig3_value_by_season.png     calibration and value (a); the 13 season differences of the two main comparisons (b)
-  fig4_sixty_market_seasons.png the same 60 market-seasons: sale month and value (rule B) and shortfall below cost (rule SF), three ways of advice
-  fig_us_test.png              figure 5 (6 in v1.26 and v1.27): the registered U.S. test by harvest year, and next to the Pakistani estimates (external_us/results)
-  fig_gains_and_losses.png     figure 6 since v1.28: how often and how far two ways of advice differ, and where their gains and losses cancel (gross_net.py, us_gross_net.py)
+  fig3_value_by_season.png     figure 2: calibration and value (a); the 13 season differences of the two main comparisons (b)
+  fig4_sixty_market_seasons.png figure 3: the same 60 market-seasons: sale month and value (rule B) and shortfall below cost (rule SF), three ways of advice
+  fig_us_test.png              figure 4: the registered U.S. test by harvest year, and next to the Pakistani estimates (external_us/results)
+  fig_risk_aversion.png        figure 5 (new in v1.30): the value of a description of risk to farmers with different risk aversion (utility_value.py, us_utility.py)
+  fig_gains_and_losses.png     figure 6: how often and how far two ways of advice differ, and where their gains and losses cancel (gross_net.py, us_gross_net.py)
   fig5_m5_by_season.png        supplement since v1.28: M5 and its ablations minus SARIMA, with the share of two harvests
   fig6_guarantee_value.png     supplement since v1.26: what a price guarantee was worth in the forecasts, and the hypothetical shortfall
   figs_gap_by_harvest.png      supplement: the gap to the world price in May and what M5 did and earned, by harvest (v1.23)
@@ -102,7 +104,7 @@ def figure3():
     for s in (2024, 2025):
         b.axhspan(y[S.index(s)] - 0.45, y[S.index(s)] + 0.45, color='#efeee9', lw=0, zorder=0)
     b.set_xlabel('Mean realized value, points of the May price'); b.legend(fontsize=7, loc='upper center', bbox_to_anchor=(0.45, -0.2), handletextpad=0.3); title(b, 'b', 'The 13 season differences')
-    data('figure3a_calibration_value', CV[['model', 'recal', 'regime', 'cov80', 'gap_pp']]); data('figure3b_season_differences', pd.DataFrame({'season': S, 'distribution_minus_median_pp': h1, 'recent_errors_minus_distribution_pp': pr}))
+    data('figure2a_calibration_value', CV[['model', 'recal', 'regime', 'cov80', 'gap_pp']]); data('figure2b_season_differences', pd.DataFrame({'season': S, 'distribution_minus_median_pp': h1, 'recent_errors_minus_distribution_pp': pr}))
     fig.tight_layout(); fig.savefig(OUT + 'fig3_value_by_season.png'); return fig
 
 
@@ -158,7 +160,7 @@ def figure4():
                 q = [v for (u, t), v in pos.items() if t == s]; ax.axvspan(min(q) - 0.95, max(q) + 0.95, color='#f4f3ef', lw=0, zorder=0)
     b.set_xticks([mid[s] for s in seasons]); b.set_xticklabels([str(s) for s in seasons]); [ax.tick_params(axis='x', length=0) for ax in (a, v, b)]; b.set_xlim(-1, x + 1.6)
     kind_of = {(q.unique_id, q.season): (q.pattern, q.r_minus_d) for q in T3.itertuples()}
-    data('figure4_sixty_market_seasons', pd.DataFrame([dict(market=u_.replace('wfp_wheat_', ''), season=s_, whose_month_differs=kind_of.get((u_, s_), ('none', 0.0))[0], recent_errors_minus_distribution_pp=kind_of.get((u_, s_), ('none', 0.0))[1], **{f'sale_month_{w}': MONTHS[int(K.loc[(u_, s_), w])] for w in ways},
+    data('figure3_sixty_market_seasons', pd.DataFrame([dict(market=u_.replace('wfp_wheat_', ''), season=s_, whose_month_differs=kind_of.get((u_, s_), ('none', 0.0))[0], recent_errors_minus_distribution_pp=kind_of.get((u_, s_), ('none', 0.0))[1], **{f'sale_month_{w}': MONTHS[int(K.loc[(u_, s_), w])] for w in ways},
                                                             **{f'shortfall_pct_{w}': 100 * max(R[w].loc[(u_, s_)].b - R[w].loc[(u_, s_)].V, 0) for w in ways}, **{f'fallback_{w}': bool(R[w].loc[(u_, s_)].any_fallback) for w in ways}) for u_, s_ in pos]))
     fig.tight_layout(); fig.savefig(OUT + 'fig4_sixty_market_seasons.png'); return fig
 
@@ -195,7 +197,7 @@ def figure6():
     h, lb = axes[0].get_legend_handles_labels(); o = [lb.index(x) for x in ('Transfer: support price above the expected price', 'Insurance: pays only because the price is uncertain', 'Value with the median forecast alone', 'Hypothetical shortfall at the May price, full access')]
     fig.legend([h[i] for i in o], [lb[i] for i in o], fontsize=7.5, loc='upper center', ncol=2, handletextpad=0.4, columnspacing=1.2, bbox_to_anchor=(0.5, 1.0))
     axes[1].set_xticks([at[y] for y in years + [2027]]); axes[1].set_xticklabels([str(y) for y in years + [2027]]); axes[1].set_xlabel('Harvest year')
-    data('figure6_guarantee_value', SV[SV.lead.isin(['aug', 'apr'])].rename(columns={'season': 'harvest', 'point': 'value_at_median_pct', 'realized': 'hypothetical_shortfall_pct', 'transfer': 'transfer_pct', 'insurance': 'insurance_pct'})[['lead', 'harvest', 'transfer_pct', 'insurance_pct', 'value_at_median_pct', 'hypothetical_shortfall_pct']])
+    data('figureS_guarantee_value', SV[SV.lead.isin(['aug', 'apr'])].rename(columns={'season': 'harvest', 'point': 'value_at_median_pct', 'realized': 'hypothetical_shortfall_pct', 'transfer': 'transfer_pct', 'insurance': 'insurance_pct'})[['lead', 'harvest', 'transfer_pct', 'insurance_pct', 'value_at_median_pct', 'hypothetical_shortfall_pct']])
     fig.tight_layout(rect=(0, 0, 1, 0.91)); fig.savefig(OUT + 'fig6_guarantee_value.png'); return fig
 
 
@@ -220,7 +222,7 @@ def figure_us():
     v1.29: a third Pakistani row with the inputs of the U.S. test for the two tree models; the comparison U2 is in the table only."""
     U = json.load(open(B + '../external_us/results/us_results.json')); K = json.load(open(B + '../external_us/results/bridge_pakistan.json')); A = U['all crops']; P = A['primary']
     S = json.load(open(B + 'same_inputs.json'))['contrasts']['seven']['A']                          # v1.29: the seven model families with the inputs of the U.S. test
-    pk = lambda q, r: [(f'Pakistan, {n}', 'pk', K[k][q]['mean']['mean'], *K[k][q]['mean']['ci90']) for n, k in (('eleven models', 'eleven models (paper)'), ('seven models, own inputs', 'seven price-only models'))] + [('Pakistan, seven models, U.S. inputs', 'pk', S[r]['mean'], *S[r]['ci90'])]
+    pk = lambda q, r: [(f'Pakistan, {n}', 'pk', K[k][q]['mean']['mean'], *K[k][q]['mean']['ci90']) for n, k in (('eleven models', 'eleven models (paper)'), ('seven models, original inputs', 'seven price-only models'))] + [('Pakistan, seven models, U.S. inputs', 'pk', S[r]['mean'], *S[r]['ci90'])]
     us = lambda lab, d, kind='us': (lab, kind, d['mean'], *d['wide90']); crops = [us(f'     {c} alone', U[c]['primary'], 'crop') for c in ('wheat', 'corn', 'soybeans')]
     G = [('Recent errors minus the distribution (main test)', pk('pr36 - recal', 'R - D') + [us('United States, seven models', P)] + crops),
          ('Distribution minus the median (H1 and U1)', pk('recal - median', 'D - M') + [us('United States, seven models', A['secondary']['S1'])])]
@@ -240,31 +242,57 @@ def figure_us():
         y -= 0.45
     b.set_ylim(y + 0.7, 0.8); b.set_xlim(-3, 6.4); b.set_yticks([]); b.grid(False); b.grid(True, axis='x'); b.spines['left'].set_visible(False); b.set_xlabel('Points of the harvest price')
     b.set_title('(b) Pakistan, 13 harvests, and the United States, 42 harvests', fontsize=8.5, color=C['ink'], loc='left', x=LX); b.text(1.12, 0, 'gray band: margin of one point', fontsize=7, color=C['ink2'], ha='left', va='center', bbox=dict(facecolor='white', edgecolor='none', pad=1.2))
-    data('figure5_us_test_by_harvest', pd.DataFrame({'harvest': yr, 'recent_errors_minus_distribution_pp': d})); data('figure5_us_test_intervals', pd.DataFrame(rows, columns=['comparison', 'sample', 'mean_pp', 'lower_90', 'upper_90']))
+    data('figure4_us_test_by_harvest', pd.DataFrame({'harvest': yr, 'recent_errors_minus_distribution_pp': d})); data('figure4_us_test_intervals', pd.DataFrame(rows, columns=['comparison', 'sample', 'mean_pp', 'lower_90', 'upper_90']))
     fig.subplots_adjust(left=0.07, right=0.985, top=0.957, bottom=0.085, hspace=0.27); q = b.get_position(); b.set_position([L, q.y0, WD, q.height]); fig.savefig(OUT + 'fig_us_test.png'); return fig
+
+
+def figure_risk():
+    """What a description of risk is worth to a farmer who is scored by the utility that he decides by, for risk aversion 1 to 5 (a, b), and the worst fifth of the sales (c)."""
+    U, K = json.load(open(B + '../external_us/results/us_utility.json')), json.load(open(B + 'utility_value.json')); g = np.arange(1, 6); rows = []
+    ways = [('D - M', 'recal', 'full distribution', C['blue'], 'o'), ('R - M', 'pr36', 'median with recent errors', C['aqua'], 's'), ('S - M', 'one number', 'median with a risk discount', C['orange'], 'D')]
+    fig, ax = plt.subplots(1, 3, figsize=(W, 2.75), gridspec_kw={'width_ratios': [1.1, 1.1, 1], 'wspace': 0.3})
+    for q, J, where, key, lim in ((ax[0], U, 'United States', 'wide90', (-1.5, 3.6)), (ax[1], K, 'Pakistan', 'ci90', (-4.4, 6.9))):
+        q.axhline(0, color=C['grey'], lw=0.8, zorder=1)
+        for i, (lab, w, name, col, mk) in enumerate(ways):
+            o = [J['gamma'][str(x)]['utility'][lab] for x in g]; x = g + (i - 1) * 0.17; m = np.array([v['mean'] for v in o]); e = np.array([v[key] for v in o])
+            q.vlines(x, e[:, 0], e[:, 1], color=col, lw=1.0, alpha=0.75, zorder=2); q.plot(x, m, ls='', marker=mk, ms=4.6 if mk != 'D' else 4.0, color=col, zorder=4)
+            rows += [{'panel': where, 'risk_aversion': int(a), 'way': name, 'gain_over_the_median_in_utility_pp': v['mean'], 'lower_90': v[key][0], 'upper_90': v[key][1], 'gain_in_average_revenue_pp': J['gamma'][str(a)]['money'][lab]['mean']} for a, v in zip(g, o)]
+        q.plot(g, [J['gamma'][str(x)]['money']['D - M']['mean'] for x in g], color=C['ink2'], lw=1.0, ls=(0, (4, 2)), zorder=3)
+        q.set_xticks(g); q.set_xlim(0.55, 5.45); q.set_ylim(*lim); q.set_xlabel('Relative risk aversion'); q.grid(False, axis='x')
+    ax[0].set_ylabel('Gain over the median, points'); title(ax[0], 'a', 'United States, 42 harvests'); title(ax[1], 'b', 'Pakistan, 13 harvests')
+    q = ax[2]
+    for w, name, col, mk in [('median', 'median treated as certain', C['ink2'], None)] + [(w, n, c, m) for _, w, n, c, m in ways]:
+        v = [U['gamma'][str(x)]['tails'][w]['worst fifth'] for x in g]; q.plot(g, v, color=col, lw=1.2, marker=mk, ms=4.0, zorder=3); rows += [{'panel': 'United States, worst fifth of sales', 'risk_aversion': int(a), 'way': name, 'mean_over_a_harvest_sale_pp': x} for a, x in zip(g, v)]
+    q.set_xticks(g); q.set_xlim(0.55, 5.45); q.set_ylim(-12.5, 0); q.set_xlabel('Relative risk aversion'); q.set_ylabel('Points over a sale at harvest'); q.grid(False, axis='x'); title(q, 'c', 'U.S., worst fifth of sales')
+    h = [plt.Line2D([], [], color=c, marker=m, ms=4.6, lw=1.0) for _, _, _, c, m in ways] + [plt.Line2D([], [], color=C['ink2'], lw=1.0, ls=(0, (4, 2))), plt.Line2D([], [], color=C['ink2'], lw=1.2)]
+    fig.legend(h, [n for _, _, n, _, _ in ways] + ['full distribution, average revenue (a, b)', 'median treated as certain (c)'], loc='lower center', bbox_to_anchor=(0.5, -0.01), ncol=3, fontsize=7.4, handlelength=1.8, columnspacing=1.6, labelspacing=0.35)
+    data('figure5_risk_aversion', pd.DataFrame(rows)); fig.subplots_adjust(left=0.075, right=0.99, top=0.91, bottom=0.31); fig.savefig(OUT + 'fig_risk_aversion.png'); return fig
 
 
 def figure_same_average():
     """Two ways of using one forecast, compared sale by sale: how often they differ (a), how far (b), gains and losses (c), and where the gross difference cancels (d)."""
     K = json.load(open(B + 'gross_net.json'))['comparisons']; U = json.load(open(B + '../external_us/results/us_gross_net.json'))['comparisons']; us = lambda k: U[k]['states, crops, harvests']
-    G = [('Distribution minus median', [('Pakistan, eleven models', K['D - M, eleven']), ('Pakistan, seven models', K['D - M, seven']), ('United States, seven models', us('D - M'))]),
-         ('Recent errors minus distribution', [('Pakistan, eleven models', K['R - D, eleven']), ('Pakistan, seven models', K['R - D, seven']), ('United States, seven models', us('R - D'))])]
+    noise = {'Pakistan, eleven models': json.load(open(B + 'utility_value.json'))['noise']['0.01'], 'United States, seven models': json.load(open(B + '../external_us/results/us_utility.json'))['noise']['0.01']}   # v1.30: a random shift of one percent
+    G = [('Distribution minus median', [('Pakistan, eleven models', K['D - M, eleven']), ('Pakistan, seven (original inputs)', K['D - M, seven']), ('United States, seven models', us('D - M'))]),
+         ('Recent errors minus distribution', [('Pakistan, eleven models', K['R - D, eleven']), ('Pakistan, seven (original inputs)', K['R - D, seven']), ('United States, seven models', us('R - D'))])]
     ramp = {'unique_id': ('#c5e3d6', 'markets of a harvest (U.S.: states of a crop)'), 'crop': ('#7dbd9f', 'crops of a harvest'), 'season': ('#2f7f5f', 'harvests')}
-    fig, ax = plt.subplots(1, 4, figsize=(W, 3.1), gridspec_kw={'width_ratios': [0.58, 0.58, 1.18, 1.12], 'wspace': 0.14}); a, b, c, e = ax; y, rows, num = 0.0, [], lambda v, d=1: f'{v:.{d}f}'.replace('-', '−')
+    fig, ax = plt.subplots(1, 4, figsize=(W, 3.35), gridspec_kw={'width_ratios': [0.58, 0.58, 1.18, 1.12], 'wspace': 0.14}); a, b, c, e = ax; y, rows, num = 0.0, [], lambda v, d=1: f'{v:.{d}f}'.replace('-', '−')
     for head, group in G:
         a.text(-2.47, y, head, transform=a.get_yaxis_transform(), fontsize=8, color=C['ink'], va='center', ha='left'); y -= 0.92
         for lab, o in group:
             a.text(-2.38, y, lab, transform=a.get_yaxis_transform(), fontsize=7.5, color=C['ink2'], va='center', ha='left')
             for q, v, d in ((a, o['weighted_share_changed_pct'], 0), (b, o['gross_when_changed'], 1)):
                 q.plot([0, v], [y, y], color=C['light'], lw=1.2, zorder=2); q.plot([v], [y], 'o', ms=4.6, color=C['ink2'], zorder=3); q.text(v, y + 0.2, num(v, d), fontsize=7.5, color=C['ink'], va='bottom', ha='center')
+            if lab in noise:
+                [q.plot([v, v], [y - 0.36, y + 0.2 if q is a else y + 0.36], color=C['orange'], lw=1.6, zorder=2.5, solid_capstyle='butt') for q, v in ((a, noise[lab]['different, percent']), (e, noise[lab]['gross']))]
             c.barh(y, o['gains'], height=0.5, color=C['blue'], zorder=2); c.barh(y, o['losses'], height=0.5, color=C['light'], zorder=2); c.plot([o['net']], [y], 'D', ms=4.2, color=C['ink'], mec='white', mew=0.6, zorder=4)
             c.text(o['gains'] + 0.1, y, f"{o['net']:+.2f}".replace('-', '−'), fontsize=7.5, color=C['ink'], va='center', ha='left')
             left = 0.0
             for k, (col, _) in ramp.items():
                 v = o['cancels'].get(k, 0.0); e.barh(y, v, left=left, height=0.5, color=col, zorder=2); left += v
-            e.barh(y, abs(o['net']), left=left, height=0.5, color=C['ink'], zorder=2); e.text(o['gross'] + 0.08, y, num(o['gross'], 2), fontsize=7.5, color=C['ink'], va='center', ha='left')
+            e.barh(y, abs(o['net']), left=left, height=0.5, color=C['ink'], zorder=2); e.text(max(o['gross'], noise[lab]['gross'] if lab in noise else 0) + 0.1, y, num(o['gross'], 2), fontsize=7.5, color=C['ink'], va='center', ha='left')
             rows.append({'comparison': head, 'sample': lab, 'sales': o['sales'], 'sales_that_differ': o['changed'], 'share_that_differs_pct': o['weighted_share_changed_pct'], 'distance_when_different_pp': o['gross_when_changed'], 'gains_pp': o['gains'], 'losses_pp': o['losses'],
-                         'net_pp': o['net'], 'gross_pp': o['gross'], 'cancels_between_markets_or_states_pp': o['cancels']['unique_id'], 'cancels_between_crops_pp': o['cancels'].get('crop'), 'cancels_between_harvests_pp': o['cancels']['season']}); y -= 0.92
+                         'net_pp': o['net'], 'gross_pp': o['gross'], 'random_shift_of_1_percent_differs_pct': noise.get(lab, {}).get('different, percent'), 'random_shift_of_1_percent_gross_pp': noise.get(lab, {}).get('gross'), 'cancels_between_markets_or_states_pp': o['cancels']['unique_id'], 'cancels_between_crops_pp': o['cancels'].get('crop'), 'cancels_between_harvests_pp': o['cancels']['season']}); y -= 0.92
         y -= 0.3
     for q in ax:
         q.set_ylim(y + 0.75, 0.45); q.set_yticks([]); q.grid(False); q.grid(True, axis='x'); q.spines['left'].set_visible(False)
@@ -272,16 +300,17 @@ def figure_same_average():
     title(a, 'a', 'How often'); title(b, 'b', 'How far'); title(c, 'c', 'Gains, losses and net'); title(e, 'd', 'Where they cancel')
     a.set_xlabel('Percent of sales', fontsize=7.5); [q.set_xlabel('Points', fontsize=7.5) for q in (b, c, e)]
     h = [plt.Rectangle((0, 0), 1, 1, color=C['blue']), plt.Rectangle((0, 0), 1, 1, color=C['light']), plt.Line2D([], [], marker='D', ls='', ms=4.2, color=C['ink'], mec='white', mew=0.6)]
-    fig.legend(h, ['gains', 'losses', 'net difference'], loc='upper left', bbox_to_anchor=(0.0, 0.178), fontsize=7.2, handlelength=1.1, handletextpad=0.5, labelspacing=0.3, borderaxespad=0.0, title='Panel c', title_fontsize=7.2, alignment='left')
+    fig.text(0.0, 0.012, 'Orange lines in panels a and d: the distribution against itself after a random shift of all its forecasts (standard deviation 1 percent).', fontsize=7.2, color=C['ink'])
+    fig.legend(h, ['gains', 'losses', 'net difference'], loc='upper left', bbox_to_anchor=(0.0, 0.215), fontsize=7.2, handlelength=1.1, handletextpad=0.5, labelspacing=0.3, borderaxespad=0.0, title='Panel c', title_fontsize=7.2, alignment='left')
     h = [plt.Rectangle((0, 0), 1, 1, color=col) for col, _ in ramp.values()] + [plt.Rectangle((0, 0), 1, 1, color=C['ink'])]
-    fig.legend(h, ['cancels between ' + s for _, s in ramp.values()] + ['is left: the net difference without its sign'], loc='upper right', bbox_to_anchor=(1.0, 0.178), fontsize=7.2, handlelength=1.1, handletextpad=0.5, labelspacing=0.3, borderaxespad=0.0, ncol=2, columnspacing=1.4, title='Panel d: part of the gross difference that', title_fontsize=7.2, alignment='left')
-    data('figure6_gains_and_losses', pd.DataFrame(rows)); fig.subplots_adjust(left=0.275, right=0.985, top=0.925, bottom=0.315); fig.savefig(OUT + 'fig_gains_and_losses.png'); return fig
+    fig.legend(h, ['cancels between ' + s for _, s in ramp.values()] + ['is left: the net difference without its sign'], loc='upper right', bbox_to_anchor=(1.0, 0.215), fontsize=7.2, handlelength=1.1, handletextpad=0.5, labelspacing=0.3, borderaxespad=0.0, ncol=2, columnspacing=1.4, title='Panel d: part of the gross difference that', title_fontsize=7.2, alignment='left')
+    data('figure6_gains_and_losses', pd.DataFrame(rows)); fig.subplots_adjust(left=0.275, right=0.985, top=0.93, bottom=0.345); fig.savefig(OUT + 'fig_gains_and_losses.png'); return fig
 
 
-FIGURES = {'fig1_prices': figure1, 'fig3_value_by_season': figure3, 'fig4_sixty_market_seasons': figure4, 'fig5_m5_by_season': figure5, 'fig6_guarantee_value': figure6, 'figs_gap_by_harvest': figure_gap, 'fig_us_test': figure_us, 'fig_gains_and_losses': figure_same_average}
+FIGURES = {'fig1_prices': figure1, 'fig3_value_by_season': figure3, 'fig4_sixty_market_seasons': figure4, 'fig5_m5_by_season': figure5, 'fig6_guarantee_value': figure6, 'figs_gap_by_harvest': figure_gap, 'fig_us_test': figure_us, 'fig_risk_aversion': figure_risk, 'fig_gains_and_losses': figure_same_average}
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); plt.rcParams.update(STYLE)
     for n, f in FIGURES.items():
         plt.close(f()); print(n, 'written')
     T = pd.read_csv(B + 'scores_by_tier_regime.csv'); T = T[(T.tier == 'primary') & (T.regime == 'All')].set_index('model'); base = [m for m in T.index if m + '+R' in T.index and m not in ('rw',) and not m.startswith(('chronos', 'timesfm'))]
-    data('figure2_accuracy_calibration', pd.DataFrame([dict(model=m, coverage80_as_issued=T.cov80[m], coverage80_recalibrated=T.cov80[m + '+R'], quantile_score_as_issued=T.qs[m], quantile_score_recalibrated=T.qs[m + '+R']) for m in base]))
+    data('figureS_accuracy_calibration', pd.DataFrame([dict(model=m, coverage80_as_issued=T.cov80[m], coverage80_recalibrated=T.cov80[m + '+R'], quantile_score_as_issued=T.qs[m], quantile_score_recalibrated=T.qs[m + '+R']) for m in base]))

@@ -4,7 +4,8 @@ Not one of the 21 registered files.
 
   1. the 21 registered files are those of the registered PDF: SHA-256 against registered_checksums.txt, which was copied from the section "Files and Checksums" of the PDF
   2. the four downloaded files are those that the run read: against results/input_checksums.txt, written before the run started
-  3. the stored results are those that the run wrote: against results/output_checksums.txt (the forecasts of the single models, 138 MB, are not stored)
+  3. the stored results are those that the run wrote: against results/output_checksums.txt (the forecasts of the single models, 138 MB, are not stored; since v1.30
+     any other missing file is an error, also a missing download)
   4. the events are in the right order: registration, first price file, start and end of the run
   5. in a copy with its git history: the commit from which the test ran holds the same 21 files
 What a person has to check on the page of the registration is printed at the end. Ends with an error code if something does not fit.
@@ -13,6 +14,7 @@ Output: results/evidence_trail.json
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
@@ -41,6 +43,11 @@ def compare(pairs):
     return out
 
 
+def missing(checks):
+    """Files that belong to the repository and are not there. Only the forecasts of the single models may be missing."""
+    return [f for part in checks for f, v in part.items() if v == 'not stored' and not re.fullmatch(r'external_us/results/us_forecasts_(wheat|corn|soybeans)\.csv\.gz', f)]
+
+
 def main():
     times = dict(line.split(' ', 1) for line in open(os.path.join(RES, 'run_times.txt')).read().strip().split('\n')); start, commit = times['started'].split(', code ')
     utc = lambda s: datetime.strptime(s.strip(), '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc).astimezone(PKT)
@@ -51,6 +58,7 @@ def main():
     there = git('cat-file', '-e', commit.strip() + '^{commit}').returncode == 0
     past = {f.strip(): sha(git('show', f'{commit.strip()}:{f.strip()}').stdout) == h for h, f in listed('registered_checksums.txt')} if there else {}
     bad = [f for k in ('registered files', 'downloaded files', 'results of the run') for f, v in J[k].items() if v == 'DIFFERENT'] + [f for f, ok in past.items() if not ok]
+    bad += [f'{f} is missing' for f in missing([J[k] for k in ('registered files', 'downloaded files', 'results of the run')])]
     bad += [] if all(a[1] < b[1] for a, b in zip(ev, ev[1:])) and len(J['registered files']) == 21 and set(J['registered files'].values()) == {'same'} else ['order of events or number of files']
     json.dump(J, open(os.path.join(RES, 'evidence_trail.json'), 'w'), indent=1)
     for k in ('registered files', 'downloaded files', 'results of the run'):

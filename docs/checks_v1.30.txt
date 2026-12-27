@@ -1223,34 +1223,37 @@ v1.24 networks, deepar: change without the row (%) independent 5.961535076376601
 v1.24 networks, deepar: change between two starts (%) independent 4.23533752503058  paper file 4.235337525030504  OK
 v1.24 networks, tft: change without the row (%) independent 5.600015864656349  paper file 5.600015864656305  OK
 v1.24 networks, tft: change between two starts (%) independent 6.2384417944977955  paper file 6.23844179449779  OK
+v1.24 headline number 13 (harvests with a complete selling season in Pakistan) independent         13.0  paper file         13.0  OK
+v1.24 headline number 42 (U.S. harvests, 1984 to 2025, in the registered test) independent         42.0  paper file         42.0  OK
 v1.24 headline number 60 (market-seasons: five markets, 2013 to 2025 (Quetta from 2018) independent         60.0  paper file         60.0  OK
-v1.24 headline number 13 (harvests with a complete selling season) independent         13.0  paper file         13.0  OK
-v1.24 headline number 22 (percent by which the recalibrated distribution scores better) independent         22.0  paper file         22.0  OK
 v1.24 headline number 8 (market-seasons in which the distribution and the median sell) independent          8.0  paper file          8.0  OK
 v1.24 headline number −0.36 (planned test: distribution minus median, points of the harve) independent        -0.36  paper file        -0.36  OK
 v1.24 headline number −2.48 (lower end of its 90 percent interval) independent        -2.48  paper file        -2.48  OK
 v1.24 headline number +1.76 (upper end of its 90 percent interval) independent         1.76  paper file         1.76  OK
-v1.24 headline number 2.24 (recent errors (36 months) minus distribution, points of the ) independent         2.24  paper file         2.24  OK
-v1.24 headline number 78 (percent of this difference that comes from two sales of 2025) independent         78.0  paper file         78.0  OK
-v1.24 headline number 42 (U.S. harvests, 1984 to 2025, in the registered test) independent         42.0  paper file         42.0  OK
 v1.24 headline number −0.04 (registered test: recent errors minus distribution, points of) independent        -0.04  paper file        -0.04  OK
 v1.24 headline number −0.49 (lower end of its combined 90 percent interval (above −1: not) independent        -0.49  paper file        -0.49  OK
 v1.24 headline number +0.41 (upper end of its combined 90 percent interval (below +1: equ) independent         0.41  paper file         0.41  OK
 v1.24 headline number −0.01 (registered test: distribution minus median (in words: equiva) independent        -0.01  paper file        -0.01  OK
 v1.24 headline number −0.35 (lower end of its combined 90 percent interval) independent        -0.35  paper file        -0.35  OK
 v1.24 headline number +0.31 (upper end of its combined 90 percent interval) independent         0.31  paper file         0.31  OK
-v1.24 headline number 33 (percent of U.S. state-seasons in which recent errors and dis) independent         33.0  paper file         33.0  OK
-v1.24 headline number −1.8 (the same difference in single states, mean over up to 42 har) independent         -1.8  paper file         -1.8  OK
-v1.24 headline number +2.0 (the highest)       independent          2.0  paper file          2.0  OK
+v1.24 headline number −0.55 (recent errors minus distribution, U.S. wheat alone) independent        -0.55  paper file        -0.55  OK
+v1.24 headline number −1.10 (lower end of its combined 90 percent interval) independent         -1.1  paper file         -1.1  OK
+v1.24 headline number −0.04 (upper end of its combined 90 percent interval) independent        -0.04  paper file        -0.04  OK
+v1.24 headline number −0.02 (gain of the distribution over its median by utility, United ) independent        -0.02  paper file        -0.02  OK
+v1.24 headline number +1.02 (the same with risk aversion 4 (abstract: 1.0)) independent         1.02  paper file         1.02  OK
+v1.24 headline number +0.14 (lower end of its combined 90 percent interval (abstract: 0.1) independent         0.14  paper file         0.14  OK
+v1.24 headline number +2.15 (upper end of its combined 90 percent interval (abstract: 2.2) independent         2.15  paper file         2.15  OK
+v1.24 headline number −10.4 (mean of the worst fifth of the U.S. sales over a sale at har) independent        -10.4  paper file        -10.4  OK
+v1.24 headline number −5.6 (the same with the distribution, risk aversion 4) independent         -5.6  paper file         -5.6  OK
+v1.24 headline number +0.71 (gain of the recent errors over the median by utility, risk a) independent         0.71  paper file         0.71  OK
+v1.24 headline number +0.97 (the same for one discount computed from them) independent         0.97  paper file         0.97  OK
+v1.24 headline number −0.42 (distribution over a sale at harvest by utility, risk aversio) independent        -0.42  paper file        -0.42  OK
 v1.24 headline number 49 (percent of U.S. sales below the reference price, safety-firs) independent         49.0  paper file         49.0  OK
 v1.24 headline number 42 (the same with the distribution) independent         42.0  paper file         42.0  OK
 v1.24 headline number 45 (the same with the distribution when all methods share one fa) independent         45.0  paper file         45.0  OK
 v1.24 headline number 11.5 (average shortfall over all U.S. sales, percent of the harves) independent         11.5  paper file         11.5  OK
 v1.24 headline number 12.2 (the same with the distribution and its own fallback) independent         12.2  paper file         12.2  OK
 v1.24 headline number 11.3 (the same with the distribution and a shared fallback) independent         11.3  paper file         11.3  OK
-v1.24 headline number 9 (sales below the cost of production in Pakistan, safety-first) independent          9.0  paper file          9.0  OK
-v1.24 headline number 2 (the same with the distribution (and with the recent errors)) independent          2.0  paper file          2.0  OK
-v1.24 headline number 7 (the same when all methods share one fallback) independent          7.0  paper file          7.0  OK
 v1.25 runs                                     independent           15  paper file           15  OK
 v1.25 refits without an error                  independent            0  paper file            0  OK
 v1.25 second program: sales compared           independent         9720  paper file         9720  OK
@@ -6552,17 +6555,1472 @@ v1.29 perfect choice, D - M, U.S.              independent 0.6822466599668786  p
 v1.29 perfect choice, R - D, eleven            independent 1.1829006918410272  paper file 1.1829006923076928  OK
 v1.29 perfect choice, R - D, seven             independent 0.44790956165502394  paper file 0.44790954615384637  OK
 v1.29 perfect choice, R - D, U.S.              independent 1.0443500751423898  paper file 1.0443500751423842  OK
+v1.30 Pakistan: sales that differ between the two programs, of 1,500 independent            0  paper file            0  OK
+v1.30 U.S., gamma 1, median: sales that are not the registered ones independent            0  paper file            0  OK
+v1.30 U.S., gamma 1, recal: sales that are not the registered ones independent            0  paper file            0  OK
+v1.30 U.S., gamma 1, pr36: sales that are not the registered ones independent            0  paper file            0  OK
+v1.30 U.S., gamma 1, raw: sales that are not the registered ones independent            0  paper file            0  OK
+v1.30 U.S., gamma 2, median: sales that are not the registered ones independent            0  paper file            0  OK
+v1.30 U.S., gamma 2, recal: sales that are not the registered ones independent            0  paper file            0  OK
+v1.30 U.S., gamma 2, pr36: sales that are not the registered ones independent            0  paper file            0  OK
+v1.30 U.S., gamma 2, raw: sales that are not the registered ones independent            0  paper file            0  OK
+v1.30 U.S., gamma 4, median: sales that are not the registered ones independent            0  paper file            0  OK
+v1.30 U.S., gamma 4, recal: sales that are not the registered ones independent            0  paper file            0  OK
+v1.30 U.S., gamma 4, pr36: sales that are not the registered ones independent            0  paper file            0  OK
+v1.30 U.S., gamma 4, raw: sales that are not the registered ones independent            0  paper file            0  OK
+v1.30 U.S.: sale months that differ between the two programs, of 15,912 independent            0  paper file            0  OK
+v1.30 Pakistan, gamma 1, D - M: utility        independent -0.5509574683438115  paper file -0.5509574683438112  OK
+v1.30 Pakistan, gamma 1, D - M: money          independent -0.546787852079147  paper file -0.5467878520791469  OK
+v1.30 Pakistan, gamma 1, D - M: earlier        independent            2  paper file            2  OK
+v1.30 Pakistan, gamma 1, D - M: later          independent            6  paper file            6  OK
+v1.30 Pakistan, gamma 1, D - M: end 0          independent -1.8371990734145847  paper file -1.8371990733431556  OK
+v1.30 Pakistan, gamma 1, D - M: end 1          independent 0.8325448195017562  paper file 0.8325448194303277  OK
+v1.30 Pakistan, gamma 1, D - M: lowest mean without two harvests independent -1.1876926604056843  paper file -1.1876926604056839  OK
+v1.30 Pakistan, gamma 1, D - M: highest        independent 0.18249163359543913  paper file 0.18249163359543924  OK
+v1.30 Pakistan, gamma 1, R - M: utility        independent 2.3300531091957364  paper file 2.3300531091957364  OK
+v1.30 Pakistan, gamma 1, R - M: money          independent 3.0307925834178544  paper file 3.0307925834178544  OK
+v1.30 Pakistan, gamma 1, R - M: earlier        independent            3  paper file            3  OK
+v1.30 Pakistan, gamma 1, R - M: later          independent           16  paper file           16  OK
+v1.30 Pakistan, gamma 1, R - M: end 0          independent -1.0882415214161383  paper file -1.08824152134471  OK
+v1.30 Pakistan, gamma 1, R - M: end 1          independent 6.332647366293314  paper file 6.33264736620998  OK
+v1.30 Pakistan, gamma 1, R - M: lowest mean without two harvests independent -0.5622960782176007  paper file -0.5622960782176012  OK
+v1.30 Pakistan, gamma 1, R - M: highest        independent 3.5246266336462897  paper file 3.5246266336462897  OK
+v1.30 Pakistan, gamma 1, R - D: utility        independent 2.881010577539548  paper file 2.881010577539548  OK
+v1.30 Pakistan, gamma 1, R - D: money          independent 3.5775804354970018  paper file 3.577580435497002  OK
+v1.30 Pakistan, gamma 1, R - D: earlier        independent            5  paper file            5  OK
+v1.30 Pakistan, gamma 1, R - D: later          independent           14  paper file           14  OK
+v1.30 Pakistan, gamma 1, R - D: end 0          independent 0.2661557403081248  paper file 0.26615574039145773  OK
+v1.30 Pakistan, gamma 1, R - D: end 1          independent 5.962776420870295  paper file 5.9627764207452945  OK
+v1.30 Pakistan, gamma 1, R - D: lowest mean without two harvests independent 0.6253965821880834  paper file 0.6253965821880832  OK
+v1.30 Pakistan, gamma 1, R - D: highest        independent 3.570036641810715  paper file 3.570036641810715  OK
+v1.30 Pakistan, gamma 1, raw - M: utility      independent -0.17105789160707627  paper file -0.17105789160707627  OK
+v1.30 Pakistan, gamma 1, raw - M: money        independent -0.15065878810673944  paper file -0.15065878810673947  OK
+v1.30 Pakistan, gamma 1, raw - M: earlier      independent            0  paper file            0  OK
+v1.30 Pakistan, gamma 1, raw - M: later        independent            2  paper file            2  OK
+v1.30 Pakistan, gamma 1, raw - M: end 0        independent -0.44475051827839834  paper file -0.4447505181783983  OK
+v1.30 Pakistan, gamma 1, raw - M: end 1        independent 1.2500001856553845e-10  paper file          0.0  OK
+v1.30 Pakistan, gamma 1, raw - M: lowest mean without two harvests independent -0.2021593264447265  paper file -0.2021593264447265  OK
+v1.30 Pakistan, gamma 1, raw - M: highest      independent 1.0092936587501423e-17  paper file 1.0092936587501423e-17  OK
+v1.30 Pakistan, gamma 1, S - M: utility        independent          0.0  paper file          0.0  OK
+v1.30 Pakistan, gamma 1, S - M: money          independent          0.0  paper file          0.0  OK
+v1.30 Pakistan, gamma 1, S - M: earlier        independent            0  paper file            0  OK
+v1.30 Pakistan, gamma 1, S - M: later          independent            0  paper file            0  OK
+v1.30 Pakistan, gamma 1, S - M: lowest mean without two harvests independent          0.0  paper file          0.0  OK
+v1.30 Pakistan, gamma 1, S - M: highest        independent          0.0  paper file          0.0  OK
+v1.30 Pakistan, gamma 1, S - D: utility        independent 0.5509574683438115  paper file 0.5509574683438112  OK
+v1.30 Pakistan, gamma 1, S - D: money          independent 0.546787852079147  paper file 0.5467878520791469  OK
+v1.30 Pakistan, gamma 1, S - D: earlier        independent            6  paper file            6  OK
+v1.30 Pakistan, gamma 1, S - D: later          independent            2  paper file            2  OK
+v1.30 Pakistan, gamma 1, S - D: end 0          independent -0.8325448195017562  paper file -0.8325448194303277  OK
+v1.30 Pakistan, gamma 1, S - D: end 1          independent 1.8371990734145847  paper file 1.8371990733431556  OK
+v1.30 Pakistan, gamma 1, S - D: lowest mean without two harvests independent -0.18249163359543913  paper file -0.18249163359543924  OK
+v1.30 Pakistan, gamma 1, S - D: highest        independent 1.1876926604056843  paper file 1.1876926604056839  OK
+v1.30 Pakistan, gamma 1, median: worst fifth   independent -9.2738339730555  paper file -9.2738339730555  OK
+v1.30 Pakistan, gamma 1, median: standard deviation independent 13.493071720952715  paper file 13.493071720952715  OK
+v1.30 Pakistan, gamma 1, median: utility over a harvest sale independent 2.3254506238821167  paper file 2.3254506238821184  OK
+v1.30 Pakistan, gamma 1, recal: worst fifth    independent -12.12828626939315  paper file -12.128286269393163  OK
+v1.30 Pakistan, gamma 1, recal: standard deviation independent 13.15701095314738  paper file 13.15701095314738  OK
+v1.30 Pakistan, gamma 1, recal: utility over a harvest sale independent 1.774493155538305  paper file 1.7744931555383066  OK
+v1.30 Pakistan, gamma 1, pr36: worst fifth     independent -10.861772852656737  paper file -10.861772852656715  OK
+v1.30 Pakistan, gamma 1, pr36: standard deviation independent 18.53841724008501  paper file 18.538417240085007  OK
+v1.30 Pakistan, gamma 1, pr36: utility over a harvest sale independent 4.655503733077853  paper file 4.655503733077855  OK
+v1.30 Pakistan, gamma 1, raw: worst fifth      independent -10.02712791358923  paper file -10.02712791358923  OK
+v1.30 Pakistan, gamma 1, raw: standard deviation independent 13.657937725273058  paper file 13.657937725273056  OK
+v1.30 Pakistan, gamma 1, raw: utility over a harvest sale independent 2.1543927322750402  paper file 2.154392732275042  OK
+v1.30 Pakistan, gamma 1, one number: worst fifth independent -9.2738339730555  paper file -9.2738339730555  OK
+v1.30 Pakistan, gamma 1, one number: standard deviation independent 13.493071720952715  paper file 13.493071720952715  OK
+v1.30 Pakistan, gamma 1, one number: utility over a harvest sale independent 2.3254506238821167  paper file 2.3254506238821184  OK
+v1.30 Pakistan, gamma 2, D - M: utility        independent 0.4376730706221161  paper file 0.43767307062211486  OK
+v1.30 Pakistan, gamma 2, D - M: money          independent -0.36297504248695456  paper file -0.3629750424869551  OK
+v1.30 Pakistan, gamma 2, D - M: earlier        independent            8  paper file            8  OK
+v1.30 Pakistan, gamma 2, D - M: later          independent            0  paper file            0  OK
+v1.30 Pakistan, gamma 2, D - M: end 0          independent -1.5333940144035567  paper file -1.5333940143202238  OK
+v1.30 Pakistan, gamma 2, D - M: end 1          independent 2.481685667418142  paper file 2.4816856673348062  OK
+v1.30 Pakistan, gamma 2, D - M: lowest mean without two harvests independent -1.0241834460822803  paper file -1.0241834460822803  OK
+v1.30 Pakistan, gamma 2, D - M: highest        independent 1.3536467276371682  paper file 1.3536467276371669  OK
+v1.30 Pakistan, gamma 2, R - M: utility        independent 1.3925604219743108  paper file 1.3925604219743104  OK
+v1.30 Pakistan, gamma 2, R - M: money          independent 1.8723746343971088  paper file 1.8723746343971088  OK
+v1.30 Pakistan, gamma 2, R - M: earlier        independent            3  paper file            3  OK
+v1.30 Pakistan, gamma 2, R - M: later          independent           11  paper file           11  OK
+v1.30 Pakistan, gamma 2, R - M: end 0          independent -0.22017123487371124  paper file -0.22017123474871125  OK
+v1.30 Pakistan, gamma 2, R - M: end 1          independent 3.066738919904835  paper file 3.0667389198334054  OK
+v1.30 Pakistan, gamma 2, R - M: lowest mean without two harvests independent 0.22751579072602174  paper file 0.22751579072602085  OK
+v1.30 Pakistan, gamma 2, R - M: highest        independent 2.055244961284062  paper file 2.0552449612840618  OK
+v1.30 Pakistan, gamma 2, R - D: utility        independent 0.9548873513521948  paper file 0.9548873513521953  OK
+v1.30 Pakistan, gamma 2, R - D: money          independent 2.2353496768840637  paper file 2.2353496768840646  OK
+v1.30 Pakistan, gamma 2, R - D: earlier        independent            2  paper file            2  OK
+v1.30 Pakistan, gamma 2, R - D: later          independent           16  paper file           16  OK
+v1.30 Pakistan, gamma 2, R - D: end 0          independent -2.022873909483708  paper file -2.0228739094122794  OK
+v1.30 Pakistan, gamma 2, R - D: end 1          independent 4.024457296449913  paper file 4.024457296324914  OK
+v1.30 Pakistan, gamma 2, R - D: lowest mean without two harvests independent -0.9735175624173716  paper file -0.9735175624173713  OK
+v1.30 Pakistan, gamma 2, R - D: highest        independent 2.7130934431028795  paper file 2.71309344310288  OK
+v1.30 Pakistan, gamma 2, raw - M: utility      independent -0.7959365118729009  paper file -0.7959365118729012  OK
+v1.30 Pakistan, gamma 2, raw - M: money        independent -1.2071231298908431  paper file -1.2071231298908431  OK
+v1.30 Pakistan, gamma 2, raw - M: earlier      independent            3  paper file            3  OK
+v1.30 Pakistan, gamma 2, raw - M: later        independent            0  paper file            0  OK
+v1.30 Pakistan, gamma 2, raw - M: end 0        independent -1.614100064817148  paper file -1.6141000647171477  OK
+v1.30 Pakistan, gamma 2, raw - M: end 1        independent 1.000002302703999e-10  paper file          0.0  OK
+v1.30 Pakistan, gamma 2, raw - M: lowest mean without two harvests independent -0.9406522413043376  paper file -0.9406522413043377  OK
+v1.30 Pakistan, gamma 2, raw - M: highest      independent -0.206970393705634  paper file -0.20697039370563414  OK
+v1.30 Pakistan, gamma 2, S - M: utility        independent -0.5481562924930964  paper file -0.5481562924930972  OK
+v1.30 Pakistan, gamma 2, S - M: money          independent -0.9426476887124202  paper file -0.9426476887124207  OK
+v1.30 Pakistan, gamma 2, S - M: earlier        independent            6  paper file            6  OK
+v1.30 Pakistan, gamma 2, S - M: later          independent            0  paper file            0  OK
+v1.30 Pakistan, gamma 2, S - M: end 0          independent -1.7857086456862323  paper file -1.785708645614804  OK
+v1.30 Pakistan, gamma 2, S - M: end 1          independent 0.7677041024847677  paper file 0.7677041024133376  OK
+v1.30 Pakistan, gamma 2, S - M: lowest mean without two harvests independent -1.1363600472094204  paper file -1.1363600472094206  OK
+v1.30 Pakistan, gamma 2, S - M: highest        independent 0.25833815679910865  paper file 0.25833815679910777  OK
+v1.30 Pakistan, gamma 2, S - D: utility        independent -0.9858293631152123  paper file -0.9858293631152121  OK
+v1.30 Pakistan, gamma 2, S - D: money          independent -0.5796726462254658  paper file -0.5796726462254655  OK
+v1.30 Pakistan, gamma 2, S - D: earlier        independent            4  paper file            4  OK
+v1.30 Pakistan, gamma 2, S - D: later          independent            7  paper file            7  OK
+v1.30 Pakistan, gamma 2, S - D: end 0          independent -2.1259193631402145  paper file -2.1259193630687854  OK
+v1.30 Pakistan, gamma 2, S - D: end 1          independent 0.21637773003410601  paper file 0.21637772995077267  OK
+v1.30 Pakistan, gamma 2, S - D: lowest mean without two harvests independent -1.3528577764983183  paper file -1.352857776498318  OK
+v1.30 Pakistan, gamma 2, S - D: highest        independent -0.11217660112714013  paper file -0.11217660112714013  OK
+v1.30 Pakistan, gamma 2, median: worst fifth   independent -9.2738339730555  paper file -9.2738339730555  OK
+v1.30 Pakistan, gamma 2, median: standard deviation independent 13.493071720952715  paper file 13.493071720952715  OK
+v1.30 Pakistan, gamma 2, median: utility over a harvest sale independent 1.602877913108783  paper file 1.6028779131087842  OK
+v1.30 Pakistan, gamma 2, recal: worst fifth    independent -4.4192527929965415  paper file -4.419252792996531  OK
+v1.30 Pakistan, gamma 2, recal: standard deviation independent 9.209565719769634  paper file 9.209565719769634  OK
+v1.30 Pakistan, gamma 2, recal: utility over a harvest sale independent 2.0405509837308986  paper file 2.0405509837308995  OK
+v1.30 Pakistan, gamma 2, pr36: worst fifth     independent -8.336981278044242  paper file -8.336981278044242  OK
+v1.30 Pakistan, gamma 2, pr36: standard deviation independent 15.814668471877566  paper file 15.814668471877566  OK
+v1.30 Pakistan, gamma 2, pr36: utility over a harvest sale independent 2.9954383350830938  paper file 2.9954383350830946  OK
+v1.30 Pakistan, gamma 2, raw: worst fifth      independent -9.349079103730807  paper file -9.349079103730807  OK
+v1.30 Pakistan, gamma 2, raw: standard deviation independent 11.04185739570461  paper file 11.04185739570461  OK
+v1.30 Pakistan, gamma 2, raw: utility over a harvest sale independent 0.8069414012358819  paper file 0.8069414012358833  OK
+v1.30 Pakistan, gamma 2, one number: worst fifth independent -7.9063522425306125  paper file -7.906352242530634  OK
+v1.30 Pakistan, gamma 2, one number: standard deviation independent 11.927211697283202  paper file 11.927211697283205  OK
+v1.30 Pakistan, gamma 2, one number: utility over a harvest sale independent 1.0547216206156866  paper file 1.0547216206156873  OK
+v1.30 Pakistan, gamma 3, D - M: utility        independent 0.3350770973854112  paper file 0.3350770973854097  OK
+v1.30 Pakistan, gamma 3, D - M: money          independent -1.164241754804282  paper file -1.1642417548042825  OK
+v1.30 Pakistan, gamma 3, D - M: earlier        independent           16  paper file           16  OK
+v1.30 Pakistan, gamma 3, D - M: later          independent            0  paper file            0  OK
+v1.30 Pakistan, gamma 3, D - M: end 0          independent -2.2001474781756487  paper file -2.2001474781131494  OK
+v1.30 Pakistan, gamma 3, D - M: end 1          independent 3.0067452141238746  paper file 3.0067452139988697  OK
+v1.30 Pakistan, gamma 3, D - M: lowest mean without two harvests independent -1.6001072568095631  paper file -1.6001072568095631  OK
+v1.30 Pakistan, gamma 3, D - M: highest        independent 1.566254216330288  paper file 1.5662542163302862  OK
+v1.30 Pakistan, gamma 3, R - M: utility        independent 0.6928192241800034  paper file 0.6928192241800026  OK
+v1.30 Pakistan, gamma 3, R - M: money          independent 0.3675804403393715  paper file 0.3675804403393711  OK
+v1.30 Pakistan, gamma 3, R - M: earlier        independent            4  paper file            4  OK
+v1.30 Pakistan, gamma 3, R - M: later          independent            7  paper file            7  OK
+v1.30 Pakistan, gamma 3, R - M: end 0          independent -0.7936605880113913  paper file -0.7936605879113908  OK
+v1.30 Pakistan, gamma 3, R - M: end 1          independent 2.110101968878098  paper file 2.1101019687947624  OK
+v1.30 Pakistan, gamma 3, R - M: lowest mean without two harvests independent -0.3148346171795415  paper file -0.31483461717954153  OK
+v1.30 Pakistan, gamma 3, R - M: highest        independent 1.425494760628395  paper file 1.425494760628394  OK
+v1.30 Pakistan, gamma 3, R - D: utility        independent 0.3577421267945924  paper file 0.3577421267945933  OK
+v1.30 Pakistan, gamma 3, R - D: money          independent 1.5318221951436537  paper file 1.5318221951436544  OK
+v1.30 Pakistan, gamma 3, R - D: earlier        independent            2  paper file            2  OK
+v1.30 Pakistan, gamma 3, R - D: later          independent           19  paper file           19  OK
+v1.30 Pakistan, gamma 3, R - D: end 0          independent -2.0948588066076224  paper file -2.0948588065242877  OK
+v1.30 Pakistan, gamma 3, R - D: end 1          independent 2.8083106880293642  paper file 2.8083106879293642  OK
+v1.30 Pakistan, gamma 3, R - D: lowest mean without two harvests independent -1.0530778026469199  paper file -1.0530778026469187  OK
+v1.30 Pakistan, gamma 3, R - D: highest        independent 1.9907923340871954  paper file 1.9907923340871958  OK
+v1.30 Pakistan, gamma 3, raw - M: utility      independent -1.1465586331509792  paper file -1.1465586331509792  OK
+v1.30 Pakistan, gamma 3, raw - M: money        independent -1.9792211457666227  paper file -1.9792211457666227  OK
+v1.30 Pakistan, gamma 3, raw - M: earlier      independent            7  paper file            7  OK
+v1.30 Pakistan, gamma 3, raw - M: later        independent            0  paper file            0  OK
+v1.30 Pakistan, gamma 3, raw - M: end 0        independent -2.4225846724395392  paper file -2.422584672356207  OK
+v1.30 Pakistan, gamma 3, raw - M: end 1        independent 8.333356216772642e-11  paper file          0.0  OK
+v1.30 Pakistan, gamma 3, raw - M: lowest mean without two harvests independent -1.35502383917843  paper file -1.35502383917843  OK
+v1.30 Pakistan, gamma 3, raw - M: highest      independent -0.2443471576989788  paper file -0.2443471576989788  OK
+v1.30 Pakistan, gamma 3, S - M: utility        independent 0.5059139360946697  paper file 0.5059139360946683  OK
+v1.30 Pakistan, gamma 3, S - M: money          independent -0.9351401950890228  paper file -0.9351401950890232  OK
+v1.30 Pakistan, gamma 3, S - M: earlier        independent           14  paper file           14  OK
+v1.30 Pakistan, gamma 3, S - M: later          independent            0  paper file            0  OK
+v1.30 Pakistan, gamma 3, S - M: end 0          independent -1.9164267203274268  paper file -1.9164267202649272  OK
+v1.30 Pakistan, gamma 3, S - M: end 1          independent 3.0911962427355113  paper file 3.091196242635509  OK
+v1.30 Pakistan, gamma 3, S - M: lowest mean without two harvests independent -1.204872805228035  paper file -1.204872805228035  OK
+v1.30 Pakistan, gamma 3, S - M: highest        independent 1.7085749695913335  paper file 1.708574969591332  OK
+v1.30 Pakistan, gamma 3, S - D: utility        independent 0.1708368387092586  paper file 0.1708368387092586  OK
+v1.30 Pakistan, gamma 3, S - D: money          independent 0.22910155971525947  paper file 0.22910155971525947  OK
+v1.30 Pakistan, gamma 3, S - D: earlier        independent            2  paper file            2  OK
+v1.30 Pakistan, gamma 3, S - D: later          independent            6  paper file            6  OK
+v1.30 Pakistan, gamma 3, S - D: end 0          independent -0.32595478456106414  paper file -0.32595478447773085  OK
+v1.30 Pakistan, gamma 3, S - D: end 1          independent 0.6250219143283376  paper file 0.6250219142569092  OK
+v1.30 Pakistan, gamma 3, S - D: lowest mean without two harvests independent -0.11821618995613865  paper file -0.1182161899561387  OK
+v1.30 Pakistan, gamma 3, S - D: highest        independent 0.41328406882803886  paper file 0.41328406882803886  OK
+v1.30 Pakistan, gamma 3, median: worst fifth   independent -9.2738339730555  paper file -9.2738339730555  OK
+v1.30 Pakistan, gamma 3, median: standard deviation independent 13.493071720952715  paper file 13.493071720952715  OK
+v1.30 Pakistan, gamma 3, median: utility over a harvest sale independent 0.9346078793553965  paper file 0.9346078793553982  OK
+v1.30 Pakistan, gamma 3, recal: worst fifth    independent -3.432613697262965  paper file -3.432613697262943  OK
+v1.30 Pakistan, gamma 3, recal: standard deviation independent 7.590757557806604  paper file 7.590757557806604  OK
+v1.30 Pakistan, gamma 3, recal: utility over a harvest sale independent 1.2696849767408078  paper file 1.269684976740808  OK
+v1.30 Pakistan, gamma 3, pr36: worst fifth     independent -7.10543649921247  paper file -7.105436499212459  OK
+v1.30 Pakistan, gamma 3, pr36: standard deviation independent 12.583573294853922  paper file 12.583573294853922  OK
+v1.30 Pakistan, gamma 3, pr36: utility over a harvest sale independent 1.6274271035353998  paper file 1.6274271035354018  OK
+v1.30 Pakistan, gamma 3, raw: worst fifth      independent -9.458900266079151  paper file -9.458900266079151  OK
+v1.30 Pakistan, gamma 3, raw: standard deviation independent 9.696837644033371  paper file 9.69683764403337  OK
+v1.30 Pakistan, gamma 3, raw: utility over a harvest sale independent -0.21195075379558265  paper file -0.21195075379558068  OK
+v1.30 Pakistan, gamma 3, one number: worst fifth independent -3.345191132180092  paper file -3.345191132180092  OK
+v1.30 Pakistan, gamma 3, one number: standard deviation independent 7.960893374727346  paper file 7.960893374727346  OK
+v1.30 Pakistan, gamma 3, one number: utility over a harvest sale independent 1.4405218154500663  paper file 1.4405218154500667  OK
+v1.30 Pakistan, gamma 4, D - M: utility        independent 1.1548749713142352  paper file 1.1548749713142334  OK
+v1.30 Pakistan, gamma 4, D - M: money          independent -0.8021930512140731  paper file -0.8021930512140737  OK
+v1.30 Pakistan, gamma 4, D - M: earlier        independent           19  paper file           19  OK
+v1.30 Pakistan, gamma 4, D - M: later          independent            0  paper file            0  OK
+v1.30 Pakistan, gamma 4, D - M: end 0          independent -2.0750186359538887  paper file -2.0750186358538887  OK
+v1.30 Pakistan, gamma 4, D - M: end 1          independent 4.519946411405186  paper file 4.519946411333755  OK
+v1.30 Pakistan, gamma 4, D - M: lowest mean without two harvests independent -1.376536789763472  paper file -1.376536789763472  OK
+v1.30 Pakistan, gamma 4, D - M: highest        independent 2.348030693444461  paper file 2.348030693444459  OK
+v1.30 Pakistan, gamma 4, R - M: utility        independent 0.8127893244353707  paper file 0.8127893244353696  OK
+v1.30 Pakistan, gamma 4, R - M: money          independent 0.36579008082962183  paper file 0.3657900808296215  OK
+v1.30 Pakistan, gamma 4, R - M: earlier        independent            4  paper file            4  OK
+v1.30 Pakistan, gamma 4, R - M: later          independent            5  paper file            5  OK
+v1.30 Pakistan, gamma 4, R - M: end 0          independent -0.6869195296888156  paper file -0.686919529522149  OK
+v1.30 Pakistan, gamma 4, R - M: end 1          independent 2.31094840618419  paper file 2.310948406084188  OK
+v1.30 Pakistan, gamma 4, R - M: lowest mean without two harvests independent -0.25084247016428624  paper file -0.2508424701642864  OK
+v1.30 Pakistan, gamma 4, R - M: highest        independent 1.5126822029986122  paper file 1.512682202998611  OK
+v1.30 Pakistan, gamma 4, R - D: utility        independent -0.3420856468788648  paper file -0.3420856468788637  OK
+v1.30 Pakistan, gamma 4, R - D: money          independent 1.167983132043695  paper file 1.1679831320436957  OK
+v1.30 Pakistan, gamma 4, R - D: earlier        independent            1  paper file            1  OK
+v1.30 Pakistan, gamma 4, R - D: later          independent           21  paper file           21  OK
+v1.30 Pakistan, gamma 4, R - D: end 0          independent -3.33036737357188  paper file -3.3303673734718764  OK
+v1.30 Pakistan, gamma 4, R - D: end 1          independent 2.515513600795401  paper file 2.515513600723973  OK
+v1.30 Pakistan, gamma 4, R - D: lowest mean without two harvests independent -1.7095197847423336  paper file -1.7095197847423322  OK
+v1.30 Pakistan, gamma 4, R - D: highest        independent 1.7864332008555512  paper file 1.7864332008555515  OK
+v1.30 Pakistan, gamma 4, raw - M: utility      independent -0.44563720832409337  paper file -0.4456372083240944  OK
+v1.30 Pakistan, gamma 4, raw - M: money        independent -1.888536725429319  paper file -1.8885367254293197  OK
+v1.30 Pakistan, gamma 4, raw - M: earlier      independent           13  paper file           13  OK
+v1.30 Pakistan, gamma 4, raw - M: later        independent            0  paper file            0  OK
+v1.30 Pakistan, gamma 4, raw - M: end 0        independent -2.193786590790887  paper file -2.1937865907075538  OK
+v1.30 Pakistan, gamma 4, raw - M: end 1        independent 1.2375244476594554  paper file 1.23752444757612  OK
+v1.30 Pakistan, gamma 4, raw - M: lowest mean without two harvests independent -1.4421062573289662  paper file -1.4421062573289662  OK
+v1.30 Pakistan, gamma 4, raw - M: highest      independent 0.4746552141781819  paper file 0.47465521417818074  OK
+v1.30 Pakistan, gamma 4, S - M: utility        independent 0.8492287490700666  paper file 0.8492287490700646  OK
+v1.30 Pakistan, gamma 4, S - M: money          independent -1.1037066758477232  paper file -1.1037066758477239  OK
+v1.30 Pakistan, gamma 4, S - M: earlier        independent           16  paper file           16  OK
+v1.30 Pakistan, gamma 4, S - M: later          independent            0  paper file            0  OK
+v1.30 Pakistan, gamma 4, S - M: end 0          independent -1.7863857447310894  paper file -1.7863857446596612  OK
+v1.30 Pakistan, gamma 4, S - M: end 1          independent 3.7329895012201044  paper file 3.7329895011367675  OK
+v1.30 Pakistan, gamma 4, S - M: lowest mean without two harvests independent -1.1173043616239984  paper file -1.1173043616239986  OK
+v1.30 Pakistan, gamma 4, S - M: highest        independent 1.9868124307922614  paper file 1.9868124307922592  OK
+v1.30 Pakistan, gamma 4, S - D: utility        independent -0.3056462222441685  paper file -0.30564622224416865  OK
+v1.30 Pakistan, gamma 4, S - D: money          independent -0.30151362463365  paper file -0.30151362463365017  OK
+v1.30 Pakistan, gamma 4, S - D: earlier        independent            2  paper file            2  OK
+v1.30 Pakistan, gamma 4, S - D: later          independent            7  paper file            7  OK
+v1.30 Pakistan, gamma 4, S - D: end 0          independent -1.208386324613483  paper file -1.2083863244884836  OK
+v1.30 Pakistan, gamma 4, S - D: end 1          independent 0.47251614306515055  paper file 0.4725161429651504  OK
+v1.30 Pakistan, gamma 4, S - D: lowest mean without two harvests independent -0.689158982829518  paper file -0.6891589828295182  OK
+v1.30 Pakistan, gamma 4, S - D: highest        independent 0.2592324281394736  paper file 0.2592324281394735  OK
+v1.30 Pakistan, gamma 4, median: worst fifth   independent -9.2738339730555  paper file -9.2738339730555  OK
+v1.30 Pakistan, gamma 4, median: standard deviation independent 13.493071720952715  paper file 13.493071720952715  OK
+v1.30 Pakistan, gamma 4, median: utility over a harvest sale independent 0.2885020436948383  paper file 0.288502043694841  OK
+v1.30 Pakistan, gamma 4, recal: worst fifth    independent -2.145743417861523  paper file -2.1457434178615564  OK
+v1.30 Pakistan, gamma 4, recal: standard deviation independent 7.5407743242209095  paper file 7.5407743242209095  OK
+v1.30 Pakistan, gamma 4, recal: utility over a harvest sale independent 1.4433770150090734  paper file 1.4433770150090743  OK
+v1.30 Pakistan, gamma 4, pr36: worst fifth     independent -7.10543649921247  paper file -7.105436499212459  OK
+v1.30 Pakistan, gamma 4, pr36: standard deviation independent 12.61795923945597  paper file 12.617959239455972  OK
+v1.30 Pakistan, gamma 4, pr36: utility over a harvest sale independent 1.1012913681302086  paper file 1.1012913681302101  OK
+v1.30 Pakistan, gamma 4, raw: worst fifth      independent -7.3781592357572645  paper file -7.3781592357572645  OK
+v1.30 Pakistan, gamma 4, raw: standard deviation independent 8.736471709841442  paper file 8.736471709841442  OK
+v1.30 Pakistan, gamma 4, raw: utility over a harvest sale independent -0.1571351646292553  paper file -0.15713516462925356  OK
+v1.30 Pakistan, gamma 4, one number: worst fifth independent -3.269946001504831  paper file -3.2699460015047865  OK
+v1.30 Pakistan, gamma 4, one number: standard deviation independent 7.7218581380579705  paper file 7.721858138057971  OK
+v1.30 Pakistan, gamma 4, one number: utility over a harvest sale independent 1.1377307927649052  paper file 1.1377307927649054  OK
+v1.30 Pakistan, gamma 5, D - M: utility        independent 1.3094615278523785  paper file 1.3094615278523754  OK
+v1.30 Pakistan, gamma 5, D - M: money          independent -1.3881315082730583  paper file -1.388131508273059  OK
+v1.30 Pakistan, gamma 5, D - M: earlier        independent           19  paper file           19  OK
+v1.30 Pakistan, gamma 5, D - M: later          independent            0  paper file            0  OK
+v1.30 Pakistan, gamma 5, D - M: end 0          independent -1.988575922312291  paper file -1.988575922228958  OK
+v1.30 Pakistan, gamma 5, D - M: end 1          independent 4.874666796635631  paper file 4.874666796510621  OK
+v1.30 Pakistan, gamma 5, D - M: lowest mean without two harvests independent -1.3920550589698837  paper file -1.392055058969884  OK
+v1.30 Pakistan, gamma 5, D - M: highest        independent 2.5204837567374976  paper file 2.5204837567374936  OK
+v1.30 Pakistan, gamma 5, R - M: utility        independent 2.1472461714042366  paper file 2.147246171404233  OK
+v1.30 Pakistan, gamma 5, R - M: money          independent 0.8365912445516129  paper file 0.8365912445516123  OK
+v1.30 Pakistan, gamma 5, R - M: earlier        independent            7  paper file            7  OK
+v1.30 Pakistan, gamma 5, R - M: later          independent            2  paper file            2  OK
+v1.30 Pakistan, gamma 5, R - M: end 0          independent -0.05694341494654575  paper file -0.056943414863213006  OK
+v1.30 Pakistan, gamma 5, R - M: end 1          independent 4.5034043352231565  paper file 4.50340433505649  OK
+v1.30 Pakistan, gamma 5, R - M: lowest mean without two harvests independent 0.5090180639700761  paper file 0.509018063970076  OK
+v1.30 Pakistan, gamma 5, R - M: highest        independent 2.896311154169899  paper file 2.8963111541698954  OK
+v1.30 Pakistan, gamma 5, R - D: utility        independent 0.8377846435518577  paper file 0.837784643551858  OK
+v1.30 Pakistan, gamma 5, R - D: money          independent 2.2247227528246714  paper file 2.224722752824671  OK
+v1.30 Pakistan, gamma 5, R - D: earlier        independent            2  paper file            2  OK
+v1.30 Pakistan, gamma 5, R - D: later          independent           18  paper file           18  OK
+v1.30 Pakistan, gamma 5, R - D: end 0          independent -0.9014152554948417  paper file -0.901415255411508  OK
+v1.30 Pakistan, gamma 5, R - D: end 1          independent 2.639040145510223  paper file 2.6390401454477233  OK
+v1.30 Pakistan, gamma 5, R - D: lowest mean without two harvests independent -0.07673135016943186  paper file -0.07673135016943154  OK
+v1.30 Pakistan, gamma 5, R - D: highest        independent 1.9010731229399596  paper file 1.9010731229399598  OK
+v1.30 Pakistan, gamma 5, raw - M: utility      independent 1.3649408014893276  paper file 1.3649408014893245  OK
+v1.30 Pakistan, gamma 5, raw - M: money        independent -1.1004897316419837  paper file -1.1004897316419844  OK
+v1.30 Pakistan, gamma 5, raw - M: earlier      independent           17  paper file           17  OK
+v1.30 Pakistan, gamma 5, raw - M: later        independent            0  paper file            0  OK
+v1.30 Pakistan, gamma 5, raw - M: end 0        independent -1.5033344854396378  paper file -1.5033344853146389  OK
+v1.30 Pakistan, gamma 5, raw - M: end 1        independent 4.571255086505462  paper file 4.571255086380453  OK
+v1.30 Pakistan, gamma 5, raw - M: lowest mean without two harvests independent -0.8966831093434758  paper file -0.8966831093434758  OK
+v1.30 Pakistan, gamma 5, raw - M: highest      independent 2.4495817097918957  paper file 2.449581709791892  OK
+v1.30 Pakistan, gamma 5, S - M: utility        independent 1.1870074930178625  paper file 1.1870074930178593  OK
+v1.30 Pakistan, gamma 5, S - M: money          independent -1.385836686094491  paper file -1.3858366860944915  OK
+v1.30 Pakistan, gamma 5, S - M: earlier        independent           20  paper file           20  OK
+v1.30 Pakistan, gamma 5, S - M: later          independent            0  paper file            0  OK
+v1.30 Pakistan, gamma 5, S - M: end 0          independent -1.8008668559376746  paper file -1.8008668556876763  OK
+v1.30 Pakistan, gamma 5, S - M: end 1          independent 4.453390111892024  paper file 4.453390111792018  OK
+v1.30 Pakistan, gamma 5, S - M: lowest mean without two harvests independent -1.120604459557456  paper file -1.120604459557456  OK
+v1.30 Pakistan, gamma 5, S - M: highest        independent 2.3051280042679774  paper file 2.305128004267974  OK
+v1.30 Pakistan, gamma 5, S - D: utility        independent -0.12245403483451586  paper file -0.12245403483451588  OK
+v1.30 Pakistan, gamma 5, S - D: money          independent 0.002294822178567537  paper file 0.0022948221785675195  OK
+v1.30 Pakistan, gamma 5, S - D: earlier        independent            3  paper file            3  OK
+v1.30 Pakistan, gamma 5, S - D: later          independent            7  paper file            7  OK
+v1.30 Pakistan, gamma 5, S - D: end 0          independent -0.775688824873178  paper file -0.7756888247731781  OK
+v1.30 Pakistan, gamma 5, S - D: end 1          independent 0.502163927884158  paper file 0.5021639278127293  OK
+v1.30 Pakistan, gamma 5, S - D: lowest mean without two harvests independent -0.493694772871593  paper file -0.493694772871593  OK
+v1.30 Pakistan, gamma 5, S - D: highest        independent 0.27145059941242794  paper file 0.271450599412428  OK
+v1.30 Pakistan, gamma 5, median: worst fifth   independent -9.2738339730555  paper file -9.2738339730555  OK
+v1.30 Pakistan, gamma 5, median: standard deviation independent 13.493071720952715  paper file 13.493071720952715  OK
+v1.30 Pakistan, gamma 5, median: utility over a harvest sale independent -0.36383613906552087  paper file -0.3638361390655175  OK
+v1.30 Pakistan, gamma 5, recal: worst fifth    independent -2.1983526754943084  paper file -2.1983526754943306  OK
+v1.30 Pakistan, gamma 5, recal: standard deviation independent 6.353507095177707  paper file 6.353507095177709  OK
+v1.30 Pakistan, gamma 5, recal: utility over a harvest sale independent 0.9456253887868574  paper file 0.9456253887868578  OK
+v1.30 Pakistan, gamma 5, pr36: worst fifth     independent -3.9546976543197165  paper file -3.9546976543197054  OK
+v1.30 Pakistan, gamma 5, pr36: standard deviation independent 11.591807711653173  paper file 11.591807711653173  OK
+v1.30 Pakistan, gamma 5, pr36: utility over a harvest sale independent 1.7834100323387152  paper file 1.7834100323387156  OK
+v1.30 Pakistan, gamma 5, raw: worst fifth      independent -3.269946001504831  paper file -3.2699460015047865  OK
+v1.30 Pakistan, gamma 5, raw: standard deviation independent 7.537353477941472  paper file 7.537353477941472  OK
+v1.30 Pakistan, gamma 5, raw: utility over a harvest sale independent 1.0011046624238067  paper file 1.0011046624238071  OK
+v1.30 Pakistan, gamma 5, one number: worst fifth independent -2.9729377766685383  paper file -2.972937776668516  OK
+v1.30 Pakistan, gamma 5, one number: standard deviation independent 7.232328814309287  paper file 7.232328814309288  OK
+v1.30 Pakistan, gamma 5, one number: utility over a harvest sale independent 0.8231713539523416  paper file 0.823171353952342  OK
+v1.30 Pakistan, one test over gamma, D - M: p, average independent     0.390625  paper file     0.390625  OK
+v1.30 Pakistan, one test over gamma, D - M: p, largest independent    0.6484375  paper file    0.6484375  OK
+v1.30 Pakistan, one test over gamma, R - M: p, average independent 0.0556640625  paper file 0.0556640625  OK
+v1.30 Pakistan, one test over gamma, R - M: p, largest independent 0.2060546875  paper file 0.2060546875  OK
+v1.30 Pakistan, one test over gamma, R - D: p, average independent 0.24169921875  paper file 0.24169921875  OK
+v1.30 Pakistan, one test over gamma, R - D: p, largest independent 0.1435546875  paper file 0.1435546875  OK
+v1.30 Pakistan, gamma 2, D - M: without the harvest farthest from the mean independent -0.5351468694915867  paper file -0.5351468694915867  OK
+v1.30 Pakistan, gamma 2, R - M: without the harvest farthest from the mean independent 0.7557135247378769  paper file 0.7557135247378762  OK
+v1.30 Pakistan, gamma 2, R - D: without the harvest farthest from the mean independent -0.17309589722825494  paper file -0.17309589722825466  OK
+v1.30 Pakistan, gamma 4, D - M: without the harvest farthest from the mean independent -0.29828844930281406  paper file -0.29828844930281395  OK
+v1.30 Pakistan, gamma 4, R - M: without the harvest farthest from the mean independent 0.22817284691390494  paper file 0.2281728469139049  OK
+v1.30 Pakistan, gamma 4, R - D: without the harvest farthest from the mean independent 0.7405096871154327  paper file 0.7405096871154342  OK
+v1.30 U.S., gamma 1, D - M: utility            independent -0.02060063125868284  paper file -0.020600631258682868  OK
+v1.30 U.S., gamma 1, D - M: money              independent -0.011224313133361367  paper file -0.011224313133361363  OK
+v1.30 U.S., gamma 1, D - M: earlier            independent           97  paper file           97  OK
+v1.30 U.S., gamma 1, D - M: later              independent          166  paper file          166  OK
+v1.30 U.S., gamma 1, D - M: end 0              independent -0.1846902891113812  paper file -0.18507610430188032  OK
+v1.30 U.S., gamma 1, D - M: end 1              independent 0.1950298219485805  paper file 0.19408264527605681  OK
+v1.30 U.S., gamma 1, D - M: lowest mean without two harvests independent -0.114969378564311  paper file -0.11496937856431103  OK
+v1.30 U.S., gamma 1, D - M: highest            independent 0.038845667548141984  paper file 0.03884566754814195  OK
+v1.30 U.S., gamma 1, R - M: utility            independent -0.2384649118171541  paper file -0.23846491181715412  OK
+v1.30 U.S., gamma 1, R - M: money              independent -0.19908282724847895  paper file -0.19908282724847895  OK
+v1.30 U.S., gamma 1, R - M: earlier            independent          240  paper file          240  OK
+v1.30 U.S., gamma 1, R - M: later              independent          373  paper file          373  OK
+v1.30 U.S., gamma 1, R - M: end 0              independent -0.7762711575491897  paper file -0.7950817719079152  OK
+v1.30 U.S., gamma 1, R - M: end 1              independent 0.276018274601514  paper file 0.2771019636195115  OK
+v1.30 U.S., gamma 1, R - M: lowest mean without two harvests independent -0.438927041254592  paper file -0.4389270412545921  OK
+v1.30 U.S., gamma 1, R - M: highest            independent 0.012958331716161942  paper file 0.012958331716161942  OK
+v1.30 U.S., gamma 1, R - D: utility            independent -0.21786428055847126  paper file -0.21786428055847135  OK
+v1.30 U.S., gamma 1, R - D: money              independent -0.18785851411511761  paper file -0.18785851411511764  OK
+v1.30 U.S., gamma 1, R - D: earlier            independent          278  paper file          278  OK
+v1.30 U.S., gamma 1, R - D: later              independent          341  paper file          341  OK
+v1.30 U.S., gamma 1, R - D: end 0              independent -0.7096862365634997  paper file -0.7224434176245742  OK
+v1.30 U.S., gamma 1, R - D: end 1              independent 0.25276118896917554  paper file 0.2536338745677821  OK
+v1.30 U.S., gamma 1, R - D: lowest mean without two harvests independent -0.3929974310179539  paper file -0.3929974310179539  OK
+v1.30 U.S., gamma 1, R - D: highest            independent 0.0032899452751272264  paper file 0.0032899452751271817  OK
+v1.30 U.S., gamma 1, raw - M: utility          independent -0.02314734606209048  paper file -0.023147346062090474  OK
+v1.30 U.S., gamma 1, raw - M: money            independent -0.02306643990391222  paper file -0.02306643990391225  OK
+v1.30 U.S., gamma 1, raw - M: earlier          independent           96  paper file           96  OK
+v1.30 U.S., gamma 1, raw - M: later            independent          154  paper file          154  OK
+v1.30 U.S., gamma 1, raw - M: end 0            independent -0.16733214563673746  paper file -0.16823125544975573  OK
+v1.30 U.S., gamma 1, raw - M: end 1            independent 0.1472609160913229  paper file 0.14638453978682722  OK
+v1.30 U.S., gamma 1, raw - M: lowest mean without two harvests independent -0.10136930848557386  paper file -0.10136930848557386  OK
+v1.30 U.S., gamma 1, raw - M: highest          independent 0.03532380848361644  paper file 0.03532380848361645  OK
+v1.30 U.S., gamma 1, S - M: utility            independent          0.0  paper file -9.050304384269003e-09  OK
+v1.30 U.S., gamma 1, S - M: money              independent          0.0  paper file -9.5683655646577e-09  OK
+v1.30 U.S., gamma 1, S - M: earlier            independent            0  paper file            0  OK
+v1.30 U.S., gamma 1, S - M: later              independent            0  paper file            0  OK
+v1.30 U.S., gamma 1, S - M: lowest mean without two harvests independent          0.0  paper file -1.2216585882151965e-08  OK
+v1.30 U.S., gamma 1, S - M: highest            independent          0.0  paper file -5.912097090268387e-09  OK
+v1.30 U.S., gamma 1, S - D: utility            independent 0.02060063125868284  paper file 0.020600622215572018  OK
+v1.30 U.S., gamma 1, S - D: money              independent 0.011224313133361367  paper file 0.011224303541302152  OK
+v1.30 U.S., gamma 1, S - D: earlier            independent          166  paper file          166  OK
+v1.30 U.S., gamma 1, S - D: later              independent           97  paper file           97  OK
+v1.30 U.S., gamma 1, S - D: end 0              independent -0.19502982194858012  paper file -0.19408265175827985  OK
+v1.30 U.S., gamma 1, S - D: end 1              independent 0.1846902891113812  paper file 0.18507609705501613  OK
+v1.30 U.S., gamma 1, S - D: lowest mean without two harvests independent -0.038845667548141984  paper file -0.03884567714736229  OK
+v1.30 U.S., gamma 1, S - D: highest            independent 0.114969378564311  paper file 0.11496936769795785  OK
+v1.30 U.S., gamma 1, median: worst fifth       independent -10.424463205225077  paper file -10.42446320522512  OK
+v1.30 U.S., gamma 1, median: standard deviation independent 11.301337592598038  paper file 11.301337592598038  OK
+v1.30 U.S., gamma 1, median: utility over a harvest sale independent 1.2452854631988977  paper file 1.2452854631988979  OK
+v1.30 U.S., gamma 1, recal: worst fifth        independent -10.645745213542511  paper file -10.64574521354249  OK
+v1.30 U.S., gamma 1, recal: standard deviation independent 11.379264390410537  paper file 11.379264390410535  OK
+v1.30 U.S., gamma 1, recal: utility over a harvest sale independent 1.2246848319402148  paper file 1.2246848319402148  OK
+v1.30 U.S., gamma 1, pr36: worst fifth         independent -11.442557549914378  paper file -11.442557549914344  OK
+v1.30 U.S., gamma 1, pr36: standard deviation  independent 11.733421353169824  paper file 11.733421353169824  OK
+v1.30 U.S., gamma 1, pr36: utility over a harvest sale independent 1.0068205513817434  paper file 1.0068205513817436  OK
+v1.30 U.S., gamma 1, raw: worst fifth          independent -10.577509401900443  paper file -10.577509401900443  OK
+v1.30 U.S., gamma 1, raw: standard deviation   independent 11.281701983722106  paper file 11.281701983722106  OK
+v1.30 U.S., gamma 1, raw: utility over a harvest sale independent 1.2221381171368073  paper file 1.2221381171368073  OK
+v1.30 U.S., gamma 1, one number: worst fifth   independent -10.424463205225077  paper file -10.42446318854684  OK
+v1.30 U.S., gamma 1, one number: standard deviation independent 11.301337592598038  paper file 11.30133758746589  OK
+v1.30 U.S., gamma 1, one number: utility over a harvest sale independent 1.2452854631988977  paper file 1.2452854541557865  OK
+v1.30 U.S., gamma 2, D - M: utility            independent 0.19337159871634554  paper file 0.19337159871634554  OK
+v1.30 U.S., gamma 2, D - M: money              independent -0.011069761390626556  paper file -0.01106976139062654  OK
+v1.30 U.S., gamma 2, D - M: earlier            independent          324  paper file          324  OK
+v1.30 U.S., gamma 2, D - M: later              independent           41  paper file           41  OK
+v1.30 U.S., gamma 2, D - M: end 0              independent -0.11049167691254003  paper file -0.11287503802729178  OK
+v1.30 U.S., gamma 2, D - M: end 1              independent 0.49834131801115766  paper file 0.49744173354658994  OK
+v1.30 U.S., gamma 2, D - M: lowest mean without two harvests independent 0.06832576985778671  paper file 0.06832576985778671  OK
+v1.30 U.S., gamma 2, D - M: highest            independent 0.32767274343683034  paper file 0.32767274343683034  OK
+v1.30 U.S., gamma 2, R - M: utility            independent 0.016359528617134182  paper file 0.016359528617134158  OK
+v1.30 U.S., gamma 2, R - M: money              independent -0.048965700456388796  paper file -0.04896570045638886  OK
+v1.30 U.S., gamma 2, R - M: earlier            independent          343  paper file          343  OK
+v1.30 U.S., gamma 2, R - M: later              independent          244  paper file          244  OK
+v1.30 U.S., gamma 2, R - M: end 0              independent -0.40568204076689296  paper file -0.4034663658845499  OK
+v1.30 U.S., gamma 2, R - M: end 1              independent 0.47302652678270435  paper file 0.4637411697405223  OK
+v1.30 U.S., gamma 2, R - M: lowest mean without two harvests independent -0.20203263255016127  paper file -0.2020326325501612  OK
+v1.30 U.S., gamma 2, R - M: highest            independent 0.18740463573405836  paper file 0.18740463573405833  OK
+v1.30 U.S., gamma 2, R - D: utility            independent -0.17701207009921135  paper file -0.17701207009921133  OK
+v1.30 U.S., gamma 2, R - D: money              independent -0.03789593906576222  paper file -0.03789593906576225  OK
+v1.30 U.S., gamma 2, R - D: earlier            independent          228  paper file          228  OK
+v1.30 U.S., gamma 2, R - D: later              independent          365  paper file          365  OK
+v1.30 U.S., gamma 2, R - D: end 0              independent -0.6374763342786683  paper file -0.6419201460694923  OK
+v1.30 U.S., gamma 2, R - D: end 1              independent 0.24443712649060545  paper file 0.24627276153662964  OK
+v1.30 U.S., gamma 2, R - D: lowest mean without two harvests independent -0.34506466919423756  paper file -0.3450646691942375  OK
+v1.30 U.S., gamma 2, R - D: highest            independent 0.05633887621146463  paper file 0.056338876211464696  OK
+v1.30 U.S., gamma 2, raw - M: utility          independent 0.22364030280851388  paper file 0.22364030280851382  OK
+v1.30 U.S., gamma 2, raw - M: money            independent 0.0964973508230526  paper file 0.09649735082305262  OK
+v1.30 U.S., gamma 2, raw - M: earlier          independent          253  paper file          253  OK
+v1.30 U.S., gamma 2, raw - M: later            independent           42  paper file           42  OK
+v1.30 U.S., gamma 2, raw - M: end 0            independent 0.023861725718275512  paper file 0.023578949325160845  OK
+v1.30 U.S., gamma 2, raw - M: end 1            independent 0.44003787902056013  paper file 0.436685287893709  OK
+v1.30 U.S., gamma 2, raw - M: lowest mean without two harvests independent 0.11796424452330471  paper file 0.11796424452330467  OK
+v1.30 U.S., gamma 2, raw - M: highest          independent 0.2941722302871874  paper file 0.29417223028718736  OK
+v1.30 U.S., gamma 2, S - M: utility            independent 0.2895483120981403  paper file 0.28954830599670417  OK
+v1.30 U.S., gamma 2, S - M: money              independent 0.09185765748930318  paper file 0.09185765001829534  OK
+v1.30 U.S., gamma 2, S - M: earlier            independent          315  paper file          315  OK
+v1.30 U.S., gamma 2, S - M: later              independent            0  paper file            0  OK
+v1.30 U.S., gamma 2, S - M: end 0              independent -0.03590887609278531  paper file -0.032405180133087075  OK
+v1.30 U.S., gamma 2, S - M: end 1              independent 0.6021409622344454  paper file 0.6011876346692009  OK
+v1.30 U.S., gamma 2, S - M: lowest mean without two harvests independent 0.16947989934629998  paper file 0.16947989318271306  OK
+v1.30 U.S., gamma 2, S - M: highest            independent 0.4373896440622743  paper file 0.43738963652925034  OK
+v1.30 U.S., gamma 2, S - D: utility            independent 0.09617671338179476  paper file 0.09617670728035874  OK
+v1.30 U.S., gamma 2, S - D: money              independent 0.10292741887992973  paper file 0.10292741140892185  OK
+v1.30 U.S., gamma 2, S - D: earlier            independent          165  paper file          165  OK
+v1.30 U.S., gamma 2, S - D: later              independent          133  paper file          133  OK
+v1.30 U.S., gamma 2, S - D: end 0              independent -0.04843738078520132  paper file -0.04983229348338378  OK
+v1.30 U.S., gamma 2, S - D: end 1              independent 0.23688325743184074  paper file 0.2359525813644531  OK
+v1.30 U.S., gamma 2, S - D: lowest mean without two harvests independent 0.04160415233463537  paper file 0.04160414564774229  OK
+v1.30 U.S., gamma 2, S - D: highest            independent 0.16441929212361428  paper file 0.16441928459059035  OK
+v1.30 U.S., gamma 2, median: worst fifth       independent -10.424463205225077  paper file -10.42446320522512  OK
+v1.30 U.S., gamma 2, median: standard deviation independent 11.301337592598038  paper file 11.301337592598038  OK
+v1.30 U.S., gamma 2, median: utility over a harvest sale independent 0.693169635484718  paper file 0.6931696354847182  OK
+v1.30 U.S., gamma 2, recal: worst fifth        independent -8.771786369212665  paper file -8.771786369212764  OK
+v1.30 U.S., gamma 2, recal: standard deviation independent 10.246720759657899  paper file 10.246720759657899  OK
+v1.30 U.S., gamma 2, recal: utility over a harvest sale independent 0.8865412342010635  paper file 0.8865412342010635  OK
+v1.30 U.S., gamma 2, pr36: worst fifth         independent -10.017615681714343  paper file -10.017615681714409  OK
+v1.30 U.S., gamma 2, pr36: standard deviation  independent 11.075559719153198  paper file 11.075559719153198  OK
+v1.30 U.S., gamma 2, pr36: utility over a harvest sale independent 0.7095291641018521  paper file 0.7095291641018522  OK
+v1.30 U.S., gamma 2, raw: worst fifth          independent -9.146445635296974  paper file -9.146445635297063  OK
+v1.30 U.S., gamma 2, raw: standard deviation   independent 10.622205080706143  paper file 10.622205080706143  OK
+v1.30 U.S., gamma 2, raw: utility over a harvest sale independent 0.9168099382932318  paper file 0.916809938293232  OK
+v1.30 U.S., gamma 2, one number: worst fifth   independent -8.560758902643572  paper file -8.56075889194815  OK
+v1.30 U.S., gamma 2, one number: standard deviation independent 10.328646518858918  paper file 10.328646512046436  OK
+v1.30 U.S., gamma 2, one number: utility over a harvest sale independent 0.9827179475828584  paper file 0.9827179414814223  OK
+v1.30 U.S., gamma 3, D - M: utility            independent 0.5158797921046483  paper file 0.5158797999891824  OK
+v1.30 U.S., gamma 3, D - M: money              independent -0.05518489606094956  paper file -0.055184889551539454  OK
+v1.30 U.S., gamma 3, D - M: earlier            independent          561  paper file          561  OK
+v1.30 U.S., gamma 3, D - M: later              independent           15  paper file           15  OK
+v1.30 U.S., gamma 3, D - M: end 0              independent -0.04764517248137504  paper file -0.04755877963841288  OK
+v1.30 U.S., gamma 3, D - M: end 1              independent 1.085664977458883  paper file 1.0779421432474732  OK
+v1.30 U.S., gamma 3, D - M: lowest mean without two harvests independent 0.2946726727487209  paper file 0.29467267847098  OK
+v1.30 U.S., gamma 3, D - M: highest            independent 0.7618386169508929  paper file 0.7618386268283585  OK
+v1.30 U.S., gamma 3, R - M: utility            independent 0.3783567403326555  paper file 0.37835674161506266  OK
+v1.30 U.S., gamma 3, R - M: money              independent 0.06925491532878504  paper file 0.06925491657969919  OK
+v1.30 U.S., gamma 3, R - M: earlier            independent          435  paper file          435  OK
+v1.30 U.S., gamma 3, R - M: later              independent          149  paper file          149  OK
+v1.30 U.S., gamma 3, R - M: end 0              independent -0.09848397356596503  paper file -0.09786100152407953  OK
+v1.30 U.S., gamma 3, R - M: end 1              independent 0.9531156598960899  paper file 0.940871703575624  OK
+v1.30 U.S., gamma 3, R - M: lowest mean without two harvests independent 0.11368038218949203  paper file 0.11368038140950923  OK
+v1.30 U.S., gamma 3, R - M: highest            independent 0.5065194470819089  paper file 0.5065194495219915  OK
+v1.30 U.S., gamma 3, R - D: utility            independent -0.1375230517719928  paper file -0.1375230583741199  OK
+v1.30 U.S., gamma 3, R - D: money              independent 0.12443981138973466  paper file 0.12443980613123856  OK
+v1.30 U.S., gamma 3, R - D: earlier            independent          179  paper file          179  OK
+v1.30 U.S., gamma 3, R - D: later              independent          376  paper file          376  OK
+v1.30 U.S., gamma 3, R - D: end 0              independent -0.5688549038284101  paper file -0.5807227858425398  OK
+v1.30 U.S., gamma 3, R - D: end 1              independent 0.2854852902310208  paper file 0.2879555281545624  OK
+v1.30 U.S., gamma 3, R - D: lowest mean without two harvests independent -0.33987718673890066  paper file -0.3398771941882706  OK
+v1.30 U.S., gamma 3, R - D: highest            independent 0.08497201106546468  paper file 0.0849720044498657  OK
+v1.30 U.S., gamma 3, raw - M: utility          independent 0.44619623567909794  paper file 0.44619624058573687  OK
+v1.30 U.S., gamma 3, raw - M: money            independent 0.03690095129024419  paper file 0.03690095567088928  OK
+v1.30 U.S., gamma 3, raw - M: earlier          independent          470  paper file          470  OK
+v1.30 U.S., gamma 3, raw - M: later            independent           15  paper file           15  OK
+v1.30 U.S., gamma 3, raw - M: end 0            independent 0.019758139608556137  paper file 0.01941030918393177  OK
+v1.30 U.S., gamma 3, raw - M: end 1            independent 0.8810544274305936  paper file 0.8792032107758927  OK
+v1.30 U.S., gamma 3, raw - M: lowest mean without two harvests independent 0.2644531596416363  paper file 0.2644531649796906  OK
+v1.30 U.S., gamma 3, raw - M: highest          independent 0.612643816079473  paper file 0.6126438209135723  OK
+v1.30 U.S., gamma 3, S - M: utility            independent 0.6371278016780507  paper file 0.6371278097498673  OK
+v1.30 U.S., gamma 3, S - M: money              independent 0.04479645393426023  paper file 0.04479646007776331  OK
+v1.30 U.S., gamma 3, S - M: earlier            independent          590  paper file          590  OK
+v1.30 U.S., gamma 3, S - M: later              independent            0  paper file            0  OK
+v1.30 U.S., gamma 3, S - M: end 0              independent 0.07391200332649647  paper file 0.0735095006186535  OK
+v1.30 U.S., gamma 3, S - M: end 1              independent 1.20702455658077  paper file 1.198934321874108  OK
+v1.30 U.S., gamma 3, S - M: lowest mean without two harvests independent 0.4061971109746795  paper file 0.4061971175043698  OK
+v1.30 U.S., gamma 3, S - M: highest            independent 0.8653679850966549  paper file 0.8653679935561392  OK
+v1.30 U.S., gamma 3, S - D: utility            independent 0.12124800957340247  paper file 0.12124800976068473  OK
+v1.30 U.S., gamma 3, S - D: money              independent 0.09998134999520984  paper file 0.09998134962930261  OK
+v1.30 U.S., gamma 3, S - D: earlier            independent          184  paper file          184  OK
+v1.30 U.S., gamma 3, S - D: later              independent          139  paper file          139  OK
+v1.30 U.S., gamma 3, S - D: end 0              independent -0.03552305286217141  paper file -0.03660809904757584  OK
+v1.30 U.S., gamma 3, S - D: end 1              independent 0.278283582603407  paper file 0.2771429944459174  OK
+v1.30 U.S., gamma 3, S - D: lowest mean without two harvests independent 0.04504029648643297  paper file 0.045040296804533274  OK
+v1.30 U.S., gamma 3, S - D: highest            independent 0.19151076471070358  paper file 0.19151076497114422  OK
+v1.30 U.S., gamma 3, median: worst fifth       independent -10.424463205225077  paper file -10.42446318854684  OK
+v1.30 U.S., gamma 3, median: standard deviation independent 11.301337592598038  paper file 11.30133758746589  OK
+v1.30 U.S., gamma 3, median: utility over a harvest sale independent 0.16009608341149423  paper file 0.16009607464280898  OK
+v1.30 U.S., gamma 3, recal: worst fifth        independent -7.070884324131887  paper file -7.070884311264225  OK
+v1.30 U.S., gamma 3, recal: standard deviation independent 9.234647168857018  paper file 9.234647164513403  OK
+v1.30 U.S., gamma 3, recal: utility over a harvest sale independent 0.6759758755161425  paper file 0.6759758746319915  OK
+v1.30 U.S., gamma 3, pr36: worst fifth         independent -8.622547649262913  paper file -8.622547646013723  OK
+v1.30 U.S., gamma 3, pr36: standard deviation  independent 10.4122862294383  paper file 10.41228623022091  OK
+v1.30 U.S., gamma 3, pr36: utility over a harvest sale independent 0.5384528237441498  paper file 0.5384528162578716  OK
+v1.30 U.S., gamma 3, raw: worst fifth          independent -7.75915180159158  paper file -7.759151789689412  OK
+v1.30 U.S., gamma 3, raw: standard deviation   independent 9.77798504070685  paper file 9.777985036459134  OK
+v1.30 U.S., gamma 3, raw: utility over a harvest sale independent 0.6062923190905922  paper file 0.6062923152285455  OK
+v1.30 U.S., gamma 3, one number: worst fifth   independent -6.741463729306241  paper file -6.7414637093167755  OK
+v1.30 U.S., gamma 3, one number: standard deviation independent 9.204109712332466  paper file 9.204109706043399  OK
+v1.30 U.S., gamma 3, one number: utility over a harvest sale independent 0.797223885089545  paper file 0.797223884392676  OK
+v1.30 U.S., gamma 4, D - M: utility            independent 1.016803991235959  paper file 1.0168039912359588  OK
+v1.30 U.S., gamma 4, D - M: money              independent -0.051332726807286615  paper file -0.05133272680728663  OK
+v1.30 U.S., gamma 4, D - M: earlier            independent          724  paper file          724  OK
+v1.30 U.S., gamma 4, D - M: later              independent            7  paper file            7  OK
+v1.30 U.S., gamma 4, D - M: end 0              independent 0.1402093342691946  paper file 0.14389458096845228  OK
+v1.30 U.S., gamma 4, D - M: end 1              independent 2.1489850614223833  paper file 2.152080130067218  OK
+v1.30 U.S., gamma 4, D - M: lowest mean without two harvests independent 0.5087744905676038  paper file 0.5087744905676036  OK
+v1.30 U.S., gamma 4, D - M: highest            independent 1.3176827570585066  paper file 1.3176827570585061  OK
+v1.30 U.S., gamma 4, R - M: utility            independent 0.7058737544150139  paper file 0.7058737544150137  OK
+v1.30 U.S., gamma 4, R - M: money              independent 0.09615407339740288  paper file 0.09615407339740291  OK
+v1.30 U.S., gamma 4, R - M: earlier            independent          551  paper file          551  OK
+v1.30 U.S., gamma 4, R - M: later              independent           75  paper file           75  OK
+v1.30 U.S., gamma 4, R - M: end 0              independent 0.09794478393917809  paper file 0.09561480966795075  OK
+v1.30 U.S., gamma 4, R - M: end 1              independent 1.4220654786225566  paper file 1.4144201285754892  OK
+v1.30 U.S., gamma 4, R - M: lowest mean without two harvests independent 0.3688519662795639  paper file 0.3688519662795637  OK
+v1.30 U.S., gamma 4, R - M: highest            independent 0.9088781620501308  paper file 0.9088781620501306  OK
+v1.30 U.S., gamma 4, R - D: utility            independent -0.3109302368209451  paper file -0.3109302368209451  OK
+v1.30 U.S., gamma 4, R - D: money              independent 0.14748680020468954  paper file 0.1474868002046896  OK
+v1.30 U.S., gamma 4, R - D: earlier            independent          149  paper file          149  OK
+v1.30 U.S., gamma 4, R - D: later              independent          371  paper file          371  OK
+v1.30 U.S., gamma 4, R - D: end 0              independent -0.8830863726139946  paper file -0.8810033826072715  OK
+v1.30 U.S., gamma 4, R - D: end 1              independent 0.19172376479735326  paper file 0.19047967911287297  OK
+v1.30 U.S., gamma 4, R - D: lowest mean without two harvests independent -0.5231052327140094  paper file -0.5231052327140095  OK
+v1.30 U.S., gamma 4, R - D: highest            independent -0.027523552518181903  paper file -0.02752355251818195  OK
+v1.30 U.S., gamma 4, raw - M: utility          independent 0.8130385580247419  paper file 0.8130385580247419  OK
+v1.30 U.S., gamma 4, raw - M: money            independent 0.006072593274120054  paper file 0.006072593274119979  OK
+v1.30 U.S., gamma 4, raw - M: earlier          independent          639  paper file          639  OK
+v1.30 U.S., gamma 4, raw - M: later            independent            7  paper file            7  OK
+v1.30 U.S., gamma 4, raw - M: end 0            independent 0.18312560167234798  paper file 0.18658773453793737  OK
+v1.30 U.S., gamma 4, raw - M: end 1            independent 1.4686551048835164  paper file 1.467420627423408  OK
+v1.30 U.S., gamma 4, raw - M: lowest mean without two harvests independent 0.5308710995314643  paper file 0.5308710995314643  OK
+v1.30 U.S., gamma 4, raw - M: highest          independent 1.049566810591092  paper file 1.049566810591092  OK
+v1.30 U.S., gamma 4, S - M: utility            independent 0.9670969004832073  paper file 0.9670969001677266  OK
+v1.30 U.S., gamma 4, S - M: money              independent -0.03920859516729967  paper file -0.03920859799209607  OK
+v1.30 U.S., gamma 4, S - M: earlier            independent          776  paper file          776  OK
+v1.30 U.S., gamma 4, S - M: later              independent            0  paper file            0  OK
+v1.30 U.S., gamma 4, S - M: end 0              independent 0.16895841208999046  paper file 0.17319340027922436  OK
+v1.30 U.S., gamma 4, S - M: end 1              independent 1.8263601039188238  paper file 1.8202809442764905  OK
+v1.30 U.S., gamma 4, S - M: lowest mean without two harvests independent 0.5712394611485625  paper file 0.5712394604570039  OK
+v1.30 U.S., gamma 4, S - M: highest            independent 1.2697624851802778  paper file 1.2697624847588407  OK
+v1.30 U.S., gamma 4, S - D: utility            independent -0.04970709075275166  paper file -0.04970709106823247  OK
+v1.30 U.S., gamma 4, S - D: money              independent 0.012124131639986943  paper file 0.012124128815190286  OK
+v1.30 U.S., gamma 4, S - D: earlier            independent          202  paper file          202  OK
+v1.30 U.S., gamma 4, S - D: later              independent          130  paper file          130  OK
+v1.30 U.S., gamma 4, S - D: end 0              independent -0.5037034820942068  paper file -0.5048114084065395  OK
+v1.30 U.S., gamma 4, S - D: end 1              independent 0.20632758581106542  paper file 0.20616831966742383  OK
+v1.30 U.S., gamma 4, S - D: lowest mean without two harvests independent -0.10914046493162506  paper file -0.1091404642035048  OK
+v1.30 U.S., gamma 4, S - D: highest            independent 0.13681530985683663  paper file 0.13681530732118902  OK
+v1.30 U.S., gamma 4, median: worst fifth       independent -10.424463205225077  paper file -10.42446320522512  OK
+v1.30 U.S., gamma 4, median: standard deviation independent 11.301337592598038  paper file 11.301337592598038  OK
+v1.30 U.S., gamma 4, median: utility over a harvest sale independent -0.3743032249445891  paper file -0.374303224944589  OK
+v1.30 U.S., gamma 4, recal: worst fifth        independent -5.553586446872383  paper file -5.553586446872494  OK
+v1.30 U.S., gamma 4, recal: standard deviation independent 8.37323699424973  paper file 8.373236994249732  OK
+v1.30 U.S., gamma 4, recal: utility over a harvest sale independent 0.6425007662913699  paper file 0.6425007662913702  OK
+v1.30 U.S., gamma 4, pr36: worst fifth         independent -7.563542970671488  paper file -7.563542970671644  OK
+v1.30 U.S., gamma 4, pr36: standard deviation  independent 9.853342914872261  paper file 9.853342914872263  OK
+v1.30 U.S., gamma 4, pr36: utility over a harvest sale independent 0.33157052947042476  paper file 0.3315705294704249  OK
+v1.30 U.S., gamma 4, raw: worst fifth          independent -6.421251020597419  paper file -6.421251020597529  OK
+v1.30 U.S., gamma 4, raw: standard deviation   independent 9.00989493008575  paper file 9.00989493008575  OK
+v1.30 U.S., gamma 4, raw: utility over a harvest sale independent 0.4387353330801528  paper file 0.438735333080153  OK
+v1.30 U.S., gamma 4, one number: worst fifth   independent -5.481277168143006  paper file -5.481277162365572  OK
+v1.30 U.S., gamma 4, one number: standard deviation independent 8.592717560084553  paper file 8.592717556626154  OK
+v1.30 U.S., gamma 4, one number: utility over a harvest sale independent 0.5927936755386183  paper file 0.5927936752231374  OK
+v1.30 U.S., gamma 5, D - M: utility            independent 1.5220099069407624  paper file 1.522009916813042  OK
+v1.30 U.S., gamma 5, D - M: money              independent -0.1122075422678841  paper file -0.11220753717136703  OK
+v1.30 U.S., gamma 5, D - M: earlier            independent          859  paper file          859  OK
+v1.30 U.S., gamma 5, D - M: later              independent            2  paper file            2  OK
+v1.30 U.S., gamma 5, D - M: end 0              independent 0.3418833346700539  paper file 0.3413886324477356  OK
+v1.30 U.S., gamma 5, D - M: end 1              independent 3.320645850805323  paper file 3.3169493738281464  OK
+v1.30 U.S., gamma 5, D - M: lowest mean without two harvests independent 0.7822864412097779  paper file 0.7822864467953403  OK
+v1.30 U.S., gamma 5, D - M: highest            independent 1.860218845731103  paper file 1.8602188570327995  OK
+v1.30 U.S., gamma 5, R - M: utility            independent 1.2608232522662544  paper file 1.2608232575982767  OK
+v1.30 U.S., gamma 5, R - M: money              independent 0.21359775954247476  paper file 0.2135977599893215  OK
+v1.30 U.S., gamma 5, R - M: earlier            independent          678  paper file          678  OK
+v1.30 U.S., gamma 5, R - M: later              independent           38  paper file           38  OK
+v1.30 U.S., gamma 5, R - M: end 0              independent 0.4705624553498611  paper file 0.47017859726140326  OK
+v1.30 U.S., gamma 5, R - M: end 1              independent 2.2359825509963827  paper file 2.2254247123526283  OK
+v1.30 U.S., gamma 5, R - M: lowest mean without two harvests independent 0.8144918434092349  paper file 0.8144918417469057  OK
+v1.30 U.S., gamma 5, R - M: highest            independent 1.4976861756440578  paper file 1.497686183714224  OK
+v1.30 U.S., gamma 5, R - D: utility            independent -0.26118665467450813  paper file -0.26118665921476547  OK
+v1.30 U.S., gamma 5, R - D: money              independent 0.325805301810359  paper file 0.3258052971606888  OK
+v1.30 U.S., gamma 5, R - D: earlier            independent          140  paper file          140  OK
+v1.30 U.S., gamma 5, R - D: later              independent          370  paper file          370  OK
+v1.30 U.S., gamma 5, R - D: end 0              independent -1.086477812472597  paper file -1.0958267466695775  OK
+v1.30 U.S., gamma 5, R - D: end 1              independent 0.29073128171531293  paper file 0.29221166719208413  OK
+v1.30 U.S., gamma 5, R - D: lowest mean without two harvests independent -0.4648080505234936  paper file -0.46480805516557683  OK
+v1.30 U.S., gamma 5, R - D: highest            independent 0.0908024769501861  paper file 0.09080247026516926  OK
+v1.30 U.S., gamma 5, raw - M: utility          independent 1.2741606997742128  paper file 1.2741607087892288  OK
+v1.30 U.S., gamma 5, raw - M: money            independent -0.06202569579025471  paper file -0.062025689031133  OK
+v1.30 U.S., gamma 5, raw - M: earlier          independent          783  paper file          783  OK
+v1.30 U.S., gamma 5, raw - M: later            independent            0  paper file            0  OK
+v1.30 U.S., gamma 5, raw - M: end 0            independent 0.46660713449109426  paper file 0.46708456906729784  OK
+v1.30 U.S., gamma 5, raw - M: end 1            independent 2.133649978278319  paper file 2.1223601266258956  OK
+v1.30 U.S., gamma 5, raw - M: lowest mean without two harvests independent 0.8809511861170363  paper file 0.8809511918476456  OK
+v1.30 U.S., gamma 5, raw - M: highest          independent 1.5761740667382804  paper file 1.5761740757385219  OK
+v1.30 U.S., gamma 5, S - M: utility            independent 1.4773602409270663  paper file 1.477360248716823  OK
+v1.30 U.S., gamma 5, S - M: money              independent -0.08619418301572773  paper file -0.0861941776336854  OK
+v1.30 U.S., gamma 5, S - M: earlier            independent          905  paper file          905  OK
+v1.30 U.S., gamma 5, S - M: later              independent            0  paper file            0  OK
+v1.30 U.S., gamma 5, S - M: end 0              independent 0.41837203592071415  paper file 0.4234399528830626  OK
+v1.30 U.S., gamma 5, S - M: end 1              independent 2.811598949242924  paper file 2.8164504989123103  OK
+v1.30 U.S., gamma 5, S - M: lowest mean without two harvests independent 0.8595984101016831  paper file 0.8595984121338016  OK
+v1.30 U.S., gamma 5, S - M: highest            independent 1.823971738882604  paper file 1.8239717482520768  OK
+v1.30 U.S., gamma 5, S - D: utility            independent -0.04464966601369599  paper file -0.04464966809621944  OK
+v1.30 U.S., gamma 5, S - D: money              independent 0.02601335925215658  paper file 0.026013359537681732  OK
+v1.30 U.S., gamma 5, S - D: earlier            independent          208  paper file          208  OK
+v1.30 U.S., gamma 5, S - D: later              independent          135  paper file          135  OK
+v1.30 U.S., gamma 5, S - D: end 0              independent -0.5560332981786443  paper file -0.5626627563492297  OK
+v1.30 U.S., gamma 5, S - D: end 1              independent 0.1888367665840343  paper file 0.1886102116807499  OK
+v1.30 U.S., gamma 5, S - D: lowest mean without two harvests independent -0.09578759631275939  paper file -0.0957875976801782  OK
+v1.30 U.S., gamma 5, S - D: highest            independent 0.12138950127070883  paper file 0.12138949848440488  OK
+v1.30 U.S., gamma 5, median: worst fifth       independent -10.424463205225077  paper file -10.42446318854684  OK
+v1.30 U.S., gamma 5, median: standard deviation independent 11.301337592598038  paper file 11.30133758746589  OK
+v1.30 U.S., gamma 5, median: utility over a harvest sale independent -0.9316317323051952  paper file -0.9316317431203499  OK
+v1.30 U.S., gamma 5, recal: worst fifth        independent -4.236130962290829  paper file -4.236130963311879  OK
+v1.30 U.S., gamma 5, recal: standard deviation independent 7.629579437466753  paper file 7.629579430613292  OK
+v1.30 U.S., gamma 5, recal: utility over a harvest sale independent 0.5903781746355673  paper file 0.5903781736926922  OK
+v1.30 U.S., gamma 5, pr36: worst fifth         independent -6.008450411146726  paper file -6.008450424796862  OK
+v1.30 U.S., gamma 5, pr36: standard deviation  independent 9.344380261240058  paper file 9.344380257740358  OK
+v1.30 U.S., gamma 5, pr36: utility over a harvest sale independent 0.32919151996105905  paper file 0.32919151447792655  OK
+v1.30 U.S., gamma 5, raw: worst fifth          independent -5.264943851025827  paper file -5.264943853917126  OK
+v1.30 U.S., gamma 5, raw: standard deviation   independent 8.1680205237645  paper file 8.168020519545003  OK
+v1.30 U.S., gamma 5, raw: utility over a harvest sale independent 0.3425289674690177  paper file 0.34252896566887836  OK
+v1.30 U.S., gamma 5, one number: worst fifth   independent -4.123851376288224  paper file -4.123851375023069  OK
+v1.30 U.S., gamma 5, one number: standard deviation independent 7.9275378145001945  paper file 7.927537814289738  OK
+v1.30 U.S., gamma 5, one number: utility over a harvest sale independent 0.5457285086218713  paper file 0.5457285055964728  OK
+v1.30 U.S., one test over gamma, D - M: p, average independent      0.04972  paper file      0.04985  OK
+v1.30 U.S., one test over gamma, D - M: p, largest independent      0.04687  paper file      0.04838  OK
+v1.30 U.S., one test over gamma, R - M: p, average independent      0.10842  paper file      0.10898  OK
+v1.30 U.S., one test over gamma, R - M: p, largest independent      0.01374  paper file      0.01395  OK
+v1.30 U.S., one test over gamma, R - D: p, average independent      0.81975  paper file      0.82053  OK
+v1.30 U.S., one test over gamma, R - D: p, largest independent     0.923135  paper file      0.92317  OK
+v1.30 U.S., gamma 2, D - M: without the harvest farthest from the mean independent 0.26167292603000425  paper file 0.2616729260300042  OK
+v1.30 U.S., gamma 2, D - M: 1984 to 2004       independent 0.07193028896963882  paper file 0.07193028896963881  OK
+v1.30 U.S., gamma 2, D - M: 2005 to 2025       independent 0.3148129084630523  paper file 0.31481290846305215  OK
+v1.30 U.S., gamma 2, D - M: wheat              independent 0.30328228084238795  paper file 0.3032822808423879  OK
+v1.30 U.S., gamma 2, D - M: corn               independent 0.3196258709552381  paper file 0.3196258709552381  OK
+v1.30 U.S., gamma 2, D - M: soybeans           independent -0.04279335564858943  paper file -0.042793355648589416  OK
+v1.30 U.S., gamma 2, R - M: without the harvest farthest from the mean independent -0.10884908691379636  paper file -0.10884908691379636  OK
+v1.30 U.S., gamma 2, R - M: 1984 to 2004       independent -0.10736459233483678  paper file -0.10736459233483675  OK
+v1.30 U.S., gamma 2, R - M: 2005 to 2025       independent 0.14008364956910513  paper file 0.14008364956910513  OK
+v1.30 U.S., gamma 2, R - M: wheat              independent -0.2827385443103555  paper file -0.2827385443103555  OK
+v1.30 U.S., gamma 2, R - M: corn               independent 0.5214638310628703  paper file 0.5214638310628702  OK
+v1.30 U.S., gamma 2, R - M: soybeans           independent -0.18964670090111233  paper file -0.18964670090111235  OK
+v1.30 U.S., gamma 2, R - D: without the harvest farthest from the mean independent -0.05711080661692474  paper file -0.0571108066169247  OK
+v1.30 U.S., gamma 2, R - D: 1984 to 2004       independent -0.17929488130447557  paper file -0.17929488130447555  OK
+v1.30 U.S., gamma 2, R - D: 2005 to 2025       independent -0.17472925889394714  paper file -0.17472925889394714  OK
+v1.30 U.S., gamma 2, R - D: wheat              independent -0.5860208251527433  paper file -0.5860208251527432  OK
+v1.30 U.S., gamma 2, R - D: corn               independent 0.20183796010763222  paper file 0.2018379601076323  OK
+v1.30 U.S., gamma 2, R - D: soybeans           independent -0.1468533452525229  paper file -0.146853345252523  OK
+v1.30 U.S., gamma 4, D - M: without the harvest farthest from the mean independent 0.6445001990782606  paper file 0.6445001990782606  OK
+v1.30 U.S., gamma 4, D - M: 1984 to 2004       independent 0.4019914387800487  paper file 0.4019914387800487  OK
+v1.30 U.S., gamma 4, D - M: 2005 to 2025       independent 1.631616543691869  paper file 1.631616543691869  OK
+v1.30 U.S., gamma 4, D - M: wheat              independent 2.0704113734483633  paper file 2.0704113734483633  OK
+v1.30 U.S., gamma 4, D - M: corn               independent 0.8133637088416993  paper file 0.8133637088416993  OK
+v1.30 U.S., gamma 4, D - M: soybeans           independent 0.1666368914178142  paper file 0.16663689141781418  OK
+v1.30 U.S., gamma 4, R - M: without the harvest farthest from the mean independent 0.5144172726929941  paper file 0.5144172726929941  OK
+v1.30 U.S., gamma 4, R - M: 1984 to 2004       independent 0.3723186990877181  paper file 0.37231869908771803  OK
+v1.30 U.S., gamma 4, R - M: 2005 to 2025       independent 1.0394288097423097  paper file 1.0394288097423092  OK
+v1.30 U.S., gamma 4, R - M: wheat              independent 1.1300828827582545  paper file 1.1300828827582545  OK
+v1.30 U.S., gamma 4, R - M: corn               independent 0.49549818718731914  paper file 0.4954981871873189  OK
+v1.30 U.S., gamma 4, R - M: soybeans           independent 0.49204019329946797  paper file 0.4920401932994679  OK
+v1.30 U.S., gamma 4, R - D: without the harvest farthest from the mean independent -0.13008292638526647  paper file -0.13008292638526647  OK
+v1.30 U.S., gamma 4, R - D: 1984 to 2004       independent -0.029672739692330592  paper file -0.02967273969233062  OK
+v1.30 U.S., gamma 4, R - D: 2005 to 2025       independent -0.5921877339495596  paper file -0.5921877339495596  OK
+v1.30 U.S., gamma 4, R - D: wheat              independent -0.940328490690109  paper file -0.9403284906901093  OK
+v1.30 U.S., gamma 4, R - D: corn               independent -0.3178655216543801  paper file -0.31786552165438015  OK
+v1.30 U.S., gamma 4, R - D: soybeans           independent 0.32540330188165384  paper file 0.32540330188165373  OK
+v1.30 Pakistan, gamma 1, D - M: sure amount    independent -0.5623692147540327  paper file -0.5623692147540327  OK
+v1.30 Pakistan, gamma 1, R - M: sure amount    independent 2.4128737248646948  paper file 2.4128737248646948  OK
+v1.30 Pakistan, gamma 1, R - D: sure amount    independent 2.9752429396187274  paper file 2.9752429396187274  OK
+v1.30 Pakistan, gamma 1, raw - M: sure amount  independent -0.1749327099345388  paper file -0.1749327099345388  OK
+v1.30 Pakistan, gamma 1, S - M: sure amount    independent          0.0  paper file          0.0  OK
+v1.30 Pakistan, gamma 1, S - D: sure amount    independent 0.5623692147540327  paper file 0.5623692147540327  OK
+v1.30 Pakistan, gamma 2, D - M: sure amount    independent 0.4540682083925329  paper file 0.4540682083925329  OK
+v1.30 Pakistan, gamma 2, R - M: sure amount    independent 1.4589469282372702  paper file 1.4589469282372924  OK
+v1.30 Pakistan, gamma 2, R - D: sure amount    independent 1.0048787198447373  paper file 1.0048787198447595  OK
+v1.30 Pakistan, gamma 2, raw - M: sure amount  independent -0.8154826944900107  paper file -0.8154826944900107  OK
+v1.30 Pakistan, gamma 2, S - M: sure amount    independent -0.5630240322701541  paper file -0.5630240322701541  OK
+v1.30 Pakistan, gamma 2, S - D: sure amount    independent -1.017092240662687  paper file -1.017092240662687  OK
+v1.30 Pakistan, gamma 3, D - M: sure amount    independent 0.3464720807149435  paper file 0.3464720807149435  OK
+v1.30 Pakistan, gamma 3, R - M: sure amount    independent 0.7203463258627307  paper file 0.7203463258627307  OK
+v1.30 Pakistan, gamma 3, R - D: sure amount    independent 0.3738742451477872  paper file 0.3738742451477872  OK
+v1.30 Pakistan, gamma 3, raw - M: sure amount  independent -1.1591970245281469  paper file -1.1591970245281358  OK
+v1.30 Pakistan, gamma 3, S - M: sure amount    independent 0.5244972645171542  paper file 0.5244972645171542  OK
+v1.30 Pakistan, gamma 3, S - D: sure amount    independent 0.17802518380221066  paper file 0.17802518380221066  OK
+v1.30 Pakistan, gamma 4, D - M: sure amount    independent 1.196321658363808  paper file 1.196321658363786  OK
+v1.30 Pakistan, gamma 4, R - M: sure amount    independent 0.8360112131636788  paper file 0.8360112131636788  OK
+v1.30 Pakistan, gamma 4, R - D: sure amount    independent -0.36031044520012934  paper file -0.36031044520010713  OK
+v1.30 Pakistan, gamma 4, raw - M: sure amount  independent -0.4468211387524623  paper file -0.4468211387524845  OK
+v1.30 Pakistan, gamma 4, S - M: sure amount    independent 0.8741488313083856  paper file 0.8741488313083634  OK
+v1.30 Pakistan, gamma 4, S - D: sure amount    independent -0.3221728270554225  paper file -0.3221728270554225  OK
+v1.30 Pakistan, gamma 5, D - M: sure amount    independent 1.3291973219295539  paper file 1.3291973219295539  OK
+v1.30 Pakistan, gamma 5, R - M: sure amount    independent 2.228002930984929  paper file 2.228002930984929  OK
+v1.30 Pakistan, gamma 5, R - D: sure amount    independent 0.8988056090553753  paper file 0.8988056090553753  OK
+v1.30 Pakistan, gamma 5, raw - M: sure amount  independent 1.387500182115553  paper file 1.387500182115553  OK
+v1.30 Pakistan, gamma 5, S - M: sure amount    independent 1.2011039092290732  paper file 1.2011039092290732  OK
+v1.30 Pakistan, gamma 5, S - D: sure amount    independent -0.1280934127004807  paper file -0.1280934127004807  OK
+v1.30 Pakistan, gamma 1, D - M: sure amount, blocks of 1, end 0 independent -1.7095799597765204  paper file -1.7022852437211289  OK
+v1.30 Pakistan, gamma 1, D - M: sure amount, blocks of 1, end 1 independent 0.6454255444638078  paper file 0.6434724923934375  OK
+v1.30 Pakistan, gamma 1, R - M: sure amount, blocks of 1, end 0 independent -0.720769301242603  paper file -0.7191314220490119  OK
+v1.30 Pakistan, gamma 1, R - M: sure amount, blocks of 1, end 1 independent 6.856330858471858  paper file 6.843894868985811  OK
+v1.30 Pakistan, gamma 1, R - D: sure amount, blocks of 1, end 0 independent 0.54428188417539  paper file 0.5466594984842449  OK
+v1.30 Pakistan, gamma 1, R - D: sure amount, blocks of 1, end 1 independent 6.356566478728637  paper file 6.37105504693466  OK
+v1.30 Pakistan, gamma 1, raw - M: sure amount, blocks of 1, end 0 independent -0.5010168878299753  paper file -0.49915862951961154  OK
+v1.30 Pakistan, gamma 1, raw - M: sure amount, blocks of 1, end 1 independent          0.0  paper file          0.0  OK
+v1.30 Pakistan, gamma 1, S - M: sure amount, blocks of 1, end 0 independent          0.0  paper file          0.0  OK
+v1.30 Pakistan, gamma 1, S - M: sure amount, blocks of 1, end 1 independent          0.0  paper file          0.0  OK
+v1.30 Pakistan, gamma 1, S - D: sure amount, blocks of 1, end 0 independent -0.645425544463808  paper file -0.6434724923934376  OK
+v1.30 Pakistan, gamma 1, S - D: sure amount, blocks of 1, end 1 independent 1.70957995977652  paper file 1.7022852437211276  OK
+v1.30 Pakistan, gamma 2, D - M: sure amount, blocks of 1, end 0 independent -1.3426087951265908  paper file -1.3522012005182416  OK
+v1.30 Pakistan, gamma 2, D - M: sure amount, blocks of 1, end 1 independent 2.449207749733031  paper file 2.426253074527428  OK
+v1.30 Pakistan, gamma 2, R - M: sure amount, blocks of 1, end 0 independent -0.021241561882410196  paper file -0.014383405266985533  OK
+v1.30 Pakistan, gamma 2, R - M: sure amount, blocks of 1, end 1 independent 3.1544579773459667  paper file 3.173382736615245  OK
+v1.30 Pakistan, gamma 2, R - D: sure amount, blocks of 1, end 0 independent -1.677186852385543  paper file -1.6533833060731422  OK
+v1.30 Pakistan, gamma 2, R - D: sure amount, blocks of 1, end 1 independent 4.00330377031103  paper file 4.044729350108382  OK
+v1.30 Pakistan, gamma 2, raw - M: sure amount, blocks of 1, end 0 independent -1.7087271314390773  paper file -1.7171238035506753  OK
+v1.30 Pakistan, gamma 2, raw - M: sure amount, blocks of 1, end 1 independent -0.17116213294809168  paper file -0.1712052188240182  OK
+v1.30 Pakistan, gamma 2, S - M: sure amount, blocks of 1, end 0 independent -1.809340429831412  paper file -1.8161160545720079  OK
+v1.30 Pakistan, gamma 2, S - M: sure amount, blocks of 1, end 1 independent 0.6033283674382717  paper file 0.5966326379212428  OK
+v1.30 Pakistan, gamma 2, S - D: sure amount, blocks of 1, end 0 independent -2.115245349230317  paper file -2.1099724816945407  OK
+v1.30 Pakistan, gamma 2, S - D: sure amount, blocks of 1, end 1 independent -0.03843702168635499  paper file -0.036593292364534104  OK
+v1.30 Pakistan, gamma 3, D - M: sure amount, blocks of 1, end 0 independent -2.095142189341017  paper file -2.1129533526371236  OK
+v1.30 Pakistan, gamma 3, D - M: sure amount, blocks of 1, end 1 independent 2.8245319401347535  paper file 2.8097823216259283  OK
+v1.30 Pakistan, gamma 3, R - M: sure amount, blocks of 1, end 0 independent -0.5968864428074804  paper file -0.5903593018877662  OK
+v1.30 Pakistan, gamma 3, R - M: sure amount, blocks of 1, end 1 independent 2.0835803342907897  paper file 2.081088228346293  OK
+v1.30 Pakistan, gamma 3, R - D: sure amount, blocks of 1, end 0 independent -1.8444651973763102  paper file -1.8315481285613255  OK
+v1.30 Pakistan, gamma 3, R - D: sure amount, blocks of 1, end 1 independent 2.7719698960388555  paper file 2.7864209365636237  OK
+v1.30 Pakistan, gamma 3, raw - M: sure amount, blocks of 1, end 0 independent -2.4470420013370653  paper file -2.4596368400364397  OK
+v1.30 Pakistan, gamma 3, raw - M: sure amount, blocks of 1, end 1 independent -0.1942038515094025  paper file -0.19572871534364567  OK
+v1.30 Pakistan, gamma 3, S - M: sure amount, blocks of 1, end 0 independent -1.8024925293353344  paper file -1.8119137348955283  OK
+v1.30 Pakistan, gamma 3, S - M: sure amount, blocks of 1, end 1 independent 2.865094828236322  paper file 2.853387984565617  OK
+v1.30 Pakistan, gamma 3, S - D: sure amount, blocks of 1, end 0 independent -0.27511897005454755  paper file -0.26827218238676065  OK
+v1.30 Pakistan, gamma 3, S - D: sure amount, blocks of 1, end 1 independent 0.6128911402049935  paper file 0.610318738057864  OK
+v1.30 Pakistan, gamma 4, D - M: sure amount, blocks of 1, end 0 independent -1.7170083700670236  paper file -1.7315414356888137  OK
+v1.30 Pakistan, gamma 4, D - M: sure amount, blocks of 1, end 1 independent 4.177983702548331  paper file 4.181021613005028  OK
+v1.30 Pakistan, gamma 4, R - M: sure amount, blocks of 1, end 0 independent -0.4820841858537994  paper file -0.4753910648595716  OK
+v1.30 Pakistan, gamma 4, R - M: sure amount, blocks of 1, end 1 independent 2.203026758699891  paper file 2.1962204967873427  OK
+v1.30 Pakistan, gamma 4, R - D: sure amount, blocks of 1, end 0 independent -3.030723399088159  paper file -3.005744867258719  OK
+v1.30 Pakistan, gamma 4, R - D: sure amount, blocks of 1, end 1 independent 2.3846781289421806  paper file 2.3884888833287774  OK
+v1.30 Pakistan, gamma 4, raw - M: sure amount, blocks of 1, end 0 independent -2.095653305210685  paper file -2.091740006073891  OK
+v1.30 Pakistan, gamma 4, raw - M: sure amount, blocks of 1, end 1 independent 0.9855263627723556  paper file 0.9829133312150542  OK
+v1.30 Pakistan, gamma 4, S - M: sure amount, blocks of 1, end 0 independent -1.6266288749228142  paper file -1.6214959779593752  OK
+v1.30 Pakistan, gamma 4, S - M: sure amount, blocks of 1, end 1 independent 3.4164854047333306  paper file 3.3959991971124652  OK
+v1.30 Pakistan, gamma 4, S - D: sure amount, blocks of 1, end 0 independent -1.2082592744757992  paper file -1.1904184898459014  OK
+v1.30 Pakistan, gamma 4, S - D: sure amount, blocks of 1, end 1 independent 0.40053674982679643  paper file 0.4050622255425487  OK
+v1.30 Pakistan, gamma 5, D - M: sure amount, blocks of 1, end 0 independent -1.7483578394301857  paper file -1.7730707050900207  OK
+v1.30 Pakistan, gamma 5, D - M: sure amount, blocks of 1, end 1 independent 4.464532365757975  paper file 4.438644901908562  OK
+v1.30 Pakistan, gamma 5, R - M: sure amount, blocks of 1, end 0 independent 0.2902209522582589  paper file 0.287520918329327  OK
+v1.30 Pakistan, gamma 5, R - M: sure amount, blocks of 1, end 1 independent 4.058478691464715  paper file 4.043151094160963  OK
+v1.30 Pakistan, gamma 5, R - D: sure amount, blocks of 1, end 0 independent -0.8314985360458302  paper file -0.8163411083231398  OK
+v1.30 Pakistan, gamma 5, R - D: sure amount, blocks of 1, end 1 independent 2.7422462208275933  paper file 2.756687831570889  OK
+v1.30 Pakistan, gamma 5, raw - M: sure amount, blocks of 1, end 0 independent -1.2932680311020073  paper file -1.297885354040459  OK
+v1.30 Pakistan, gamma 5, raw - M: sure amount, blocks of 1, end 1 independent 4.139997754977822  paper file 4.093350925997185  OK
+v1.30 Pakistan, gamma 5, S - M: sure amount, blocks of 1, end 0 independent -1.5845611553455852  paper file -1.585443254672766  OK
+v1.30 Pakistan, gamma 5, S - M: sure amount, blocks of 1, end 1 independent 4.009441591810342  paper file 3.974170434312186  OK
+v1.30 Pakistan, gamma 5, S - D: sure amount, blocks of 1, end 0 independent -0.7441271357342849  paper file -0.7376639826570386  OK
+v1.30 Pakistan, gamma 5, S - D: sure amount, blocks of 1, end 1 independent 0.4489769013000839  paper file 0.45315870376489986  OK
+v1.30 Pakistan, gamma 1, D - M: sure amount, blocks of 2, end 0 independent -1.8283396420901736  paper file -1.8297205951283457  OK
+v1.30 Pakistan, gamma 1, D - M: sure amount, blocks of 2, end 1 independent 0.516268320753817  paper file 0.5176644601966176  OK
+v1.30 Pakistan, gamma 1, R - M: sure amount, blocks of 2, end 0 independent -0.6338628052018541  paper file -0.6337798137772094  OK
+v1.30 Pakistan, gamma 1, R - M: sure amount, blocks of 2, end 1 independent 6.3096243849105615  paper file 6.367496353619306  OK
+v1.30 Pakistan, gamma 1, R - D: sure amount, blocks of 2, end 0 independent 0.6566301576173217  paper file 0.6503075573185235  OK
+v1.30 Pakistan, gamma 1, R - D: sure amount, blocks of 2, end 1 independent 6.053962432898262  paper file 6.0710801040678035  OK
+v1.30 Pakistan, gamma 1, raw - M: sure amount, blocks of 2, end 0 independent -0.4951278385768876  paper file -0.49566594139287434  OK
+v1.30 Pakistan, gamma 1, raw - M: sure amount, blocks of 2, end 1 independent          0.0  paper file          0.0  OK
+v1.30 Pakistan, gamma 1, S - M: sure amount, blocks of 2, end 0 independent          0.0  paper file          0.0  OK
+v1.30 Pakistan, gamma 1, S - M: sure amount, blocks of 2, end 1 independent          0.0  paper file          0.0  OK
+v1.30 Pakistan, gamma 1, S - D: sure amount, blocks of 2, end 0 independent -0.5162683207538177  paper file -0.5176644601966195  OK
+v1.30 Pakistan, gamma 1, S - D: sure amount, blocks of 2, end 1 independent 1.8283396420901736  paper file 1.8297205951283457  OK
+v1.30 Pakistan, gamma 2, D - M: sure amount, blocks of 2, end 0 independent -1.0717820694682056  paper file -1.0810035203617352  OK
+v1.30 Pakistan, gamma 2, D - M: sure amount, blocks of 2, end 1 independent 2.3857778447687217  paper file 2.3945533712835223  OK
+v1.30 Pakistan, gamma 2, R - M: sure amount, blocks of 2, end 0 independent -0.003113861593878608  paper file -0.0006011763341229319  OK
+v1.30 Pakistan, gamma 2, R - M: sure amount, blocks of 2, end 1 independent 3.127739887642974  paper file 3.1243265909547726  OK
+v1.30 Pakistan, gamma 2, R - D: sure amount, blocks of 2, end 0 independent -1.6017536816385456  paper file -1.6013227498988292  OK
+v1.30 Pakistan, gamma 2, R - D: sure amount, blocks of 2, end 1 independent 3.5305793845361215  paper file 3.5287861083257512  OK
+v1.30 Pakistan, gamma 2, raw - M: sure amount, blocks of 2, end 0 independent -1.547695482453143  paper file -1.5476471557613003  OK
+v1.30 Pakistan, gamma 2, raw - M: sure amount, blocks of 2, end 1 independent -0.17795248464185356  paper file -0.17734864846030818  OK
+v1.30 Pakistan, gamma 2, S - M: sure amount, blocks of 2, end 0 independent -1.656423813278881  paper file -1.6682106554690177  OK
+v1.30 Pakistan, gamma 2, S - M: sure amount, blocks of 2, end 1 independent 0.40092655068297395  paper file 0.40225009420794405  OK
+v1.30 Pakistan, gamma 2, S - D: sure amount, blocks of 2, end 0 independent -2.286703582112548  paper file -2.288016932371817  OK
+v1.30 Pakistan, gamma 2, S - D: sure amount, blocks of 2, end 1 independent 0.06882119846820285  paper file 0.0770764397548529  OK
+v1.30 Pakistan, gamma 3, D - M: sure amount, blocks of 2, end 0 independent -1.9232412585754144  paper file -1.9558226061480888  OK
+v1.30 Pakistan, gamma 3, D - M: sure amount, blocks of 2, end 1 independent 2.9138687936533736  paper file 2.925076928170034  OK
+v1.30 Pakistan, gamma 3, R - M: sure amount, blocks of 2, end 0 independent -0.34446195905727056  paper file -0.3500558363370787  OK
+v1.30 Pakistan, gamma 3, R - M: sure amount, blocks of 2, end 1 independent 1.777486377485325  paper file 1.7568656763552717  OK
+v1.30 Pakistan, gamma 3, R - D: sure amount, blocks of 2, end 0 independent -2.034369643175482  paper file -2.0409048714861973  OK
+v1.30 Pakistan, gamma 3, R - D: sure amount, blocks of 2, end 1 independent 2.8098213313858  paper file 2.8434411876972776  OK
+v1.30 Pakistan, gamma 3, raw - M: sure amount, blocks of 2, end 0 independent -2.27417100754986  paper file -2.2701844929546287  OK
+v1.30 Pakistan, gamma 3, raw - M: sure amount, blocks of 2, end 1 independent -0.2210073217664667  paper file -0.2153042357384467  OK
+v1.30 Pakistan, gamma 3, S - M: sure amount, blocks of 2, end 0 independent -1.670244725174701  paper file -1.7026064116608897  OK
+v1.30 Pakistan, gamma 3, S - M: sure amount, blocks of 2, end 1 independent 2.836859258149922  paper file 2.8553547731103412  OK
+v1.30 Pakistan, gamma 3, S - D: sure amount, blocks of 2, end 0 independent -0.26218350848648153  paper file -0.2620612514332976  OK
+v1.30 Pakistan, gamma 3, S - D: sure amount, blocks of 2, end 1 independent 0.6412334030312736  paper file 0.6403842793199316  OK
+v1.30 Pakistan, gamma 4, D - M: sure amount, blocks of 2, end 0 independent -1.653261965880205  paper file -1.7122311322006867  OK
+v1.30 Pakistan, gamma 4, D - M: sure amount, blocks of 2, end 1 independent 4.413681260420915  paper file 4.433723040933843  OK
+v1.30 Pakistan, gamma 4, R - M: sure amount, blocks of 2, end 0 independent -0.21258553154290816  paper file -0.22122815759989303  OK
+v1.30 Pakistan, gamma 4, R - M: sure amount, blocks of 2, end 1 independent 1.8111130540447233  paper file 1.7948495345045723  OK
+v1.30 Pakistan, gamma 4, R - D: sure amount, blocks of 2, end 0 independent -3.3638988806395043  paper file -3.3735900173086364  OK
+v1.30 Pakistan, gamma 4, R - D: sure amount, blocks of 2, end 1 independent 2.540529145914694  paper file 2.5921670604147575  OK
+v1.30 Pakistan, gamma 4, raw - M: sure amount, blocks of 2, end 0 independent -2.0554942100796225  paper file -2.091476369445533  OK
+v1.30 Pakistan, gamma 4, raw - M: sure amount, blocks of 2, end 1 independent 0.8424814834510508  paper file 0.8523636341177625  OK
+v1.30 Pakistan, gamma 4, S - M: sure amount, blocks of 2, end 0 independent -1.5346221452692974  paper file -1.5737302438715295  OK
+v1.30 Pakistan, gamma 4, S - M: sure amount, blocks of 2, end 1 independent 3.4115229262385305  paper file 3.411176034320218  OK
+v1.30 Pakistan, gamma 4, S - D: sure amount, blocks of 2, end 0 independent -1.2617735143106839  paper file -1.2718010711148313  OK
+v1.30 Pakistan, gamma 4, S - D: sure amount, blocks of 2, end 1 independent 0.462428406755544  paper file 0.4651250731034118  OK
+v1.30 Pakistan, gamma 5, D - M: sure amount, blocks of 2, end 0 independent -1.8087497514034578  paper file -1.860501816641591  OK
+v1.30 Pakistan, gamma 5, D - M: sure amount, blocks of 2, end 1 independent 4.668524227565316  paper file 4.6534986159474006  OK
+v1.30 Pakistan, gamma 5, R - M: sure amount, blocks of 2, end 0 independent 0.3558251266573642  paper file 0.35060481401647087  OK
+v1.30 Pakistan, gamma 5, R - M: sure amount, blocks of 2, end 1 independent 4.065332932047416  paper file 4.06378631760886  OK
+v1.30 Pakistan, gamma 5, R - D: sure amount, blocks of 2, end 0 independent -1.0550377014250434  paper file -1.0322547974390472  OK
+v1.30 Pakistan, gamma 5, R - D: sure amount, blocks of 2, end 1 independent 2.9748355879817994  paper file 3.0070824451934635  OK
+v1.30 Pakistan, gamma 5, raw - M: sure amount, blocks of 2, end 0 independent -1.2265821802477603  paper file -1.2683557035793203  OK
+v1.30 Pakistan, gamma 5, raw - M: sure amount, blocks of 2, end 1 independent 4.124754141240084  paper file 4.1221799410822895  OK
+v1.30 Pakistan, gamma 5, S - M: sure amount, blocks of 2, end 0 independent -1.5838882275702704  paper file -1.6306485804616688  OK
+v1.30 Pakistan, gamma 5, S - M: sure amount, blocks of 2, end 1 independent 4.038966734353999  paper file 4.033969715261735  OK
+v1.30 Pakistan, gamma 5, S - D: sure amount, blocks of 2, end 0 independent -0.8235107232793082  paper file -0.8271434916683695  OK
+v1.30 Pakistan, gamma 5, S - D: sure amount, blocks of 2, end 1 independent 0.5070254137677699  paper file 0.510767677401058  OK
+v1.30 Pakistan, gamma 1, D - M: sure amount, blocks of 3, end 0 independent -1.886578111121917  paper file -1.875773622509458  OK
+v1.30 Pakistan, gamma 1, D - M: sure amount, blocks of 3, end 1 independent 0.47044336293797784  paper file 0.49018108469913724  OK
+v1.30 Pakistan, gamma 1, R - M: sure amount, blocks of 3, end 0 independent -0.39268207781044673  paper file -0.39192437614591435  OK
+v1.30 Pakistan, gamma 1, R - M: sure amount, blocks of 3, end 1 independent 5.710787768194155  paper file 5.8244211378471356  OK
+v1.30 Pakistan, gamma 1, R - D: sure amount, blocks of 3, end 0 independent 0.7313017937767952  paper file 0.7215169859501821  OK
+v1.30 Pakistan, gamma 1, R - D: sure amount, blocks of 3, end 1 independent 5.726441291669437  paper file 5.791600224595632  OK
+v1.30 Pakistan, gamma 1, raw - M: sure amount, blocks of 3, end 0 independent -0.4933985945909991  paper file -0.49138979704814734  OK
+v1.30 Pakistan, gamma 1, raw - M: sure amount, blocks of 3, end 1 independent          0.0  paper file          0.0  OK
+v1.30 Pakistan, gamma 1, S - M: sure amount, blocks of 3, end 0 independent          0.0  paper file          0.0  OK
+v1.30 Pakistan, gamma 1, S - M: sure amount, blocks of 3, end 1 independent          0.0  paper file          0.0  OK
+v1.30 Pakistan, gamma 1, S - D: sure amount, blocks of 3, end 0 independent -0.47044336293797784  paper file -0.49018108469913724  OK
+v1.30 Pakistan, gamma 1, S - D: sure amount, blocks of 3, end 1 independent 1.886578111121917  paper file 1.875773622509458  OK
+v1.30 Pakistan, gamma 2, D - M: sure amount, blocks of 3, end 0 independent -0.9540404465679497  paper file -0.9694175579976205  OK
+v1.30 Pakistan, gamma 2, D - M: sure amount, blocks of 3, end 1 independent 2.061984651474902  paper file 2.058686956591327  OK
+v1.30 Pakistan, gamma 2, R - M: sure amount, blocks of 3, end 0 independent 0.12049475258919529  paper file 0.12077940437895673  OK
+v1.30 Pakistan, gamma 2, R - M: sure amount, blocks of 3, end 1 independent 2.8620439859566074  paper file 2.8929396983322198  OK
+v1.30 Pakistan, gamma 2, R - D: sure amount, blocks of 3, end 0 independent -1.1920201372358497  paper file -1.1741908422000957  OK
+v1.30 Pakistan, gamma 2, R - D: sure amount, blocks of 3, end 1 independent 3.2253365182468796  paper file 3.2657793379109457  OK
+v1.30 Pakistan, gamma 2, raw - M: sure amount, blocks of 3, end 0 independent -1.4831588761027081  paper file -1.48633212567022  OK
+v1.30 Pakistan, gamma 2, raw - M: sure amount, blocks of 3, end 1 independent -0.18321451865721047  paper file -0.18251402266324776  OK
+v1.30 Pakistan, gamma 2, S - M: sure amount, blocks of 3, end 0 independent -1.5025242444232756  paper file -1.4839139067458829  OK
+v1.30 Pakistan, gamma 2, S - M: sure amount, blocks of 3, end 1 independent 0.08124661096394074  paper file 0.08101731364860247  OK
+v1.30 Pakistan, gamma 2, S - D: sure amount, blocks of 3, end 0 independent -2.3807885033980014  paper file -2.3819193204388633  OK
+v1.30 Pakistan, gamma 2, S - D: sure amount, blocks of 3, end 1 independent 0.11032105368706802  paper file 0.11032105368706802  OK
+v1.30 Pakistan, gamma 3, D - M: sure amount, blocks of 3, end 0 independent -1.74736499429482  paper file -1.751918351327908  OK
+v1.30 Pakistan, gamma 3, D - M: sure amount, blocks of 3, end 1 independent 2.4861175773184585  paper file 2.4802725736520315  OK
+v1.30 Pakistan, gamma 3, R - M: sure amount, blocks of 3, end 0 independent -0.1404447152266841  paper file -0.13355223830511243  OK
+v1.30 Pakistan, gamma 3, R - M: sure amount, blocks of 3, end 1 independent 1.6628378632746132  paper file 1.668825292498699  OK
+v1.30 Pakistan, gamma 3, R - D: sure amount, blocks of 3, end 0 independent -1.935180596785191  paper file -1.935180596785191  OK
+v1.30 Pakistan, gamma 3, R - D: sure amount, blocks of 3, end 1 independent 2.8980569979462745  paper file 2.9299938404604653  OK
+v1.30 Pakistan, gamma 3, raw - M: sure amount, blocks of 3, end 0 independent -2.196144619787728  paper file -2.1790649548221186  OK
+v1.30 Pakistan, gamma 3, raw - M: sure amount, blocks of 3, end 1 independent -0.3608632027961773  paper file -0.3601876211478894  OK
+v1.30 Pakistan, gamma 3, S - M: sure amount, blocks of 3, end 0 independent -1.4863509574801093  paper file -1.4881154099132488  OK
+v1.30 Pakistan, gamma 3, S - M: sure amount, blocks of 3, end 1 independent 2.426295180353155  paper file 2.426295180353144  OK
+v1.30 Pakistan, gamma 3, S - D: sure amount, blocks of 3, end 0 independent -0.27185210445739294  paper file -0.27180111445883615  OK
+v1.30 Pakistan, gamma 3, S - D: sure amount, blocks of 3, end 1 independent 0.6451960591311146  paper file 0.6412192505391667  OK
+v1.30 Pakistan, gamma 4, D - M: sure amount, blocks of 3, end 0 independent -1.4917974944941514  paper file -1.5183261028278494  OK
+v1.30 Pakistan, gamma 4, D - M: sure amount, blocks of 3, end 1 independent 4.064728167749864  paper file 4.0578316455577585  OK
+v1.30 Pakistan, gamma 4, R - M: sure amount, blocks of 3, end 0 independent 0.03096764444470157  paper file 0.04408705214836831  OK
+v1.30 Pakistan, gamma 4, R - M: sure amount, blocks of 3, end 1 independent 1.704089985434587  paper file 1.713677762033905  OK
+v1.30 Pakistan, gamma 4, R - D: sure amount, blocks of 3, end 0 independent -3.2864425713265355  paper file -3.2862378577257045  OK
+v1.30 Pakistan, gamma 4, R - D: sure amount, blocks of 3, end 1 independent 2.6331808786998367  paper file 2.6539133928227043  OK
+v1.30 Pakistan, gamma 4, raw - M: sure amount, blocks of 3, end 0 independent -1.9349830685629454  paper file -1.923103822723271  OK
+v1.30 Pakistan, gamma 4, raw - M: sure amount, blocks of 3, end 1 independent 0.5672245241550411  paper file 0.5716913861193436  OK
+v1.30 Pakistan, gamma 4, S - M: sure amount, blocks of 3, end 0 independent -1.389926602624203  paper file -1.3931062719295895  OK
+v1.30 Pakistan, gamma 4, S - M: sure amount, blocks of 3, end 1 independent 3.1007362637588853  paper file 3.0975859695392183  OK
+v1.30 Pakistan, gamma 4, S - D: sure amount, blocks of 3, end 0 independent -1.2278177798584533  paper file -1.223603697726694  OK
+v1.30 Pakistan, gamma 4, S - D: sure amount, blocks of 3, end 1 independent 0.42425290127665605  paper file 0.42318310243194546  OK
+v1.30 Pakistan, gamma 5, D - M: sure amount, blocks of 3, end 0 independent -1.6674150307761426  paper file -1.6953676859396971  OK
+v1.30 Pakistan, gamma 5, D - M: sure amount, blocks of 3, end 1 independent 4.484614521237956  paper file 4.464827813101813  OK
+v1.30 Pakistan, gamma 5, R - M: sure amount, blocks of 3, end 0 independent 0.5870636293938469  paper file 0.5890270151177291  OK
+v1.30 Pakistan, gamma 5, R - M: sure amount, blocks of 3, end 1 independent 3.938470794733384  paper file 3.9391795145027775  OK
+v1.30 Pakistan, gamma 5, R - D: sure amount, blocks of 3, end 0 independent -0.9783632566436329  paper file -0.986534040762177  OK
+v1.30 Pakistan, gamma 5, R - D: sure amount, blocks of 3, end 1 independent 3.012265130364611  paper file 3.0208422676636815  OK
+v1.30 Pakistan, gamma 5, raw - M: sure amount, blocks of 3, end 0 independent -1.1058277644725667  paper file -1.111306660054301  OK
+v1.30 Pakistan, gamma 5, raw - M: sure amount, blocks of 3, end 1 independent 3.92740426389504  paper file 3.9299755259396236  OK
+v1.30 Pakistan, gamma 5, S - M: sure amount, blocks of 3, end 0 independent -1.4598387238883959  paper file -1.4807536680284006  OK
+v1.30 Pakistan, gamma 5, S - M: sure amount, blocks of 3, end 1 independent 3.7831647838530658  paper file 3.796322136894917  OK
+v1.30 Pakistan, gamma 5, S - D: sure amount, blocks of 3, end 0 independent -0.8202089931550925  paper file -0.8192203226697226  OK
+v1.30 Pakistan, gamma 5, S - D: sure amount, blocks of 3, end 1 independent 0.480094347858806  paper file 0.47863146733342354  OK
+v1.30 Pakistan, chosen at 1, valued at 1       independent -0.5509574683438115  paper file -0.5509574683438112  OK
+v1.30 Pakistan, chosen at 1, valued at 1: end 0 independent -1.8371990734145847  paper file -1.8371990733431556  OK
+v1.30 Pakistan, chosen at 1, valued at 1: end 1 independent 0.8325448195017562  paper file 0.8325448194303277  OK
+v1.30 Pakistan, chosen at 1, valued at 2       independent -0.6009979879803948  paper file -0.6009979879803947  OK
+v1.30 Pakistan, chosen at 1, valued at 2: end 0 independent -1.8346245922257272  paper file -1.8346245921542987  OK
+v1.30 Pakistan, chosen at 1, valued at 2: end 1 independent 0.7184854716907084  paper file 0.7184854716192798  OK
+v1.30 Pakistan, chosen at 1, valued at 4       independent -0.8015595074327382  paper file -0.8015595074327378  OK
+v1.30 Pakistan, chosen at 1, valued at 4: end 0 independent -2.1935999129106594  paper file -2.193599912827325  OK
+v1.30 Pakistan, chosen at 1, valued at 4: end 1 independent 0.6122629107118353  paper file 0.6122629106285021  OK
+v1.30 Pakistan, chosen at 2, valued at 1       independent 0.05731950751324208  paper file 0.05731950751324116  OK
+v1.30 Pakistan, chosen at 2, valued at 1: end 0 independent -1.9543699175990659  paper file -1.9543699175157325  OK
+v1.30 Pakistan, chosen at 2, valued at 1: end 1 independent 2.078562183877757  paper file 2.0785621837944217  OK
+v1.30 Pakistan, chosen at 2, valued at 2       independent 0.4376730706221161  paper file 0.43767307062211486  OK
+v1.30 Pakistan, chosen at 2, valued at 2: end 0 independent -1.5333940144035567  paper file -1.5333940143202238  OK
+v1.30 Pakistan, chosen at 2, valued at 2: end 1 independent 2.481685667418142  paper file 2.4816856673348062  OK
+v1.30 Pakistan, chosen at 2, valued at 4       independent 1.187593750178063  paper file 1.1875937501780611  OK
+v1.30 Pakistan, chosen at 2, valued at 4: end 0 independent -1.0257321483524249  paper file -1.025732148227425  OK
+v1.30 Pakistan, chosen at 2, valued at 4: end 1 independent 3.806734178865856  paper file 3.806734178740849  OK
+v1.30 Pakistan, chosen at 4, valued at 1       independent -0.25553183796426576  paper file -0.2555318379642664  OK
+v1.30 Pakistan, chosen at 4, valued at 1: end 0 independent -3.349221433999532  paper file -3.349221433874531  OK
+v1.30 Pakistan, chosen at 4, valued at 1: end 1 independent 2.8465349480254294  paper file 2.8465349479420947  OK
+v1.30 Pakistan, chosen at 4, valued at 2       independent 0.2320475875882938  paper file 0.23204758758829278  OK
+v1.30 Pakistan, chosen at 4, valued at 2: end 0 independent -2.797233377050122  paper file -2.7972333769251225  OK
+v1.30 Pakistan, chosen at 4, valued at 2: end 1 independent 3.2767532532547543  paper file 3.2767532531714187  OK
+v1.30 Pakistan, chosen at 4, valued at 4       independent 1.1548749713142352  paper file 1.1548749713142334  OK
+v1.30 Pakistan, chosen at 4, valued at 4: end 0 independent -2.0750186359538887  paper file -2.0750186358538887  OK
+v1.30 Pakistan, chosen at 4, valued at 4: end 1 independent 4.519946411405186  paper file 4.519946411333755  OK
+v1.30 Pakistan, advice of 4 minus advice of 2  independent -0.03271877886382749  paper file -0.03271877886382775  OK
+v1.30 Pakistan, advice of 4 minus advice of 2: end 0 independent -1.212142852671229  paper file -1.2121428525462288  OK
+v1.30 Pakistan, advice of 4 minus advice of 2: end 1 independent 1.187043309151637  paper file 1.1870433090802082  OK
+v1.30 Pakistan, gain at 4 minus gain at 2      independent 0.7172019006921192  paper file 0.7172019006921183  OK
+v1.30 Pakistan, gain at 4 minus gain at 2: end 0 independent -0.7539510981082571  paper file -0.7539510980368286  OK
+v1.30 Pakistan, gain at 4 minus gain at 2: end 1 independent 2.186156138483715  paper file 2.18615613840038  OK
+v1.30 Pakistan, gamma 0                        independent 2.454458606817332  paper file 2.4544586068173326  OK
+v1.30 Pakistan, gamma 0: end 0                 independent -2.7634351104479142  paper file -2.7634351103645756  OK
+v1.30 Pakistan, gamma 0: end 1                 independent 9.698565318524253  paper file 9.698565318424247  OK
+v1.30 Pakistan, slope over the planned grid    independent -0.13419400086399025  paper file -0.13419400086399086  OK
+v1.30 Pakistan, slope over the planned grid: end 0 independent -2.3219268552170265  paper file -2.3219268551336927  OK
+v1.30 Pakistan, slope over the planned grid: end 1 independent 1.8642481120376044  paper file 1.864248111954269  OK
+v1.30 Pakistan, gamma 1, D - M: one place at a time independent -0.5504540570789146  paper file -0.5504540570789089  OK
+v1.30 Pakistan, gamma 1, R - M: one place at a time independent 2.3988361932379063  paper file 2.398836193237898  OK
+v1.30 Pakistan, gamma 1, S - M: one place at a time independent          0.0  paper file          0.0  OK
+v1.30 Pakistan, gamma 2, D - M: one place at a time independent 0.6697739332001532  paper file 0.6697739332001618  OK
+v1.30 Pakistan, gamma 2, R - M: one place at a time independent 1.4686564204631396  paper file 1.468656420463148  OK
+v1.30 Pakistan, gamma 2, S - M: one place at a time independent -0.564170336845524  paper file -0.5641703368455069  OK
+v1.30 Pakistan, gamma 4, D - M: one place at a time independent 1.465664650902616  paper file 1.4656646509026103  OK
+v1.30 Pakistan, gamma 4, R - M: one place at a time independent 0.8191359582967636  paper file 0.819135958296755  OK
+v1.30 Pakistan, gamma 4, S - M: one place at a time independent 1.0726296005447353  paper file 1.0726296005447296  OK
+v1.30 Pakistan, gamma 1, discount against distribution: sales in different months independent            8  paper file            8  OK
+v1.30 Pakistan, gamma 1, discount against distribution: different, percent independent 12.692307692307692  paper file 12.692307692307692  OK
+v1.30 Pakistan, gamma 1, discount against distribution: gross independent 1.6050329333633904  paper file 1.6050329333633904  OK
+v1.30 Pakistan, gamma 1, discount against distribution: distance when different independent 12.645714020438835  paper file 12.645714020438833  OK
+v1.30 Pakistan, gamma 1, discount against distribution: net independent 0.5467878520791472  paper file 0.5467878520791469  OK
+v1.30 Pakistan, gamma 2, discount against distribution: sales in different months independent           11  paper file           11  OK
+v1.30 Pakistan, gamma 2, discount against distribution: different, percent independent 16.923076923076923  paper file 16.923076923076923  OK
+v1.30 Pakistan, gamma 2, discount against distribution: gross independent 2.2042057232713135  paper file 2.204205723271313  OK
+v1.30 Pakistan, gamma 2, discount against distribution: distance when different independent 13.02485200114867  paper file 13.024852001148668  OK
+v1.30 Pakistan, gamma 2, discount against distribution: net independent -0.5796726462254659  paper file -0.5796726462254655  OK
+v1.30 Pakistan, gamma 3, discount against distribution: sales in different months independent            8  paper file            8  OK
+v1.30 Pakistan, gamma 3, discount against distribution: different, percent independent 13.076923076923078  paper file 13.076923076923078  OK
+v1.30 Pakistan, gamma 3, discount against distribution: gross independent 0.6538552502788022  paper file 0.6538552502788022  OK
+v1.30 Pakistan, gamma 3, discount against distribution: distance when different independent 5.000069560955546  paper file 5.000069560955546  OK
+v1.30 Pakistan, gamma 3, discount against distribution: net independent 0.22910155971525947  paper file 0.22910155971525947  OK
+v1.30 Pakistan, gamma 4, discount against distribution: sales in different months independent            9  paper file            9  OK
+v1.30 Pakistan, gamma 4, discount against distribution: different, percent independent 14.23076923076923  paper file 14.23076923076923  OK
+v1.30 Pakistan, gamma 4, discount against distribution: gross independent 1.0211795884085417  paper file 1.0211795884085417  OK
+v1.30 Pakistan, gamma 4, discount against distribution: distance when different independent 7.175856567195158  paper file 7.175856567195159  OK
+v1.30 Pakistan, gamma 4, discount against distribution: net independent -0.30151362463365006  paper file -0.30151362463365006  OK
+v1.30 Pakistan, gamma 5, discount against distribution: sales in different months independent           10  paper file           10  OK
+v1.30 Pakistan, gamma 5, discount against distribution: different, percent independent 15.769230769230768  paper file 15.769230769230768  OK
+v1.30 Pakistan, gamma 5, discount against distribution: gross independent 0.9550370737146788  paper file 0.9550370737146788  OK
+v1.30 Pakistan, gamma 5, discount against distribution: distance when different independent 6.05633266258089  paper file 6.056332662580891  OK
+v1.30 Pakistan, gamma 5, discount against distribution: net independent 0.0022948221785675394  paper file 0.0022948221785675394  OK
+v1.30 Pakistan: the harvest that matters most  independent         2024  paper file         2024  OK
+v1.30 Pakistan, gamma 1: D - M without it      independent -0.157856253410636  paper file -0.1578562534106359  OK
+v1.30 Pakistan, gamma 2: D - M without it      independent -0.5351468694915867  paper file -0.5351468694915867  OK
+v1.30 Pakistan, gamma 3: D - M without it      independent -0.8324202606540355  paper file -0.8324202606540357  OK
+v1.30 Pakistan, gamma 4: D - M without it      independent -0.29828844930281406  paper file -0.29828844930281395  OK
+v1.30 Pakistan, gamma 5: D - M without it      independent -0.41758359339768414  paper file -0.41758359339768436  OK
+v1.30 U.S., gamma 1, D - M: sure amount        independent -0.020856623511211758  paper file -0.020856623511211758  OK
+v1.30 U.S., gamma 1, R - M: sure amount        independent -0.24116538579790348  paper file -0.24116538579790348  OK
+v1.30 U.S., gamma 1, R - D: sure amount        independent -0.22030876228669172  paper file -0.22030876228669172  OK
+v1.30 U.S., gamma 1, raw - M: sure amount      independent -0.023434686483359002  paper file -0.023434686483359002  OK
+v1.30 U.S., gamma 1, S - M: sure amount        independent          0.0  paper file -9.156431168833024e-09  OK
+v1.30 U.S., gamma 1, S - D: sure amount        independent 0.020856623511211758  paper file 0.02085661435478059  OK
+v1.30 U.S., gamma 2, D - M: sure amount        independent 0.19646307413652142  paper file 0.19646307413652142  OK
+v1.30 U.S., gamma 2, R - M: sure amount        independent 0.016591440547553127  paper file 0.016591440547553127  OK
+v1.30 U.S., gamma 2, R - D: sure amount        independent -0.1798716335889683  paper file -0.1798716335889683  OK
+v1.30 U.S., gamma 2, raw - M: sure amount      independent 0.22728510245466627  paper file 0.22728510245466627  OK
+v1.30 U.S., gamma 2, S - M: sure amount        independent 0.2944631244976126  paper file 0.29446311827447946  OK
+v1.30 U.S., gamma 2, S - D: sure amount        independent 0.09800005036109116  paper file 0.09800004413795804  OK
+v1.30 U.S., gamma 3, D - M: sure amount        independent 0.5224265982201715  paper file 0.5224266061287564  OK
+v1.30 U.S., gamma 3, R - M: sure amount        independent 0.38235962188108985  paper file 0.38235962308319493  OK
+v1.30 U.S., gamma 3, R - D: sure amount        independent -0.1400669763390816  paper file -0.14006698304556142  OK
+v1.30 U.S., gamma 3, raw - M: sure amount      independent 0.45138091574594696  paper file 0.4513809206235564  OK
+v1.30 U.S., gamma 3, S - M: sure amount        independent 0.6464042655304203  paper file 0.6464042736275211  OK
+v1.30 U.S., gamma 3, S - D: sure amount        independent 0.12397766731024884  paper file 0.12397766749876471  OK
+v1.30 U.S., gamma 4, D - M: sure amount        independent 1.0224081189233014  paper file 1.0224081189233014  OK
+v1.30 U.S., gamma 4, R - M: sure amount        independent 0.7053118757279431  paper file 0.7053118757279431  OK
+v1.30 U.S., gamma 4, R - D: sure amount        independent -0.31709624319535834  paper file -0.31709624319535834  OK
+v1.30 U.S., gamma 4, raw - M: sure amount      independent 0.814150367450106  paper file 0.814150367450106  OK
+v1.30 U.S., gamma 4, S - M: sure amount        independent 0.9714458495696188  paper file 0.9714458492464995  OK
+v1.30 U.S., gamma 4, S - D: sure amount        independent -0.05096226935368264  paper file -0.05096226967680195  OK
+v1.30 U.S., gamma 5, D - M: sure amount        independent 1.5097711269845826  paper file 1.509771136344784  OK
+v1.30 U.S., gamma 5, R - M: sure amount        independent 1.2424496811107355  paper file 1.2424496858676637  OK
+v1.30 U.S., gamma 5, R - D: sure amount        independent -0.2673214458738471  paper file -0.2673214504771204  OK
+v1.30 U.S., gamma 5, raw - M: sure amount      independent 1.256014540089323  paper file 1.2560145485895458  OK
+v1.30 U.S., gamma 5, S - M: sure amount        independent 1.4638200382159017  paper file 1.4638200454375472  OK
+v1.30 U.S., gamma 5, S - D: sure amount        independent -0.045951088768680926  paper file -0.045951090907236924  OK
+v1.30 U.S., gamma 1, D - M: sure amount, blocks of 1, end 0 independent -0.1759250530306833  paper file -0.1734987709908975  OK
+v1.30 U.S., gamma 1, D - M: sure amount, blocks of 1, end 1 independent 0.15480055217402694  paper file 0.15438618092535314  OK
+v1.30 U.S., gamma 1, R - M: sure amount, blocks of 1, end 0 independent -0.743626134027145  paper file -0.7396342484632412  OK
+v1.30 U.S., gamma 1, R - M: sure amount, blocks of 1, end 1 independent 0.2542735976462895  paper file 0.26148218373962206  OK
+v1.30 U.S., gamma 1, R - D: sure amount, blocks of 1, end 0 independent -0.678546389259081  paper file -0.6757813634339488  OK
+v1.30 U.S., gamma 1, R - D: sure amount, blocks of 1, end 1 independent 0.2342342850641376  paper file 0.23775538620633285  OK
+v1.30 U.S., gamma 1, raw - M: sure amount, blocks of 1, end 0 independent -0.16146841782383903  paper file -0.1593840751569009  OK
+v1.30 U.S., gamma 1, raw - M: sure amount, blocks of 1, end 1 independent 0.12576147717796465  paper file 0.12471099436447072  OK
+v1.30 U.S., gamma 1, S - M: sure amount, blocks of 1, end 0 independent          0.0  paper file -1.79389575416522e-08  OK
+v1.30 U.S., gamma 1, S - M: sure amount, blocks of 1, end 1 independent          0.0  paper file -4.055089597443394e-10  OK
+v1.30 U.S., gamma 1, S - D: sure amount, blocks of 1, end 0 independent -0.154800552174027  paper file -0.15438618632737877  OK
+v1.30 U.S., gamma 1, S - D: sure amount, blocks of 1, end 1 independent 0.17592505303068312  paper file 0.17349875436864276  OK
+v1.30 U.S., gamma 2, D - M: sure amount, blocks of 1, end 0 independent -0.10583527689927984  paper file -0.10097266060339222  OK
+v1.30 U.S., gamma 2, D - M: sure amount, blocks of 1, end 1 independent 0.4862713146469055  paper file 0.48684676773827706  OK
+v1.30 U.S., gamma 2, R - M: sure amount, blocks of 1, end 0 independent -0.3890689557443916  paper file -0.38640680253904547  OK
+v1.30 U.S., gamma 2, R - M: sure amount, blocks of 1, end 1 independent 0.4356654502185577  paper file 0.4399343887564629  OK
+v1.30 U.S., gamma 2, R - D: sure amount, blocks of 1, end 0 independent -0.5909739070623976  paper file -0.5885271601143027  OK
+v1.30 U.S., gamma 2, R - D: sure amount, blocks of 1, end 1 independent 0.2257132106014613  paper file 0.22847469886526947  OK
+v1.30 U.S., gamma 2, raw - M: sure amount, blocks of 1, end 0 independent 0.03545722562952603  paper file 0.036912140931629756  OK
+v1.30 U.S., gamma 2, raw - M: sure amount, blocks of 1, end 1 independent 0.4205068950862361  paper file 0.4203764648281038  OK
+v1.30 U.S., gamma 2, S - M: sure amount, blocks of 1, end 0 independent -0.017240658455943688  paper file -0.016238201228763183  OK
+v1.30 U.S., gamma 2, S - M: sure amount, blocks of 1, end 1 independent 0.5875292102599217  paper file 0.5868371902940539  OK
+v1.30 U.S., gamma 2, S - D: sure amount, blocks of 1, end 0 independent -0.04217370747870985  paper file -0.04185951921827357  OK
+v1.30 U.S., gamma 2, S - D: sure amount, blocks of 1, end 1 independent 0.23573576823142092  paper file 0.23397886987922165  OK
+v1.30 U.S., gamma 3, D - M: sure amount, blocks of 1, end 0 independent -0.028586001854455884  paper file -0.02430992106834839  OK
+v1.30 U.S., gamma 3, D - M: sure amount, blocks of 1, end 1 independent 1.0420692498245923  paper file 1.0402091854816178  OK
+v1.30 U.S., gamma 3, R - M: sure amount, blocks of 1, end 0 independent -0.06654454916093178  paper file -0.06587260745337441  OK
+v1.30 U.S., gamma 3, R - M: sure amount, blocks of 1, end 1 independent 0.8446918307510115  paper file 0.8487181531176444  OK
+v1.30 U.S., gamma 3, R - D: sure amount, blocks of 1, end 0 independent -0.5462098938055238  paper file -0.5421188996326587  OK
+v1.30 U.S., gamma 3, R - D: sure amount, blocks of 1, end 1 independent 0.28178186970636987  paper file 0.2781516062944019  OK
+v1.30 U.S., gamma 3, raw - M: sure amount, blocks of 1, end 0 independent 0.037087449725448654  paper file 0.04165839971184917  OK
+v1.30 U.S., gamma 3, raw - M: sure amount, blocks of 1, end 1 independent 0.844625188256278  paper file 0.8467129987601799  OK
+v1.30 U.S., gamma 3, S - M: sure amount, blocks of 1, end 0 independent 0.09995930462734837  paper file 0.09942800035609435  OK
+v1.30 U.S., gamma 3, S - M: sure amount, blocks of 1, end 1 independent 1.1560744437231945  paper file 1.1573939494137968  OK
+v1.30 U.S., gamma 3, S - D: sure amount, blocks of 1, end 0 independent -0.03157216637783122  paper file -0.03152800724369631  OK
+v1.30 U.S., gamma 3, S - D: sure amount, blocks of 1, end 1 independent 0.2750290041694786  paper file 0.27664595048520807  OK
+v1.30 U.S., gamma 4, D - M: sure amount, blocks of 1, end 0 independent 0.21639512046743528  paper file 0.22363658665425779  OK
+v1.30 U.S., gamma 4, D - M: sure amount, blocks of 1, end 1 independent 1.8490440069139789  paper file 1.8490549691049094  OK
+v1.30 U.S., gamma 4, R - M: sure amount, blocks of 1, end 0 independent 0.1433219884949577  paper file 0.1454431766036962  OK
+v1.30 U.S., gamma 4, R - M: sure amount, blocks of 1, end 1 independent 1.2655904571563619  paper file 1.2685252262852709  OK
+v1.30 U.S., gamma 4, R - D: sure amount, blocks of 1, end 0 independent -0.7949502697461153  paper file -0.7960337892239039  OK
+v1.30 U.S., gamma 4, R - D: sure amount, blocks of 1, end 1 independent 0.16828393880106662  paper file 0.16574027045129092  OK
+v1.30 U.S., gamma 4, raw - M: sure amount, blocks of 1, end 0 independent 0.22501730564459035  paper file 0.2251517521048563  OK
+v1.30 U.S., gamma 4, raw - M: sure amount, blocks of 1, end 1 independent 1.372970356981961  paper file 1.372655912937925  OK
+v1.30 U.S., gamma 4, S - M: sure amount, blocks of 1, end 0 independent 0.22578551800773847  paper file 0.22366784060614434  OK
+v1.30 U.S., gamma 4, S - M: sure amount, blocks of 1, end 1 independent 1.6795329878049372  paper file 1.6821592689894695  OK
+v1.30 U.S., gamma 4, S - D: sure amount, blocks of 1, end 0 independent -0.33451476398673297  paper file -0.33249997378852314  OK
+v1.30 U.S., gamma 4, S - D: sure amount, blocks of 1, end 1 independent 0.189117809251903  paper file 0.18996561389570063  OK
+v1.30 U.S., gamma 5, D - M: sure amount, blocks of 1, end 0 independent 0.4553004990688492  paper file 0.4640146813407598  OK
+v1.30 U.S., gamma 5, D - M: sure amount, blocks of 1, end 1 independent 2.623376597236088  paper file 2.627873146436804  OK
+v1.30 U.S., gamma 5, R - M: sure amount, blocks of 1, end 0 independent 0.5494534536251972  paper file 0.5496388282473597  OK
+v1.30 U.S., gamma 5, R - M: sure amount, blocks of 1, end 1 independent 1.916074355653321  paper file 1.920120387359852  OK
+v1.30 U.S., gamma 5, R - D: sure amount, blocks of 1, end 0 independent -0.852296072741271  paper file -0.8473151224168035  OK
+v1.30 U.S., gamma 5, R - D: sure amount, blocks of 1, end 1 independent 0.2632652234931641  paper file 0.25650422511712206  OK
+v1.30 U.S., gamma 5, raw - M: sure amount, blocks of 1, end 0 independent 0.5332145781420683  paper file 0.5366064759760469  OK
+v1.30 U.S., gamma 5, raw - M: sure amount, blocks of 1, end 1 independent 1.9185542227439896  paper file 1.917969178561253  OK
+v1.30 U.S., gamma 5, S - M: sure amount, blocks of 1, end 0 independent 0.5247670929144577  paper file 0.526924965025275  OK
+v1.30 U.S., gamma 5, S - M: sure amount, blocks of 1, end 1 independent 2.3851377368474522  paper file 2.3852585916018656  OK
+v1.30 U.S., gamma 5, S - D: sure amount, blocks of 1, end 0 independent -0.3350014212635083  paper file -0.333894976936977  OK
+v1.30 U.S., gamma 5, S - D: sure amount, blocks of 1, end 1 independent 0.1800073741726991  paper file 0.17864424406977883  OK
+v1.30 U.S., gamma 1, D - M: sure amount, blocks of 2, end 0 independent -0.16846792351864148  paper file -0.16685479606842968  OK
+v1.30 U.S., gamma 1, D - M: sure amount, blocks of 2, end 1 independent 0.1516602503841424  paper file 0.15222761752065594  OK
+v1.30 U.S., gamma 1, R - M: sure amount, blocks of 2, end 0 independent -0.7455345407663461  paper file -0.7538152646845198  OK
+v1.30 U.S., gamma 1, R - M: sure amount, blocks of 2, end 1 independent 0.2957018936766899  paper file 0.29651015753790133  OK
+v1.30 U.S., gamma 1, R - D: sure amount, blocks of 2, end 0 independent -0.6440970629100207  paper file -0.6476241089358642  OK
+v1.30 U.S., gamma 1, R - D: sure amount, blocks of 2, end 1 independent 0.22309309149768566  paper file 0.22296627077144412  OK
+v1.30 U.S., gamma 1, raw - M: sure amount, blocks of 2, end 0 independent -0.14756414411358  paper file -0.1471396076784115  OK
+v1.30 U.S., gamma 1, raw - M: sure amount, blocks of 2, end 1 independent 0.11819618008403025  paper file 0.11917985284034427  OK
+v1.30 U.S., gamma 1, S - M: sure amount, blocks of 2, end 0 independent          0.0  paper file -1.833644236448606e-08  OK
+v1.30 U.S., gamma 1, S - M: sure amount, blocks of 2, end 1 independent          0.0  paper file -1.255817672074525e-10  OK
+v1.30 U.S., gamma 1, S - D: sure amount, blocks of 2, end 0 independent -0.15166025038414244  paper file -0.1522276196818917  OK
+v1.30 U.S., gamma 1, S - D: sure amount, blocks of 2, end 1 independent 0.16846792351864137  paper file 0.16685478235714532  OK
+v1.30 U.S., gamma 2, D - M: sure amount, blocks of 2, end 0 independent -0.10269384847795268  paper file -0.10330208845252485  OK
+v1.30 U.S., gamma 2, D - M: sure amount, blocks of 2, end 1 independent 0.4965990006314813  paper file 0.4955721407449742  OK
+v1.30 U.S., gamma 2, R - M: sure amount, blocks of 2, end 0 independent -0.4012859525658047  paper file -0.4024643418281215  OK
+v1.30 U.S., gamma 2, R - M: sure amount, blocks of 2, end 1 independent 0.4834428843278077  paper file 0.4832804458541078  OK
+v1.30 U.S., gamma 2, R - D: sure amount, blocks of 2, end 0 independent -0.601256373630164  paper file -0.6007342689357359  OK
+v1.30 U.S., gamma 2, R - D: sure amount, blocks of 2, end 1 independent 0.24058035040723752  paper file 0.24065853505464635  OK
+v1.30 U.S., gamma 2, raw - M: sure amount, blocks of 2, end 0 independent 0.03656301884963355  paper file 0.03298515647489953  OK
+v1.30 U.S., gamma 2, raw - M: sure amount, blocks of 2, end 1 independent 0.42114492797690634  paper file 0.4193016521220405  OK
+v1.30 U.S., gamma 2, S - M: sure amount, blocks of 2, end 0 independent 0.009146928787908694  paper file 0.007739192365323621  OK
+v1.30 U.S., gamma 2, S - M: sure amount, blocks of 2, end 1 independent 0.5809241296864232  paper file 0.5806110376386996  OK
+v1.30 U.S., gamma 2, S - D: sure amount, blocks of 2, end 0 independent -0.04394041760212741  paper file -0.043798460683739375  OK
+v1.30 U.S., gamma 2, S - D: sure amount, blocks of 2, end 1 independent 0.2439746585111502  paper file 0.2434948391264666  OK
+v1.30 U.S., gamma 3, D - M: sure amount, blocks of 2, end 0 independent -0.02859317208228295  paper file -0.034627553389311436  OK
+v1.30 U.S., gamma 3, D - M: sure amount, blocks of 2, end 1 independent 1.0638257633074073  paper file 1.0620226658323353  OK
+v1.30 U.S., gamma 3, R - M: sure amount, blocks of 2, end 0 independent -0.0654498626350397  paper file -0.06446400281449492  OK
+v1.30 U.S., gamma 3, R - M: sure amount, blocks of 2, end 1 independent 0.8869034285752931  paper file 0.884871636214135  OK
+v1.30 U.S., gamma 3, R - D: sure amount, blocks of 2, end 0 independent -0.5524963322972193  paper file -0.5543512434131664  OK
+v1.30 U.S., gamma 3, R - D: sure amount, blocks of 2, end 1 independent 0.2799627292479333  paper file 0.28201143588934846  OK
+v1.30 U.S., gamma 3, raw - M: sure amount, blocks of 2, end 0 independent 0.029857402873829663  paper file 0.023443957900967094  OK
+v1.30 U.S., gamma 3, raw - M: sure amount, blocks of 2, end 1 independent 0.8599076343940348  paper file 0.8566766993090303  OK
+v1.30 U.S., gamma 3, S - M: sure amount, blocks of 2, end 0 independent 0.11506139369580451  paper file 0.11017311705021407  OK
+v1.30 U.S., gamma 3, S - M: sure amount, blocks of 2, end 1 independent 1.1634078023652399  paper file 1.16313237767117  OK
+v1.30 U.S., gamma 3, S - D: sure amount, blocks of 2, end 0 independent -0.021024083164828955  paper file -0.021794651145121687  OK
+v1.30 U.S., gamma 3, S - D: sure amount, blocks of 2, end 1 independent 0.2719607238280907  paper file 0.2726327515029941  OK
+v1.30 U.S., gamma 4, D - M: sure amount, blocks of 2, end 0 independent 0.21954280981761778  paper file 0.2154927497874726  OK
+v1.30 U.S., gamma 4, D - M: sure amount, blocks of 2, end 1 independent 1.8625463671382938  paper file 1.869533084158318  OK
+v1.30 U.S., gamma 4, R - M: sure amount, blocks of 2, end 0 independent 0.15709586754349802  paper file 0.15484410938074736  OK
+v1.30 U.S., gamma 4, R - M: sure amount, blocks of 2, end 1 independent 1.2927736191720889  paper file 1.292645372703737  OK
+v1.30 U.S., gamma 4, R - D: sure amount, blocks of 2, end 0 independent -0.7375679744186792  paper file -0.7417763743274608  OK
+v1.30 U.S., gamma 4, R - D: sure amount, blocks of 2, end 1 independent 0.11456083765464135  paper file 0.11715328643200859  OK
+v1.30 U.S., gamma 4, raw - M: sure amount, blocks of 2, end 0 independent 0.2213096164902917  paper file 0.20965115890381084  OK
+v1.30 U.S., gamma 4, raw - M: sure amount, blocks of 2, end 1 independent 1.3909875895812134  paper file 1.384340665389434  OK
+v1.30 U.S., gamma 4, S - M: sure amount, blocks of 2, end 0 independent 0.22999908301768235  paper file 0.2232366749448189  OK
+v1.30 U.S., gamma 4, S - M: sure amount, blocks of 2, end 1 independent 1.6882344871966626  paper file 1.6917362851660787  OK
+v1.30 U.S., gamma 4, S - D: sure amount, blocks of 2, end 0 independent -0.328595480007271  paper file -0.3295905137237609  OK
+v1.30 U.S., gamma 4, S - D: sure amount, blocks of 2, end 1 independent 0.17975083660734192  paper file 0.18002200272556715  OK
+v1.30 U.S., gamma 5, D - M: sure amount, blocks of 2, end 0 independent 0.4535519060652593  paper file 0.44633241719545974  OK
+v1.30 U.S., gamma 5, D - M: sure amount, blocks of 2, end 1 independent 2.631858845007493  paper file 2.6415703312399286  OK
+v1.30 U.S., gamma 5, R - M: sure amount, blocks of 2, end 0 independent 0.5558181566976444  paper file 0.5561538650881848  OK
+v1.30 U.S., gamma 5, R - M: sure amount, blocks of 2, end 1 independent 1.9399267037561634  paper file 1.9418418514212654  OK
+v1.30 U.S., gamma 5, R - D: sure amount, blocks of 2, end 0 independent -0.8076279533647901  paper file -0.8101163407359857  OK
+v1.30 U.S., gamma 5, R - D: sure amount, blocks of 2, end 1 independent 0.23416412299636644  paper file 0.235813076791312  OK
+v1.30 U.S., gamma 5, raw - M: sure amount, blocks of 2, end 0 independent 0.5240660640429384  paper file 0.5164996065643079  OK
+v1.30 U.S., gamma 5, raw - M: sure amount, blocks of 2, end 1 independent 1.926214410235658  paper file 1.9270080224972144  OK
+v1.30 U.S., gamma 5, S - M: sure amount, blocks of 2, end 0 independent 0.5294331110520489  paper file 0.5195866668386961  OK
+v1.30 U.S., gamma 5, S - M: sure amount, blocks of 2, end 1 independent 2.393031181505126  paper file 2.4013514271659684  OK
+v1.30 U.S., gamma 5, S - D: sure amount, blocks of 2, end 0 independent -0.3270081749471531  paper file -0.32706555250029745  OK
+v1.30 U.S., gamma 5, S - D: sure amount, blocks of 2, end 1 independent 0.1763043835819094  paper file 0.17556018374640697  OK
+v1.30 U.S., gamma 1, D - M: sure amount, blocks of 3, end 0 independent -0.16956617824024245  paper file -0.16922187703285516  OK
+v1.30 U.S., gamma 1, D - M: sure amount, blocks of 3, end 1 independent 0.1582640237638416  paper file 0.157447769632718  OK
+v1.30 U.S., gamma 1, R - M: sure amount, blocks of 3, end 0 independent -0.7437564938541918  paper file -0.7446999274794369  OK
+v1.30 U.S., gamma 1, R - M: sure amount, blocks of 3, end 1 independent 0.3003200868670914  paper file 0.3074775619861535  OK
+v1.30 U.S., gamma 1, R - D: sure amount, blocks of 3, end 0 independent -0.6512100609737165  paper file -0.6545625830944479  OK
+v1.30 U.S., gamma 1, R - D: sure amount, blocks of 3, end 1 independent 0.23619302507299375  paper file 0.23887139902199123  OK
+v1.30 U.S., gamma 1, raw - M: sure amount, blocks of 3, end 0 independent -0.14732006327442204  paper file -0.147135812232434  OK
+v1.30 U.S., gamma 1, raw - M: sure amount, blocks of 3, end 1 independent 0.1250399525874579  paper file 0.1253126735595821  OK
+v1.30 U.S., gamma 1, S - M: sure amount, blocks of 3, end 0 independent          0.0  paper file -1.8395382994640386e-08  OK
+v1.30 U.S., gamma 1, S - M: sure amount, blocks of 3, end 1 independent          0.0  paper file -4.5532133619019564e-10  OK
+v1.30 U.S., gamma 1, S - D: sure amount, blocks of 3, end 0 independent -0.15826402376384163  paper file -0.1574477732307611  OK
+v1.30 U.S., gamma 1, S - D: sure amount, blocks of 3, end 1 independent 0.16956617824024245  paper file 0.16922186836562797  OK
+v1.30 U.S., gamma 2, D - M: sure amount, blocks of 3, end 0 independent -0.1032631300438791  paper file -0.10464207648043676  OK
+v1.30 U.S., gamma 2, D - M: sure amount, blocks of 3, end 1 independent 0.4906383228347583  paper file 0.4877436551589741  OK
+v1.30 U.S., gamma 2, R - M: sure amount, blocks of 3, end 0 independent -0.4175314073647396  paper file -0.41890693153348146  OK
+v1.30 U.S., gamma 2, R - M: sure amount, blocks of 3, end 1 independent 0.49876513073207174  paper file 0.4997030696266406  OK
+v1.30 U.S., gamma 2, R - D: sure amount, blocks of 3, end 0 independent -0.590742536998109  paper file -0.5906348266303146  OK
+v1.30 U.S., gamma 2, R - D: sure amount, blocks of 3, end 1 independent 0.23204067048806062  paper file 0.23459087518300525  OK
+v1.30 U.S., gamma 2, raw - M: sure amount, blocks of 3, end 0 independent 0.03747936440564148  paper file 0.03685243720186638  OK
+v1.30 U.S., gamma 2, raw - M: sure amount, blocks of 3, end 1 independent 0.4182393684910806  paper file 0.41668502579125577  OK
+v1.30 U.S., gamma 2, S - M: sure amount, blocks of 3, end 0 independent 0.044508801822200635  paper file 0.04332476833288746  OK
+v1.30 U.S., gamma 2, S - M: sure amount, blocks of 3, end 1 independent 0.5403102790252899  paper file 0.540182275634306  OK
+v1.30 U.S., gamma 2, S - D: sure amount, blocks of 3, end 0 independent -0.036548964153495504  paper file -0.036517328585892184  OK
+v1.30 U.S., gamma 2, S - D: sure amount, blocks of 3, end 1 independent 0.24174820422811824  paper file 0.24139114671936296  OK
+v1.30 U.S., gamma 3, D - M: sure amount, blocks of 3, end 0 independent 0.0006987292881077957  paper file -0.003536556209596796  OK
+v1.30 U.S., gamma 3, D - M: sure amount, blocks of 3, end 1 independent 1.0240824214555688  paper file 1.0242209259940591  OK
+v1.30 U.S., gamma 3, R - M: sure amount, blocks of 3, end 0 independent -0.07140047095570479  paper file -0.07364809730325714  OK
+v1.30 U.S., gamma 3, R - M: sure amount, blocks of 3, end 1 independent 0.8781231055549187  paper file 0.8787188809981311  OK
+v1.30 U.S., gamma 3, R - D: sure amount, blocks of 3, end 0 independent -0.5639632411704915  paper file -0.5620608888935147  OK
+v1.30 U.S., gamma 3, R - D: sure amount, blocks of 3, end 1 independent 0.2764569659431858  paper file 0.28219585708235906  OK
+v1.30 U.S., gamma 3, raw - M: sure amount, blocks of 3, end 0 independent 0.04980053815233366  paper file 0.05489342849665958  OK
+v1.30 U.S., gamma 3, raw - M: sure amount, blocks of 3, end 1 independent 0.8447760591043885  paper file 0.8436375532270696  OK
+v1.30 U.S., gamma 3, S - M: sure amount, blocks of 3, end 0 independent 0.17562312450047024  paper file 0.17358629725623076  OK
+v1.30 U.S., gamma 3, S - M: sure amount, blocks of 3, end 1 independent 1.1004468476218259  paper file 1.1007607558971932  OK
+v1.30 U.S., gamma 3, S - D: sure amount, blocks of 3, end 0 independent -0.003548638816341931  paper file -0.0033865739576288616  OK
+v1.30 U.S., gamma 3, S - D: sure amount, blocks of 3, end 1 independent 0.2561925998058556  paper file 0.2572381013638063  OK
+v1.30 U.S., gamma 4, D - M: sure amount, blocks of 3, end 0 independent 0.28112509482761006  paper file 0.2714886350230017  OK
+v1.30 U.S., gamma 4, D - M: sure amount, blocks of 3, end 1 independent 1.7810437624015518  paper file 1.7728514086332536  OK
+v1.30 U.S., gamma 4, R - M: sure amount, blocks of 3, end 0 independent 0.17560186165040628  paper file 0.1767278794904953  OK
+v1.30 U.S., gamma 4, R - M: sure amount, blocks of 3, end 1 independent 1.263095103585123  paper file 1.2636279336128176  OK
+v1.30 U.S., gamma 4, R - D: sure amount, blocks of 3, end 0 independent -0.7168227733391402  paper file -0.71297706107254  OK
+v1.30 U.S., gamma 4, R - D: sure amount, blocks of 3, end 1 independent 0.09584701653021369  paper file 0.1019181193950701  OK
+v1.30 U.S., gamma 4, raw - M: sure amount, blocks of 3, end 0 independent 0.2557206891072783  paper file 0.26257820571119805  OK
+v1.30 U.S., gamma 4, raw - M: sure amount, blocks of 3, end 1 independent 1.3689386949756368  paper file 1.3587039909076908  OK
+v1.30 U.S., gamma 4, S - M: sure amount, blocks of 3, end 0 independent 0.30980576132744186  paper file 0.3105126803510261  OK
+v1.30 U.S., gamma 4, S - M: sure amount, blocks of 3, end 1 independent 1.6218307997888286  paper file 1.6184601116080448  OK
+v1.30 U.S., gamma 4, S - D: sure amount, blocks of 3, end 0 independent -0.3395753152709341  paper file -0.33601496317584245  OK
+v1.30 U.S., gamma 4, S - D: sure amount, blocks of 3, end 1 independent 0.1864067371639365  paper file 0.18602773969211278  OK
+v1.30 U.S., gamma 5, D - M: sure amount, blocks of 3, end 0 independent 0.5354181473832215  paper file 0.5202566760256  OK
+v1.30 U.S., gamma 5, D - M: sure amount, blocks of 3, end 1 independent 2.5377350220719186  paper file 2.528854260988311  OK
+v1.30 U.S., gamma 5, R - M: sure amount, blocks of 3, end 0 independent 0.6000348001094397  paper file 0.6012531018928002  OK
+v1.30 U.S., gamma 5, R - M: sure amount, blocks of 3, end 1 independent 1.8810557529079868  paper file 1.8794183129788682  OK
+v1.30 U.S., gamma 5, R - D: sure amount, blocks of 3, end 0 independent -0.7928916386132151  paper file -0.7887811195219352  OK
+v1.30 U.S., gamma 5, R - D: sure amount, blocks of 3, end 1 independent 0.22382776537647386  paper file 0.22772131176813  OK
+v1.30 U.S., gamma 5, raw - M: sure amount, blocks of 3, end 0 independent 0.58717739600744  paper file 0.5887392685984638  OK
+v1.30 U.S., gamma 5, raw - M: sure amount, blocks of 3, end 1 independent 1.8924487691124212  paper file 1.884892808392081  OK
+v1.30 U.S., gamma 5, S - M: sure amount, blocks of 3, end 0 independent 0.6167898860245113  paper file 0.6096293392609187  OK
+v1.30 U.S., gamma 5, S - M: sure amount, blocks of 3, end 1 independent 2.304186267644542  paper file 2.2927303361566382  OK
+v1.30 U.S., gamma 5, S - D: sure amount, blocks of 3, end 0 independent -0.33110361104263075  paper file -0.32771500293590106  OK
+v1.30 U.S., gamma 5, S - D: sure amount, blocks of 3, end 1 independent 0.17284755372898863  paper file 0.1741109556101472  OK
+v1.30 U.S., gamma 1, D - M: sure amount, blocks of 5, end 0 independent -0.18290799122336443  paper file -0.18362517527907407  OK
+v1.30 U.S., gamma 1, D - M: sure amount, blocks of 5, end 1 independent 0.16674644129770463  paper file 0.16689806021116899  OK
+v1.30 U.S., gamma 1, R - M: sure amount, blocks of 5, end 0 independent -0.7695287226043335  paper file -0.766386711756904  OK
+v1.30 U.S., gamma 1, R - M: sure amount, blocks of 5, end 1 independent 0.31204490775632454  paper file 0.3095813697107626  OK
+v1.30 U.S., gamma 1, R - D: sure amount, blocks of 5, end 0 independent -0.6477803502333723  paper file -0.6480923645769032  OK
+v1.30 U.S., gamma 1, R - D: sure amount, blocks of 5, end 1 independent 0.21381284617813734  paper file 0.21143710251935618  OK
+v1.30 U.S., gamma 1, raw - M: sure amount, blocks of 5, end 0 independent -0.1552274680332588  paper file -0.15473560958303434  OK
+v1.30 U.S., gamma 1, raw - M: sure amount, blocks of 5, end 1 independent 0.12589675699502087  paper file 0.1264464416152888  OK
+v1.30 U.S., gamma 1, S - M: sure amount, blocks of 5, end 0 independent          0.0  paper file -1.738355737135322e-08  OK
+v1.30 U.S., gamma 1, S - M: sure amount, blocks of 5, end 1 independent          0.0  paper file -1.4412604443236895e-09  OK
+v1.30 U.S., gamma 1, S - D: sure amount, blocks of 5, end 0 independent -0.16674644129770486  paper file -0.16689807369095533  OK
+v1.30 U.S., gamma 1, S - D: sure amount, blocks of 5, end 1 independent 0.1829079912233644  paper file 0.1836251627324947  OK
+v1.30 U.S., gamma 2, D - M: sure amount, blocks of 5, end 0 independent -0.10826126376959232  paper file -0.10806617173660159  OK
+v1.30 U.S., gamma 2, D - M: sure amount, blocks of 5, end 1 independent 0.4846460264265849  paper file 0.4861135903055465  OK
+v1.30 U.S., gamma 2, R - M: sure amount, blocks of 5, end 0 independent -0.4169198791223727  paper file -0.4131446371864095  OK
+v1.30 U.S., gamma 2, R - M: sure amount, blocks of 5, end 1 independent 0.48902040253685486  paper file 0.4894004626648926  OK
+v1.30 U.S., gamma 2, R - D: sure amount, blocks of 5, end 0 independent -0.5781872990454584  paper file -0.5804440234217256  OK
+v1.30 U.S., gamma 2, R - D: sure amount, blocks of 5, end 1 independent 0.2327368883543282  paper file 0.2331529525485386  OK
+v1.30 U.S., gamma 2, raw - M: sure amount, blocks of 5, end 0 independent 0.027449519432042328  paper file 0.029453727502215536  OK
+v1.30 U.S., gamma 2, raw - M: sure amount, blocks of 5, end 1 independent 0.42544668569178434  paper file 0.42515529592390655  OK
+v1.30 U.S., gamma 2, S - M: sure amount, blocks of 5, end 0 independent 0.0561363460800135  paper file 0.057087616911386536  OK
+v1.30 U.S., gamma 2, S - M: sure amount, blocks of 5, end 1 independent 0.5212853842276554  paper file 0.5201816112790716  OK
+v1.30 U.S., gamma 2, S - D: sure amount, blocks of 5, end 0 independent -0.027372586107771154  paper file -0.027561883793357778  OK
+v1.30 U.S., gamma 2, S - D: sure amount, blocks of 5, end 1 independent 0.23235005970819836  paper file 0.2324404254804046  OK
+v1.30 U.S., gamma 3, D - M: sure amount, blocks of 5, end 0 independent 0.0028033523176440754  paper file 0.0040122421749011605  OK
+v1.30 U.S., gamma 3, D - M: sure amount, blocks of 5, end 1 independent 0.9902092340000284  paper file 0.9900712274797036  OK
+v1.30 U.S., gamma 3, R - M: sure amount, blocks of 5, end 0 independent -0.05844846713945584  paper file -0.05726293795899728  OK
+v1.30 U.S., gamma 3, R - M: sure amount, blocks of 5, end 1 independent 0.8481880431637883  paper file 0.8523967463227148  OK
+v1.30 U.S., gamma 3, R - D: sure amount, blocks of 5, end 0 independent -0.5609933149903301  paper file -0.5615191186188334  OK
+v1.30 U.S., gamma 3, R - D: sure amount, blocks of 5, end 1 independent 0.2931673745731255  paper file 0.29227081494583473  OK
+v1.30 U.S., gamma 3, raw - M: sure amount, blocks of 5, end 0 independent 0.032277717394817454  paper file 0.033412265027383835  OK
+v1.30 U.S., gamma 3, raw - M: sure amount, blocks of 5, end 1 independent 0.8576259502880288  paper file 0.8600048537568414  OK
+v1.30 U.S., gamma 3, S - M: sure amount, blocks of 5, end 0 independent 0.19813307614226508  paper file 0.19995294220330423  OK
+v1.30 U.S., gamma 3, S - M: sure amount, blocks of 5, end 1 independent 1.0553838607121866  paper file 1.056017631366082  OK
+v1.30 U.S., gamma 3, S - D: sure amount, blocks of 5, end 0 independent 0.0063263605447927435  paper file 0.004820692580704834  OK
+v1.30 U.S., gamma 3, S - D: sure amount, blocks of 5, end 1 independent 0.24724071337487105  paper file 0.2483987624399574  OK
+v1.30 U.S., gamma 4, D - M: sure amount, blocks of 5, end 0 independent 0.30568238465118247  paper file 0.3108415413672439  OK
+v1.30 U.S., gamma 4, D - M: sure amount, blocks of 5, end 1 independent 1.6950048425152737  paper file 1.6954788673597125  OK
+v1.30 U.S., gamma 4, R - M: sure amount, blocks of 5, end 0 independent 0.19630659464606404  paper file 0.200381688287401  OK
+v1.30 U.S., gamma 4, R - M: sure amount, blocks of 5, end 1 independent 1.223338263310897  paper file 1.223220617127311  OK
+v1.30 U.S., gamma 4, R - D: sure amount, blocks of 5, end 0 independent -0.675360695323165  paper file -0.6743506727304271  OK
+v1.30 U.S., gamma 4, R - D: sure amount, blocks of 5, end 1 independent 0.08548088595529638  paper file 0.0874742594508637  OK
+v1.30 U.S., gamma 4, raw - M: sure amount, blocks of 5, end 0 independent 0.24791408605457033  paper file 0.2488215580538378  OK
+v1.30 U.S., gamma 4, raw - M: sure amount, blocks of 5, end 1 independent 1.3688697583935796  paper file 1.3712181408015656  OK
+v1.30 U.S., gamma 4, S - M: sure amount, blocks of 5, end 0 independent 0.35435002396529636  paper file 0.35876210433040123  OK
+v1.30 U.S., gamma 4, S - M: sure amount, blocks of 5, end 1 independent 1.5314920692553045  paper file 1.5320058969293846  OK
+v1.30 U.S., gamma 4, S - D: sure amount, blocks of 5, end 0 independent -0.3314874153465741  paper file -0.3317543868513667  OK
+v1.30 U.S., gamma 4, S - D: sure amount, blocks of 5, end 1 independent 0.17631723636225227  paper file 0.17849900593845275  OK
+v1.30 U.S., gamma 5, D - M: sure amount, blocks of 5, end 0 independent 0.5882640263001294  paper file 0.5947685402331759  OK
+v1.30 U.S., gamma 5, D - M: sure amount, blocks of 5, end 1 independent 2.416427418715177  paper file 2.413929418807214  OK
+v1.30 U.S., gamma 5, R - M: sure amount, blocks of 5, end 0 independent 0.6404288202673769  paper file 0.6452692191843212  OK
+v1.30 U.S., gamma 5, R - M: sure amount, blocks of 5, end 1 independent 1.8129124307078737  paper file 1.811330405204537  OK
+v1.30 U.S., gamma 5, R - D: sure amount, blocks of 5, end 0 independent -0.7239993818382945  paper file -0.723218149258758  OK
+v1.30 U.S., gamma 5, R - D: sure amount, blocks of 5, end 1 independent 0.19042589613840596  paper file 0.1915855327983697  OK
+v1.30 U.S., gamma 5, raw - M: sure amount, blocks of 5, end 0 independent 0.5837591326695241  paper file 0.5887551336620478  OK
+v1.30 U.S., gamma 5, raw - M: sure amount, blocks of 5, end 1 independent 1.8974105876002743  paper file 1.8945501705693653  OK
+v1.30 U.S., gamma 5, S - M: sure amount, blocks of 5, end 0 independent 0.6723554126033582  paper file 0.679212625854323  OK
+v1.30 U.S., gamma 5, S - M: sure amount, blocks of 5, end 1 independent 2.202466504565723  paper file 2.1991348235005135  OK
+v1.30 U.S., gamma 5, S - D: sure amount, blocks of 5, end 0 independent -0.306060144660652  paper file -0.30689466858139003  OK
+v1.30 U.S., gamma 5, S - D: sure amount, blocks of 5, end 1 independent 0.16364074346805085  paper file 0.1630758931440821  OK
+v1.30 U.S., gamma 1, D - M: sure amount, blocks of 7, end 0 independent -0.1895158755170956  paper file -0.18933518507745384  OK
+v1.30 U.S., gamma 1, D - M: sure amount, blocks of 7, end 1 independent 0.17190892757731333  paper file 0.1734367592068664  OK
+v1.30 U.S., gamma 1, R - M: sure amount, blocks of 7, end 0 independent -0.7834981341185188  paper file -0.7824143964329083  OK
+v1.30 U.S., gamma 1, R - M: sure amount, blocks of 7, end 1 independent 0.3098543988128852  paper file 0.31394402409425537  OK
+v1.30 U.S., gamma 1, R - D: sure amount, blocks of 7, end 0 independent -0.6471208677072415  paper file -0.6462172021879664  OK
+v1.30 U.S., gamma 1, R - D: sure amount, blocks of 7, end 1 independent 0.19878591704042037  paper file 0.1972029010123199  OK
+v1.30 U.S., gamma 1, raw - M: sure amount, blocks of 7, end 0 independent -0.16151063544717958  paper file -0.16125266022039453  OK
+v1.30 U.S., gamma 1, raw - M: sure amount, blocks of 7, end 1 independent 0.13089687144130105  paper file 0.13185761280035674  OK
+v1.30 U.S., gamma 1, S - M: sure amount, blocks of 7, end 0 independent          0.0  paper file -1.7198636959037117e-08  OK
+v1.30 U.S., gamma 1, S - M: sure amount, blocks of 7, end 1 independent          0.0  paper file -1.3792789133049171e-09  OK
+v1.30 U.S., gamma 1, S - D: sure amount, blocks of 7, end 0 independent -0.17190892757731335  paper file -0.17343676857737522  OK
+v1.30 U.S., gamma 1, S - D: sure amount, blocks of 7, end 1 independent 0.18951587551709553  paper file 0.18933518000501465  OK
+v1.30 U.S., gamma 2, D - M: sure amount, blocks of 7, end 0 independent -0.06684544744389842  paper file -0.0704263370362712  OK
+v1.30 U.S., gamma 2, D - M: sure amount, blocks of 7, end 1 independent 0.4433084296624429  paper file 0.44528964835095886  OK
+v1.30 U.S., gamma 2, R - M: sure amount, blocks of 7, end 0 independent -0.4248221928107032  paper file -0.4256926124899252  OK
+v1.30 U.S., gamma 2, R - M: sure amount, blocks of 7, end 1 independent 0.4772484032046978  paper file 0.4780026203431897  OK
+v1.30 U.S., gamma 2, R - D: sure amount, blocks of 7, end 0 independent -0.5842061770701579  paper file -0.583562088474795  OK
+v1.30 U.S., gamma 2, R - D: sure amount, blocks of 7, end 1 independent 0.24110501875436052  paper file 0.24322247242952938  OK
+v1.30 U.S., gamma 2, raw - M: sure amount, blocks of 7, end 0 independent 0.03211941590361312  paper file 0.03007736697961838  OK
+v1.30 U.S., gamma 2, raw - M: sure amount, blocks of 7, end 1 independent 0.41542985189283993  paper file 0.41560240105971585  OK
+v1.30 U.S., gamma 2, S - M: sure amount, blocks of 7, end 0 independent 0.0968623549946568  paper file 0.09531302804995036  OK
+v1.30 U.S., gamma 2, S - M: sure amount, blocks of 7, end 1 independent 0.48384599175118165  paper file 0.48340066685890415  OK
+v1.30 U.S., gamma 2, S - D: sure amount, blocks of 7, end 0 independent -0.0271968157187441  paper file -0.027056082116541643  OK
+v1.30 U.S., gamma 2, S - D: sure amount, blocks of 7, end 1 independent 0.22420979605767938  paper file 0.22504056416327464  OK
+v1.30 U.S., gamma 3, D - M: sure amount, blocks of 7, end 0 independent 0.09204489534518578  paper file 0.08764660648975854  OK
+v1.30 U.S., gamma 3, D - M: sure amount, blocks of 7, end 1 independent 0.9081529039459656  paper file 0.908529776528374  OK
+v1.30 U.S., gamma 3, R - M: sure amount, blocks of 7, end 0 independent -0.04592476380363086  paper file -0.0476685190089765  OK
+v1.30 U.S., gamma 3, R - M: sure amount, blocks of 7, end 1 independent 0.8076504412177092  paper file 0.8102086342407849  OK
+v1.30 U.S., gamma 3, R - D: sure amount, blocks of 7, end 0 independent -0.5433674199825117  paper file -0.5458916187947693  OK
+v1.30 U.S., gamma 3, R - D: sure amount, blocks of 7, end 1 independent 0.29731352014798806  paper file 0.29341524843632255  OK
+v1.30 U.S., gamma 3, raw - M: sure amount, blocks of 7, end 0 independent 0.03855487473582553  paper file 0.03391703401744106  OK
+v1.30 U.S., gamma 3, raw - M: sure amount, blocks of 7, end 1 independent 0.8558080126128047  paper file 0.848217566699434  OK
+v1.30 U.S., gamma 3, S - M: sure amount, blocks of 7, end 0 independent 0.2885738485268696  paper file 0.28406507943294024  OK
+v1.30 U.S., gamma 3, S - M: sure amount, blocks of 7, end 1 independent 0.9801651306018965  paper file 0.9789054137267017  OK
+v1.30 U.S., gamma 3, S - D: sure amount, blocks of 7, end 0 independent 0.022793760891116625  paper file 0.022883061830305536  OK
+v1.30 U.S., gamma 3, S - D: sure amount, blocks of 7, end 1 independent 0.2301481636714875  paper file 0.2310070156200361  OK
+v1.30 U.S., gamma 4, D - M: sure amount, blocks of 7, end 0 independent 0.4444704247498299  paper file 0.4365588110531926  OK
+v1.30 U.S., gamma 4, D - M: sure amount, blocks of 7, end 1 independent 1.5744007207149646  paper file 1.5737830074899979  OK
+v1.30 U.S., gamma 4, R - M: sure amount, blocks of 7, end 0 independent 0.23473329830233258  paper file 0.23080498708300368  OK
+v1.30 U.S., gamma 4, R - M: sure amount, blocks of 7, end 1 independent 1.167460562347524  paper file 1.169356488842932  OK
+v1.30 U.S., gamma 4, R - D: sure amount, blocks of 7, end 0 independent -0.6478162181389335  paper file -0.646388786998866  OK
+v1.30 U.S., gamma 4, R - D: sure amount, blocks of 7, end 1 independent 0.05613220838241414  paper file 0.05727121205688523  OK
+v1.30 U.S., gamma 4, raw - M: sure amount, blocks of 7, end 0 independent 0.26705568039871064  paper file 0.26560763731139136  OK
+v1.30 U.S., gamma 4, raw - M: sure amount, blocks of 7, end 1 independent 1.3773781448991225  paper file 1.3722361442252178  OK
+v1.30 U.S., gamma 4, S - M: sure amount, blocks of 7, end 0 independent 0.48789448190584506  paper file 0.48338691740773765  OK
+v1.30 U.S., gamma 4, S - M: sure amount, blocks of 7, end 1 independent 1.422197416722396  paper file 1.4222315994808061  OK
+v1.30 U.S., gamma 4, S - D: sure amount, blocks of 7, end 0 independent -0.3029914768755876  paper file -0.3043836005302125  OK
+v1.30 U.S., gamma 4, S - D: sure amount, blocks of 7, end 1 independent 0.15682111654638395  paper file 0.15628305140036763  OK
+v1.30 U.S., gamma 5, D - M: sure amount, blocks of 7, end 0 independent 0.7584402543762914  paper file 0.7445238949162558  OK
+v1.30 U.S., gamma 5, D - M: sure amount, blocks of 7, end 1 independent 2.2707657176302902  paper file 2.2695637161456315  OK
+v1.30 U.S., gamma 5, R - M: sure amount, blocks of 7, end 0 independent 0.7394093114619338  paper file 0.7346241896405925  OK
+v1.30 U.S., gamma 5, R - M: sure amount, blocks of 7, end 1 independent 1.7182481878794762  paper file 1.7179054038559034  OK
+v1.30 U.S., gamma 5, R - D: sure amount, blocks of 7, end 0 independent -0.6558604520062494  paper file -0.6575477861177592  OK
+v1.30 U.S., gamma 5, R - D: sure amount, blocks of 7, end 1 independent 0.12720879214641925  paper file 0.12884060541566167  OK
+v1.30 U.S., gamma 5, raw - M: sure amount, blocks of 7, end 0 independent 0.640029698694598  paper file 0.6349950792155562  OK
+v1.30 U.S., gamma 5, raw - M: sure amount, blocks of 7, end 1 independent 1.8961172076058925  paper file 1.8889502102595657  OK
+v1.30 U.S., gamma 5, S - M: sure amount, blocks of 7, end 0 independent 0.8160339846219378  paper file 0.8078903457314707  OK
+v1.30 U.S., gamma 5, S - M: sure amount, blocks of 7, end 1 independent 2.0912164813231926  paper file 2.092823505296917  OK
+v1.30 U.S., gamma 5, S - D: sure amount, blocks of 7, end 0 independent -0.2773552159561188  paper file -0.27916349243537253  OK
+v1.30 U.S., gamma 5, S - D: sure amount, blocks of 7, end 1 independent 0.14129424159002754  paper file 0.14116793111882167  OK
+v1.30 U.S., chosen at 1, valued at 1           independent -0.02060063125868284  paper file -0.020600631258682868  OK
+v1.30 U.S., chosen at 1, valued at 1: end 0    independent -0.1846902891113812  paper file -0.18507610430188032  OK
+v1.30 U.S., chosen at 1, valued at 1: end 1    independent 0.1950298219485805  paper file 0.19408264527605681  OK
+v1.30 U.S., chosen at 1, valued at 2           independent -0.03037192534422418  paper file -0.0303719253442242  OK
+v1.30 U.S., chosen at 1, valued at 2: end 0    independent -0.184789753351496  paper file -0.1855141291173897  OK
+v1.30 U.S., chosen at 1, valued at 2: end 1    independent 0.15604661158673908  paper file 0.1573608634482964  OK
+v1.30 U.S., chosen at 1, valued at 4           independent -0.049898842139337915  paper file -0.04989884213933787  OK
+v1.30 U.S., chosen at 1, valued at 4: end 0    independent -0.20010616728888728  paper file -0.2008006412062048  OK
+v1.30 U.S., chosen at 1, valued at 4: end 1    independent 0.11177459328047873  paper file 0.1103560491420196  OK
+v1.30 U.S., chosen at 2, valued at 1           independent 0.09305568730337208  paper file 0.09305568730337208  OK
+v1.30 U.S., chosen at 2, valued at 1: end 0    independent -0.221661470912544  paper file -0.21932226948764424  OK
+v1.30 U.S., chosen at 2, valued at 1: end 1    independent 0.39851579659506176  paper file 0.3990554404875054  OK
+v1.30 U.S., chosen at 2, valued at 2           independent 0.19337159871634554  paper file 0.19337159871634554  OK
+v1.30 U.S., chosen at 2, valued at 2: end 0    independent -0.11049167691254003  paper file -0.11287503802729178  OK
+v1.30 U.S., chosen at 2, valued at 2: end 1    independent 0.49834131801115766  paper file 0.49744173354658994  OK
+v1.30 U.S., chosen at 2, valued at 4           independent 0.40579952583858514  paper file 0.40579952583858503  OK
+v1.30 U.S., chosen at 2, valued at 4: end 0    independent 0.06301037720806661  paper file 0.06203040876527421  OK
+v1.30 U.S., chosen at 2, valued at 4: end 1    independent 0.7882859044325546  paper file 0.7863104591252882  OK
+v1.30 U.S., chosen at 4, valued at 1           independent 0.21598748120802067  paper file 0.21598748120802058  OK
+v1.30 U.S., chosen at 4, valued at 1: end 0    independent -0.5674334271235797  paper file -0.559411279527001  OK
+v1.30 U.S., chosen at 4, valued at 1: end 1    independent 0.9502983284192148  paper file 0.9551991604635117  OK
+v1.30 U.S., chosen at 4, valued at 2           independent 0.4747503491132421  paper file 0.47475034911324215  OK
+v1.30 U.S., chosen at 4, valued at 2: end 0    independent -0.2743661702198157  paper file -0.27201704996716924  OK
+v1.30 U.S., chosen at 4, valued at 2: end 1    independent 1.2331963088429798  paper file 1.2214091097063338  OK
+v1.30 U.S., chosen at 4, valued at 4           independent 1.016803991235959  paper file 1.0168039912359588  OK
+v1.30 U.S., chosen at 4, valued at 4: end 0    independent 0.1402093342691946  paper file 0.14389458096845228  OK
+v1.30 U.S., chosen at 4, valued at 4: end 1    independent 2.1489850614223833  paper file 2.152080130067218  OK
+v1.30 U.S., advice of 4 minus advice of 2      independent 0.6110044653973739  paper file 0.611004465397374  OK
+v1.30 U.S., advice of 4 minus advice of 2: end 0 independent 0.01880884745571156  paper file 0.02157056085939005  OK
+v1.30 U.S., advice of 4 minus advice of 2: end 1 independent 1.470088872556656  paper file 1.4760118860228673  OK
+v1.30 U.S., gain at 4 minus gain at 2          independent 0.8234323925196133  paper file 0.8234323925196134  OK
+v1.30 U.S., gain at 4 minus gain at 2: end 0   independent 0.17383819358800895  paper file 0.1756224591995394  OK
+v1.30 U.S., gain at 4 minus gain at 2: end 1   independent 1.9596994022204215  paper file 1.9633295732029417  OK
+v1.30 U.S., gamma 0                            independent -0.10115720034532268  paper file -0.10115719528025154  OK
+v1.30 U.S., gamma 0: end 0                     independent -0.6158944998952955  paper file -0.6155453806008059  OK
+v1.30 U.S., gamma 0: end 1                     independent 0.5530953147618812  paper file 0.5562361728422404  OK
+v1.30 U.S., slope over the planned grid        independent 0.28898599474380804  paper file 0.28898599373079387  OK
+v1.30 U.S., slope over the planned grid: end 0 independent -0.011702181323015644  paper file -0.012136109703075906  OK
+v1.30 U.S., slope over the planned grid: end 1 independent 0.598615675704643  paper file 0.5928713750577219  OK
+v1.30 U.S., gamma 1, D - M: one place at a time independent -0.011014638341391414  paper file -0.011014638341393379  OK
+v1.30 U.S., gamma 1, R - M: one place at a time independent -0.2368907166703175  paper file -0.2368907166703309  OK
+v1.30 U.S., gamma 1, S - M: one place at a time independent          0.0  paper file -8.982212307273585e-09  OK
+v1.30 U.S., gamma 2, D - M: one place at a time independent 0.19155767557981518  paper file 0.19155767557984404  OK
+v1.30 U.S., gamma 2, R - M: one place at a time independent 0.02574058991669388  paper file 0.025740589916708245  OK
+v1.30 U.S., gamma 2, S - M: one place at a time independent 0.29347370273419  paper file 0.2934736961359903  OK
+v1.30 U.S., gamma 4, D - M: one place at a time independent 0.9850851254258117  paper file 0.9850851254258259  OK
+v1.30 U.S., gamma 4, R - M: one place at a time independent 0.6929957592879582  paper file 0.6929957592879532  OK
+v1.30 U.S., gamma 4, S - M: one place at a time independent 0.9411433113943187  paper file 0.9411433110610687  OK
+v1.30 U.S., gamma 1, discount against distribution: sales in different months independent          263  paper file          263  OK
+v1.30 U.S., gamma 1, discount against distribution: different, percent independent 14.513340495483352  paper file 14.513340495483352  OK
+v1.30 U.S., gamma 1, discount against distribution: gross independent 0.8453471617965367  paper file 0.8453473108082393  OK
+v1.30 U.S., gamma 1, discount against distribution: distance when different independent 5.824621575299045  paper file 5.824622602021341  OK
+v1.30 U.S., gamma 1, discount against distribution: net independent 0.011224313133361355  paper file 0.011224303541302173  OK
+v1.30 U.S., gamma 2, discount against distribution: sales in different months independent          298  paper file          298  OK
+v1.30 U.S., gamma 2, discount against distribution: different, percent independent 16.469803344803342  paper file 16.469803344803342  OK
+v1.30 U.S., gamma 2, discount against distribution: gross independent 1.0220744444867302  paper file 1.0220745771308526  OK
+v1.30 U.S., gamma 2, discount against distribution: distance when different independent 6.205747713491805  paper file 6.205748518869499  OK
+v1.30 U.S., gamma 2, discount against distribution: net independent 0.1029274188799297  paper file 0.10292741140892182  OK
+v1.30 U.S., gamma 3, discount against distribution: sales in different months independent          323  paper file          323  OK
+v1.30 U.S., gamma 3, discount against distribution: different, percent independent 17.906058888201745  paper file 17.90605888820174  OK
+v1.30 U.S., gamma 3, discount against distribution: gross independent 1.0615527024998481  paper file 1.061552703625799  OK
+v1.30 U.S., gamma 3, discount against distribution: distance when different independent 5.928455329716928  paper file 5.92845533600503  OK
+v1.30 U.S., gamma 3, discount against distribution: net independent 0.09998134999520984  paper file 0.09998134962930262  OK
+v1.30 U.S., gamma 4, discount against distribution: sales in different months independent          332  paper file          332  OK
+v1.30 U.S., gamma 4, discount against distribution: different, percent independent 18.408397158397158  paper file 18.408397158397158  OK
+v1.30 U.S., gamma 4, discount against distribution: gross independent 1.1226066195888766  paper file 1.1226067145680907  OK
+v1.30 U.S., gamma 4, discount against distribution: distance when different independent 6.098339849631012  paper file 6.098340365586926  OK
+v1.30 U.S., gamma 4, discount against distribution: net independent 0.012124131639986949  paper file 0.012124128815190302  OK
+v1.30 U.S., gamma 5, discount against distribution: sales in different months independent          343  paper file          343  OK
+v1.30 U.S., gamma 5, discount against distribution: different, percent independent 19.06313593813594  paper file 19.063135938135936  OK
+v1.30 U.S., gamma 5, discount against distribution: gross independent 1.1272276184539998  paper file 1.1272276202059608  OK
+v1.30 U.S., gamma 5, discount against distribution: distance when different independent 5.913127945538975  paper file 5.913127954729285  OK
+v1.30 U.S., gamma 5, discount against distribution: net independent 0.026013359252156573  paper file 0.026013359537681743  OK
+v1.30 U.S.: the harvest that matters most      independent         2008  paper file         2008  OK
+v1.30 U.S., gamma 1: D - M without it          independent -0.03809608900967615  paper file -0.038096089009676155  OK
+v1.30 U.S., gamma 2: D - M without it          independent 0.16494264466917233  paper file 0.16494264466917227  OK
+v1.30 U.S., gamma 3: D - M without it          independent 0.3942855538509287  paper file 0.39428555916426583  OK
+v1.30 U.S., gamma 4: D - M without it          independent 0.6445001990782606  paper file 0.6445001990782606  OK
+v1.30 U.S., gamma 5: D - M without it          independent 0.9473848582841805  paper file 0.9473848609965696  OK
+v1.30 U.S., wheat of 2008: states              independent           13  paper file           13  OK
+v1.30 U.S., wheat of 2008: median              independent -29.543387230769234  paper file -29.543387230769248  OK
+v1.30 U.S., wheat of 2008: recal               independent -11.166944769230769  paper file -11.166944769230769  OK
+v1.30 U.S., wheat of 2008: pr36                independent -21.195976153846154  paper file -21.195976153846164  OK
+v1.30 U.S., wheat of 2008: one number          independent -18.764734384615387  paper file -18.764734333465903  OK
+v1.30 retail over wholesale, all months, Lahore: mean independent 2.8993881908139096  paper file     2.899388  OK
+v1.30 retail over wholesale, all months, Lahore: median independent 2.0154911562431987  paper file     2.015491  OK
+v1.30 retail over wholesale, all months, Lahore: months independent          226  paper file          226  OK
+v1.30 retail over wholesale, all months, Multan: mean independent 0.0846704317440906  paper file      0.08467  OK
+v1.30 retail over wholesale, all months, Multan: median independent 0.1486360177338386  paper file     0.148636  OK
+v1.30 retail over wholesale, all months, Multan: months independent          220  paper file          220  OK
+v1.30 retail over wholesale, all months, Peshawar: mean independent 5.365213736475917  paper file     5.365214  OK
+v1.30 retail over wholesale, all months, Peshawar: median independent 5.220338983050832  paper file     5.220339  OK
+v1.30 retail over wholesale, all months, Peshawar: months independent          201  paper file          201  OK
+v1.30 Pakistan, thirds, gamma 1: utility       independent 2.672044366585531  paper file 2.6720443665855322  OK
+v1.30 Pakistan, thirds, gamma 2: utility       independent 1.870087972931155  paper file 1.870087972931156  OK
+v1.30 Pakistan, thirds, gamma 3: utility       independent 1.1366278040647775  paper file 1.1366278040647793  OK
+v1.30 Pakistan, thirds, gamma 4: utility       independent 0.45292595913430106  paper file 0.45292595913430217  OK
+v1.30 Pakistan, thirds, gamma 5: utility       independent -0.1971616254812803  paper file -0.19716162548127897  OK
+v1.30 Pakistan, thirds: money                  independent 3.564684416882015  paper file 3.5646844168820158  OK
+v1.30 Pakistan, equal parts, gamma 1: utility  independent 1.8420666945177024  paper file 1.8420666945177038  OK
+v1.30 Pakistan, equal parts, gamma 2: utility  independent 1.1668964988640118  paper file 1.166896498864014  OK
+v1.30 Pakistan, equal parts, gamma 3: utility  independent 0.5261993373644963  paper file 0.5261993373644979  OK
+v1.30 Pakistan, equal parts, gamma 4: utility  independent -0.09196359322235578  paper file -0.09196359322235445  OK
+v1.30 Pakistan, equal parts, gamma 5: utility  independent -0.6985759352265717  paper file -0.6985759352265704  OK
+v1.30 Pakistan, equal parts: money             independent 2.5649865057722283  paper file 2.5649865057722305  OK
+v1.30 U.S., thirds, gamma 1: utility           independent -0.39426348719871596  paper file -0.3942634871987143  OK
+v1.30 U.S., thirds, gamma 2: utility           independent -0.8343777388012431  paper file -0.8343777388012419  OK
+v1.30 U.S., thirds, gamma 3: utility           independent -1.271756633578404  paper file -1.271756633578403  OK
+v1.30 U.S., thirds, gamma 4: utility           independent -1.7134872995819468  paper file -1.7134872995819455  OK
+v1.30 U.S., thirds, gamma 5: utility           independent -2.1667148947713417  paper file -2.16671489477134  OK
+v1.30 U.S., thirds: money                      independent 0.05587858010637573  paper file 0.05587858010637685  OK
+v1.30 U.S., equal parts, gamma 1: utility      independent 0.10962789688093762  paper file 0.10962789688093895  OK
+v1.30 U.S., equal parts, gamma 2: utility      independent -0.3751858451669365  paper file -0.37518584516693526  OK
+v1.30 U.S., equal parts, gamma 3: utility      independent -0.8559714114493803  paper file -0.8559714114493788  OK
+v1.30 U.S., equal parts, gamma 4: utility      independent -1.341835348042831  paper file -1.3418353480428298  OK
+v1.30 U.S., equal parts, gamma 5: utility      independent -1.8420458833077022  paper file -1.8420458833077011  OK
+v1.30 U.S., equal parts: money                 independent 0.6078014702729936  paper file 0.607801470272994  OK
+v1.30 U.S., best past month, gamma 1: utility  independent -0.09190320794490014  paper file -0.09190320794489992  OK
+v1.30 U.S., best past month, gamma 2: utility  independent -0.8154777271817366  paper file -0.8154777271817364  OK
+v1.30 U.S., best past month, gamma 3: utility  independent -1.5461961493775551  paper file -1.5461961493775545  OK
+v1.30 U.S., best past month, gamma 4: utility  independent -2.3116165609475834  paper file -2.311616560947582  OK
+v1.30 U.S., best past month, gamma 5: utility  independent -3.1427344291702446  paper file -3.142734429170244  OK
+v1.30 U.S., median a month before over the best past month independent 0.7551312441417687  paper file 0.7551312446342424  OK
+v1.30 U.S., median a month before over a harvest sale independent 1.4062289845957945  paper file 1.4062289850882688  OK
+v1.30 Pakistan, spread times 0.5, gamma 2      independent          0.0  paper file          0.0  OK
+v1.30 Pakistan, spread times 0.5, gamma 4      independent          0.0  paper file          0.0  OK
+v1.30 Pakistan, spread times 1.25, gamma 2     independent -0.8057983109032658  paper file -0.8057983109032658  OK
+v1.30 Pakistan, spread times 1.25, gamma 4     independent 0.8751864454473561  paper file 0.8751864454473542  OK
+v1.30 Pakistan, spread times 2, gamma 2        independent -0.9919657748051355  paper file -0.9919657748051361  OK
+v1.30 Pakistan, spread times 2, gamma 4        independent 0.7319644206502497  paper file 0.7319644206502478  OK
+v1.30 Pakistan, noise of one percent, other draws: percent that differ independent 27.82692307692308  paper file 27.12884615384616  OK
+v1.30 Pakistan, noise of one percent, other draws: gross independent 1.8997266231032293  paper file 1.8400422397482965  OK
+v1.30 Pakistan, R - D next to the noise: percent that differ independent 28.46153846153846  paper file 28.46153846153846  OK
+v1.30 Pakistan, R - D next to the noise: gross independent 4.601151060566075  paper file 4.601151060566075  OK
+v1.30 U.S., R - D next to the noise: percent that differ independent 32.92746274889132  paper file 32.92746274889132  OK
+v1.30 U.S., R - D next to the noise: gross     independent 2.1265960893505307  paper file 2.1265960893505307  OK
+v1.30 score of a normal distribution with 0.5 times the right spread independent 20.41233455279521  paper file 20.416770889257652  OK
+v1.30 score of a normal distribution with 0.75 times the right spread independent 24.64442284883871  paper file 24.64451184608586  OK
+v1.30 score of a normal distribution with 1 times the right spread independent 25.88301798973194  paper file 25.87658997711042  OK
+v1.30 score of a normal distribution with 1.25 times the right spread independent 24.894965707711357  paper file 24.882492973293648  OK
+v1.30 score of a normal distribution with 1.5 times the right spread independent 22.311587886209228  paper file 22.292920095170853  OK
+v1.30 score of a normal distribution with 2 times the right spread independent 14.067650524239872  paper file 14.036542981294552  OK
 
-ALL MATCH (6550/6550)
+ALL MATCH (8008/8008)
 
 ==> unit tests
-.........................................................                [100%]
+...................................................................      [100%]
 =============================== warnings summary ===============================
 tests/test_us.py::test_no_look_ahead
 tests/test_us.py::test_no_look_ahead
-  /usr/local/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=20048) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  /usr/local/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=26704) is multi-threaded, use of fork() may lead to deadlocks in the child.
     self.pid = os.fork()
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-57 passed, 2 warnings in 81.70s (0:01:21)
+67 passed, 2 warnings in 83.63s (0:01:23)
 exit 0

@@ -487,3 +487,77 @@ def test_the_trail_of_evidence_fits_and_a_changed_file_is_found(tmp_path, monkey
     pairs = CT.listed('registered_checksums.txt'); assert len(pairs) == 21 and set(CT.compare(pairs).values()) == {'same'}
     (tmp_path / 'code').mkdir(); (tmp_path / 'code' / 'paths.py').write_text('changed'); monkeypatch.setattr(CT, 'ROOT', str(tmp_path))
     out = CT.compare(pairs); assert out['code/paths.py'] == 'DIFFERENT' and list(out.values()).count('not stored') == 20
+
+
+def small_study(seed=3, n=6, spread=0.08, drift=0.0, cost=True):
+    """Made-up cases of one crop: random prices, normal forecasts with the same spread at every level of waiting time."""
+    import utility_value as UV
+    g = np.random.default_rng(seed); R = np.exp(np.column_stack([np.zeros(n), np.cumsum(g.normal(drift, spread, (n, 8)), axis=1)])); z = UV.norm.ppf(DV.QL)
+    h = UV.J0 - UV.K0; q = drift * h[None, :, None] + spread * np.sqrt(h)[None, :, None] * z[None, None, :] + g.normal(0, 0.02, (n, 36, 1)); s2 = np.tile(spread ** 2 * h, (n, 1)).astype(float)
+    I = pd.DataFrame({'place': [f'p{i}' for i in range(n)], 'group': 'x', 'season': [2000 + i // 2 for i in range(n)], 'first': 0})
+    return UV, UV.Study(I, R, np.full(n, 0.08), {'raw': q, 'recal': q, 'pr36': q}, s2, {'raw': np.zeros((n, 44, 19))}, np.ones((n, 44)), np.zeros(n, int))
+
+
+def test_the_discount_is_the_certainty_equivalent_of_a_normal_forecast():
+    import utility_value as UV
+    x = np.random.default_rng(1).normal(0.05, 0.12, 2_000_000)                                          # log price change, no storage cost or interest
+    for g in (2, 4):
+        ce = float(DV.u_inv(UV.util(np.exp(x), g).mean(), g)); assert ce == pytest.approx(np.exp(0.05 - (g - 1) * 0.12 ** 2 / 2), rel=2e-3)
+
+
+def test_a_farmer_who_may_decide_again_never_sells_earlier():
+    """Waiting is worth at least as much with the option, so the first month of selling is the same or a later one."""
+    for seed in range(5):
+        UV, S = small_study(seed, n=40)
+        for g in (2, 4):
+            k, kb = S.option('recal', g)[0], S.sales('recal', g)[0]; assert (k >= kb).all() and (k == kb).mean() > 0.4
+
+
+def test_a_certain_forecast_gives_every_risk_aversion_the_same_sale():
+    UV, S = small_study(2, n=20); S.q = {w: np.repeat(q[:, :, 9:10], 19, axis=2) for w, q in S.q.items()}
+    assert all((S.sales('recal', g)[0] == S.sales('median', 1)[0]).all() for g in UV.GAMMAS) and (S.sales('one number', 1)[0] == S.sales('median', 1)[0]).all()
+
+
+def test_the_worst_fifth_uses_the_weights():
+    import types
+
+    import utility_value as UV
+    S = types.SimpleNamespace(w=np.array([0.1, 0.3, 0.3, 0.3])); t = UV.tails(S, np.array([0.5, 0.8, 1.0, 1.2]))
+    assert t['worst fifth'] == pytest.approx(100 * ((0.1 * 0.5 + 0.1 * 0.8) / 0.2 - 1)) and t['mean'] == pytest.approx(-5.0) and t['share below a harvest sale'] == pytest.approx(40)
+
+
+def test_one_test_over_all_risk_aversions_changes_the_signs_of_whole_harvests():
+    import utility_value as UV
+    d = np.random.default_rng(5).normal(0.4, 1, 10); J = UV.joint(np.column_stack([d, 2 * d, 3 * d]))                 # the same information three times: the p-value of one
+    assert J['p, average'] == pytest.approx(DV.signflip_p(d)) and J['p, largest'] == pytest.approx(DV.signflip_p(d))
+
+
+def test_the_hundred_levels_are_those_of_the_paper():
+    import utility_value as UV
+    q = np.sort(np.random.default_rng(6).normal(size=(5, 19)), axis=1); assert np.allclose(q @ UV.HUNDRED.T, DV.to100(q))
+
+
+def test_sure_amounts_undo_the_utility_and_equal_ways_differ_by_nothing():
+    UV, S = small_study(4, n=20); v = np.array([0.9, 1.0, 1.3])
+    assert all(UV.inverse(UV.util(v, g), g) == pytest.approx(v) for g in (0, 1, 2, 4))
+    sold = {(w, g): S.sales(w, g) for w in ('median', 'recal', 'pr36', 'raw', 'one number') for g in UV.GAMMAS if (w != 'raw')} | {('raw', g): S.sales('recal', g) for g in UV.GAMMAS}
+    o = UV.sure(S, sold, (1, 2)); assert all(o[str(g)]['R - D'] == {'difference': 0, 'range': {'1': [0, 0], '2': [0, 0]}} for g in UV.GAMMAS)          # the same quantiles in this study
+    lo, hi = o['4']['D - M']['range']['1']; assert lo <= o['4']['D - M']['difference'] <= hi and o['1']['S - M']['difference'] == pytest.approx(0)
+
+
+def test_the_choice_of_the_month_and_its_value_are_kept_apart():
+    """The median's advice is the same for every risk aversion, so scoring the advice of one level with the utility of another changes only the distribution's part."""
+    UV, S = small_study(7, n=30); sold = {(w, g): S.sales(w, g) for w in ('median', 'recal', 'pr36', 'one number') for g in UV.GAMMAS} | {('raw', g): S.sales('recal', g) for g in UV.GAMMAS}
+    T = UV.third(S, sold, False)['chosen at (first), valued at (second)']; assert all((sold['median', g][0] == sold['median', 1][0]).all() for g in UV.GAMMAS)
+    v, m = sold['recal', 2][1], sold['median', 1][1]; assert T['2, 4']['mean'] == pytest.approx(100 * float((S.w * (UV.util(v, 4) - UV.util(m, 4))).sum()))
+
+
+def test_no_spread_means_no_discount():
+    UV, S = small_study(8, n=20); S.s2 = 0 * S.s2; assert all((S.sales('one number', g)[0] == S.sales('median', g)[0]).all() for g in UV.GAMMAS)
+
+
+def test_a_missing_file_of_the_us_test_is_an_error():
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'external_us'))
+    import check_trail as CT
+    parts = [{'external_us/data/fedfunds.csv': 'not stored', 'a': 'same'}, {'external_us/results/us_rows.csv.gz': 'not stored', 'external_us/results/us_forecasts_corn.csv.gz': 'not stored'}]
+    assert CT.missing(parts) == ['external_us/data/fedfunds.csv', 'external_us/results/us_rows.csv.gz']
