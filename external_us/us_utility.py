@@ -1,6 +1,6 @@
 """
-Exploratory (added in v1.30 after the result of the test was known; defined in docs/analysis_spec_v1.30.md before it was run; a review had already shown
-the main numbers): what is the advice worth to the U.S. farmer who decides, judged by his own expected utility? Not one of the 21 registered files; the
+Exploratory (added in v1.30 after the result of the test was known, with additions in v1.31; defined in docs/analysis_spec_v1.30.md and docs/analysis_spec_v1.31.md
+before it was run; reviews had already shown the main numbers): what is the advice worth to the U.S. farmer who decides, judged by his own expected utility? Not one of the 21 registered files; the
 registered test, its margin and its reading are not touched, and the test is not run again.
 
 The definitions and the functions are in code/utility_value.py. The forecasts are the stored average of the seven models (results/us_ensemble.csv.xz), read by the
@@ -30,7 +30,7 @@ WINDOW = {'pr': None, 'pr36': 36, 'pr24': 24, 'pr60': 60}
 def study():
     """The 1,768 state-seasons of the test, from the stored ensemble."""
     fixed = json.load(open(os.path.join(RES, 'us_results.json')))['all crops']['calendar']['month_by_season']; I, R, r, F = [], [], [], []
-    q, lag = {w: [] for w in ('raw', 'recal', *WINDOW)}, {w: [] for w in ('raw', 'recal', 'pr36')}; s2, ls2 = [], []
+    q, lag = {w: [] for w in ('raw', 'recal', *WINDOW)}, {w: [] for w in ('raw', 'recal', 'pr36', 'pr')}; s2, ls2 = [], []
     for name in CROPS:
         C = CU.Crop(name); cells, _ = C.cells(); var = {}
 

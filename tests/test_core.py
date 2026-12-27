@@ -495,7 +495,7 @@ def small_study(seed=3, n=6, spread=0.08, drift=0.0, cost=True):
     g = np.random.default_rng(seed); R = np.exp(np.column_stack([np.zeros(n), np.cumsum(g.normal(drift, spread, (n, 8)), axis=1)])); z = UV.norm.ppf(DV.QL)
     h = UV.J0 - UV.K0; q = drift * h[None, :, None] + spread * np.sqrt(h)[None, :, None] * z[None, None, :] + g.normal(0, 0.02, (n, 36, 1)); s2 = np.tile(spread ** 2 * h, (n, 1)).astype(float)
     I = pd.DataFrame({'place': [f'p{i}' for i in range(n)], 'group': 'x', 'season': [2000 + i // 2 for i in range(n)], 'first': 0})
-    return UV, UV.Study(I, R, np.full(n, 0.08), {'raw': q, 'recal': q, 'pr36': q}, s2, {'raw': np.zeros((n, 44, 19))}, np.ones((n, 44)), np.zeros(n, int))
+    return UV, UV.Study(I, R, np.full(n, 0.08), {'raw': q, 'recal': q, 'pr36': q, 'pr': q}, s2, {'raw': np.zeros((n, 44, 19))}, np.ones((n, 44)), np.zeros(n, int))
 
 
 def test_the_discount_is_the_certainty_equivalent_of_a_normal_forecast():
@@ -540,20 +540,39 @@ def test_the_hundred_levels_are_those_of_the_paper():
 def test_sure_amounts_undo_the_utility_and_equal_ways_differ_by_nothing():
     UV, S = small_study(4, n=20); v = np.array([0.9, 1.0, 1.3])
     assert all(UV.inverse(UV.util(v, g), g) == pytest.approx(v) for g in (0, 1, 2, 4))
-    sold = {(w, g): S.sales(w, g) for w in ('median', 'recal', 'pr36', 'raw', 'one number') for g in UV.GAMMAS if (w != 'raw')} | {('raw', g): S.sales('recal', g) for g in UV.GAMMAS}
+    sold = {(w, g): S.sales(w, g) for w in ('median', 'recal', 'pr36', 'pr', 'one number') for g in UV.GAMMAS} | {('raw', g): S.sales('recal', g) for g in UV.GAMMAS}
     o = UV.sure(S, sold, (1, 2)); assert all(o[str(g)]['R - D'] == {'difference': 0, 'range': {'1': [0, 0], '2': [0, 0]}} for g in UV.GAMMAS)          # the same quantiles in this study
     lo, hi = o['4']['D - M']['range']['1']; assert lo <= o['4']['D - M']['difference'] <= hi and o['1']['S - M']['difference'] == pytest.approx(0)
 
 
 def test_the_choice_of_the_month_and_its_value_are_kept_apart():
     """The median's advice is the same for every risk aversion, so scoring the advice of one level with the utility of another changes only the distribution's part."""
-    UV, S = small_study(7, n=30); sold = {(w, g): S.sales(w, g) for w in ('median', 'recal', 'pr36', 'one number') for g in UV.GAMMAS} | {('raw', g): S.sales('recal', g) for g in UV.GAMMAS}
+    UV, S = small_study(7, n=30); sold = {(w, g): S.sales(w, g) for w in ('median', 'recal', 'pr36', 'pr', 'one number') for g in UV.GAMMAS} | {('raw', g): S.sales('recal', g) for g in UV.GAMMAS}
     T = UV.third(S, sold, False)['chosen at (first), valued at (second)']; assert all((sold['median', g][0] == sold['median', 1][0]).all() for g in UV.GAMMAS)
     v, m = sold['recal', 2][1], sold['median', 1][1]; assert T['2, 4']['mean'] == pytest.approx(100 * float((S.w * (UV.util(v, 4) - UV.util(m, 4))).sum()))
 
 
 def test_no_spread_means_no_discount():
     UV, S = small_study(8, n=20); S.s2 = 0 * S.s2; assert all((S.sales('one number', g)[0] == S.sales('median', g)[0]).all() for g in UV.GAMMAS)
+
+
+def test_a_plan_that_spreads_the_sale_is_an_average_of_the_months():
+    """v1.31: every plan is the weighted mean of what the crop brings month by month, and a way over a plan plus the plan over a harvest sale is the way over a harvest sale."""
+    UV, S = small_study(9, n=24); S.fixed = np.arange(24) % 9; sold = {(w, g): S.sales(w, g) for w in ('median', 'recal', 'pr36', 'pr', 'one number') for g in UV.GAMMAS}
+    P = UV.spread_sales(S, sold, False); assert len(P['4']) == 13 and all(np.isclose(S.now[:, 0], 1))
+    three = P['1']['equal parts in the first 3 months']['over a harvest sale']['money']['mean']; assert three == pytest.approx(100 * float((S.w * ((S.now[:, 0] + S.now[:, 1] + S.now[:, 2]) / 3 - 1)).sum()))
+    best = np.array([S.now[i, i % 9] for i in range(24)]); assert P['2']['best past month']['over a harvest sale']['money']['mean'] == pytest.approx(100 * float((S.w * (best - 1)).sum()))
+    for name, q in P['4'].items():
+        whole = 100 * float((S.w * UV.util(sold['recal', 4][1], 4)).sum()); assert q['recal over it']['utility']['mean'] + q['over a harvest sale']['utility']['mean'] == pytest.approx(whole), name
+
+
+def test_a_crop_that_is_a_part_of_wealth():
+    """v1.31: with the whole wealth in the crop nothing changes; with a share s the farmer has slope one and curvature rho s at a sale at harvest."""
+    UV, S = small_study(10, n=30, spread=0.12); sold = {(w, g): S.sales(w, g) for w in ('median', 'recal', 'pr36', 'pr', 'one number') for g in UV.GAMMAS}; J = UV.part_of_wealth(S, sold, False)
+    assert J['4']['1']['D - M']['mean'] == pytest.approx(100 * float((S.w * (UV.util(sold['recal', 4][1], 4) - UV.util(sold['median', 4][1], 4))).sum())) and J['6']['0.5']['rho times s'] == 3
+    for rho in (2, 4, 6):
+        for s in (1, 0.5, 0.25):
+            u = lambda v: UV.util(1 - s + s * v, rho) / s; h = 1e-4; assert (u(1 + h) - u(1 - h)) / (2 * h) == pytest.approx(1, abs=1e-5) and (u(1 + h) - 2 * u(1.0) + u(1 - h)) / h ** 2 == pytest.approx(-rho * s, abs=1e-2)
 
 
 def test_a_missing_file_of_the_us_test_is_an_error():

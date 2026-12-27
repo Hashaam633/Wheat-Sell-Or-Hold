@@ -249,23 +249,24 @@ def figure_us():
 def figure_risk():
     """What a description of risk is worth to a farmer who is scored by the utility that he decides by, for risk aversion 1 to 5 (a, b), and the worst fifth of the sales (c)."""
     U, K = json.load(open(B + '../external_us/results/us_utility.json')), json.load(open(B + 'utility_value.json')); g = np.arange(1, 6); rows = []
-    ways = [('D - M', 'recal', 'full distribution', C['blue'], 'o'), ('R - M', 'pr36', 'median with recent errors', C['aqua'], 's'), ('S - M', 'one number', 'median with a risk discount', C['orange'], 'D')]
+    ways = [('D - M', 'recal', 'full distribution', C['blue'], 'o', C['blue']), ('R - M', 'pr36', 'median with recent errors', C['aqua'], 's', C['aqua']),
+            ('A - M', 'pr', 'median with all past errors', C['aqua'], 's', 'white'), ('S - M', 'one number', 'median with a risk discount', C['orange'], 'D', C['orange'])]   # all past errors: since v1.31, the color of the recent errors with an open marker
     fig, ax = plt.subplots(1, 3, figsize=(W, 2.75), gridspec_kw={'width_ratios': [1.1, 1.1, 1], 'wspace': 0.3})
     for q, J, where, key, lim in ((ax[0], U, 'United States', 'wide90', (-1.5, 3.6)), (ax[1], K, 'Pakistan', 'ci90', (-4.4, 6.9))):
         q.axhline(0, color=C['grey'], lw=0.8, zorder=1)
-        for i, (lab, w, name, col, mk) in enumerate(ways):
-            o = [J['gamma'][str(x)]['utility'][lab] for x in g]; x = g + (i - 1) * 0.17; m = np.array([v['mean'] for v in o]); e = np.array([v[key] for v in o])
-            q.vlines(x, e[:, 0], e[:, 1], color=col, lw=1.0, alpha=0.75, zorder=2); q.plot(x, m, ls='', marker=mk, ms=4.6 if mk != 'D' else 4.0, color=col, zorder=4)
+        for i, (lab, w, name, col, mk, fc) in enumerate(ways):
+            o = [J['gamma'][str(x)]['utility'][lab] for x in g]; x = g + (i - 1.5) * 0.16; m = np.array([v['mean'] for v in o]); e = np.array([v[key] for v in o])
+            q.vlines(x, e[:, 0], e[:, 1], color=col, lw=1.0, alpha=0.75, zorder=2); q.plot(x, m, ls='', marker=mk, ms=4.4 if mk != 'D' else 3.8, color=col, mfc=fc, mew=1.0, zorder=4)
             rows += [{'panel': where, 'risk_aversion': int(a), 'way': name, 'gain_over_the_median_in_utility_pp': v['mean'], 'lower_90': v[key][0], 'upper_90': v[key][1], 'gain_in_average_revenue_pp': J['gamma'][str(a)]['money'][lab]['mean']} for a, v in zip(g, o)]
         q.plot(g, [J['gamma'][str(x)]['money']['D - M']['mean'] for x in g], color=C['ink2'], lw=1.0, ls=(0, (4, 2)), zorder=3)
         q.set_xticks(g); q.set_xlim(0.55, 5.45); q.set_ylim(*lim); q.set_xlabel('Relative risk aversion'); q.grid(False, axis='x')
     ax[0].set_ylabel('Gain over the median, points'); title(ax[0], 'a', 'United States, 42 harvests'); title(ax[1], 'b', 'Pakistan, 13 harvests')
     q = ax[2]
-    for w, name, col, mk in [('median', 'median treated as certain', C['ink2'], None)] + [(w, n, c, m) for _, w, n, c, m in ways]:
-        v = [U['gamma'][str(x)]['tails'][w]['worst fifth'] for x in g]; q.plot(g, v, color=col, lw=1.2, marker=mk, ms=4.0, zorder=3); rows += [{'panel': 'United States, worst fifth of sales', 'risk_aversion': int(a), 'way': name, 'mean_over_a_harvest_sale_pp': x} for a, x in zip(g, v)]
+    for w, name, col, mk, fc in [('median', 'median treated as certain', C['ink2'], None, C['ink2'])] + [(w, n, c, m, f) for _, w, n, c, m, f in ways]:
+        v = [U['gamma'][str(x)]['tails'][w]['worst fifth'] for x in g]; q.plot(g, v, color=col, lw=1.2, marker=mk, ms=4.0, mfc=fc, mew=1.0, zorder=3); rows += [{'panel': 'United States, worst fifth of sales', 'risk_aversion': int(a), 'way': name, 'mean_over_a_harvest_sale_pp': x} for a, x in zip(g, v)]
     q.set_xticks(g); q.set_xlim(0.55, 5.45); q.set_ylim(-12.5, 0); q.set_xlabel('Relative risk aversion'); q.set_ylabel('Points over a sale at harvest'); q.grid(False, axis='x'); title(q, 'c', 'U.S., worst fifth of sales')
-    h = [plt.Line2D([], [], color=c, marker=m, ms=4.6, lw=1.0) for _, _, _, c, m in ways] + [plt.Line2D([], [], color=C['ink2'], lw=1.0, ls=(0, (4, 2))), plt.Line2D([], [], color=C['ink2'], lw=1.2)]
-    fig.legend(h, [n for _, _, n, _, _ in ways] + ['full distribution, average revenue (a, b)', 'median treated as certain (c)'], loc='lower center', bbox_to_anchor=(0.5, -0.01), ncol=3, fontsize=7.4, handlelength=1.8, columnspacing=1.6, labelspacing=0.35)
+    h = [plt.Line2D([], [], color=c, marker=m, ms=4.6, lw=1.0, mfc=f) for _, _, _, c, m, f in ways] + [plt.Line2D([], [], color=C['ink2'], lw=1.0, ls=(0, (4, 2))), plt.Line2D([], [], color=C['ink2'], lw=1.2)]
+    fig.legend(h, [n for _, _, n, _, _, _ in ways] + ['full distribution, average revenue (a, b)', 'median treated as certain (c)'], loc='lower center', bbox_to_anchor=(0.5, -0.01), ncol=3, fontsize=7.4, handlelength=1.8, columnspacing=1.6, labelspacing=0.35)
     data('figure5_risk_aversion', pd.DataFrame(rows)); fig.subplots_adjust(left=0.075, right=0.99, top=0.91, bottom=0.31); fig.savefig(OUT + 'fig_risk_aversion.png'); return fig
 
 

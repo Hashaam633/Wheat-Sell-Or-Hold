@@ -9,6 +9,11 @@ United States,2,median with recent errors,0.0163595,-0.403466,0.463741,-0.048965
 United States,3,median with recent errors,0.378357,-0.097861,0.940872,0.0692549,
 United States,4,median with recent errors,0.705874,0.0956148,1.41442,0.0961541,
 United States,5,median with recent errors,1.26082,0.470179,2.22542,0.213598,
+United States,1,median with all past errors,-0.0580815,-0.43021,0.347196,0.0392801,
+United States,2,median with all past errors,-0.02203,-0.259697,0.162072,-0.0459951,
+United States,3,median with all past errors,0.377832,0.0489148,0.712435,0.0532863,
+United States,4,median with all past errors,0.834138,0.313427,1.37131,0.086469,
+United States,5,median with all past errors,1.16073,0.424936,1.93139,-0.0617061,
 United States,1,median with a risk discount,-9.0503e-09,-1.80171e-08,-1.09112e-10,-9.56837e-09,
 United States,2,median with a risk discount,0.289548,-0.0324052,0.601188,0.0918577,
 United States,3,median with a risk discount,0.637128,0.0735095,1.19893,0.0447965,
@@ -24,6 +29,11 @@ Pakistan,2,median with recent errors,1.39256,-0.220171,3.06674,1.87237,
 Pakistan,3,median with recent errors,0.692819,-0.793661,2.1101,0.36758,
 Pakistan,4,median with recent errors,0.812789,-0.68692,2.31095,0.36579,
 Pakistan,5,median with recent errors,2.14725,-0.0569434,4.5034,0.836591,
+Pakistan,1,median with all past errors,-0.970846,-1.95084,0,-0.910908,
+Pakistan,2,median with all past errors,-0.929478,-1.88451,0.0116854,-1.07461,
+Pakistan,3,median with all past errors,-0.36636,-1.63677,1.00336,-0.965792,
+Pakistan,4,median with all past errors,-0.170006,-1.46109,1.26646,-0.965792,
+Pakistan,5,median with all past errors,-0.0103,-1.3902,1.58501,-1.04405,
 Pakistan,1,median with a risk discount,0,0,0,0,
 Pakistan,2,median with a risk discount,-0.548156,-1.78571,0.767704,-0.942648,
 Pakistan,3,median with a risk discount,0.505914,-1.91643,3.0912,-0.93514,
@@ -44,6 +54,11 @@ Pakistan,5,median with a risk discount,1.18701,-1.80087,4.45339,-1.38584,
 "United States, worst fifth of sales",3,median with recent errors,,,,,-8.62255
 "United States, worst fifth of sales",4,median with recent errors,,,,,-7.56354
 "United States, worst fifth of sales",5,median with recent errors,,,,,-6.00845
+"United States, worst fifth of sales",1,median with all past errors,,,,,-11.6527
+"United States, worst fifth of sales",2,median with all past errors,,,,,-10.3133
+"United States, worst fifth of sales",3,median with all past errors,,,,,-8.37344
+"United States, worst fifth of sales",4,median with all past errors,,,,,-6.76812
+"United States, worst fifth of sales",5,median with all past errors,,,,,-5.52332
 "United States, worst fifth of sales",1,median with a risk discount,,,,,-10.4245
 "United States, worst fifth of sales",2,median with a risk discount,,,,,-8.56076
 "United States, worst fifth of sales",3,median with a risk discount,,,,,-6.74146
