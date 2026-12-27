@@ -1,5 +1,5 @@
 """
-Exploratory (added in v1.30 after the result of the test was known, with additions in v1.31; defined in docs/analysis_spec_v1.30.md and docs/analysis_spec_v1.31.md
+Exploratory (added in v1.30 after the result of the test was known, with additions in v1.31 and v1.32; defined in docs/analysis_spec_v1.30.md, _v1.31.md and _v1.32.md
 before it was run; reviews had already shown the main numbers): what is the advice worth to the U.S. farmer who decides, judged by his own expected utility? Not one of the 21 registered files; the
 registered test, its margin and its reading are not touched, and the test is not run again.
 

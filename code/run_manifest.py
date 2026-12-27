@@ -1,7 +1,7 @@
 """
 Added in v1.22: records how a full run was made, so that a reader can tell what was rebuilt and from what.
 
-Writes docs/run_manifest_v1.31.json: the commit, the commands, the processor and the matrix routines (OpenBLAS kernels) actually in
+Writes docs/run_manifest_v1.32.json: the commit, the commands, the processor and the matrix routines (OpenBLAS kernels) actually in
 use, the versions of Python and of the packages in requirements.txt, the fixed random seeds, and SHA-256 checksums of every input
 file (data/, the stored GPU forecasts in results/colab_raw/ and results/deep_refits/, the numbers of the Apple computer, the notebook, and the
 downloads and stored results of the U.S. test) and of every result and figure. Since v1.27 it also holds the checksum of the content of every
@@ -87,5 +87,5 @@ if __name__ == '__main__':
     files = {**M['inputs'], **M['outputs']}; stored = set((git('ls-files') or '').split('\n'))
     M['contents'] = {p: sha(os.path.join(ROOT, p), True) for p in files if p.endswith(('.gz', '.xz'))}
     M['rebuilt but not stored in the repository'] = sorted(p for p in M['outputs'] if p not in stored) if len(stored) > 1 else None
-    json.dump(M, open(os.path.join(ROOT, 'docs', 'run_manifest_v1.31.json'), 'w'), indent=1)
+    json.dump(M, open(os.path.join(ROOT, 'docs', 'run_manifest_v1.32.json'), 'w'), indent=1)
     print(len(M['inputs']), 'inputs,', len(M['outputs']), 'outputs; commit', M['commit'], '; kernels', M['blas'])

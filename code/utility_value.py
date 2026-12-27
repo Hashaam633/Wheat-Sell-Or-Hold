@@ -1,5 +1,5 @@
 """
-Exploratory (added in v1.30, with additions in v1.31; defined in docs/analysis_spec_v1.30.md and docs/analysis_spec_v1.31.md before it was run; reviews had already
+Exploratory (added in v1.30, with additions in v1.31 and v1.32; defined in docs/analysis_spec_v1.30.md, _v1.31.md and _v1.32.md before it was run; reviews had already
 shown the main numbers): what is the advice worth to the farmer who decides?
 
 The paper's farmers dislike risk: they decide by expected utility. Its main comparisons, planned and registered, count the average money that a sale
@@ -15,6 +15,7 @@ V = 1, so a hundredth of utility is worth about one point of the harvest price.
   option      a rule that knows that it may decide again next month: a random walk through the forecast's own quantiles, solved backward on a grid
   plans       sales that are spread over the harvest year without a forecast, a whole family of them (v1.31)
   wealth      the same farmer if the crop is only a part of his wealth (v1.31)
+  earlier     every decision a month before the sale, by utility: over a sale at harvest, between the ways, and the change from the usual timing (v1.32)
   after a third review (part 7 of the first file named above): sure amounts with samples of whole harvests, the choice of a month apart from its value, the gain at
               gamma 4 minus the gain at gamma 2, the planned grid with gamma 0, one place at a time, the discount against the distribution, every gain without one harvest
 The functions are also used by external_us/us_utility.py. Nothing is fitted and no price is downloaded.
@@ -178,7 +179,7 @@ def third(S, sold, combined):
     score = lambda w, a, b: 100 * util(sold[w, a][1], b); gain = lambda a, b: S.annual(score('recal', a, b) - score('median', a, b)); J = {}
     J['sure amounts'] = sure(S, sold, (1, 2, 3, 5, 7) if len(S.years) > 20 else (1, 2, 3))
     J['chosen at (first), valued at (second)'] = {f'{a}, {b}': line(gain(a, b), S.years, combined) for a in CHOSEN for b in CHOSEN}
-    J['advice of gamma 4 minus advice of gamma 2, valued at 4'] = line(gain(4, 4) - gain(2, 4), S.years, combined); J['gain at gamma 4 minus gain at gamma 2'] = line(gain(4, 4) - gain(2, 2), S.years, combined)
+    J['advice of gamma 4 minus advice of gamma 2, valued at 4'] = {**line(gain(4, 4) - gain(2, 4), S.years, combined), 'without the harvest farthest from the mean': without(gain(4, 4) - gain(2, 4), S.years, combined)}; J['gain at gamma 4 minus gain at gamma 2'] = line(gain(4, 4) - gain(2, 2), S.years, combined)
     zero = {w: S.sales(w, 0) for w in ('median', 'recal')}; grid = (0, 1, 2, 4); x = np.array(grid) - np.mean(grid)
     y = np.array([S.annual(100 * (zero['recal'][1] - zero['median'][1]))] + [gain(g, g) for g in grid[1:]])
     J['planned grid'] = {'gamma 0': line(y[0], S.years, combined), 'slope over gamma 0, 1, 2, 4': line(x @ y / (x @ x), S.years, combined)}
@@ -214,6 +215,16 @@ def part_of_wealth(S, sold, combined):
     return J
 
 
+def earlier(S, sold, combined):
+    """Every decision a month before the sale, judged by utility (part 1 of docs/analysis_spec_v1.32.md): each way over a sale at harvest, the differences between the ways, and the paired change from the usual timing."""
+    ways, labs, J = ('median', 'recal', 'pr36', 'raw', 'pr', 'one number'), ('D - M', 'R - M', 'A - M', 'S - M', 'R - D', 'A - D', 'S - D'), {}
+    for g in GAMMAS:
+        T = {w: S.lagged(w, g) for w in ways}; new, old = {w: 100 * util(T[w][1], g) for w in ways}, {w: 100 * util(sold[w, g][1], g) for w in ways}; f = lambda x: line(S.annual(x), S.years, combined)
+        J[str(g)] = {'over a harvest sale': {w: {'utility': f(new[w]), 'change': f(new[w] - old[w]), 'money': f(100 * (T[w][1] - 1))} for w in ways},
+                     'between the ways': {lab: {'utility': f(new[a] - new[b]), 'change': f(new[a] - new[b] - old[a] + old[b])} for lab, (a, b) in CONTRASTS.items() if lab in labs}}
+    return J
+
+
 def gross(S, V, W, a, b):
     """Share of sales in different months and gross difference in points, with the weights of the test."""
     return 100 * float((S.w * (V != W)).sum()), 100 * float((S.w * np.abs(a - b)).sum())
@@ -246,13 +257,14 @@ def analyse(S, combined):
     half = S.years >= (2005 if len(S.years) > 20 else 2024); J['parts'] = {}
     for g in (2, 4):
         o = J['parts'][str(g)] = {}
-        for lab in ('D - M', 'R - M', 'R - D', 'S - M', 'A - M'):
+        for lab in ('D - M', 'R - M', 'R - D', 'S - M', 'A - M', 'S - D', 'A - D'):
             a, b = CONTRASTS[lab]; x = U[a, g] - U[b, g]; y = S.annual(x); q = o[lab] = {'by harvest': {int(s): float(v) for s, v in zip(S.years, y)}}
             q['without the harvest farthest from the mean'] = without(y, S.years, combined); la, lb = S.lagged(a, g), S.lagged(b, g); q['a month before the sale'] = line(S.annual(100 * (util(la[1], g) - util(lb[1], g))), S.years, combined)
             if len(S.years) > 20:
                 q['1984 to 2004'], q['2005 to 2025'] = line(y[~half], S.years[~half], combined), line(y[half], S.years[half], combined)
                 for c in sorted(S.index.group.unique()):
                     i = (S.index.group == c).to_numpy(); n = S.index[i].groupby('season').place.transform('size').to_numpy(); q[c] = line(np.bincount(S.at[i], x[i] / n, len(S.years)), S.years, combined)
+    J['over a harvest sale, by harvest'] = {str(g): {w: {int(s): float(v) for s, v in zip(S.years, S.annual(U[w, g]))} for w in ways} for g in (2, 4)}
     lagm = S.lagged('median', 2)[1]; J['median a month before the sale'] = {n: {'money': line(S.annual(100 * (lagm - v)), S.years, combined)} for n, v in {'harvest sale': np.ones(len(lagm)), 'best past month': parts['best past month']}.items()}
     # the precision of the spread
     m = S.q['raw'][:, :, 9:10]; J['spread'] = {}
@@ -278,6 +290,7 @@ def analyse(S, combined):
             J['option'][str(g)][lab] = {'utility': line(S.annual(100 * util(T[w][1], g) - U['median', g]), S.years, combined), 'money': line(S.annual(100 * (T[w][1] - sold['median', g][1])), S.years, combined)}
     J.update(third(S, sold, combined))
     J['plans that spread the sale'] = spread_sales(S, sold, combined); J['the crop as a part of wealth'] = part_of_wealth(S, sold, combined)
+    J['every decision a month before the sale'] = earlier(S, sold, combined)
     rows = pd.concat([S.index[['group', 'place', 'season']].assign(gamma=g, way=w, k=sold[w, g][0], V=sold[w, g][1]) for (w, g) in sold], ignore_index=True)
     return J, rows
 
@@ -339,6 +352,10 @@ def show(J):
     for g in ('2', '4'):
         print(f'plans that spread the sale, gamma {g} (over a harvest sale; D, A and R over the plan):'); [print(f"  {n:46s} {f(q['over a harvest sale']['utility'])}   {f(q['recal over it']['utility'])}   {f(q['pr over it']['utility'])}   {f(q['pr36 over it']['utility'])}") for n, q in J['plans that spread the sale'][g].items()]
     print('the crop as a part of wealth, D - M:', {f"{r}, {s}": f(o['D - M']) for r, q in J['the crop as a part of wealth'].items() for s, o in q.items()})
+    for g in ('2', '4'):
+        o = J['every decision a month before the sale'][g]; print(f'a month before the sale, gamma {g}, over a harvest sale (change):', {w: f(x['utility']) + ' ' + f(x['change']) for w, x in o['over a harvest sale'].items()}); print('   between the ways (change):', {k: f(x['utility']) + ' ' + f(x['change']) for k, x in o['between the ways'].items()})
+    print('over a harvest sale in the harvest that matters most at gamma 4:', {w: round(J['over a harvest sale, by harvest']['4'][w][J['D - M without the harvest that matters most at gamma 4']['harvest']], 2) for w in ('median', 'recal', 'pr36', 'pr', 'one number')})
+    x = J['advice of gamma 4 minus advice of gamma 2, valued at 4']; print('advice of gamma 4 minus advice of gamma 2, valued at 4:', f(x), 'without', x['without the harvest farthest from the mean']['harvest left out'], f(x['without the harvest farthest from the mean']))
     print('option:', {g: {k: (v if k == 'same month' else f(v['utility'])) for k, v in o.items()} for g, o in J['option'].items()})
 
 

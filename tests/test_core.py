@@ -575,6 +575,25 @@ def test_a_crop_that_is_a_part_of_wealth():
             u = lambda v: UV.util(1 - s + s * v, rho) / s; h = 1e-4; assert (u(1 + h) - u(1 - h)) / (2 * h) == pytest.approx(1, abs=1e-5) and (u(1 + h) - 2 * u(1.0) + u(1 - h)) / h ** 2 == pytest.approx(-rho * s, abs=1e-2)
 
 
+def test_decisions_a_month_earlier_judged_by_utility():
+    """v1.32: a way over a harvest sale minus another way over it is the difference between the two; the change is the new number minus the usual one; equal forecasts differ by nothing."""
+    UV, S = small_study(11, n=24); h = UV.JL - UV.KL + 1; z = UV.norm.ppf(DV.QL); q = 0.08 * np.sqrt(h)[None, :, None] * z[None, None, :] + np.random.default_rng(5).normal(0, 0.02, (24, 44, 1)); ways = ('median', 'recal', 'pr36', 'raw', 'pr', 'one number')
+    S.lag, S.lag_s2 = {w: q for w in ('raw', 'recal', 'pr36', 'pr')}, np.tile(0.08 ** 2 * h, (24, 1)); sold = {(w, g): S.sales(w, g) for w in ways for g in UV.GAMMAS}; J = UV.earlier(S, sold, False)
+    for g in UV.GAMMAS:
+        a, b = J[str(g)]['over a harvest sale'], J[str(g)]['between the ways']; old = {w: 100 * float((S.w * UV.util(sold[w, g][1], g)).sum()) for w in ways}
+        assert b['D - M']['utility']['mean'] == pytest.approx(a['recal']['utility']['mean'] - a['median']['utility']['mean'], abs=1e-9) and b['R - D']['utility']['mean'] == 0 and b['R - D']['change']['mean'] == pytest.approx(old['recal'] - old['pr36'], abs=1e-9)
+        assert all(a[w]['change']['mean'] == pytest.approx(a[w]['utility']['mean'] - old[w], abs=1e-9) for w in ways)
+
+
+def test_with_a_certain_price_the_earlier_decision_is_the_same():
+    """v1.32: if every forecast is right and certain, a farmer who decides a month earlier sells in the same month: at once if prices fall, at the end if they rise by more than waiting costs."""
+    UV, S = small_study(12, n=6)
+    for step, month in ((-0.05, 0), (0.05, 8)):
+        R = np.tile(np.exp(step * np.arange(9)), (6, 1)); q, lag = np.tile(step * (UV.J0 - UV.K0)[None, :, None], (6, 1, 19)), np.tile(step * (UV.JL - UV.KL + 1)[None, :, None], (6, 1, 19)); W = ('raw', 'recal', 'pr36', 'pr')
+        T = UV.Study(S.index, R, S.r, {w: q for w in W}, np.zeros((6, 36)), {w: lag for w in W}, np.zeros((6, 44)), np.zeros(6, int))
+        assert all((T.sales(w, g)[0] == month).all() and (T.lagged(w, g)[0] == month).all() for w in ('median', 'recal', 'one number') for g in (1, 2, 4))
+
+
 def test_a_missing_file_of_the_us_test_is_an_error():
     sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'external_us'))
     import check_trail as CT

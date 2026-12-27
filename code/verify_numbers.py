@@ -1924,6 +1924,50 @@ for land, (J31, _, yr) in K30.items():
                 T31[w][key] = 100 * float(u(rule31(V31[key], later, u)))
         for lab, w in (('D - M', 'recal'), ('A - M', 'pr')): ends31(land, yr({k: T31[w][k] - T31['median'][k] for k in T31[w]}), J31['the crop as a part of wealth'][str(rho)][f'{s:g}'][lab], f'risk aversion {rho} over wealth, share {s:g}, {lab}')
 
+# ---- v1.32: after a second review of v1.30 (docs/analysis_spec_v1.32.md): every decision a month before the sale, by utility; the distribution against the simpler descriptions, one
+# harvest at a time. The earlier sales are found again by the second programs with a rule written here; for gamma 2 in the United States three of the five ways are also in the registered run
+def lag32(R_, r, later, net, g):                                                  # later(k, j): price ratios of month j against the month before month k, on the forecast issued then
+    now = [float(net(R_[k], k, r)) for k in range(9)]
+    for k in range(8):
+        first = later(0, 0) if k == 0 else 1.0; base = 1.0 if k == 0 else R_[k - 1]                        # in the harvest month the storage cost is a share of its expected price
+        val = [float(np30.mean((lambda z: np30.log(z) if g == 1 else (z ** (1 - g) - 1) / (1 - g))(np30.maximum(net(base * later(k, j) / first, j, r) * first, 1e-6)))) for j in range(k, 9)]
+        if val[0] >= max(val[1:]): return k, now[k]
+    return 8, now[8]
+def pk32(way, m, s_, g):
+    may = SCM.month(f'{s_}-05'); q_ = (lambda o, h: SCM.ratios('median', m, o, h) * discount30(ePK, o, h, g)) if way == 'one number' else (lambda o, h: SCM.ratios(way, m, o, h))
+    return lag32([SCM.price[(m, may + k)] / SCM.price[(m, may)] for k in range(9)], SCM.policy[may] + 0.05, lambda k, j: q_(may + k - 1, j - k + 1), SCM.net, g)
+def us32(way, key, g):
+    c_, u_, s_ = key; C = usC[c_]; t = 12 * s_ + C.harvest[u_] - 1; q_ = (lambda o, h: C.ratios('median', u_, o, h) * discount30(eUS[c_], o, h, g)) if way == 'one number' else (lambda o, h: C.ratios(way, u_, o, h))
+    return lag32([C.price[(u_, t + k)] / C.price[(u_, t)] for k in range(9)], CU_.RATE[t], lambda k, j: q_(t + k - 1, j - k + 1), CU_.net, g)
+W32 = ('median', 'recal', 'pr36', 'pr', 'one number'); C32 = (('D - M', 'recal', 'median'), ('R - M', 'pr36', 'median'), ('A - M', 'pr', 'median'), ('S - M', 'one number', 'median'), ('R - D', 'pr36', 'recal'), ('A - D', 'pr', 'recal'), ('S - D', 'one number', 'recal'))
+L32 = {'Pakistan': {(w, g): {c: pk32(w, *c, g) for c in cells} for w in W32 for g in (2, 4)}, 'U.S.': {(w, g): {k: us32(w, k, g) for k in keys29} for w in W32 for g in (2, 4)}}
+chk('v1.32 U.S., a month before, gamma 2: sales that are not the registered ones, of 5,304', sum(L32['U.S.'][(w, 2)][k][0] != v[1] or abs(L32['U.S.'][(w, 2)][k][1] - v[0]) > 1e-7 for w in ('median', 'recal', 'pr36') for k, v in ur_[('ens', 'B', 'lag', '2', w)].items()), 0, tol=0.5)
+def ends32(land, y, o, what):                                                     # mean and both ends of the interval
+    y = [0.0 if abs(v) < 1e-9 else v for v in y]; chk(f'v1.32 {land}, {what}', mv(y), o['mean'], tol=1e-4)
+    if not any(y) or (land == 'Pakistan' and len(y) != 13): return
+    if land == 'Pakistan': ends, key_, tol_ = SCM.interval(y), 'ci90', 3e-3
+    else: e1, e2 = CU_.intervals(y); ends, key_, tol_ = [min(e1[0], e2[0]), max(e1[1], e2[1])], 'wide90', 0.03 + 0.03 * abs(o['wide90'][1])
+    for i_ in (0, 1): chk(f'v1.32 {land}, {what}: end {i_}', ends[i_], o[key_][i_], tol=tol_)
+for land, (J32, _, yr) in K30.items():
+    D = D31[land]; L = L32[land]; T = J32['every decision a month before the sale']
+    for g in (2, 4):
+        o = T[str(g)]; Yb = {w: yr({k: 100 * u30(z[1], g) for k, z in D[(w, g)].items()}) for w in W32}; Yn = {w: yr({k: 100 * u30(z[1], g) for k, z in L[(w, g)].items()}) for w in W32}
+        for w in W32:
+            ends32(land, Yn[w], o['over a harvest sale'][w]['utility'], f'a month before, gamma {g}, {w} over a harvest sale'); ends32(land, [a - b for a, b in zip(Yn[w], Yb[w])], o['over a harvest sale'][w]['change'], f'change of it, gamma {g}, {w}')
+            chk(f'v1.32 {land}, a month before, gamma {g}, {w} over a harvest sale: money', mv(yr({k: 100 * (z[1] - 1) for k, z in L[(w, g)].items()})), o['over a harvest sale'][w]['money']['mean'], tol=1e-4)
+            byh = J32['over a harvest sale, by harvest'][str(g)][w]; chk(f'v1.32 {land}, gamma {g}, {w} over a harvest sale, harvest by harvest: largest difference', max(abs(a - byh[str(s_)]) for a, s_ in zip(Yb[w], range(2013 if land == 'Pakistan' else 1984, 2026))), 0, tol=1e-6)
+        for lab, a_, b_ in C32:
+            x, z = [p_ - q_ for p_, q_ in zip(Yn[a_], Yn[b_])], [p_ - q_ for p_, q_ in zip(Yb[a_], Yb[b_])]; ends32(land, x, o['between the ways'][lab]['utility'], f'a month before, gamma {g}, {lab}'); ends32(land, [p_ - q_ for p_, q_ in zip(x, z)], o['between the ways'][lab]['change'], f'change of it, gamma {g}, {lab}')
+            if lab in ('S - D', 'A - D'):
+                t = J32['parts'][str(g)][lab]; i_ = max(range(len(z)), key=lambda q_: abs(z[q_] - mv(z))); first_ = 2013 if land == 'Pakistan' else 1984; chk(f'v1.32 {land}, gamma {g}, {lab}: harvest farthest from the mean', first_ + i_, t['without the harvest farthest from the mean']['harvest left out'], tol=0.5)
+                ends32(land, z[:i_] + z[i_ + 1:], t['without the harvest farthest from the mean'], f'gamma {g}, {lab} without it'); one_ = [(sum(z) - v) / (len(z) - 1) for v in z]
+                for q_, v in ((0, min(one_)), (1, max(one_))): chk(f'v1.32 {land}, gamma {g}, {lab}: {"lowest" if q_ == 0 else "highest"} mean without one harvest', v, J32['gamma'][str(g)]['utility'][lab]['without one harvest'][q_], tol=1e-4)
+                if land == 'U.S.':
+                    ends32(land, z[:21], t['1984 to 2004'], f'gamma {g}, {lab}, 1984 to 2004'); ends32(land, z[21:], t['2005 to 2025'], f'gamma {g}, {lab}, 2005 to 2025')
+                    for c_ in CR_: ends32(land, yearly_us({k: 100 * (u30(D[(a_, g)][k][1], g) - u30(D[(b_, g)][k][1], g)) for k in keys29 if k[0] == c_}, (c_,)), t[c_], f'gamma {g}, {lab}, {c_}')
+    x = yr({k: 100 * (u30(D[('recal', 4)][k][1], 4) - u30(D[('recal', 2)][k][1], 4)) for k in D[('recal', 4)]}); o = J32['advice of gamma 4 minus advice of gamma 2, valued at 4']; i_ = max(range(len(x)), key=lambda q_: abs(x[q_] - mv(x))); ends32(land, x, o, 'advice of gamma 4 minus advice of gamma 2, valued at 4')
+    chk(f'v1.32 {land}, the same: harvest farthest from the mean', (2013 if land == 'Pakistan' else 1984) + i_, o['without the harvest farthest from the mean']['harvest left out'], tol=0.5); ends32(land, x[:i_] + x[i_ + 1:], o['without the harvest farthest from the mean'], 'the same without it')
+
 print('\nALL MATCH' if ok_all and all(ok_all) else '\nSOME MISMATCH', f'({sum(ok_all)}/{len(ok_all)})')
 if not ok_all or not all(ok_all):                              # since v1.27 a failed check, or no check at all, stops run_all.sh
     raise SystemExit(1)

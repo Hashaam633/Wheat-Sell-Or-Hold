@@ -1,7 +1,7 @@
 """
 Added in v1.24 (docs/analysis_spec_v1.24.md, part 5; no new analysis): where every number of the abstract and of the conclusion comes from.
 Since v1.26 the list follows the new abstract and conclusion, with the registered U.S. test (external_us/); since v1.28 also how often two methods
-agree and the average shortfall; since v1.29 the shorter abstract and conclusion; since v1.30 the sales judged by utility, since v1.31 also with all past errors.
+agree and the average shortfall; since v1.29 the shorter abstract and conclusion; since v1.30 the sales judged by utility; since v1.32 the distribution against the discount and U.S. wheat with the other reading of the error window.
 
 For each number: how it is printed, what it is, the result file, the entry in that file and the script that writes the file. The script
 opens the file, rounds the entry as the paper does and stops if the result is not the printed number.
@@ -20,10 +20,10 @@ pct = lambda v: f'{v:.0f}'
 signed = lambda v: f'{v:+.2f}'.replace('-', '−')
 count = lambda v: f'{v:d}'
 one = lambda v: f'{v:.1f}'
-signed1 = lambda v: f'{v:+.1f}'.replace('-', '−')
 
 RP, US = 'risk_pair.json', 'external_us/results/us_results.json'
 UX, UU, G4 = 'external_us/results/us_extra.json', 'external_us/results/us_utility.json', ['gamma', '4', 'utility', 'D - M']
+UE, WE, SM, SD = 'external_us/results/us_edge.json', ['crops', 'with the month at the edge', 'wheat'], ['gamma', '4', 'utility', 'S - M'], ['gamma', '4', 'utility', 'S - D']
 PR, S1, T4 = ['all crops', 'primary'], ['all crops', 'secondary', 'S1'], ['all crops', 'table4']
 # (printed, format, where, what it is, file, path to the entry, script)
 ROWS = [
@@ -34,24 +34,28 @@ ROWS = [
     ('−0.36', signed, AC, 'planned test: distribution minus median, points of the harvest price (abstract, in words: no detectable gain)', 'risk_information.json', ['rules', 'B', 'recal', 'ar_mean_pp'], 'risk_information.py'),
     ('−2.48', signed, AC, 'lower end of its 90 percent interval', 'risk_information.json', ['rules', 'B', 'recal', 'ar_ci90', 0], 'risk_information.py'),
     ('+1.76', signed, AC, 'upper end of its 90 percent interval', 'risk_information.json', ['rules', 'B', 'recal', 'ar_ci90', 1], 'risk_information.py'),
-    ('−0.04', signed, AC, 'registered test: recent errors minus distribution, points of the harvest price (abstract, in words: equivalent within one percent)', US, PR + ['mean'], 'us_test.py'),
+    ('−0.04', signed, AC, 'registered test: recent errors minus distribution, points of the harvest price (printed without its sign: 0.04 less)', US, PR + ['mean'], 'us_test.py'),
     ('−0.49', signed, AC, 'lower end of its combined 90 percent interval (above −1: not worse by more than one point)', US, PR + ['wide90', 0], 'us_test.py'),
     ('+0.41', signed, AC, 'upper end of its combined 90 percent interval (below +1: equivalent within one point)', US, PR + ['wide90', 1], 'us_test.py'),
-    ('−0.01', signed, AC, 'registered test: distribution minus median (in words: equivalent within one point)', US, S1 + ['mean'], 'us_test.py'),
+    ('−0.01', signed, AC, 'registered test: distribution minus median (conclusion, without its sign: 0.01 less; abstract, in words: no detectable revenue gain)', US, S1 + ['mean'], 'us_test.py'),
     ('−0.35', signed, AC, 'lower end of its combined 90 percent interval', US, S1 + ['wide90', 0], 'us_test.py'),
     ('+0.31', signed, AC, 'upper end of its combined 90 percent interval', US, S1 + ['wide90', 1], 'us_test.py'),
-    ('−0.55', signed, AC, 'recent errors minus distribution, U.S. wheat alone', US, ['wheat', 'primary', 'mean'], 'us_test.py'),
+    ('−0.55', signed, AC, 'recent errors minus distribution, U.S. wheat alone (abstract, in words: favored the distribution)', US, ['wheat', 'primary', 'mean'], 'us_test.py'),
     ('−1.10', signed, AC, 'lower end of its combined 90 percent interval', US, ['wheat', 'primary', 'wide90', 0], 'us_test.py'),
     ('−0.04', signed, AC, 'upper end of its combined 90 percent interval', US, ['wheat', 'primary', 'wide90', 1], 'us_test.py'),
+    ('−0.37', signed, AC, 'the same if the forecasts issued exactly 36 months before also count as recent (in words: less clearly with another error window)', UE, WE + ['mean'], 'us_edge.py'),
+    ('−0.98', signed, AC, 'lower end of its combined 90 percent interval', UE, WE + ['wide90', 0], 'us_edge.py'),
+    ('+0.18', signed, AC, 'upper end of its combined 90 percent interval (above zero)', UE, WE + ['wide90', 1], 'us_edge.py'),
     ('−0.02', signed, AC, 'gain of the distribution over its median by utility, United States, risk aversion 1 (in words: about zero)', UU, ['gamma', '1', 'utility', 'D - M', 'mean'], 'us_utility.py'),
     ('+1.02', signed, AC, 'the same with risk aversion 4 (abstract: 1.0)', UU, G4 + ['mean'], 'us_utility.py'),
     ('+0.14', signed, AC, 'lower end of its combined 90 percent interval (abstract: 0.1)', UU, G4 + ['wide90', 0], 'us_utility.py'),
     ('+2.15', signed, AC, 'upper end of its combined 90 percent interval (abstract: 2.2)', UU, G4 + ['wide90', 1], 'us_utility.py'),
-    ('−10.4', signed1, A, 'mean of the worst fifth of the U.S. sales over a sale at harvest, median (abstract, in words: less severe losses)', UU, ['gamma', '4', 'tails', 'median', 'worst fifth'], 'us_utility.py'),
-    ('−5.6', signed1, A, 'the same with the distribution, risk aversion 4', UU, ['gamma', '4', 'tails', 'recal', 'worst fifth'], 'us_utility.py'),
-    ('+0.71', signed, AC, 'gain of the recent errors over the median by utility, risk aversion 4 (in words: most of the gain)', UU, ['gamma', '4', 'utility', 'R - M', 'mean'], 'us_utility.py'),
-    ('+0.83', signed, AC, 'the same for all past errors (in words: most of the gain; came close)', UU, ['gamma', '4', 'utility', 'A - M', 'mean'], 'us_utility.py'),
-    ('+0.97', signed, C, 'the same for one discount computed from them', UU, ['gamma', '4', 'utility', 'S - M', 'mean'], 'us_utility.py'),
+    ('+0.97', signed, AC, 'gain of the discount over the median by utility, risk aversion 4 (abstract, in words: nearly as much)', UU, SM + ['mean'], 'us_utility.py'),
+    ('+0.17', signed, C, 'lower end of its combined 90 percent interval', UU, SM + ['wide90', 0], 'us_utility.py'),
+    ('+1.82', signed, C, 'upper end of its combined 90 percent interval', UU, SM + ['wide90', 1], 'us_utility.py'),
+    ('−0.05', signed, AC, 'discount minus distribution by utility, risk aversion 4 (in words: what the full distribution adds is small)', UU, SD + ['mean'], 'us_utility.py'),
+    ('−0.50', signed, C, 'lower end of its combined 90 percent interval (in words: and uncertain)', UU, SD + ['wide90', 0], 'us_utility.py'),
+    ('+0.21', signed, C, 'upper end of its combined 90 percent interval', UU, SD + ['wide90', 1], 'us_utility.py'),
     ('−0.42', signed, AC, 'distribution over a sale at harvest by utility, risk aversion 4: lower end of the combined interval (in words: no advice was reliably better)', UU, ['gamma', '4', 'over a harvest sale', 'recal', 'utility', 'wide90', 0], 'us_utility.py'),
     ('49', pct, C, 'percent of U.S. sales below the reference price, safety-first rule, median', US, T4 + ['SF|base|median', 'below_reference_pct'], 'us_test.py'),
     ('42', pct, C, 'the same with the distribution', US, T4 + ['SF|base|recal', 'below_reference_pct'], 'us_test.py'),

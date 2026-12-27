@@ -260,14 +260,14 @@ def figure_risk():
             rows += [{'panel': where, 'risk_aversion': int(a), 'way': name, 'gain_over_the_median_in_utility_pp': v['mean'], 'lower_90': v[key][0], 'upper_90': v[key][1], 'gain_in_average_revenue_pp': J['gamma'][str(a)]['money'][lab]['mean']} for a, v in zip(g, o)]
         q.plot(g, [J['gamma'][str(x)]['money']['D - M']['mean'] for x in g], color=C['ink2'], lw=1.0, ls=(0, (4, 2)), zorder=3)
         q.set_xticks(g); q.set_xlim(0.55, 5.45); q.set_ylim(*lim); q.set_xlabel('Relative risk aversion'); q.grid(False, axis='x')
-    ax[0].set_ylabel('Gain over the median, points'); title(ax[0], 'a', 'United States, 42 harvests'); title(ax[1], 'b', 'Pakistan, 13 harvests')
+    ax[0].set_ylabel('Gain over the median\n(scaled utility points)'); title(ax[0], 'a', 'United States, 42 harvests'); title(ax[1], 'b', 'Pakistan, 13 harvests')
     q = ax[2]
     for w, name, col, mk, fc in [('median', 'median treated as certain', C['ink2'], None, C['ink2'])] + [(w, n, c, m, f) for _, w, n, c, m, f in ways]:
         v = [U['gamma'][str(x)]['tails'][w]['worst fifth'] for x in g]; q.plot(g, v, color=col, lw=1.2, marker=mk, ms=4.0, mfc=fc, mew=1.0, zorder=3); rows += [{'panel': 'United States, worst fifth of sales', 'risk_aversion': int(a), 'way': name, 'mean_over_a_harvest_sale_pp': x} for a, x in zip(g, v)]
     q.set_xticks(g); q.set_xlim(0.55, 5.45); q.set_ylim(-12.5, 0); q.set_xlabel('Relative risk aversion'); q.set_ylabel('Points over a sale at harvest'); q.grid(False, axis='x'); title(q, 'c', 'U.S., worst fifth of sales')
     h = [plt.Line2D([], [], color=c, marker=m, ms=4.6, lw=1.0, mfc=f) for _, _, _, c, m, f in ways] + [plt.Line2D([], [], color=C['ink2'], lw=1.0, ls=(0, (4, 2))), plt.Line2D([], [], color=C['ink2'], lw=1.2)]
     fig.legend(h, [n for _, _, n, _, _, _ in ways] + ['full distribution, average revenue (a, b)', 'median treated as certain (c)'], loc='lower center', bbox_to_anchor=(0.5, -0.01), ncol=3, fontsize=7.4, handlelength=1.8, columnspacing=1.6, labelspacing=0.35)
-    data('figure5_risk_aversion', pd.DataFrame(rows)); fig.subplots_adjust(left=0.075, right=0.99, top=0.91, bottom=0.31); fig.savefig(OUT + 'fig_risk_aversion.png'); return fig
+    data('figure5_risk_aversion', pd.DataFrame(rows)); fig.subplots_adjust(left=0.09, right=0.99, top=0.91, bottom=0.31); fig.savefig(OUT + 'fig_risk_aversion.png'); return fig
 
 
 def figure_same_average():
