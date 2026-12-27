@@ -1,7 +1,7 @@
 """
 Added in v1.24 (docs/analysis_spec_v1.24.md, part 5; no new analysis): where every number of the abstract and of the conclusion comes from.
 Since v1.26 the list follows the new abstract and conclusion, with the registered U.S. test (external_us/); since v1.28 also how often two methods
-agree and the average shortfall; since v1.29 the shorter abstract and conclusion; since v1.30 the sales judged by utility.
+agree and the average shortfall; since v1.29 the shorter abstract and conclusion; since v1.30 the sales judged by utility, since v1.31 also with all past errors.
 
 For each number: how it is printed, what it is, the result file, the entry in that file and the script that writes the file. The script
 opens the file, rounds the entry as the paper does and stops if the result is not the printed number.
@@ -50,6 +50,7 @@ ROWS = [
     ('−10.4', signed1, A, 'mean of the worst fifth of the U.S. sales over a sale at harvest, median (abstract, in words: less severe losses)', UU, ['gamma', '4', 'tails', 'median', 'worst fifth'], 'us_utility.py'),
     ('−5.6', signed1, A, 'the same with the distribution, risk aversion 4', UU, ['gamma', '4', 'tails', 'recal', 'worst fifth'], 'us_utility.py'),
     ('+0.71', signed, AC, 'gain of the recent errors over the median by utility, risk aversion 4 (in words: most of the gain)', UU, ['gamma', '4', 'utility', 'R - M', 'mean'], 'us_utility.py'),
+    ('+0.83', signed, AC, 'the same for all past errors (in words: most of the gain; came close)', UU, ['gamma', '4', 'utility', 'A - M', 'mean'], 'us_utility.py'),
     ('+0.97', signed, C, 'the same for one discount computed from them', UU, ['gamma', '4', 'utility', 'S - M', 'mean'], 'us_utility.py'),
     ('−0.42', signed, AC, 'distribution over a sale at harvest by utility, risk aversion 4: lower end of the combined interval (in words: no advice was reliably better)', UU, ['gamma', '4', 'over a harvest sale', 'recal', 'utility', 'wide90', 0], 'us_utility.py'),
     ('49', pct, C, 'percent of U.S. sales below the reference price, safety-first rule, median', US, T4 + ['SF|base|median', 'below_reference_pct'], 'us_test.py'),
