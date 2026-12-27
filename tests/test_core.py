@@ -643,6 +643,29 @@ def test_this_month_and_a_later_month_are_linked_as_in_a_random_walk():
         assert later[0, j].std() == pytest.approx(0.1 * np.sqrt(j + 2), rel=0.03) and np.corrcoef(now[0], later[0, j])[0, 1] == pytest.approx((j + 2) ** -0.5, abs=0.01)
 
 
+def test_the_believed_size_of_the_risk():
+    """v1.33: a farmer who believes in no risk follows the median with the whole crop; with the right size this is the farmer with the normal distribution; who believes in a very large risk sells most of the crop at harvest."""
+    import value_split as VS
+    UV, S = small_study(18, n=24, spread=0.1, drift=0.02); med = S.sales('median', 2); half = 0.5 + 0.5 * med[1]
+    for g in (2, 4):
+        T = {f: VS.in_parts(S, ('own size', f), g) for f in (0, 1, 30)}; N = VS.in_parts(S, 'own size', g)
+        assert np.allclose(T[0][0], med[1]) and (T[0][1] == 1).all() and np.array_equal(T[1][0], N[0]) and T[30][2].mean() > 0.6 > T[1][2].mean() > T[0][2].mean()
+    J = VS.belief(S, med, N, 4, False, False)
+    over = lambda v: 100 * float(UV.inverse(S.annual(UV.util(v, g)).mean(), g) - 1); assert J['0']['over a harvest sale']['mean'] == pytest.approx(over(med[1])) and J['1']['minus the right size']['sure']['mean'] == 0
+    for f in (*VS.FACTORS, 'typical size'):
+        q = J[str(f)]; assert q['over H']['sure']['mean'] + over(half) == pytest.approx(q['over a harvest sale']['mean']) == pytest.approx(q['minus the right size']['sure']['mean'] + over(N[0]))
+    assert J['best factor'] == max(VS.FACTORS, key=lambda f: J[str(f)]['over a harvest sale']['mean']) and J['3']['share sold in the harvest month, percent'] > J['0.5']['share sold in the harvest month, percent'] and J['0']['share sold in the harvest month, percent'] == pytest.approx(100 * float((S.w * (med[0] == 0)).sum()))
+
+
+def test_the_size_of_the_earlier_harvests_knows_nothing_of_later_ones():
+    """v1.33: the size that does not follow the forecasts is the root of the mean variance of the earlier harvests; later forecasts do not change it, and the first harvest has its own mean."""
+    import value_split as VS
+    UV, S = small_study(19, n=20); y = S.index.season.to_numpy(); S.q['recal'] = S.q['recal'] * np.random.default_rng(20).uniform(0.5, 1.5, (20, 1, 1)); v = VS.spread(S.q['recal']) ** 2; a = VS.typical(S, False)
+    for s in range(2000, 2010):
+        assert np.allclose(a[y == s] ** 2, v[y < s if s > 2000 else y == s].mean(0))
+    S.q['recal'] = np.where((y > 2005)[:, None, None], 3, 1) * S.q['recal']; b = VS.typical(S, False); assert np.array_equal(a[y <= 2006], b[y <= 2006]) and (b[y > 2006] > a[y > 2006]).all()
+
+
 def test_a_missing_file_of_the_us_test_is_an_error():
     sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'external_us'))
     import check_trail as CT

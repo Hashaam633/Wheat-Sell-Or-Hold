@@ -12,7 +12,7 @@ Five farmers have the same median forecast and the same risk aversion:
   next to it: the magnitude from past errors alone, Z - H, and what the distribution adds to it, D - Z
 Unit: the sure amount with the same mean utility over all harvests, in percent of the harvest price. The interval belongs to the yearly contributions c + c^gamma (U - mean U).
 Two times of decision: in the month of the sale, and a month before it (then the prices of this month and of a later month are linked as in a random walk).
-Also: other descriptions of risk, the best fixed share with hindsight, single harvests, periods and crops, dearer storage, sales in quarters, the swing of average revenue between
+Also: a farmer who believes in another size of the risk, other descriptions of risk, the best fixed share with hindsight, single harvests, periods and crops, dearer storage, sales in quarters, the swing of average revenue between
 harvests, one message for everybody, risk as interest, and what the distribution promises next to what followed.
 The functions are also used by external_us/us_split.py. Nothing is fitted and no price is downloaded.
 Outputs: results/value_split.json, results/value_split_sales.csv
@@ -34,6 +34,7 @@ PARTS = {'total': ('D', 'M'), 'diversification': ('H', 'M'), 'magnitude': ('N', 
 WAYS = {'recal': 'D', 'own size': 'N', 'size': 'Z'}                              # the farmers who sell in parts
 OTHER = {'as issued': 'raw', 'recent errors': 'pr36', 'all past errors': 'pr'}
 WALK = {h: h ** -0.5 for h in range(1, 10)}
+FACTORS = (0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 3)                                # the size of the risk that a farmer believes in, divided by the size that the recalibrated distribution shows
 TOL, SWAPS, SAMPLES = 1e-12, 100000, 40000
 
 
@@ -48,26 +49,44 @@ def fast(v, g):
     return (p - 1.0) / (1 - g)
 
 
+def spread(q):
+    """Size of the risk: the standard deviation of a distribution given by its nineteen quantiles."""
+    return (q @ UV.HUNDRED.T).std(-1, keepdims=True) / LEVEL.std()
+
+
+def typical(S, before):
+    """A size that does not follow the forecasts: the root of the mean variance of all earlier harvests of the same crop, for each pair of months (first harvest: its own mean)."""
+    q = S.lag['recal'] if before else S.q['recal']; v = spread(q) ** 2; c, y, out = S.index.group.to_numpy(), S.index.season.to_numpy(), np.zeros_like(v)
+    for a in np.unique(c):
+        for b in np.unique(y[c == a]):
+            old = (c == a) & (y < b); here = (c == a) & (y == b); out[here] = v[old if old.any() else here].mean(0)
+    return np.sqrt(out)
+
+
 def z_same(S, way):
-    """Log price changes from month k to month j at a hundred equally likely levels."""
+    """Log price changes from month k to month j at a hundred equally likely levels. A pair (size, factor) is a normal distribution with another size."""
     m = S.q['raw'][:, :, 9:10]
     if way == 'size':
         return m + np.sqrt(S.s2)[:, :, None] * LEVEL
     if way == 'own size':
-        x = S.q['recal'] @ UV.HUNDRED.T; return m + x.std(2, keepdims=True) / LEVEL.std() * LEVEL
+        return m + spread(S.q['recal']) * LEVEL
+    if isinstance(way, tuple):
+        return m + way[1] * (typical(S, False) if way[0] == 'typical size' else spread(S.q['recal'])) * LEVEL
     return S.q[way] @ UV.HUNDRED.T
 
 
 def z_before(S, way, k, link):
     """The same for a decision at the start of month k on the forecast of the month before: this month (n x 1,225) and the later months (n x months x 1,225), linked by link[h]."""
-    a, b = (x.ravel() for x in np.meshgrid(EQUAL, EQUAL, indexing='ij')); out = []
+    a, b = (x.ravel() for x in np.meshgrid(EQUAL, EQUAL, indexing='ij')); out = []; same = typical(S, True) if isinstance(way, tuple) and way[0] == 'typical size' else None
     for j in range(k, 9):
         h, i = j - k + 1, UV.LAGGED.index((k, j)); c = 1.0 if h == 1 else link[h]; w = np.clip(c * a + np.sqrt(max(0.0, 1 - c * c)) * b, -CUT, CUT)
-        q = S.lag['raw' if way == 'size' else 'recal' if way == 'own size' else way][:, i]
+        q = S.lag['raw' if way == 'size' else 'recal' if way == 'own size' or isinstance(way, tuple) else way][:, i]
         if way == 'size':
             out.append(q[:, 9:10] + np.sqrt(S.lag_s2[:, i])[:, None] * w)
         elif way == 'own size':
-            out.append(S.lag['raw'][:, i, 9:10] + (q @ UV.HUNDRED.T).std(1, keepdims=True) / LEVEL.std() * w)
+            out.append(S.lag['raw'][:, i, 9:10] + spread(q) * w)
+        elif isinstance(way, tuple):
+            out.append(S.lag['raw'][:, i, 9:10] + way[1] * (spread(q) if same is None else same[:, i]) * w)
         else:
             out.append(q @ UV.levels(norm.cdf(w)).T)
     return out[0], np.stack(out[1:], axis=1)
@@ -162,6 +181,17 @@ def split(S, vm, sold, combined):
     return J
 
 
+def belief(S, median, right, g, before, combined):
+    """Rule P for a farmer who believes in another size of the risk than the recalibrated distribution shows: its standard deviation times a factor, or a size that does not follow the forecasts.
+    Size zero is the median's advice for the whole crop and factor one is the farmer N; the larger the size, the more is sold at harvest (never all of it: the median stays, so the mean grows with the size)."""
+    k0, vm = median; half, one, o, level = HALF + (1 - HALF) * vm, np.ones(len(vm)), {}, {}
+    for f in (*FACTORS, 'typical size'):
+        v, first = (vm, (k0 == 0).astype(float)) if f == 0 else (right[0], right[2]) if f == 1 else in_parts(S, (f, 1) if f == 'typical size' else ('own size', f), g, before)[0:3:2]
+        o[str(f)] = {'over H': compare(S, v, half, g, combined), 'minus the right size': compare(S, v, right[0], g, combined), 'over a harvest sale': compare(S, v, one, g, combined)['sure'], 'share sold in the harvest month, percent': 100 * float((S.w * first).sum())}
+        level[f] = o[str(f)]['over a harvest sale']['mean']
+    o['best factor'] = max(FACTORS, key=lambda f: level[f]); return o
+
+
 def swing(S, ways, combined):
     """Average revenue over a sale at harvest: mean and standard deviation of the yearly numbers, and their ratio to the median's."""
     y = {k: S.annual(100 * (v - 1)) for k, v in ways.items()}; n = len(S.years); rng = np.random.default_rng(UV.SEED); i = rng.integers(0, n, (SAMPLES, n)); b = y['M']; o = {}
@@ -192,7 +222,7 @@ def analyse(S, corr, combined):
     """Everything of parts 2 to 4 of the specification for one country."""
     J, rows = {'cases': len(S.r), 'harvests': len(S.years), 'correlations of the forecast errors, one month and h months ahead': {str(h): corr[h] for h in range(2, 10)}}, []; ways = {}
     for time in ('in the month of the sale', 'a month before the sale'):
-        before = time != 'in the month of the sale'; vm = S.lagged('median', 2)[1] if before else S.sales('median', 2)[1]; T = {(w, g): in_parts(S, w, g, before) for w in WAYS for g in GAMMAS}; sold = {k: t[0] for k, t in T.items()}
+        before = time != 'in the month of the sale'; med = (S.lagged if before else S.sales)('median', 2); vm = med[1]; T = {(w, g): in_parts(S, w, g, before) for w in WAYS for g in GAMMAS}; sold = {k: t[0] for k, t in T.items()}
         o = J[time] = split(S, vm, sold, combined); half = HALF + (1 - HALF) * vm; one = {g: (S.lagged('recal', g) if before else S.sales('recal', g))[1] for g in GAMMAS}
         o['habits'] = {str(g): {w: {'sales a season': float((S.w * T[w, g][1]).sum()), 'share sold in the harvest month, percent': 100 * float((S.w * T[w, g][2]).sum()), 'months stored': float((S.w * T[w, g][3]).sum())} for w in WAYS} for g in GAMMAS}
         o['habits']['H'] = {'sales a season': 1 + float((S.w * (np.abs(vm - 1) > 1e-9)).sum())}
@@ -204,6 +234,7 @@ def analyse(S, corr, combined):
             q = o['other descriptions'][name] = {str(g): {'over H': compare(S, t[g], half, g, combined), 'D over it': compare(S, sold['recal', g], t[g], g, combined)} for g in gs}
             if not before:
                 q['one test over gamma 1 to 5, over H'] = UV.joint(np.column_stack([S.annual(100 * (UV.util(t[g], g) - UV.util(half, g))) for g in GAMMAS]))
+        o['another size of the risk'] = {str(g): belief(S, med, T['own size', g], g, before, combined) for g in ((4,) if before else GAMMAS)}
         if before:
             for name, link in (("with the correlations of the forecast's own errors", corr), ('with a correlation of one', {h: 1.0 for h in range(1, 10)})):
                 V = {'H': half, **{n: in_parts(S, w, 4, True, link)[0] for w, n in WAYS.items()}}; o[name] = {lab: compare(S, V[a], V[b], 4, combined) for lab, (a, b) in PARTS.items() if b != 'M'}
@@ -241,6 +272,8 @@ def show(J):
         print('  one test over gamma:', {k: (round(v['p, average'], 4), round(v['p, largest'], 4)) for k, v in o['one test over gamma 1 to 5'].items()}); print('  per unit of gamma:', {k: f(v) for k, v in o['change per unit of gamma'].items()})
         print('  over a harvest sale, gamma 4:', {k: f(v['sure']) for k, v in o['gamma']['4']['over a harvest sale'].items()}); print('  one sale, gamma 4:', {k: f(v['sure']) for k, v in o['one sale']['4'].items()})
         print('  other descriptions, gamma 4, over H:', {k: f(v['4']['over H']['sure']) for k, v in o['other descriptions'].items()}, 'D over it:', {k: f(v['4']['D over it']['sure']) for k, v in o['other descriptions'].items()})
+        for g, q in o['another size of the risk'].items():
+            print(f'  another size of the risk, gamma {g}, over H:', {n: f(v['over H']['sure']) for n, v in q.items() if n != 'best factor'}, '| best factor', q['best factor'])
         print('  without the farthest harvest, gamma 4:', {lab: (o['gamma']['4'][lab]['without the harvest farthest from the mean']['harvest left out'], f(o['gamma']['4'][lab]['without the harvest farthest from the mean'])) for lab in PARTS})
         print('  habits:', {g: {w: {n: round(x, 2) for n, x in v.items()} for w, v in q.items()} if g != 'H' else q for g, q in o['habits'].items()})
         for g in ('2', '4'):

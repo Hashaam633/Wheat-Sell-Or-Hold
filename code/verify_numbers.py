@@ -1987,6 +1987,7 @@ def pairs33(c):                                                                 
 LINK33 = {('walk', h): pairs33(1 / math.sqrt(h)) for h in range(1, 10)}; LINK33 |= {('one', h): pairs33(1.0) for h in range(1, 10)}; LINK33 |= {(l_, h): pairs33(c) for l_, d in own33.items() for h, c in d.items()}
 memo33 = {}
 def z33(land, key, way, o, h, z, p_):                                             # log price change h months after o at the normal numbers z with the levels p_
+    if isinstance(way, tuple): a_, b_ = size33(land, key, o, h); return a_ + (typical33(land, key, o, h) if way[0] == 'typical size' else way[1] * b_) * z
     k_ = (land, key[:-1], way, o, h)
     if k_ not in memo33:
         q, f, sp, er = (np30.sort(SCM.Q[(key[0], o, h)]), SCM.factor[(key[0], o, h)], SCM.spread, ePK) if land == 'Pakistan' else (np30.sort(usC[key[0]].Q[(key[1], o, h)]), usC[key[0]].factor[(key[1], o, h)], usC[key[0]].spread, eUS[key[0]])
@@ -1994,6 +1995,13 @@ def z33(land, key, way, o, h, z, p_):                                           
         elif way == 'own size': memo33[k_] = (q[9], float(np30.std(at33(q[9] + f * (q - q[9]), L33))) / SD33)
         else: memo33[k_] = q if way == 'raw' else q[9] + f * (q - q[9]) if way == 'recal' else q[9] + sp(o, h, 36 if way == 'pr36' else None)
     v = memo33[k_]; return v[0] + v[1] * z if way in ('size', 'own size') else at33(v, p_)
+def size33(land, key, o, h): z33(land, key, 'own size', o, h, 0.0, None); return memo33[(land, key[:-1], 'own size', o, h)]                      # median and standard deviation of the normal distribution of the same size
+typ33 = {}
+def typical33(land, key, o, h):                                                   # a size that does not follow the forecasts: root of the mean variance of the earlier harvests of the same crop, the same number of months after the harvest (first harvest: its own mean)
+    m_ = o - case33(land, key)[0]; k_ = (land, key[:-2], key[-1], m_, h)
+    if k_ not in typ33:
+        same_ = [x for x in (cells if land == 'Pakistan' else keys29) if x[:-2] == key[:-2]]; old_ = [x for x in same_ if x[-1] < key[-1]] or [x for x in same_ if x[-1] == key[-1]]; typ33[k_] = math.sqrt(mv([size33(land, x, case33(land, x)[0] + m_, h)[1] ** 2 for x in old_]))
+    return typ33[k_]
 def at33(q, p_): return np30.where(p_ < 0.05, q[0] - (0.05 - p_) * 20 * (q[1] - q[0]), np30.where(p_ > 0.95, q[18] + (p_ - 0.95) * 20 * (q[18] - q[17]), np30.interp(p_, LEV19, q)))
 def U33(z, g):
     z = np30.maximum(z, 1e-6); return np30.log(z) if g == 1 else (1 / (z if g == 2 else z * z if g == 3 else z * z * z if g == 4 else (z * z) ** 2) - 1) / (1 - g)
@@ -2085,6 +2093,14 @@ for land, J in J33.items():
         for name, w in (('as issued', 'raw'), ('recent errors', 'pr36'), ('all past errors', 'pr')):
             for g in (4,) if before else G30:
                 c_o = money33(yr({k: u30(parts33(land, k, w, g, before)[0], g) for k in keys_}), g); z = o['other descriptions'][name][str(g)]; ends33(land, [p_ - x for p_, x in zip(c_o, C_[g]['H'])], z['over H']['sure'], f'{tag}gamma {g}, {name} over H', near=True); ends33(land, [p_ - x for p_, x in zip(C_[g]['D'], c_o)], z['D over it']['sure'], f'{tag}gamma {g}, D over {name}', near=True)
+        for g in (4,) if before else G30:                                             # a farmer who believes in another size of the risk
+            z, lev_ = o['another size of the risk'][str(g)], {}
+            for f in (0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 3, 'typical size'):
+                if f == 0: d, first_ = M_, {k: float((L32 if before else D31)[land][('median', 2)][k][0] == 0) for k in keys_}
+                else: x_ = X33[(before, 'N', g)] if f == 1 else {k: parts33(land, k, (f, 1) if f == 'typical size' else ('own size', f), g, before) for k in keys_}; d, first_ = {k: x[0] for k, x in x_.items()}, {k: x[2] for k, x in x_.items()}
+                c_f, q_ = money33(yr({k: u30(v, g) for k, v in d.items()}), g), z[str(f)]; what = f'{tag}gamma {g}, size of the risk {f}'; lev_[f] = mv(c_f); chk(f'v1.33 {land}, {what}: share sold in the harvest month, percent', 100 * sum(wt[k] * v for k, v in first_.items()), q_['share sold in the harvest month, percent'], tol=5e-3 if land == 'U.S.' else 0.2)
+                for n_, b2 in (('over H', C_[g]['H']), ('minus the right size', C_[g]['N']), ('over a harvest sale', [100.0] * ny)): ends33(land, [p_ - x for p_, x in zip(c_f, b2)], q_[n_] if n_ == 'over a harvest sale' else q_[n_]['sure'], f'{what}, {n_}', near=True, mean_only=g != 4)
+            lev_.pop('typical size'); chk(f'v1.33 {land}, {tag}gamma {g}: the size of the risk with the largest gain', max(lev_, key=lev_.get), z['best factor'], tol=1e-9)
         for name, kw, g in ((("with the correlations of the forecast's own errors", {'link': land}, 4), ('with a correlation of one', {'link': 'one'}, 4)) if before else ((None, {'lots': 4}, 4), (None, {'lots': 4}, 5), ('storage', {'dear': 2}, 4))):
             z = J['storage cost doubled']['gamma'][str(g)] if name == 'storage' else o[name] if name else o['sales only in quarters of the crop'][str(g)]; x_ = {lab: money33(yr({k: u30(parts33(land, k, w, g, before, **kw)[0], g) for k in keys_}), g) for lab, w in W33}; x_['H'] = C_[g]['H']
             if name == 'storage':                                                     # the median's sales change with the cost

@@ -70,3 +70,14 @@ the first run had given for N - H, D - N and Z - H: United States +0.39, -0.05 a
 definition, not the result: a shape should be judged at a fixed size.
 
 The grid for decisions a month earlier has 35 by 35 pairs instead of the 25 by 25 of part 2. With 25 by 25, refining the grid moved the numbers for gamma 4 by up to 0.03 points in Pakistan; from 35 by 35 to 50 by 50 none of them moves by more than 0.01 points in either country.
+
+## 7. Added after a trial run: must the size of the risk be right?
+
+Written on December 27, 2026, 23:59. The step from H to N is called the value of knowing the magnitude of the risk. If that name is right, a farmer who believes in another size must gain less. So the farmer **N** gets a normal distribution around the
+median whose standard deviation is that of the recalibrated distribution times 0.25, 0.5, 0.75, 1, 1.25, 1.5, 2 or 3. With the factor 0 the rule is the median's advice for the whole crop (M); the larger the factor, the more is sold at harvest. For every factor: the gain over H,
+the gain over the right size (factor 1) and over a sale at harvest, in sure amounts; for gamma 1 to 5 in the month of the sale and for gamma 4 a month before it; and the factor with the largest sure amount. Next to it a size that does not follow the
+forecasts: the mean variance of all earlier harvests of the same crop for the same pair of months (first harvest: its own mean).
+
+**What was known when this was written.** Two trial runs between 23:47 and 23:59 on the same evening had shown the results before this part and its program were written. Gain over H at gamma 4, decisions in the month of the sale, for the factors 0.25, 0.5, 0.75, 1, 1.25, 1.5, 2 and 3: United States -0.58, -0.16, +0.21,
++0.39, +0.41, +0.33, +0.16 and -0.11; Pakistan +0.05, +0.70, +0.75, +0.76, +0.77, +0.61, +0.35 and +0.08; the size of the earlier harvests +0.32 and -0.09 (in the trial the first harvest got the mean of all harvests, which nobody could have known). The best factor lay between 0.75 and 1.25 for gamma 2 to 5 in both countries, and also for the decisions a month earlier that
+were tried (gamma 3 to 5). The trial also held the size from past errors averaged over the earlier harvests (+0.26 and -0.46), which is not followed further. So this part is exploratory like the rest, and one more idea on sales that had been seen.

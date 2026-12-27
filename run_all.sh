@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Rerun the analysis from the panels in data/derived to the numbers in results/paper_numbers.json.
 #
-#   bash run_all.sh                    full run (about 105 minutes on 2 CPU cores)
+#   bash run_all.sh                    full run (about two hours on 2 CPU cores)
 #   SKIP_FORECASTS=1 bash run_all.sh   keep the stored local forecasts (saves about 8 minutes)
 #   REBUILD_PANELS=1 bash run_all.sh   first rebuild the panels from the raw files (download them first, see data/README.md)
 #
@@ -100,8 +100,8 @@ step same_inputs.py                # LightGBM and the forest fitted again with t
 step carry.py                      # how far the Pakistani results carry: other costs, other prices, single markets (described, v1.29)
 step utility_value.py              # the sales scored by the utility that chose them, for risk aversion 1 to 5; one number instead of a distribution; a noise level; since v1.31 all past errors, plans that spread the sale and other wealth; since v1.32 decisions a month earlier and single harvests (exploratory)
 step ../external_us/us_utility.py  # the same for the U.S. sales, about 4 minutes (exploratory, v1.30 to v1.32)
-step value_split.py                # the gain of the distribution split into diversification, the size of the risk and the shape of the distribution (exploratory, v1.33)
-step ../external_us/us_split.py     # the same for the U.S. sales, about 8 minutes (exploratory, v1.33)
+step value_split.py                # the gain of the distribution split into diversification, the size of the risk and the shape of the distribution; a farmer who believes in another size of the risk (exploratory, v1.33)
+step ../external_us/us_split.py     # the same for the U.S. sales, about 12 minutes (exploratory, v1.33)
 step placebo_world_price.py        # placebo world prices with scrambled timing (exploratory; about 20 minutes)
 step gap_predictive_test.py        # does the price gap predict price changes? all 16 series (exploratory)
 step world_price_checks.py         # concentration of the world-price gain, placebo ranks, resampled pull coefficients (exploratory, v1.22)
