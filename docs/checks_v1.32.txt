@@ -1233,21 +1233,25 @@ v1.24 headline number +1.76 (upper end of its 90 percent interval) independent  
 v1.24 headline number −0.04 (registered test: recent errors minus distribution, points of) independent        -0.04  paper file        -0.04  OK
 v1.24 headline number −0.49 (lower end of its combined 90 percent interval (above −1: not) independent        -0.49  paper file        -0.49  OK
 v1.24 headline number +0.41 (upper end of its combined 90 percent interval (below +1: equ) independent         0.41  paper file         0.41  OK
-v1.24 headline number −0.01 (registered test: distribution minus median (in words: equiva) independent        -0.01  paper file        -0.01  OK
+v1.24 headline number −0.01 (registered test: distribution minus median (conclusion, with) independent        -0.01  paper file        -0.01  OK
 v1.24 headline number −0.35 (lower end of its combined 90 percent interval) independent        -0.35  paper file        -0.35  OK
 v1.24 headline number +0.31 (upper end of its combined 90 percent interval) independent         0.31  paper file         0.31  OK
-v1.24 headline number −0.55 (recent errors minus distribution, U.S. wheat alone) independent        -0.55  paper file        -0.55  OK
+v1.24 headline number −0.55 (recent errors minus distribution, U.S. wheat alone (abstract) independent        -0.55  paper file        -0.55  OK
 v1.24 headline number −1.10 (lower end of its combined 90 percent interval) independent         -1.1  paper file         -1.1  OK
 v1.24 headline number −0.04 (upper end of its combined 90 percent interval) independent        -0.04  paper file        -0.04  OK
+v1.24 headline number −0.37 (the same if the forecasts issued exactly 36 months before al) independent        -0.37  paper file        -0.37  OK
+v1.24 headline number −0.98 (lower end of its combined 90 percent interval) independent        -0.98  paper file        -0.98  OK
+v1.24 headline number +0.18 (upper end of its combined 90 percent interval (above zero)) independent         0.18  paper file         0.18  OK
 v1.24 headline number −0.02 (gain of the distribution over its median by utility, United ) independent        -0.02  paper file        -0.02  OK
 v1.24 headline number +1.02 (the same with risk aversion 4 (abstract: 1.0)) independent         1.02  paper file         1.02  OK
 v1.24 headline number +0.14 (lower end of its combined 90 percent interval (abstract: 0.1) independent         0.14  paper file         0.14  OK
 v1.24 headline number +2.15 (upper end of its combined 90 percent interval (abstract: 2.2) independent         2.15  paper file         2.15  OK
-v1.24 headline number −10.4 (mean of the worst fifth of the U.S. sales over a sale at har) independent        -10.4  paper file        -10.4  OK
-v1.24 headline number −5.6 (the same with the distribution, risk aversion 4) independent         -5.6  paper file         -5.6  OK
-v1.24 headline number +0.71 (gain of the recent errors over the median by utility, risk a) independent         0.71  paper file         0.71  OK
-v1.24 headline number +0.83 (the same for all past errors (in words: most of the gain; ca) independent         0.83  paper file         0.83  OK
-v1.24 headline number +0.97 (the same for one discount computed from them) independent         0.97  paper file         0.97  OK
+v1.24 headline number +0.97 (gain of the discount over the median by utility, risk aversi) independent         0.97  paper file         0.97  OK
+v1.24 headline number +0.17 (lower end of its combined 90 percent interval) independent         0.17  paper file         0.17  OK
+v1.24 headline number +1.82 (upper end of its combined 90 percent interval) independent         1.82  paper file         1.82  OK
+v1.24 headline number −0.05 (discount minus distribution by utility, risk aversion 4 (in ) independent        -0.05  paper file        -0.05  OK
+v1.24 headline number −0.50 (lower end of its combined 90 percent interval (in words: and) independent         -0.5  paper file         -0.5  OK
+v1.24 headline number +0.21 (upper end of its combined 90 percent interval) independent         0.21  paper file         0.21  OK
 v1.24 headline number −0.42 (distribution over a sale at harvest by utility, risk aversio) independent        -0.42  paper file        -0.42  OK
 v1.24 headline number 49 (percent of U.S. sales below the reference price, safety-firs) independent         49.0  paper file         49.0  OK
 v1.24 headline number 42 (the same with the distribution) independent         42.0  paper file         42.0  OK
@@ -9946,17 +9950,458 @@ v1.31 U.S., risk aversion 6 over wealth, share 0.5, D - M: end 1 independent 1.0
 v1.31 U.S., risk aversion 6 over wealth, share 0.5, A - M independent 0.34986741462907367  paper file 0.34986741462907367  OK
 v1.31 U.S., risk aversion 6 over wealth, share 0.5, A - M: end 0 independent 0.02538589514198877  paper file 0.02642200002154886  OK
 v1.31 U.S., risk aversion 6 over wealth, share 0.5, A - M: end 1 independent 0.6776304714160962  paper file 0.6773727247595062  OK
+v1.32 U.S., a month before, gamma 2: sales that are not the registered ones, of 5,304 independent            0  paper file            0  OK
+v1.32 Pakistan, a month before, gamma 2, median over a harvest sale independent 0.8485448771947873  paper file 0.8485448771947882  OK
+v1.32 Pakistan, a month before, gamma 2, median over a harvest sale: end 0 independent -2.5326168501752266  paper file -2.5326168501037993  OK
+v1.32 Pakistan, a month before, gamma 2, median over a harvest sale: end 1 independent 4.234173454598645  paper file 4.234173454515312  OK
+v1.32 Pakistan, change of it, gamma 2, median  independent -0.7543330359139955  paper file -0.754333035913996  OK
+v1.32 Pakistan, change of it, gamma 2, median: end 0 independent -2.152500065780781  paper file -2.152500065614115  OK
+v1.32 Pakistan, change of it, gamma 2, median: end 1 independent 0.6949878882993301  paper file 0.694987888199329  OK
+v1.32 Pakistan, a month before, gamma 2, median over a harvest sale: money independent 2.016305980581014  paper file 2.0163059805810155  OK
+v1.32 Pakistan, gamma 2, median over a harvest sale, harvest by harvest: largest difference independent 1.2434497875801753e-14  paper file            0  OK
+v1.32 Pakistan, a month before, gamma 2, recal over a harvest sale independent 1.3989269287002453  paper file 1.398926928700246  OK
+v1.32 Pakistan, a month before, gamma 2, recal over a harvest sale: end 0 independent -1.0358780627885185  paper file -1.035878062726019  OK
+v1.32 Pakistan, a month before, gamma 2, recal over a harvest sale: end 1 independent 3.8176981604847855  paper file 3.8176981603847864  OK
+v1.32 Pakistan, change of it, gamma 2, recal   independent -0.6416240550306536  paper file -0.6416240550306536  OK
+v1.32 Pakistan, change of it, gamma 2, recal: end 0 independent -1.280684967323632  paper file -1.280684967198632  OK
+v1.32 Pakistan, change of it, gamma 2, recal: end 1 independent -0.05275512731955828  paper file -0.05275512744455817  OK
+v1.32 Pakistan, a month before, gamma 2, recal over a harvest sale: money independent 1.9955700561348158  paper file 1.9955700561348164  OK
+v1.32 Pakistan, gamma 2, recal over a harvest sale, harvest by harvest: largest difference independent 3.552713678800501e-15  paper file            0  OK
+v1.32 Pakistan, a month before, gamma 2, pr36 over a harvest sale independent 1.7271465823400758  paper file 1.727146582340076  OK
+v1.32 Pakistan, a month before, gamma 2, pr36 over a harvest sale: end 0 independent -1.8664559022714962  paper file -1.866455902146497  OK
+v1.32 Pakistan, a month before, gamma 2, pr36 over a harvest sale: end 1 independent 5.307371332253129  paper file 5.307371332181702  OK
+v1.32 Pakistan, change of it, gamma 2, pr36    independent -1.268291752743018  paper file -1.2682917527430186  OK
+v1.32 Pakistan, change of it, gamma 2, pr36: end 0 independent -3.203232932591934  paper file -3.203232932520507  OK
+v1.32 Pakistan, change of it, gamma 2, pr36: end 1 independent 0.7678384124164491  paper file 0.7678384122914483  OK
+v1.32 Pakistan, a month before, gamma 2, pr36 over a harvest sale: money independent 2.983106386824755  paper file 2.9831063868247556  OK
+v1.32 Pakistan, gamma 2, pr36 over a harvest sale, harvest by harvest: largest difference independent 5.329070518200751e-15  paper file            0  OK
+v1.32 Pakistan, a month before, gamma 2, pr over a harvest sale independent 0.775561174637732  paper file 0.7755611746377328  OK
+v1.32 Pakistan, a month before, gamma 2, pr over a harvest sale: end 0 independent -2.671874823013312  paper file -2.6718748229133107  OK
+v1.32 Pakistan, a month before, gamma 2, pr over a harvest sale: end 1 independent 4.234173454598645  paper file 4.234173454515312  OK
+v1.32 Pakistan, change of it, gamma 2, pr      independent 0.10216116637472587  paper file 0.10216116637472548  OK
+v1.32 Pakistan, change of it, gamma 2, pr: end 0 independent -0.9543793515142247  paper file -0.9543793514142248  OK
+v1.32 Pakistan, change of it, gamma 2, pr: end 1 independent 1.2559810635121669  paper file 1.2559810634121658  OK
+v1.32 Pakistan, a month before, gamma 2, pr over a harvest sale: money independent 1.9466277709463058  paper file 1.946627770946307  OK
+v1.32 Pakistan, gamma 2, pr over a harvest sale, harvest by harvest: largest difference independent 1.2434497875801753e-14  paper file            0  OK
+v1.32 Pakistan, a month before, gamma 2, one number over a harvest sale independent 1.3143227338855703  paper file 1.3143227338855707  OK
+v1.32 Pakistan, a month before, gamma 2, one number over a harvest sale: end 0 independent -1.6753230369056618  paper file -1.6753230368342338  OK
+v1.32 Pakistan, a month before, gamma 2, one number over a harvest sale: end 1 independent 4.396280727997831  paper file 4.396280727914498  OK
+v1.32 Pakistan, change of it, gamma 2, one number independent 0.2596011132698838  paper file 0.2596011132698835  OK
+v1.32 Pakistan, change of it, gamma 2, one number: end 0 independent -0.577525163672426  paper file -0.577525163572426  OK
+v1.32 Pakistan, change of it, gamma 2, one number: end 1 independent 1.2776518045555363  paper file 1.277651804455536  OK
+v1.32 Pakistan, a month before, gamma 2, one number over a harvest sale: money independent 2.2935520605607205  paper file 2.2935520605607214  OK
+v1.32 Pakistan, gamma 2, one number over a harvest sale, harvest by harvest: largest difference independent 3.552713678800501e-15  paper file            0  OK
+v1.32 Pakistan, a month before, gamma 2, D - M independent 0.5503820515054578  paper file 0.5503820515054574  OK
+v1.32 Pakistan, a month before, gamma 2, D - M: end 0 independent -0.7881914693098916  paper file -0.7881914692384628  OK
+v1.32 Pakistan, a month before, gamma 2, D - M: end 1 independent 1.824594559461706  paper file 1.8245945593367054  OK
+v1.32 Pakistan, change of it, gamma 2, D - M   independent 0.11270898088334207  paper file 0.11270898088334241  OK
+v1.32 Pakistan, change of it, gamma 2, D - M: end 0 independent -1.2157889971210212  paper file -1.2157889970495923  OK
+v1.32 Pakistan, change of it, gamma 2, D - M: end 1 independent 1.4251056759043705  paper file 1.4251056758329423  OK
+v1.32 Pakistan, a month before, gamma 2, R - M independent 0.8786017051452882  paper file 0.8786017051452878  OK
+v1.32 Pakistan, a month before, gamma 2, R - M: end 0 independent -0.28853767039673806  paper file -0.2885376703134042  OK
+v1.32 Pakistan, a month before, gamma 2, R - M: end 1 independent 1.944389501043074  paper file 1.944389500971644  OK
+v1.32 Pakistan, change of it, gamma 2, R - M   independent -0.5139587168290225  paper file -0.5139587168290225  OK
+v1.32 Pakistan, change of it, gamma 2, R - M: end 0 independent -1.4116877474932792  paper file -1.4116877473682796  OK
+v1.32 Pakistan, change of it, gamma 2, R - M: end 1 independent 0.40323084579011337  paper file 0.4032308456901136  OK
+v1.32 Pakistan, a month before, gamma 2, A - M independent -0.07298370255705541  paper file -0.07298370255705541  OK
+v1.32 Pakistan, a month before, gamma 2, A - M: end 0 independent -0.18975762674834407  paper file -0.18975762664834409  OK
+v1.32 Pakistan, a month before, gamma 2, A - M: end 1 independent 1.250000040996212e-10  paper file          0.0  OK
+v1.32 Pakistan, change of it, gamma 2, A - M   independent 0.8564942022887213  paper file 0.8564942022887215  OK
+v1.32 Pakistan, change of it, gamma 2, A - M: end 0 independent -0.011685396753358553  paper file -0.011685396653358326  OK
+v1.32 Pakistan, change of it, gamma 2, A - M: end 1 independent 1.7832354565516393  paper file 1.7832354564516393  OK
+v1.32 Pakistan, a month before, gamma 2, S - M independent 0.465777856690783  paper file 0.46577785669078237  OK
+v1.32 Pakistan, a month before, gamma 2, S - M: end 0 independent -0.2954898907923287  paper file -0.2954898907089954  OK
+v1.32 Pakistan, a month before, gamma 2, S - M: end 1 independent 1.304675246955692  paper file 1.304675246872357  OK
+v1.32 Pakistan, change of it, gamma 2, S - M   independent 1.0139341491838794  paper file 1.0139341491838796  OK
+v1.32 Pakistan, change of it, gamma 2, S - M: end 0 independent -8.333339567651498e-11  paper file          0.0  OK
+v1.32 Pakistan, change of it, gamma 2, S - M: end 1 independent 1.9935503055400898  paper file 1.9935503054400896  OK
+v1.32 Pakistan, a month before, gamma 2, R - D independent 0.32821965363983036  paper file 0.3282196536398304  OK
+v1.32 Pakistan, a month before, gamma 2, R - D: end 0 independent -1.4807404329011782  paper file -1.4807404328011784  OK
+v1.32 Pakistan, a month before, gamma 2, R - D: end 1 independent 1.945092943637281  paper file 1.945092943553948  OK
+v1.32 Pakistan, change of it, gamma 2, R - D   independent -0.6266676977123644  paper file -0.6266676977123649  OK
+v1.32 Pakistan, change of it, gamma 2, R - D: end 0 independent -2.6096854765715185  paper file -2.6096854764465194  OK
+v1.32 Pakistan, change of it, gamma 2, R - D: end 1 independent 1.4278034180914365  paper file 1.4278034180200077  OK
+v1.32 Pakistan, a month before, gamma 2, A - D independent -0.6233657540625134  paper file -0.6233657540625128  OK
+v1.32 Pakistan, a month before, gamma 2, A - D: end 0 independent -2.0617915927721358  paper file -2.0617915926471357  OK
+v1.32 Pakistan, a month before, gamma 2, A - D: end 1 independent 0.7881914693098916  paper file 0.7881914692384628  OK
+v1.32 Pakistan, change of it, gamma 2, A - D   independent 0.7437852214053794  paper file 0.743785221405379  OK
+v1.32 Pakistan, change of it, gamma 2, A - D: end 0 independent -0.05496330714249678  paper file -0.05496330704249682  OK
+v1.32 Pakistan, change of it, gamma 2, A - D: end 1 independent 1.7021045959694296  paper file 1.7021045958694292  OK
+v1.32 Pakistan, gamma 2, A - D: harvest farthest from the mean independent         2024  paper file         2024  OK
+v1.32 Pakistan, gamma 2, A - D without it      independent -0.4717875274246714  paper file -0.4717875274246715  OK
+v1.32 Pakistan, gamma 2, A - D: lowest mean without one harvest independent -1.7931136351248227  paper file -1.7931136351248218  OK
+v1.32 Pakistan, gamma 2, A - D: highest mean without one harvest independent -0.4717875274246713  paper file -0.47178752742467145  OK
+v1.32 Pakistan, a month before, gamma 2, S - D independent -0.0846041948146749  paper file -0.08460419481467502  OK
+v1.32 Pakistan, a month before, gamma 2, S - D: end 0 independent -0.9688510947012086  paper file -0.9688510946012086  OK
+v1.32 Pakistan, a month before, gamma 2, S - D: end 1 independent 0.7488801881830537  paper file 0.7488801880830536  OK
+v1.32 Pakistan, change of it, gamma 2, S - D   independent 0.9012251683005373  paper file 0.901225168300537  OK
+v1.32 Pakistan, change of it, gamma 2, S - D: end 0 independent -0.2950934030691058  paper file -0.2950934029976774  OK
+v1.32 Pakistan, change of it, gamma 2, S - D: end 1 independent 1.968797287055818  paper file 1.9687972869843888  OK
+v1.32 Pakistan, gamma 2, S - D: harvest farthest from the mean independent         2024  paper file         2024  OK
+v1.32 Pakistan, gamma 2, S - D without it      independent -0.5065165071170485  paper file -0.5065165071170487  OK
+v1.32 Pakistan, gamma 2, S - D: lowest mean without one harvest independent -1.2401196284567917  paper file -1.2401196284567915  OK
+v1.32 Pakistan, gamma 2, S - D: highest mean without one harvest independent -0.5065165071170485  paper file -0.5065165071170487  OK
+v1.32 Pakistan, a month before, gamma 4, median over a harvest sale independent -0.12686964782892116  paper file -0.12686964782891946  OK
+v1.32 Pakistan, a month before, gamma 4, median over a harvest sale: end 0 independent -3.4535607090584177  paper file -3.453560708975085  OK
+v1.32 Pakistan, a month before, gamma 4, median over a harvest sale: end 1 independent 3.198599185992385  paper file 3.198599185909053  OK
+v1.32 Pakistan, change of it, gamma 4, median  independent -0.41537169152375947  paper file -0.41537169152376063  OK
+v1.32 Pakistan, change of it, gamma 4, median: end 0 independent -1.8899472993814652  paper file -1.889947299298132  OK
+v1.32 Pakistan, change of it, gamma 4, median: end 1 independent 1.233757285140556  paper file 1.2337572850155518  OK
+v1.32 Pakistan, a month before, gamma 4, median over a harvest sale: money independent 2.016305980581014  paper file 2.0163059805810155  OK
+v1.32 Pakistan, gamma 4, median over a harvest sale, harvest by harvest: largest difference independent 2.842170943040401e-14  paper file            0  OK
+v1.32 Pakistan, a month before, gamma 4, recal over a harvest sale independent 1.4609732907774822  paper file 1.4609732907774828  OK
+v1.32 Pakistan, a month before, gamma 4, recal over a harvest sale: end 0 independent -0.519538683506953  paper file -0.5195386834236194  OK
+v1.32 Pakistan, a month before, gamma 4, recal over a harvest sale: end 1 independent 3.4538522910043987  paper file 3.4538522909043996  OK
+v1.32 Pakistan, change of it, gamma 4, recal   independent 0.017596275768408668  paper file 0.017596275768408772  OK
+v1.32 Pakistan, change of it, gamma 4, recal: end 0 independent -0.37978256246869885  paper file -0.3797825623972702  OK
+v1.32 Pakistan, change of it, gamma 4, recal: end 1 independent 0.4114813937931117  paper file 0.41148139370977854  OK
+v1.32 Pakistan, a month before, gamma 4, recal over a harvest sale: money independent 2.493551357190824  paper file 2.493551357190825  OK
+v1.32 Pakistan, gamma 4, recal over a harvest sale, harvest by harvest: largest difference independent 4.440892098500626e-15  paper file            0  OK
+v1.32 Pakistan, a month before, gamma 4, pr36 over a harvest sale independent 0.23216941742179062  paper file 0.2321694174217911  OK
+v1.32 Pakistan, a month before, gamma 4, pr36 over a harvest sale: end 0 independent -2.4937042243288845  paper file -2.4937042242574563  OK
+v1.32 Pakistan, a month before, gamma 4, pr36 over a harvest sale: end 1 independent 2.8872402845988883  paper file 2.8872402845155563  OK
+v1.32 Pakistan, change of it, gamma 4, pr36    independent -0.8691219507084179  paper file -0.8691219507084192  OK
+v1.32 Pakistan, change of it, gamma 4, pr36: end 0 independent -2.7695432789402976  paper file -2.769543278815298  OK
+v1.32 Pakistan, change of it, gamma 4, pr36: end 1 independent 1.1475993608130568  paper file 1.1475993607297212  OK
+v1.32 Pakistan, a month before, gamma 4, pr36 over a harvest sale: money independent 1.468501874159278  paper file 1.4685018741592788  OK
+v1.32 Pakistan, gamma 4, pr36 over a harvest sale, harvest by harvest: largest difference independent 1.4210854715202004e-14  paper file            0  OK
+v1.32 Pakistan, a month before, gamma 4, pr over a harvest sale independent 0.4699700130575877  paper file 0.4699700130575881  OK
+v1.32 Pakistan, a month before, gamma 4, pr over a harvest sale: end 0 independent -2.4937042243288845  paper file -2.4937042242574563  OK
+v1.32 Pakistan, a month before, gamma 4, pr over a harvest sale: end 1 independent 3.36650567715012  paper file 3.3665056770786923  OK
+v1.32 Pakistan, change of it, gamma 4, pr      independent 0.35147406816007654  paper file 0.3514740681600753  OK
+v1.32 Pakistan, change of it, gamma 4, pr: end 0 independent -0.8898196748723894  paper file -0.889819674789056  OK
+v1.32 Pakistan, change of it, gamma 4, pr: end 1 independent 1.8524425316959725  paper file 1.852442531595969  OK
+v1.32 Pakistan, a month before, gamma 4, pr over a harvest sale: money independent 2.250863178926824  paper file 2.250863178926825  OK
+v1.32 Pakistan, gamma 4, pr over a harvest sale, harvest by harvest: largest difference independent 1.4210854715202004e-14  paper file            0  OK
+v1.32 Pakistan, a month before, gamma 4, one number over a harvest sale independent 0.7821858382692698  paper file 0.7821858382692704  OK
+v1.32 Pakistan, a month before, gamma 4, one number over a harvest sale: end 0 independent -1.0054439713502994  paper file -1.0054439711836316  OK
+v1.32 Pakistan, a month before, gamma 4, one number over a harvest sale: end 1 independent 2.590431498478162  paper file 2.59043149839483  OK
+v1.32 Pakistan, change of it, gamma 4, one number independent -0.3555449544956352  paper file -0.3555449544956353  OK
+v1.32 Pakistan, change of it, gamma 4, one number: end 0 independent -0.7592643563649786  paper file -0.759264356264979  OK
+v1.32 Pakistan, change of it, gamma 4, one number: end 1 independent 0.05862100079118138  paper file 0.05862100070784811  OK
+v1.32 Pakistan, a month before, gamma 4, one number over a harvest sale: money independent 1.6811265210140884  paper file 1.681126521014089  OK
+v1.32 Pakistan, gamma 4, one number over a harvest sale, harvest by harvest: largest difference independent 4.440892098500626e-15  paper file            0  OK
+v1.32 Pakistan, a month before, gamma 4, D - M independent 1.5878429386064035  paper file 1.5878429386064026  OK
+v1.32 Pakistan, a month before, gamma 4, D - M: end 0 independent -0.5305124540145855  paper file -0.5305124539431568  OK
+v1.32 Pakistan, a month before, gamma 4, D - M: end 1 independent 4.05925756333089  paper file 4.059257563247556  OK
+v1.32 Pakistan, change of it, gamma 4, D - M   independent 0.4329679672921682  paper file 0.4329679672921693  OK
+v1.32 Pakistan, change of it, gamma 4, D - M: end 0 independent -1.2898210163925399  paper file -1.289821016267536  OK
+v1.32 Pakistan, change of it, gamma 4, D - M: end 1 independent 2.0453688675369004  paper file 2.0453688674535675  OK
+v1.32 Pakistan, a month before, gamma 4, R - M independent 0.35903906525071183  paper file 0.3590390652507107  OK
+v1.32 Pakistan, a month before, gamma 4, R - M: end 0 independent -0.9583966907125673  paper file -0.9583966906411389  OK
+v1.32 Pakistan, a month before, gamma 4, R - M: end 1 independent 1.8625065240092036  paper file 1.862506523909201  OK
+v1.32 Pakistan, change of it, gamma 4, R - M   independent -0.45375025918465867  paper file -0.45375025918465883  OK
+v1.32 Pakistan, change of it, gamma 4, R - M: end 0 independent -1.6331308053401428  paper file -1.633130805173476  OK
+v1.32 Pakistan, change of it, gamma 4, R - M: end 1 independent 0.6812187231764335  paper file 0.6812187230931  OK
+v1.32 Pakistan, a month before, gamma 4, A - M independent 0.5968396608865089  paper file 0.5968396608865078  OK
+v1.32 Pakistan, a month before, gamma 4, A - M: end 0 independent -0.25893617142023395  paper file -0.2589361713369005  OK
+v1.32 Pakistan, a month before, gamma 4, A - M: end 1 independent 1.5686425067928889  paper file 1.5686425066678855  OK
+v1.32 Pakistan, change of it, gamma 4, A - M   independent 0.7668457596838358  paper file 0.7668457596838358  OK
+v1.32 Pakistan, change of it, gamma 4, A - M: end 0 independent -2.500003517422982e-10  paper file          0.0  OK
+v1.32 Pakistan, change of it, gamma 4, A - M: end 1 independent 1.5505932630333898  paper file 1.5505932629333896  OK
+v1.32 Pakistan, a month before, gamma 4, S - M independent 0.9090554860981909  paper file 0.9090554860981898  OK
+v1.32 Pakistan, a month before, gamma 4, S - M: end 0 independent -1.0310319613933139  paper file -1.0310319612933139  OK
+v1.32 Pakistan, a month before, gamma 4, S - M: end 1 independent 2.8288135210405083  paper file 2.8288135209571728  OK
+v1.32 Pakistan, change of it, gamma 4, S - M   independent 0.05982673702812432  paper file 0.05982673702812532  OK
+v1.32 Pakistan, change of it, gamma 4, S - M: end 0 independent -1.6578393541274283  paper file -1.657839354044093  OK
+v1.32 Pakistan, change of it, gamma 4, S - M: end 1 independent 1.6345046228924562  paper file 1.6345046228091231  OK
+v1.32 Pakistan, a month before, gamma 4, R - D independent -1.2288038733556916  paper file -1.2288038733556919  OK
+v1.32 Pakistan, a month before, gamma 4, R - D: end 0 independent -3.3054716650584774  paper file -3.3054716649584774  OK
+v1.32 Pakistan, a month before, gamma 4, R - D: end 1 independent 0.472051843114501  paper file 0.4720518430145013  OK
+v1.32 Pakistan, change of it, gamma 4, R - D   independent -0.8867182264768269  paper file -0.8867182264768281  OK
+v1.32 Pakistan, change of it, gamma 4, R - D: end 0 independent -2.9811349604979296  paper file -2.9811349603979296  OK
+v1.32 Pakistan, change of it, gamma 4, R - D: end 1 independent 1.291185117922002  paper file 1.2911851177969984  OK
+v1.32 Pakistan, a month before, gamma 4, A - D independent -0.9910032777198945  paper file -0.9910032777198949  OK
+v1.32 Pakistan, a month before, gamma 4, A - D: end 0 independent -3.0049844038492752  paper file -3.0049844037492757  OK
+v1.32 Pakistan, a month before, gamma 4, A - D: end 1 independent 0.5206165307048218  paper file 0.5206165306333934  OK
+v1.32 Pakistan, change of it, gamma 4, A - D   independent 0.33387779239166776  paper file 0.3338777923916666  OK
+v1.32 Pakistan, change of it, gamma 4, A - D: end 0 independent -0.9807931716623266  paper file -0.9807931715789932  OK
+v1.32 Pakistan, change of it, gamma 4, A - D: end 1 independent 1.8455227648845505  paper file 1.8455227647845476  OK
+v1.32 Pakistan, gamma 4, A - D: harvest farthest from the mean independent         2023  paper file         2023  OK
+v1.32 Pakistan, gamma 4, A - D without it      independent -0.4717508846404906  paper file -0.4717508846404895  OK
+v1.32 Pakistan, gamma 4, A - D: lowest mean without one harvest independent -1.707081555079715  paper file -1.7070815550797136  OK
+v1.32 Pakistan, gamma 4, A - D: highest mean without one harvest independent -0.4717508846404906  paper file -0.47175088464048925  OK
+v1.32 Pakistan, a month before, gamma 4, S - D independent -0.6787874525082125  paper file -0.6787874525082126  OK
+v1.32 Pakistan, a month before, gamma 4, S - D: end 0 independent -1.3831350185873974  paper file -1.383135018462398  OK
+v1.32 Pakistan, a month before, gamma 4, S - D: end 1 independent 1.0000018032165831e-10  paper file          0.0  OK
+v1.32 Pakistan, change of it, gamma 4, S - D   independent -0.3731412302640439  paper file -0.373141230264044  OK
+v1.32 Pakistan, change of it, gamma 4, S - D: end 0 independent -0.9855778187439542  paper file -0.9855778186725258  OK
+v1.32 Pakistan, change of it, gamma 4, S - D: end 1 independent 0.251930404305433  paper file 0.2519304041387662  OK
+v1.32 Pakistan, gamma 4, S - D: harvest farthest from the mean independent         2023  paper file         2023  OK
+v1.32 Pakistan, gamma 4, S - D without it      independent 0.11242670029068329  paper file 0.11242670029068325  OK
+v1.32 Pakistan, gamma 4, S - D: lowest mean without one harvest independent -0.5179249130738873  paper file -0.5179249130738874  OK
+v1.32 Pakistan, gamma 4, S - D: highest mean without one harvest independent 0.11242670029068329  paper file 0.11242670029068325  OK
+v1.32 Pakistan, advice of gamma 4 minus advice of gamma 2, valued at 4 independent -0.032718778863827604  paper file -0.03271877886382775  OK
+v1.32 Pakistan, advice of gamma 4 minus advice of gamma 2, valued at 4: end 0 independent -1.2121428526712288  paper file -1.2121428525462288  OK
+v1.32 Pakistan, advice of gamma 4 minus advice of gamma 2, valued at 4: end 1 independent 1.1870433091516368  paper file 1.1870433090802082  OK
+v1.32 Pakistan, the same: harvest farthest from the mean independent         2023  paper file         2023  OK
+v1.32 Pakistan, the same without it            independent -0.47898878482434576  paper file -0.478988784824346  OK
+v1.32 U.S., a month before, gamma 2, median over a harvest sale independent 0.317021354559365  paper file 0.31702135455936514  OK
+v1.32 U.S., a month before, gamma 2, median over a harvest sale: end 0 independent -1.448471630941433  paper file -1.456500823493586  OK
+v1.32 U.S., a month before, gamma 2, median over a harvest sale: end 1 independent 2.2546388481305413  paper file 2.2540543816129475  OK
+v1.32 U.S., change of it, gamma 2, median      independent -0.376148280925353  paper file -0.3761482809253528  OK
+v1.32 U.S., change of it, gamma 2, median: end 0 independent -0.6912673298980745  paper file -0.6858894051092979  OK
+v1.32 U.S., change of it, gamma 2, median: end 1 independent -0.06986928574874418  paper file -0.0669494374538826  OK
+v1.32 U.S., a month before, gamma 2, median over a harvest sale: money independent 1.4062289850882685  paper file 1.4062289850882688  OK
+v1.32 U.S., gamma 2, median over a harvest sale, harvest by harvest: largest difference independent 5.329070518200751e-15  paper file            0  OK
+v1.32 U.S., a month before, gamma 2, recal over a harvest sale independent 0.4761465783681248  paper file 0.4761465783681251  OK
+v1.32 U.S., a month before, gamma 2, recal over a harvest sale: end 0 independent -1.0196948109921304  paper file -1.0262018734095573  OK
+v1.32 U.S., a month before, gamma 2, recal over a harvest sale: end 1 independent 2.0733776675728373  paper file 2.0631772517052345  OK
+v1.32 U.S., change of it, gamma 2, recal       independent -0.4103946558329386  paper file -0.4103946558329383  OK
+v1.32 U.S., change of it, gamma 2, recal: end 0 independent -0.8570062225215278  paper file -0.8549509674698104  OK
+v1.32 U.S., change of it, gamma 2, recal: end 1 independent -0.07481353561203218  paper file -0.07463283383932984  OK
+v1.32 U.S., a month before, gamma 2, recal over a harvest sale: money independent 1.3010043219502854  paper file 1.3010043219502856  OK
+v1.32 U.S., gamma 2, recal over a harvest sale, harvest by harvest: largest difference independent 3.552713678800501e-15  paper file            0  OK
+v1.32 U.S., a month before, gamma 2, pr36 over a harvest sale independent 0.19141609996191658  paper file 0.19141609996191675  OK
+v1.32 U.S., a month before, gamma 2, pr36 over a harvest sale: end 0 independent -1.659057454965751  paper file -1.659287117786341  OK
+v1.32 U.S., a month before, gamma 2, pr36 over a harvest sale: end 1 independent 2.258100255384397  paper file 2.2601104029801653  OK
+v1.32 U.S., change of it, gamma 2, pr36        independent -0.5181130641399354  paper file -0.5181130641399352  OK
+v1.32 U.S., change of it, gamma 2, pr36: end 0 independent -0.8706028655943148  paper file -0.866658731817351  OK
+v1.32 U.S., change of it, gamma 2, pr36: end 1 independent -0.17464004271457895  paper file -0.1756454456552425  OK
+v1.32 U.S., a month before, gamma 2, pr36 over a harvest sale: money independent 1.267587221148789  paper file 1.2675872211487895  OK
+v1.32 U.S., gamma 2, pr36 over a harvest sale, harvest by harvest: largest difference independent 7.105427357601002e-15  paper file            0  OK
+v1.32 U.S., a month before, gamma 2, pr over a harvest sale independent 0.4296385924454886  paper file 0.429638592445489  OK
+v1.32 U.S., a month before, gamma 2, pr over a harvest sale: end 0 independent -1.2936440532732352  paper file -1.3045078142254287  OK
+v1.32 U.S., a month before, gamma 2, pr over a harvest sale: end 1 independent 2.2984118365835884  paper file 2.3091109912072967  OK
+v1.32 U.S., change of it, gamma 2, pr          independent -0.2415010192858214  paper file -0.24150101928582113  OK
+v1.32 U.S., change of it, gamma 2, pr: end 0   independent -0.5467053629202667  paper file -0.5411687168178949  OK
+v1.32 U.S., change of it, gamma 2, pr: end 1   independent 0.04174631961459696  paper file 0.0440677725104116  OK
+v1.32 U.S., a month before, gamma 2, pr over a harvest sale: money independent 1.4880015431815126  paper file 1.4880015431815126  OK
+v1.32 U.S., gamma 2, pr over a harvest sale, harvest by harvest: largest difference independent 7.105427357601002e-15  paper file            0  OK
+v1.32 U.S., a month before, gamma 2, one number over a harvest sale independent 0.4929137161975878  paper file 0.4929137161975879  OK
+v1.32 U.S., a month before, gamma 2, one number over a harvest sale: end 0 independent -0.9606877128245128  paper file -0.9726158817170133  OK
+v1.32 U.S., a month before, gamma 2, one number over a harvest sale: end 1 independent 2.0664411204418855  paper file 2.070188815449697  OK
+v1.32 U.S., change of it, gamma 2, one number  independent -0.4898042313852705  paper file -0.4898042252838344  OK
+v1.32 U.S., change of it, gamma 2, one number: end 0 independent -0.8627407090190153  paper file -0.8566867747330524  OK
+v1.32 U.S., change of it, gamma 2, one number: end 1 independent -0.17718632920790828  paper file -0.17609611782230086  OK
+v1.32 U.S., a month before, gamma 2, one number over a harvest sale: money independent 1.3135043040729482  paper file 1.3135043040729482  OK
+v1.32 U.S., gamma 2, one number over a harvest sale, harvest by harvest: largest difference independent 8.87601456778242e-08  paper file            0  OK
+v1.32 U.S., a month before, gamma 2, D - M     independent 0.15912522380875987  paper file 0.15912522380875987  OK
+v1.32 U.S., a month before, gamma 2, D - M: end 0 independent -0.2493952337913362  paper file -0.2537404434913299  OK
+v1.32 U.S., a month before, gamma 2, D - M: end 1 independent 0.5727361271500685  paper file 0.5699756874350131  OK
+v1.32 U.S., change of it, gamma 2, D - M       independent -0.03424637490758558  paper file -0.034246374907585704  OK
+v1.32 U.S., change of it, gamma 2, D - M: end 0 independent -0.28706403575561523  paper file -0.2879043494496052  OK
+v1.32 U.S., change of it, gamma 2, D - M: end 1 independent 0.20536381687856842  paper file 0.2046254301559757  OK
+v1.32 U.S., a month before, gamma 2, R - M     independent -0.1256052545974484  paper file -0.12560525459744834  OK
+v1.32 U.S., a month before, gamma 2, R - M: end 0 independent -0.6897481886479035  paper file -0.689942666014426  OK
+v1.32 U.S., a month before, gamma 2, R - M: end 1 independent 0.4201406144663561  paper file 0.42264427062019533  OK
+v1.32 U.S., change of it, gamma 2, R - M       independent -0.14196478321458245  paper file -0.1419647832145825  OK
+v1.32 U.S., change of it, gamma 2, R - M: end 0 independent -0.4819446789930959  paper file -0.4826064034718218  OK
+v1.32 U.S., change of it, gamma 2, R - M: end 1 independent 0.18359502495856583  paper file 0.18297930523872  OK
+v1.32 U.S., a month before, gamma 2, A - M     independent 0.1126172378861236  paper file 0.1126172378861235  OK
+v1.32 U.S., a month before, gamma 2, A - M: end 0 independent -0.20367036088923174  paper file -0.2064246719246391  OK
+v1.32 U.S., a month before, gamma 2, A - M: end 1 independent 0.29510892930627736  paper file 0.2948110110195969  OK
+v1.32 U.S., change of it, gamma 2, A - M       independent 0.1346472616395316  paper file 0.13464726163953156  OK
+v1.32 U.S., change of it, gamma 2, A - M: end 0 independent -0.018314097349649755  paper file -0.0195413283705492  OK
+v1.32 U.S., change of it, gamma 2, A - M: end 1 independent 0.2791501019986254  paper file 0.2792001990189867  OK
+v1.32 U.S., a month before, gamma 2, S - M     independent 0.17589236163822283  paper file 0.1758923616382226  OK
+v1.32 U.S., a month before, gamma 2, S - M: end 0 independent -0.3027052603652277  paper file -0.3030271008570895  OK
+v1.32 U.S., a month before, gamma 2, S - M: end 1 independent 0.6129052363709431  paper file 0.612535178354527  OK
+v1.32 U.S., change of it, gamma 2, S - M       independent -0.11365595045991747  paper file -0.11365594435848157  OK
+v1.32 U.S., change of it, gamma 2, S - M: end 0 independent -0.3767402648034802  paper file -0.376706216996627  OK
+v1.32 U.S., change of it, gamma 2, S - M: end 1 independent 0.12363406032035562  paper file 0.12362888156583007  OK
+v1.32 U.S., a month before, gamma 2, R - D     independent -0.28473047840620824  paper file -0.2847304784062083  OK
+v1.32 U.S., a month before, gamma 2, R - D: end 0 independent -0.9236294936779574  paper file -0.9354633006925084  OK
+v1.32 U.S., a month before, gamma 2, R - D: end 1 independent 0.3530997769316983  paper file 0.35572270200041634  OK
+v1.32 U.S., change of it, gamma 2, R - D       independent -0.10771840830699686  paper file -0.10771840830699679  OK
+v1.32 U.S., change of it, gamma 2, R - D: end 0 independent -0.483130058092033  paper file -0.4845820000796077  OK
+v1.32 U.S., change of it, gamma 2, R - D: end 1 independent 0.2884287530589852  paper file 0.28533039931509996  OK
+v1.32 U.S., a month before, gamma 2, A - D     independent -0.046507985922636275  paper file -0.04650798592263635  OK
+v1.32 U.S., a month before, gamma 2, A - D: end 0 independent -0.5886206374135469  paper file -0.5837123699943293  OK
+v1.32 U.S., a month before, gamma 2, A - D: end 1 independent 0.4132722489566657  paper file 0.4163314060793035  OK
+v1.32 U.S., change of it, gamma 2, A - D       independent 0.1688936365471172  paper file 0.1688936365471172  OK
+v1.32 U.S., change of it, gamma 2, A - D: end 0 independent -0.04590098633124054  paper file -0.05017861298194137  OK
+v1.32 U.S., change of it, gamma 2, A - D: end 1 independent 0.3824529786013785  paper file 0.3832340251599873  OK
+v1.32 U.S., gamma 2, A - D: harvest farthest from the mean independent         1988  paper file         1988  OK
+v1.32 U.S., gamma 2, A - D without it          independent -0.08000742330768348  paper file -0.08000742330768362  OK
+v1.32 U.S., gamma 2, A - D without it: end 0   independent -0.38313865672078884  paper file -0.37579617391386394  OK
+v1.32 U.S., gamma 2, A - D without it: end 1   independent 0.21382330707141778  paper file 0.21408461161262887  OK
+v1.32 U.S., gamma 2, A - D: lowest mean without one harvest independent -0.28521802327167034  paper file -0.28521802327167045  OK
+v1.32 U.S., gamma 2, A - D: highest mean without one harvest independent -0.08000742330768346  paper file -0.08000742330768353  OK
+v1.32 U.S., gamma 2, A - D, 1984 to 2004       independent -0.23986479412951797  paper file -0.2398647941295181  OK
+v1.32 U.S., gamma 2, A - D, 1984 to 2004: end 0 independent -1.2834230243495672  paper file -1.2756840582247562  OK
+v1.32 U.S., gamma 2, A - D, 1984 to 2004: end 1 independent 0.4192520767472948  paper file 0.4184873756373923  OK
+v1.32 U.S., gamma 2, A - D, 2005 to 2025       independent -0.19093845080998897  paper file -0.19093845080998914  OK
+v1.32 U.S., gamma 2, A - D, 2005 to 2025: end 0 independent -0.550648116876213  paper file -0.5519830860670952  OK
+v1.32 U.S., gamma 2, A - D, 2005 to 2025: end 1 independent 0.20898875540246667  paper file 0.21143706675804688  OK
+v1.32 U.S., gamma 2, A - D, wheat              independent -0.23010367703667015  paper file -0.2301036770366701  OK
+v1.32 U.S., gamma 2, A - D, wheat: end 0       independent -0.6422249712820894  paper file -0.6373669063933514  OK
+v1.32 U.S., gamma 2, A - D, wheat: end 1       independent 0.1388078094940569  paper file 0.13586697745636608  OK
+v1.32 U.S., gamma 2, A - D, corn               independent -0.17831797228528667  paper file -0.17831797228528673  OK
+v1.32 U.S., gamma 2, A - D, corn: end 0        independent -0.5569098054296233  paper file -0.5491525004832134  OK
+v1.32 U.S., gamma 2, A - D, corn: end 1        independent 0.18508650372288277  paper file 0.18450607423558033  OK
+v1.32 U.S., gamma 2, A - D, soybeans           independent -0.2377832180873039  paper file -0.23778321808730382  OK
+v1.32 U.S., gamma 2, A - D, soybeans: end 0    independent -1.210929220222447  paper file -1.199063747664739  OK
+v1.32 U.S., gamma 2, A - D, soybeans: end 1    independent 0.5769604418970662  paper file 0.5813446780898609  OK
+v1.32 U.S., a month before, gamma 2, S - D     independent 0.01676713782946295  paper file 0.01676713782946279  OK
+v1.32 U.S., a month before, gamma 2, S - D: end 0 independent -0.142543474137511  paper file -0.1441543413965514  OK
+v1.32 U.S., a month before, gamma 2, S - D: end 1 independent 0.17498391190673226  paper file 0.17465299281843663  OK
+v1.32 U.S., change of it, gamma 2, S - D       independent -0.07940957555233188  paper file -0.07940956945089594  OK
+v1.32 U.S., change of it, gamma 2, S - D: end 0 independent -0.2296318034601958  paper file -0.23083293484984155  OK
+v1.32 U.S., change of it, gamma 2, S - D: end 1 independent 0.0642427552405283  paper file 0.06566054817426373  OK
+v1.32 U.S., gamma 2, S - D: harvest farthest from the mean independent         2020  paper file         2020  OK
+v1.32 U.S., gamma 2, S - D without it          independent 0.13334597199771628  paper file 0.13334596540848645  OK
+v1.32 U.S., gamma 2, S - D without it: end 0   independent 0.0040586023812236825  paper file 0.0048723412440604885  OK
+v1.32 U.S., gamma 2, S - D without it: end 1   independent 0.26465275487918877  paper file 0.2650946563972236  OK
+v1.32 U.S., gamma 2, S - D: lowest mean without one harvest independent 0.0603362380445905  paper file 0.060336231571212415  OK
+v1.32 U.S., gamma 2, S - D: highest mean without one harvest independent 0.13334597199771628  paper file 0.13334596540848645  OK
+v1.32 U.S., gamma 2, S - D, 1984 to 2004       independent 0.15687334961369895  paper file 0.15687334117572568  OK
+v1.32 U.S., gamma 2, S - D, 1984 to 2004: end 0 independent -0.03444169463224041  paper file -0.03314320158789624  OK
+v1.32 U.S., gamma 2, S - D, 1984 to 2004: end 1 independent 0.38015967706088527  paper file 0.3775407920297791  OK
+v1.32 U.S., gamma 2, S - D, 2005 to 2025       independent 0.03548007714989075  paper file 0.03548007338499176  OK
+v1.32 U.S., gamma 2, S - D, 2005 to 2025: end 0 independent -0.23197632171843335  paper file -0.2318262033663539  OK
+v1.32 U.S., gamma 2, S - D, 2005 to 2025: end 1 independent 0.25315609105038384  paper file 0.25396388692407346  OK
+v1.32 U.S., gamma 2, S - D, wheat              independent 0.20350439613993734  paper file 0.20350440779996665  OK
+v1.32 U.S., gamma 2, S - D, wheat: end 0       independent -0.006750964078634801  paper file -0.006915649538234615  OK
+v1.32 U.S., gamma 2, S - D, wheat: end 1       independent 0.4174032754415332  paper file 0.42058680366918066  OK
+v1.32 U.S., gamma 2, S - D, corn               independent -0.14277088310822378  paper file -0.14277089479049068  OK
+v1.32 U.S., gamma 2, S - D, corn: end 0        independent -0.5404128200206847  paper file -0.5382802862684138  OK
+v1.32 U.S., gamma 2, S - D, corn: end 1        independent 0.17382051756882216  paper file 0.17131068002872424  OK
+v1.32 U.S., gamma 2, S - D, soybeans           independent 0.22779662711367074  paper file 0.22779660883160016  OK
+v1.32 U.S., gamma 2, S - D, soybeans: end 0    independent -0.026853204678332184  paper file -0.02777742794924195  OK
+v1.32 U.S., gamma 2, S - D, soybeans: end 1    independent 0.6884364783582557  paper file 0.6759346278617006  OK
+v1.32 U.S., a month before, gamma 4, median over a harvest sale independent -0.7554280636173625  paper file -0.755428063617362  OK
+v1.32 U.S., a month before, gamma 4, median over a harvest sale: end 0 independent -2.690347445369757  paper file -2.6816322314385728  OK
+v1.32 U.S., a month before, gamma 4, median over a harvest sale: end 1 independent 1.0713037279077628  paper file 1.0724667557695724  OK
+v1.32 U.S., change of it, gamma 4, median      independent -0.38112483867277336  paper file -0.3811248386727732  OK
+v1.32 U.S., change of it, gamma 4, median: end 0 independent -0.6493011579520991  paper file -0.6476150997557618  OK
+v1.32 U.S., change of it, gamma 4, median: end 1 independent -0.11535342471321944  paper file -0.11349225308435638  OK
+v1.32 U.S., a month before, gamma 4, median over a harvest sale: money independent 1.4062289850882685  paper file 1.4062289850882688  OK
+v1.32 U.S., gamma 4, median over a harvest sale, harvest by harvest: largest difference independent 3.552713678800501e-15  paper file            0  OK
+v1.32 U.S., a month before, gamma 4, recal over a harvest sale independent 0.2918432025993128  paper file 0.2918432025993128  OK
+v1.32 U.S., a month before, gamma 4, recal over a harvest sale: end 0 independent -0.7445260684218671  paper file -0.7360287065601216  OK
+v1.32 U.S., a month before, gamma 4, recal over a harvest sale: end 1 independent 1.2846452982908896  paper file 1.2841145438356427  OK
+v1.32 U.S., change of it, gamma 4, recal       independent -0.35065756369205714  paper file -0.35065756369205703  OK
+v1.32 U.S., change of it, gamma 4, recal: end 0 independent -0.7584044956263709  paper file -0.7505181723886873  OK
+v1.32 U.S., change of it, gamma 4, recal: end 1 independent -0.03052941337180702  paper file -0.031142148325268678  OK
+v1.32 U.S., a month before, gamma 4, recal over a harvest sale: money independent 1.2112677774688998  paper file 1.2112677774688998  OK
+v1.32 U.S., gamma 4, recal over a harvest sale, harvest by harvest: largest difference independent 1.7763568394002505e-15  paper file            0  OK
+v1.32 U.S., a month before, gamma 4, pr36 over a harvest sale independent -0.09609550266424412  paper file -0.09609550266424363  OK
+v1.32 U.S., a month before, gamma 4, pr36 over a harvest sale: end 0 independent -1.6998574708410323  paper file -1.711521240571035  OK
+v1.32 U.S., a month before, gamma 4, pr36 over a harvest sale: end 1 independent 1.4300511267768408  paper file 1.4273414842291032  OK
+v1.32 U.S., change of it, gamma 4, pr36        independent -0.42766603213466886  paper file -0.4276660321346685  OK
+v1.32 U.S., change of it, gamma 4, pr36: end 0 independent -0.7879555749085332  paper file -0.7933548780657418  OK
+v1.32 U.S., change of it, gamma 4, pr36: end 1 independent -0.11358653336028923  paper file -0.11417649150972191  OK
+v1.32 U.S., a month before, gamma 4, pr36 over a harvest sale: money independent 1.4376240673685574  paper file 1.4376240673685574  OK
+v1.32 U.S., gamma 4, pr36 over a harvest sale, harvest by harvest: largest difference independent 5.329070518200751e-15  paper file            0  OK
+v1.32 U.S., a month before, gamma 4, pr over a harvest sale independent 0.005307189551630521  paper file 0.005307189551631005  OK
+v1.32 U.S., a month before, gamma 4, pr over a harvest sale: end 0 independent -1.5035489634055659  paper file -1.4930465850648902  OK
+v1.32 U.S., a month before, gamma 4, pr over a harvest sale: end 1 independent 1.2391790153409397  paper file 1.2389161290693194  OK
+v1.32 U.S., change of it, gamma 4, pr          independent -0.4545276019467905  paper file -0.45452760194679037  OK
+v1.32 U.S., change of it, gamma 4, pr: end 0   independent -0.9028205760708883  paper file -0.8902498884880463  OK
+v1.32 U.S., change of it, gamma 4, pr: end 1   independent -0.07340825883229145  paper file -0.07356524082247777  OK
+v1.32 U.S., a month before, gamma 4, pr over a harvest sale: money independent 1.1115791419701697  paper file 1.1115791419701697  OK
+v1.32 U.S., gamma 4, pr over a harvest sale, harvest by harvest: largest difference independent 5.329070518200751e-15  paper file            0  OK
+v1.32 U.S., a month before, gamma 4, one number over a harvest sale independent 0.09529092536241619  paper file 0.0952909253624167  OK
+v1.32 U.S., a month before, gamma 4, one number over a harvest sale: end 0 independent -1.314906875287343  paper file -1.29996291784517  OK
+v1.32 U.S., a month before, gamma 4, one number over a harvest sale: end 1 independent 1.2374918104047794  paper file 1.2329986435558757  OK
+v1.32 U.S., change of it, gamma 4, one number  independent -0.497502750176202  paper file -0.4975027498607209  OK
+v1.32 U.S., change of it, gamma 4, one number: end 0 independent -0.9216144500940135  paper file -0.9215118855537492  OK
+v1.32 U.S., change of it, gamma 4, one number: end 1 independent -0.12379341496349117  paper file -0.12614354353828544  OK
+v1.32 U.S., a month before, gamma 4, one number over a harvest sale: money independent 1.081892834504076  paper file 1.0818928345040764  OK
+v1.32 U.S., gamma 4, one number over a harvest sale, harvest by harvest: largest difference independent 1.026028682016289e-07  paper file            0  OK
+v1.32 U.S., a month before, gamma 4, D - M     independent 1.0472712662166752  paper file 1.0472712662166752  OK
+v1.32 U.S., a month before, gamma 4, D - M: end 0 independent 0.08426580867516115  paper file 0.08245445078029338  OK
+v1.32 U.S., a month before, gamma 4, D - M: end 1 independent 2.0714825499967855  paper file 2.0415528235239773  OK
+v1.32 U.S., change of it, gamma 4, D - M       independent 0.030467274980716278  paper file 0.03046727498071624  OK
+v1.32 U.S., change of it, gamma 4, D - M: end 0 independent -0.38740289774401054  paper file -0.38501326232831246  OK
+v1.32 U.S., change of it, gamma 4, D - M: end 1 independent 0.39455518355345864  paper file 0.396666994353615  OK
+v1.32 U.S., a month before, gamma 4, R - M     independent 0.6593325609531183  paper file 0.6593325609531183  OK
+v1.32 U.S., a month before, gamma 4, R - M: end 0 independent 0.04509557930474498  paper file 0.04229938436184701  OK
+v1.32 U.S., a month before, gamma 4, R - M: end 1 independent 1.329088783906149  paper file 1.3099389016888114  OK
+v1.32 U.S., change of it, gamma 4, R - M       independent -0.0465411934618955  paper file -0.04654119346189533  OK
+v1.32 U.S., change of it, gamma 4, R - M: end 0 independent -0.3891324518786351  paper file -0.3878158963517617  OK
+v1.32 U.S., change of it, gamma 4, R - M: end 1 independent 0.2610229094300494  paper file 0.2603816123129209  OK
+v1.32 U.S., a month before, gamma 4, A - M     independent 0.760735253168993  paper file 0.7607352531689928  OK
+v1.32 U.S., a month before, gamma 4, A - M: end 0 independent -0.035243557087882606  paper file -0.035480908961854164  OK
+v1.32 U.S., a month before, gamma 4, A - M: end 1 independent 1.557350851329575  paper file 1.5568078687177023  OK
+v1.32 U.S., change of it, gamma 4, A - M       independent -0.07340276327401717  paper file -0.07340276327401715  OK
+v1.32 U.S., change of it, gamma 4, A - M: end 0 independent -0.46348219727821904  paper file -0.4567372817341094  OK
+v1.32 U.S., change of it, gamma 4, A - M: end 1 independent 0.3101421329903577  paper file 0.31090318295032693  OK
+v1.32 U.S., a month before, gamma 4, S - M     independent 0.8507189889797788  paper file 0.8507189889797786  OK
+v1.32 U.S., a month before, gamma 4, S - M: end 0 independent -0.04767571686203742  paper file -0.04513441111659389  OK
+v1.32 U.S., a month before, gamma 4, S - M: end 1 independent 1.7195283530243115  paper file 1.7236735168909287  OK
+v1.32 U.S., change of it, gamma 4, S - M       independent -0.11637791150342858  paper file -0.11637791118794771  OK
+v1.32 U.S., change of it, gamma 4, S - M: end 0 independent -0.5495782602880018  paper file -0.5497330073330895  OK
+v1.32 U.S., change of it, gamma 4, S - M: end 1 independent 0.2475570267563501  paper file 0.248316323607691  OK
+v1.32 U.S., a month before, gamma 4, R - D     independent -0.3879387052635569  paper file -0.3879387052635566  OK
+v1.32 U.S., a month before, gamma 4, R - D: end 0 independent -1.1633309459503622  paper file -1.1604518298370352  OK
+v1.32 U.S., a month before, gamma 4, R - D: end 1 independent 0.29924225545573285  paper file 0.2973255502875134  OK
+v1.32 U.S., change of it, gamma 4, R - D       independent -0.07700846844261172  paper file -0.0770084684426116  OK
+v1.32 U.S., change of it, gamma 4, R - D: end 0 independent -0.4414798180538439  paper file -0.433642991399299  OK
+v1.32 U.S., change of it, gamma 4, R - D: end 1 independent 0.24840778743116798  paper file 0.24698001111913573  OK
+v1.32 U.S., a month before, gamma 4, A - D     independent -0.2865360130476822  paper file -0.2865360130476823  OK
+v1.32 U.S., a month before, gamma 4, A - D: end 0 independent -0.8995148252449578  paper file -0.9033857557253405  OK
+v1.32 U.S., a month before, gamma 4, A - D: end 1 independent 0.14852150654609897  paper file 0.14936508223398598  OK
+v1.32 U.S., change of it, gamma 4, A - D       independent -0.10387003825473336  paper file -0.1038700382547334  OK
+v1.32 U.S., change of it, gamma 4, A - D: end 0 independent -0.37446071493397093  paper file -0.37123932279790994  OK
+v1.32 U.S., change of it, gamma 4, A - D: end 1 independent 0.17965657608517716  paper file 0.17823050298851045  OK
+v1.32 U.S., gamma 4, A - D: harvest farthest from the mean independent         2008  paper file         2008  OK
+v1.32 U.S., gamma 4, A - D without it          independent 0.07441655348286313  paper file 0.07441655348286313  OK
+v1.32 U.S., gamma 4, A - D without it: end 0   independent -0.20337496689069146  paper file -0.2028937369753742  OK
+v1.32 U.S., gamma 4, A - D without it: end 1   independent 0.361236321712074  paper file 0.36172964621647435  OK
+v1.32 U.S., gamma 4, A - D: lowest mean without one harvest independent -0.2558897123451252  paper file -0.2558897123451253  OK
+v1.32 U.S., gamma 4, A - D: highest mean without one harvest independent 0.07441655348286313  paper file 0.07441655348286312  OK
+v1.32 U.S., gamma 4, A - D, 1984 to 2004       independent 0.05891808895501559  paper file 0.05891808895501559  OK
+v1.32 U.S., gamma 4, A - D, 1984 to 2004: end 0 independent -0.4058356851725417  paper file -0.40651382527157376  OK
+v1.32 U.S., gamma 4, A - D, 1984 to 2004: end 1 independent 0.48414873716275714  paper file 0.4849444567585445  OK
+v1.32 U.S., gamma 4, A - D, 2005 to 2025       independent -0.42425003854091337  paper file -0.42425003854091353  OK
+v1.32 U.S., gamma 4, A - D, 2005 to 2025: end 0 independent -2.2493691414924064  paper file -2.23934172228117  OK
+v1.32 U.S., gamma 4, A - D, 2005 to 2025: end 1 independent 0.3874451327264853  paper file 0.3870006197470299  OK
+v1.32 U.S., gamma 4, A - D, wheat              independent -0.616391827827338  paper file -0.616391827827338  OK
+v1.32 U.S., gamma 4, A - D, wheat: end 0       independent -4.466129159567007  paper file -4.4769883669483646  OK
+v1.32 U.S., gamma 4, A - D, wheat: end 1       independent 0.33373595380526433  paper file 0.33191086868853986  OK
+v1.32 U.S., gamma 4, A - D, corn               independent -0.10573761285832463  paper file -0.10573761285832461  OK
+v1.32 U.S., gamma 4, A - D, corn: end 0        independent -0.5287863574637636  paper file -0.5263030978628945  OK
+v1.32 U.S., gamma 4, A - D, corn: end 1        independent 0.3441059396435423  paper file 0.3530845028871089  OK
+v1.32 U.S., gamma 4, A - D, soybeans           independent 0.17413151630681611  paper file 0.17413151630681611  OK
+v1.32 U.S., gamma 4, A - D, soybeans: end 0    independent -0.34859782959057084  paper file -0.349602178877985  OK
+v1.32 U.S., gamma 4, A - D, soybeans: end 1    independent 0.7670371999166801  paper file 0.7646028335588053  OK
+v1.32 U.S., a month before, gamma 4, S - D     independent -0.19655227723689658  paper file -0.19655227723689642  OK
+v1.32 U.S., a month before, gamma 4, S - D: end 0 independent -0.6305788698146809  paper file -0.6290798569190558  OK
+v1.32 U.S., a month before, gamma 4, S - D: end 1 independent 0.13429430349349558  paper file 0.13372962451428702  OK
+v1.32 U.S., change of it, gamma 4, S - D       independent -0.14684518648414485  paper file -0.14684518616866393  OK
+v1.32 U.S., change of it, gamma 4, S - D: end 0 independent -0.3737484910563005  paper file -0.37357487501335385  OK
+v1.32 U.S., change of it, gamma 4, S - D: end 1 independent 0.09667270763611338  paper file 0.09637131545725189  OK
+v1.32 U.S., gamma 4, S - D: harvest farthest from the mean independent         2008  paper file         2008  OK
+v1.32 U.S., gamma 4, S - D without it          independent 0.07857241635513017  paper file 0.07857241459393988  OK
+v1.32 U.S., gamma 4, S - D without it: end 0   independent -0.10962542848896385  paper file -0.11454479829750164  OK
+v1.32 U.S., gamma 4, S - D without it: end 1   independent 0.2420450474959529  paper file 0.2425852809937926  OK
+v1.32 U.S., gamma 4, S - D: lowest mean without one harvest independent -0.08168112605609153  paper file -0.08168112529276787  OK
+v1.32 U.S., gamma 4, S - D: highest mean without one harvest independent 0.07857241635513017  paper file 0.07857241459393986  OK
+v1.32 U.S., gamma 4, S - D, 1984 to 2004       independent 0.11592973787881597  paper file 0.11592973204169542  OK
+v1.32 U.S., gamma 4, S - D, 1984 to 2004: end 0 independent -0.024112078420439026  paper file -0.02494246033886184  OK
+v1.32 U.S., gamma 4, S - D, 1984 to 2004: end 1 independent 0.25560948166541514  paper file 0.2548363471667287  OK
+v1.32 U.S., gamma 4, S - D, 2005 to 2025       independent -0.21534391938431938  paper file -0.21534391417816034  OK
+v1.32 U.S., gamma 4, S - D, 2005 to 2025: end 0 independent -1.169244959679972  paper file -1.1592981732278052  OK
+v1.32 U.S., gamma 4, S - D, 2005 to 2025: end 1 independent 0.2866800436245425  paper file 0.2863238234684367  OK
+v1.32 U.S., gamma 4, S - D, wheat              independent -0.27820959151579483  paper file -0.2782095749159341  OK
+v1.32 U.S., gamma 4, S - D, wheat: end 0       independent -1.5431723209537038  paper file -1.5588910761490737  OK
+v1.32 U.S., gamma 4, S - D, wheat: end 1       independent 0.3197316450520524  paper file 0.3177568681472294  OK
+v1.32 U.S., gamma 4, S - D, corn               independent -0.008202049481929005  paper file -0.008202052153851997  OK
+v1.32 U.S., gamma 4, S - D, corn: end 0        independent -0.31315569904687196  paper file -0.31103063379006407  OK
+v1.32 U.S., gamma 4, S - D, corn: end 1        independent 0.23847930402529594  paper file 0.23977155353736007  OK
+v1.32 U.S., gamma 4, S - D, soybeans           independent 0.1372903687394689  paper file 0.13729035386508878  OK
+v1.32 U.S., gamma 4, S - D, soybeans: end 0    independent -0.11810792133399628  paper file -0.11673064209290221  OK
+v1.32 U.S., gamma 4, S - D, soybeans: end 1    independent 0.3897715453828209  paper file 0.39068498151639736  OK
+v1.32 U.S., advice of gamma 4 minus advice of gamma 2, valued at 4 independent 0.6110044653973739  paper file 0.611004465397374  OK
+v1.32 U.S., advice of gamma 4 minus advice of gamma 2, valued at 4: end 0 independent 0.01880884745571156  paper file 0.02157056085939005  OK
+v1.32 U.S., advice of gamma 4 minus advice of gamma 2, valued at 4: end 1 independent 1.4700888725566559  paper file 1.4760118860228673  OK
+v1.32 U.S., the same: harvest farthest from the mean independent         2008  paper file         2008  OK
+v1.32 U.S., the same without it                independent 0.3316203567252029  paper file 0.3316203567252029  OK
+v1.32 U.S., the same without it: end 0         independent -0.06776625929586305  paper file -0.07283691488953709  OK
+v1.32 U.S., the same without it: end 1         independent 0.732730352268992  paper file 0.7313204764321909  OK
 
-ALL MATCH (9944/9944)
+ALL MATCH (10389/10389)
 
 ==> unit tests
-.....................................................................    [100%]
+.......................................................................  [100%]
 =============================== warnings summary ===============================
 tests/test_us.py::test_no_look_ahead
 tests/test_us.py::test_no_look_ahead
-  /usr/local/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=26561) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  /usr/local/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=25064) is multi-threaded, use of fork() may lead to deadlocks in the child.
     self.pid = os.fork()
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-69 passed, 2 warnings in 76.35s (0:01:16)
+71 passed, 2 warnings in 89.79s (0:01:29)
 exit 0
