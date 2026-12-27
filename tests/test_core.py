@@ -594,6 +594,55 @@ def test_with_a_certain_price_the_earlier_decision_is_the_same():
         assert all((T.sales(w, g)[0] == month).all() and (T.lagged(w, g)[0] == month).all() for w in ('median', 'recal', 'one number') for g in (1, 2, 4))
 
 
+def test_a_risk_aversion_without_any_difference_does_not_count():
+    """v1.33: at gamma 1 the discount rule is the median itself; differences that are only rounding (1e-8) have the t value zero and change no p-value."""
+    import utility_value as UV
+    d = np.random.default_rng(14).normal(0.4, 1, 10); J = UV.joint(np.column_stack([1e-8 * np.arange(10), d, 2 * d])); assert J['t'][0] == 0 and J['p, average'] == pytest.approx(DV.signflip_p(d))
+
+
+def test_the_share_sold_now_is_the_best_of_all_shares_and_months():
+    """v1.33: the farmer who sells in parts finds what a search over every share and every later month finds."""
+    import value_split as VS
+    r = np.random.default_rng(21); n = 40; A, w, now, later = r.uniform(0, 0.5, n), r.uniform(0.2, 1, n), r.uniform(0.9, 1.1, n), np.exp(r.normal(0.02, 0.15, (n, 3, 50)))
+    for g in (1, 2, 4):
+        share = VS.choose(A, w, now, later, g, None)
+        for i in range(n):
+            value = {t: max(float(np.mean(VS.UV.util(A[i] + w[i] * (t / 10 * now[i] + (1 - t / 10) * later[i, j]), g))) for j in range(3)) for t in range(11)}
+            assert value[round(10 * share[i])] >= max(value.values()) - 1e-10
+        lots = VS.choose(A, np.full(n, 0.75), now, later, g, 4); assert np.allclose(3 * lots, np.rint(3 * lots))                          # three of four lots are left: thirds of what remains
+
+
+def test_the_parts_of_the_gain_add_up():
+    """v1.33: diversification, size and shape add up to the gain; what the farmers store is what they do not sell; the normal distribution of the same size has that size."""
+    import value_split as VS
+    UV, S = small_study(13, n=30, spread=0.12); T = {(w, g): VS.in_parts(S, w, g) for w in VS.WAYS for g in UV.GAMMAS}; vm = S.sales('median', 2)[1]; J = VS.split(S, vm, {k: t[0] for k, t in T.items()}, False)
+    for g in UV.GAMMAS:
+        o = {k: J['gamma'][str(g)][k]['sure']['mean'] for k in VS.PARTS}; over = {k: v['sure']['mean'] for k, v in J['gamma'][str(g)]['over a harvest sale'].items()}
+        assert o['total'] == pytest.approx(o['diversification'] + o['magnitude'] + o['shape']) == pytest.approx(over['D'] - over['M']) and o['information'] == pytest.approx(o['magnitude'] + o['shape']) == pytest.approx(o['magnitude from past errors'] + o['distribution over past errors'])
+        U = S.annual(UV.util(vm, g)); assert VS.contributions(U, g).mean() == pytest.approx(UV.inverse(U.mean(), g)); v, count, first, stored = T['recal', g]; assert (count >= 1).all() and ((first > 1 - 1e-9) == (stored < 1e-9)).all()
+    assert np.allclose(VS.z_same(S, 'own size').std(2), VS.z_same(S, 'recal').std(2)) and np.allclose(VS.z_same(S, 'own size').mean(2), S.q['raw'][:, :, 9])
+
+
+def test_a_certain_forecast_is_sold_in_one_go():
+    """v1.33: without risk in the forecast the farmers who may sell in parts do what the median says, in both cases of timing."""
+    import value_split as VS
+    UV, S = small_study(15, n=24); S.q = {w: np.repeat(q[:, :, 9:10], 19, axis=2) for w, q in S.q.items()}; S.s2 = 0 * S.s2; h = UV.JL - UV.KL + 1
+    S.lag, S.lag_s2 = {w: np.tile(np.random.default_rng(16).normal(0, 0.05, (24, 44, 1)), (1, 1, 19)) for w in ('raw', 'recal')}, np.zeros((24, 44)); S.lag['recal'] = S.lag['raw']; assert len(h) == 44
+    for w in VS.WAYS:
+        for g in (1, 2, 4):
+            for before in (False, True):
+                v, count, *_ = VS.in_parts(S, w, g, before); assert (count == 1).all() and np.allclose(v, (S.lagged('median', 2) if before else S.sales('median', 2))[1]), (w, g, before)
+
+
+def test_this_month_and_a_later_month_are_linked_as_in_a_random_walk():
+    """v1.33: for a decision a month before the sale the two prices have the spreads of their own forecasts and the correlation 1 over the square root of h."""
+    import value_split as VS
+    UV, S = small_study(17, n=3); S.lag = {w: np.zeros((3, 44, 19)) for w in ('raw', 'recal')}; h = UV.JL - UV.KL + 1; S.lag_s2 = np.tile(0.01 * h, (3, 1)).astype(float); now, later = VS.z_before(S, 'size', 0, VS.WALK)
+    assert np.allclose(now.std(1), 0.1, rtol=0.03) and later.shape == (3, 8, VS.SIDE ** 2)
+    for j in range(8):
+        assert later[0, j].std() == pytest.approx(0.1 * np.sqrt(j + 2), rel=0.03) and np.corrcoef(now[0], later[0, j])[0, 1] == pytest.approx((j + 2) ** -0.5, abs=0.01)
+
+
 def test_a_missing_file_of_the_us_test_is_an_error():
     sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'external_us'))
     import check_trail as CT

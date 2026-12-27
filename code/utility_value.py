@@ -101,6 +101,7 @@ class Study:
         return self.pick(u(self.now[:, :8], g) >= best)
 
     def sales(self, way, g):
+        way = 'median' if way == 'one number' and g == 1 else way                   # at gamma 1 the discount rule is the median itself (v1.33)
         return self.known[way, g] if (way, g) in self.known else self.monthly(self.waiting(self.z(way, g)), g)
 
     def lagged(self, way, g):
@@ -143,8 +144,9 @@ def without(d, years, combined):
 
 
 def joint(D):
-    """One test over the whole range of gamma. D: harvests x gammas, yearly differences. The t statistic of each gamma, averaged (and the largest); the signs of whole harvests change together."""
-    n = len(D); S = PT.flips(n); q = (D ** 2).sum(0); m = (S @ D) / n; t = m / np.sqrt(np.maximum(q - n * m ** 2, 1e-300) / (n - 1) / n); o = t[0]
+    """One test over the whole range of gamma. D: harvests x gammas, yearly differences. The t statistic of each gamma, averaged (and the largest); the signs of whole harvests change together.
+    A gamma at which every difference is zero (up to the rounding of the stored sales) has the t value zero (v1.33)."""
+    D = np.where(np.abs(D).max(0) < 1e-6, 0.0, D); n = len(D); S = PT.flips(n); q = (D ** 2).sum(0); m = (S @ D) / n; t = m / np.sqrt(np.maximum(q - n * m ** 2, 1e-300) / (n - 1) / n); o = t[0]
     return {'t': [float(x) for x in o], 'average': float(o.mean()), 'p, average': float((t.mean(1) >= o.mean() - TOL).mean()), 'largest': float(o.max()), 'p, largest': float((t.max(1) >= o.max() - TOL).mean())}
 
 
