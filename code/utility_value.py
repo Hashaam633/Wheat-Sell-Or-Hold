@@ -1,19 +1,21 @@
 """
-Exploratory (added in v1.30; defined in docs/analysis_spec_v1.30.md before it was run; a review had already shown the main numbers): what is the
-advice worth to the farmer who decides?
+Exploratory (added in v1.30, with additions in v1.31; defined in docs/analysis_spec_v1.30.md and docs/analysis_spec_v1.31.md before it was run; reviews had already
+shown the main numbers): what is the advice worth to the farmer who decides?
 
 The paper's farmers dislike risk: they decide by expected utility. Its main comparisons, planned and registered, count the average money that a sale
 brings. Here a farmer with risk aversion gamma decides by the monthly rule and is scored by the same utility: the mean of u(V), with V the value of the
 sale relative to a sale at harvest and u(V) = (V^(1 - gamma) - 1) / (1 - gamma), log V for gamma 1. Differences are multiplied by 100: u has slope one at
 V = 1, so a hundredth of utility is worth about one point of the harvest price.
 
-  ways        M the median treated as certain; D the recalibrated distribution (recal); R the median plus the errors of the last 36 months (pr36); raw the
-              distribution as issued; S one number: median x exp(-(gamma - 1) s2 / 2), treated as certain, with s2 the variance of those errors
+  ways        M the median treated as certain; D the recalibrated distribution (recal); R the median plus the errors of the last 36 months (pr36); A the median
+              plus all past errors (pr); raw the distribution as issued; S one number: median x exp(-(gamma - 1) s2 / 2), treated as certain, with s2 the variance of those errors
   yardsticks  utility and money (mean of V), for gamma 1 to 5; one test over all five; spread of the sale values; benchmarks without a forecast
   spread      the spread of the distribution as issued, multiplied by 0 to 3
   noise       D against D with all quantiles shifted by a random number for each place and month
   option      a rule that knows that it may decide again next month: a random walk through the forecast's own quantiles, solved backward on a grid
-  after a third review (part 7 of the file named above): sure amounts with samples of whole harvests, the choice of a month apart from its value, the gain at
+  plans       sales that are spread over the harvest year without a forecast, a whole family of them (v1.31)
+  wealth      the same farmer if the crop is only a part of his wealth (v1.31)
+  after a third review (part 7 of the first file named above): sure amounts with samples of whole harvests, the choice of a month apart from its value, the gain at
               gamma 4 minus the gain at gamma 2, the planned grid with gamma 0, one place at a time, the discount against the distribution, every gain without one harvest
 The functions are also used by external_us/us_utility.py. Nothing is fitted and no price is downloaded.
 Outputs: results/utility_value.json, results/utility_value_sales.csv
@@ -37,9 +39,11 @@ K0, J0 = np.array([k for k, _ in PAIR]), np.array([j for _, j in PAIR])
 LAGGED = [(k, j) for k in range(8) for j in range(k, 9)]                         # decision at the start of month k on the forecast of month k - 1
 KL, JL = np.array([k for k, _ in LAGGED]), np.array([j for _, j in LAGGED])
 CONTRASTS = {'D - M': ('recal', 'median'), 'R - M': ('pr36', 'median'), 'R - D': ('pr36', 'recal'), 'raw - M': ('raw', 'median'),
-             'S - M': ('one number', 'median'), 'S - D': ('one number', 'recal'), 'S - R': ('one number', 'pr36')}
+             'S - M': ('one number', 'median'), 'S - D': ('one number', 'recal'), 'S - R': ('one number', 'pr36'),
+             'A - M': ('pr', 'median'), 'A - D': ('pr', 'recal'), 'R - A': ('pr36', 'pr')}
 TOL = 1e-9
 SAMPLES, CHOSEN = 50000, (1, 2, 4)
+RHO, PART = (2, 4, 6), (1, 0.5, 0.25)                                           # risk aversion over wealth, share of the crop in wealth
 
 
 def util(v, g):
@@ -90,10 +94,10 @@ class Study:
         k = np.where(sell.any(1), sell.argmax(1), 8)
         return k, self.now[np.arange(len(k)), k]
 
-    def monthly(self, X, g):
+    def monthly(self, X, g, u=util):
         """Rule B: sell in the first month in which selling is worth at least as much as the best later month."""
-        w = util(X, g).mean(2); best = np.column_stack([w[:, K0 == k].max(1) for k in range(8)])
-        return self.pick(util(self.now[:, :8], g) >= best)
+        w = u(X, g).mean(2); best = np.column_stack([w[:, K0 == k].max(1) for k in range(8)])
+        return self.pick(u(self.now[:, :8], g) >= best)
 
     def sales(self, way, g):
         return self.known[way, g] if (way, g) in self.known else self.monthly(self.waiting(self.z(way, g)), g)
@@ -179,12 +183,34 @@ def third(S, sold, combined):
     y = np.array([S.annual(100 * (zero['recal'][1] - zero['median'][1]))] + [gain(g, g) for g in grid[1:]])
     J['planned grid'] = {'gamma 0': line(y[0], S.years, combined), 'slope over gamma 0, 1, 2, 4': line(x @ y / (x @ x), S.years, combined)}
     at = S.index.assign(i=np.arange(len(S.r))).groupby(['group', 'place']).i.apply(np.array); ce = lambda w, g: at.apply(lambda i: 100 * inverse(util(sold[w, g][1][i], g).mean(), g)).groupby('group').mean().mean()
-    J['one place at a time'] = {str(g): {lab: float(ce(a, g) - ce(b, g)) for lab, (a, b) in CONTRASTS.items() if lab in ('D - M', 'R - M', 'S - M')} for g in CHOSEN}
+    J['one place at a time'] = {str(g): {lab: float(ce(a, g) - ce(b, g)) for lab, (a, b) in CONTRASTS.items() if lab in ('D - M', 'R - M', 'S - M', 'A - M')} for g in CHOSEN}
     y = {g: gain(g, g) for g in GAMMAS}; i = int(np.argmax(np.abs(y[4] - y[4].mean()))); J['D - M without the harvest that matters most at gamma 4'] = {'harvest': int(S.years[i]), **{str(g): float(np.delete(y[g], i).mean()) for g in GAMMAS}}
     J['discount against distribution'] = {}
     for g in GAMMAS:
         (ka, va), (kb, vb) = sold['one number', g], sold['recal', g]; share, size = gross(S, ka, kb, va, vb)
         J['discount against distribution'][str(g)] = {'sales in different months': int((ka != kb).sum()), 'different, percent': share, 'gross': size, 'distance when different': 100 * size / share if share else 0.0, 'net': 100 * float((S.w * (va - vb)).sum())}
+    return J
+
+
+def spread_sales(S, sold, combined):
+    """Plans without a forecast that spread the sale over the harvest year (part 2 of docs/analysis_spec_v1.31.md): each plan over a sale at harvest, and every way over the plan."""
+    v = S.now; best = v[np.arange(len(v)), S.fixed]; both = lambda x, y, g: {'utility': line(S.annual(100 * (util(x, g) - util(y, g))), S.years, combined), 'money': line(S.annual(100 * (x - y)), S.years, combined)}
+    plans = {f'equal parts in the first {n} months': v[:, :n].mean(1) for n in range(2, 10)}
+    plans |= {'thirds in months 1, 5 and 9': v[:, [0, 4, 8]].mean(1), 'halves in months 1 and 5': v[:, [0, 4]].mean(1), 'halves in months 1 and 9': v[:, [0, 8]].mean(1), 'best past month': best, 'halves at harvest and in the best past month': (v[:, 0] + best) / 2}
+    one = np.ones(len(v)); assert np.abs(v[:, 0] - one).max() < TOL
+    return {str(g): {name: {'worst fifth': tails(S, p)['worst fifth'], 'over a harvest sale': both(p, one, g), **{f'{w} over it': both(sold[w, g][1], p, g) for w in ('median', 'recal', 'pr36', 'pr', 'one number')}} for name, p in plans.items()} for g in GAMMAS}
+
+
+def part_of_wealth(S, sold, combined):
+    """The crop is a share s of the farmer's wealth at harvest; rho is his risk aversion over wealth (part 3 of docs/analysis_spec_v1.31.md). First-order rule: like gamma = rho s over the sale alone."""
+    J = {}
+    for rho in RHO:
+        J[str(rho)] = {}
+        for s in PART:
+            u = lambda v, g, s=s: util(1 - s + s * np.maximum(v, 1e-6), g) / s; T = {w: S.monthly(S.waiting(S.z(w, rho)), rho, u) for w in ('median', 'recal', 'pr36', 'pr')}; Y = {w: 100 * u(T[w][1], rho) for w in T}
+            if s == 1 and rho in GAMMAS:
+                assert max((T[w][0] != sold[w, rho][0]).sum() for w in T) <= 1
+            J[str(rho)][f'{s:g}'] = {'rho times s': rho * s, **{lab: line(S.annual(Y[a] - Y['median']), S.years, combined) for lab, a in (('D - M', 'recal'), ('R - M', 'pr36'), ('A - M', 'pr'))}, 'D over a sale at harvest': line(S.annual(Y['recal']), S.years, combined)}
     return J
 
 
@@ -220,7 +246,7 @@ def analyse(S, combined):
     half = S.years >= (2005 if len(S.years) > 20 else 2024); J['parts'] = {}
     for g in (2, 4):
         o = J['parts'][str(g)] = {}
-        for lab in ('D - M', 'R - M', 'R - D', 'S - M'):
+        for lab in ('D - M', 'R - M', 'R - D', 'S - M', 'A - M'):
             a, b = CONTRASTS[lab]; x = U[a, g] - U[b, g]; y = S.annual(x); q = o[lab] = {'by harvest': {int(s): float(v) for s, v in zip(S.years, y)}}
             q['without the harvest farthest from the mean'] = without(y, S.years, combined); la, lb = S.lagged(a, g), S.lagged(b, g); q['a month before the sale'] = line(S.annual(100 * (util(la[1], g) - util(lb[1], g))), S.years, combined)
             if len(S.years) > 20:
@@ -251,6 +277,7 @@ def analyse(S, combined):
         for lab, w in (('D - M', 'recal'), ('R - M', 'pr36')):
             J['option'][str(g)][lab] = {'utility': line(S.annual(100 * util(T[w][1], g) - U['median', g]), S.years, combined), 'money': line(S.annual(100 * (T[w][1] - sold['median', g][1])), S.years, combined)}
     J.update(third(S, sold, combined))
+    J['plans that spread the sale'] = spread_sales(S, sold, combined); J['the crop as a part of wealth'] = part_of_wealth(S, sold, combined)
     rows = pd.concat([S.index[['group', 'place', 'season']].assign(gamma=g, way=w, k=sold[w, g][0], V=sold[w, g][1]) for (w, g) in sold], ignore_index=True)
     return J, rows
 
@@ -284,7 +311,7 @@ def pakistan():
     cells = [(u, s) for s in range(2013, 2026) for u in sorted(DV.PRIMARY) if all((u, P(s) + k, j - k) in Q['raw'] for k, j in PAIR)]; assert len(cells) == 60
     R = np.array([[price[(u, P(s) + k)] / price[(u, P(s))] for k in range(9)] for u, s in cells]); r = np.array([float(pol[P(s)]) + CREDIT for _, s in cells])
     q = {w: np.array([[Q[w][(u, P(s) + k, j - k)] for k, j in PAIR] for u, s in cells]) for w in Q}; s2 = np.array([[var[(j - k, P(s) + k)] for k, j in PAIR] for u, s in cells])
-    lag = {w: np.array([[Q[w][(u, P(s) + k - 1, j - k + 1)] for k, j in LAGGED] for u, s in cells]) for w in ('raw', 'recal', 'pr36')}; ls2 = np.array([[var[(j - k + 1, P(s) + k - 1)] for k, j in LAGGED] for u, s in cells])
+    lag = {w: np.array([[Q[w][(u, P(s) + k - 1, j - k + 1)] for k, j in LAGGED] for u, s in cells]) for w in ('raw', 'recal', 'pr36', 'pr')}; ls2 = np.array([[var[(j - k + 1, P(s) + k - 1)] for k, j in LAGGED] for u, s in cells])
     past = {}
     for u in DV.PRIMARY:
         for s in range(2006, 2026):
@@ -309,6 +336,9 @@ def show(J):
     print('spread:', {c: {g: f"{x['mean']:+.2f}" for g, x in o.items()} for c, o in J['spread'].items()}); print('normal score gains:', {k: round(v, 1) for k, v in J['score of a normal distribution over its median, percent better'].items()})
     print('noise:', {k: (round(v['different, percent'], 1), round(v['gross'], 2)) for k, v in J['noise'].items()})
     print('recent errors in the harvest month:', {k: [round(x, 1) for x in v] for k, v in J['recent errors in the harvest month'].items()})
+    for g in ('2', '4'):
+        print(f'plans that spread the sale, gamma {g} (over a harvest sale; D, A and R over the plan):'); [print(f"  {n:46s} {f(q['over a harvest sale']['utility'])}   {f(q['recal over it']['utility'])}   {f(q['pr over it']['utility'])}   {f(q['pr36 over it']['utility'])}") for n, q in J['plans that spread the sale'][g].items()]
+    print('the crop as a part of wealth, D - M:', {f"{r}, {s}": f(o['D - M']) for r, q in J['the crop as a part of wealth'].items() for s, o in q.items()})
     print('option:', {g: {k: (v if k == 'same month' else f(v['utility'])) for k, v in o.items()} for g, o in J['option'].items()})
 
 
