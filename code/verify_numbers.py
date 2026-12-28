@@ -14,6 +14,16 @@ for _f in ('colab_forecasts.csv.gz', 'scored_rows.csv.gz', 'decision_quantiles.c
     if not os.path.exists(B + _f): raise SystemExit(f'results/{_f} is missing. Run code/ingest_colab.py and then code/score_benchmark.py first (one minute), or the whole run_all.sh.')
 N = json.load(open(B + 'paper_numbers.json'))
 ok_all = []
+left_out = []                                                  # intervals that a function below does not compare, by name (v1.34: counted, so that nothing is left out in silence)
+
+
+def nothing(name, y, o, key, whole=True):
+    """True if there is no interval to compute: all differences are zero (then the paper's interval must be zero as well) or the method needs all 13 harvests (counted in left_out)."""
+    if not any(y):
+        for i_ in (0, 1): chk(f'{name}: end {i_}, no difference in any harvest', 0.0, o[key][i_], tol=1e-9)
+        return True
+    if not whole: left_out.append(name)
+    return not whole
 
 
 def chk(name, mine, paper, tol=1e-3):
@@ -1750,6 +1760,7 @@ for land, (J30, D30, yr) in K30.items():
                 if land == 'Pakistan': ends = SCM.interval(y30[(lab, g)]); key_, tol_ = 'ci90', 3e-3
                 else: e1, e2 = CU_.intervals(y30[(lab, g)]); ends = [min(e1[0], e2[0]), max(e1[1], e2[1])]; key_, tol_ = 'wide90', 0.03 + 0.03 * abs(t['utility'][lab]['wide90'][1])
                 for i_ in (0, 1): chk(f'v1.30 {land}, gamma {g}, {lab}: end {i_}', ends[i_], t['utility'][lab][key_][i_], tol=tol_)
+            else: nothing(f'v1.30 {land}, gamma {g}, {lab}', y30[(lab, g)], t['utility'][lab], 'ci90' if land == 'Pakistan' else 'wide90')
             q_ = sum(y30[(lab, g)]); n_ = len(x); two = [(q_ - x[i_] - x[j_]) / (n_ - 2) for i_ in range(n_) for j_ in range(i_)]; chk(f'v1.30 {land}, gamma {g}, {lab}: lowest mean without two harvests', min(two), t['utility'][lab]['without two harvests'][0], tol=1e-4); chk(f'v1.30 {land}, gamma {g}, {lab}: highest', max(two), t['utility'][lab]['without two harvests'][1], tol=1e-4)
         for w in ('median', 'recal', 'pr36', 'raw', 'one number'):
             tl, sd = tail30(D30[(w, g)], wPK if land == 'Pakistan' else wUS); chk(f'v1.30 {land}, gamma {g}, {w}: worst fifth', tl, t['tails'][w]['worst fifth'], tol=1e-4); chk(f'v1.30 {land}, gamma {g}, {w}: standard deviation', sd, t['tails'][w]['sd'], tol=1e-4)
@@ -1860,7 +1871,7 @@ for g in (1, 2, 4): a = ur_[('ens', 'B', 'base', str(g), 'pr')]; far31 += sum(ke
 chk('v1.31 U.S., all past errors: sales that are not the registered ones', far31, 0, tol=0.5); chk('v1.31 U.S., all past errors, gamma 3 and 5: sale months that differ between the two programs, of 3,536', sum(us30('pr', k, g)[0] != keptU[('pr', g)][k][0] for g in (3, 5) for k in keptU[('pr', g)]), 0, tol=1.5)
 def ends31(land, y, o, what):                                                     # mean and both ends of the interval
     y = [0.0 if abs(v) < 1e-9 else v for v in y]; chk(f'v1.31 {land}, {what}', mv(y), o['mean'], tol=1e-4)
-    if not any(y) or (land == 'Pakistan' and len(y) != 13): return            # the second program's sign patterns are made for 13 harvests
+    if nothing(f'v1.31 {land}, {what}', y, o, 'ci90' if land == 'Pakistan' else 'wide90', land != 'Pakistan' or len(y) == 13): return            # the second program's sign patterns are made for 13 harvests
     if land == 'Pakistan': ends, key_, tol_ = SCM.interval(y), 'ci90', 3e-3
     else: e1, e2 = CU_.intervals(y); ends, key_, tol_ = [min(e1[0], e2[0]), max(e1[1], e2[1])], 'wide90', 0.03 + 0.03 * abs(o['wide90'][1])
     for i_ in (0, 1): chk(f'v1.31 {land}, {what}: end {i_}', ends[i_], o[key_][i_], tol=tol_)
@@ -1944,7 +1955,7 @@ L32 = {'Pakistan': {(w, g): {c: pk32(w, *c, g) for c in cells} for w in W32 for 
 chk('v1.32 U.S., a month before, gamma 2: sales that are not the registered ones, of 5,304', sum(L32['U.S.'][(w, 2)][k][0] != v[1] or abs(L32['U.S.'][(w, 2)][k][1] - v[0]) > 1e-7 for w in ('median', 'recal', 'pr36') for k, v in ur_[('ens', 'B', 'lag', '2', w)].items()), 0, tol=0.5)
 def ends32(land, y, o, what):                                                     # mean and both ends of the interval
     y = [0.0 if abs(v) < 1e-9 else v for v in y]; chk(f'v1.32 {land}, {what}', mv(y), o['mean'], tol=1e-4)
-    if not any(y) or (land == 'Pakistan' and len(y) != 13): return
+    if nothing(f'v1.32 {land}, {what}', y, o, 'ci90' if land == 'Pakistan' else 'wide90', land != 'Pakistan' or len(y) == 13): return
     if land == 'Pakistan': ends, key_, tol_ = SCM.interval(y), 'ci90', 3e-3
     else: e1, e2 = CU_.intervals(y); ends, key_, tol_ = [min(e1[0], e2[0]), max(e1[1], e2[1])], 'wide90', 0.03 + 0.03 * abs(o['wide90'][1])
     for i_ in (0, 1): chk(f'v1.32 {land}, {what}: end {i_}', ends[i_], o[key_][i_], tol=tol_)
@@ -2036,11 +2047,11 @@ def quick33(x):                                                                 
     B_ = x[I_]; m_ = B_.mean(1); sb = np30.sqrt(np30.maximum(((B_ - m_[:, None]) ** 2).sum(1) / (n - 1) / n, 0.0)); se = x.std(ddof=1) / math.sqrt(n); t_ = (m_[sb > 0] - x.mean()) / sb[sb > 0]; a_, b_ = np30.quantile(t_, (0.05, 0.95))
     return min(lo[0], x.mean() - b_ * se), max(hi[1], x.mean() - a_ * se)
 def ends33(land, y, o, what, near=False, mean_only=False):                         # mean and both ends of the interval; near: one sale may follow the other side of a tie
-    near = near and land == 'Pakistan'; y = [0.0 if abs(v) < 1e-9 else v for v in y]; chk(f'v1.33 {land}, {what}', mv(y), o['mean'], tol=0.01 if near else 1e-4)
-    if mean_only or not any(y) or (land == 'Pakistan' and len(y) != 13): return
+    near = near and land == 'Pakistan'; y = [0.0 if abs(v) < 1e-9 else v for v in y]; name = f'v1.34 {land}, {what[6:]}' if what.startswith('v1.34 ') else f'v1.33 {land}, {what}'; chk(name, mv(y), o['mean'], tol=0.01 if near else 1e-4)
+    if mean_only or nothing(name, y, o, 'ci90' if land == 'Pakistan' else 'wide90', land != 'Pakistan' or len(y) == 13): return
     if land == 'Pakistan': ends, key_, tol_ = SCM.interval(y), 'ci90', 0.02 if near else 3e-3
     else: ends, key_, tol_ = quick33(y), 'wide90', 0.03 + 0.03 * max(abs(v) for v in o['wide90'])
-    for i_ in (0, 1): chk(f'v1.33 {land}, {what}: end {i_}', ends[i_], o[key_][i_], tol=tol_)
+    for i_ in (0, 1): chk(f'{name}: end {i_}', ends[i_], o[key_][i_], tol=tol_)
 def money33(U, g): m = mv(U); c = sure30(m, g); return [100 * (c + (u - m) / c ** (-g)) for u in U]                # yearly mean utilities -> yearly contributions to the sure amount
 PT33 = {'total': ('D', 'M'), 'diversification': ('H', 'M'), 'magnitude': ('N', 'H'), 'shape': ('D', 'N'), 'magnitude from past errors': ('Z', 'H'), 'distribution over past errors': ('D', 'Z'), 'information': ('D', 'H')}; W33 = (('D', 'recal'), ('N', 'own size'), ('Z', 'size'))
 stored33 = {'Pakistan': {}, 'U.S.': {}}
@@ -2136,6 +2147,118 @@ for land, J in J33.items():
         d = {k: 100 * (u30(X33[(False, 'D', 4)][k][0], 4) - u30((1 + D31[land][('median', 2)][k][1]) / 2, 4)) for k in keys29}; y_ = {c_: yearly_us({k: v for k, v in d.items() if k[0] == c_}, (c_,)) for c_ in CR_}
         for a, b2 in (('wheat', 'corn'), ('wheat', 'soybeans'), ('corn', 'soybeans')): chk(f'v1.33 U.S., information, correlation between {a} and {b2}', st_.correlation(y_[a], y_[b2]), J['correlation of the yearly information between crops, gamma 4'][f'{a} and {b2}'], tol=1e-5)
 
-print('\nALL MATCH' if ok_all and all(ok_all) else '\nSOME MISMATCH', f'({sum(ok_all)}/{len(ok_all)})')
-if not ok_all or not all(ok_all):                              # since v1.27 a failed check, or no check at all, stops run_all.sh
+# ---- v1.34: after two reviews of v1.33 (docs/analysis_spec_v1.34.md): the split in both orders, right and wrong sizes of the risk compared directly, the size of today against the usual size. The
+# farmers O (size known, one sale) and Y (usual size) are found again here, one case at a time, with the rule written above (parts33); so are the farmers with wrong sizes
+J34, PR34 = {'Pakistan': N['orders'], 'U.S.': N['us_orders']}, {'half at harvest over the median': ('H', 'M'), 'then the size and the share': ('N', 'H'), 'the size, one sale, over the median': ('O', 'M'), 'then the share': ('N', 'O'),
+    'the size, one sale, over half at harvest': ('O', 'H'), 'the size over the median': ('N', 'M'), 'shape': ('D', 'N'), 'size of today over the usual size': ('N', 'Y'), 'usual size over half at harvest': ('Y', 'H'), 'one sale: distribution over the size': ('D1', 'O')}
+stored34 = {'Pakistan': {}, 'U.S.': {}}
+with open(B + 'split_orders_sales.csv', newline='') as f_:
+    for r in csv_.DictReader(f_): stored34['Pakistan'].setdefault((r['before'] == '1', r['farmer'], int(r['gamma'])), {})[(r['place'].replace('wfp_wheat_', ''), int(r['season']))] = float(r['V'])
+with gzip_.open(UF_ + 'results/us_orders_sales.csv.gz', 'rt', newline='') as f_:
+    for r in csv_.DictReader(f_): stored34['U.S.'].setdefault((r['before'] == '1', r['farmer'], int(r['gamma'])), {})[(r['group'], r['place'], int(r['season']))] = float(r['V'])
+def redraw34(a_, b_, g):                                                          # percentile interval with both sure amounts computed again in every sample of whole harvests, other draws
+    a_, b_ = np30.array(a_), np30.array(b_); i_ = np30.random.default_rng(1734).integers(0, len(a_), (60000, len(a_))); inv_ = lambda m: (1 + (1 - g) * m) ** (1 / (1 - g)); d = 100 * (inv_(a_[i_].mean(1)) - inv_(b_[i_].mean(1))); return [float(x) for x in np30.percentile(d, (5, 95))]
+for land, J in J34.items():
+    yr, keys_ = (yPK, cells) if land == 'Pakistan' else (yearly_us, keys29); ny = 13 if land == 'Pakistan' else 42; y0 = 2013 if land == 'Pakistan' else 1984; chk(f'v1.34 {land}: cases', len(keys_), J['cases'], tol=0.5); chk(f'v1.34 {land}: harvests', ny, J['harvests'], tol=0.5)
+    G_ = np30.array(list(itertools.product((1.0, -1.0), repeat=13))) if land == 'Pakistan' else np30.vstack([np30.ones(42), np30.random.default_rng(134).choice([-1.0, 1.0], size=(199999, 42))])
+    def joint34(D):
+        D = np30.array(D, float).T; D[:, np30.abs(D).max(0) < 1e-6] = 0.0; m_ = G_ @ D / ny; v_ = ((D ** 2).sum(0) - ny * m_ ** 2) / (ny - 1) / ny; t_ = np30.where(v_ > 1e-15, m_ / np30.sqrt(np30.maximum(v_, 1e-15)), 0.0); return float((t_.mean(1) >= t_[0].mean() - 1e-9).mean()), float((t_.max(1) >= t_[0].max() - 1e-9).mean())
+    for before in (False, True):
+        o = J[T33[before]]; tag = 'a month before, ' if before else ''; far_, ties_, Y_, C_ = 0, 0, {}, {}
+        for g in G30:
+            M_ = {k: (L32[land][('median', 2)] if before else D31[land][('median', 2)])[k][1] for k in keys_}; V_ = {'M': M_, 'H': {k: (1 + v) / 2 for k, v in M_.items()}}
+            for n_, w, lots in (('O', 'own size', 1), ('N', 'own size', None), ('Y', ('typical size', 1), None)):
+                V_[n_] = {}
+                for k in keys_:
+                    z = parts33(land, k, w, g, before, lots=lots); v = stored34[land][(before, n_, g)][k]
+                    if abs(z[0] - v) > 1e-6:
+                        if z[4] < 1e-6: ties_ += 1
+                        else: far_ += 1
+                    V_[n_][k] = v if z[4] < 1e-6 else z[0]
+            V_['D'] = {k: stored33[land][(before, 'recal', g)][k][0] for k in keys_}
+            if not before or g in (2, 4): V_['D1'] = {k: (L32 if before else D31)[land][('recal', g)][k][1] for k in keys_}
+            Y_[g] = {n_: yr({k: u30(v, g) for k, v in d.items()}) for n_, d in V_.items()}; C_[g] = {n_: money33(y, g) for n_, y in Y_[g].items()}
+            for lab, (a, b2) in PR34.items():
+                if a not in C_[g]: continue
+                q_ = o['gamma'][str(g)][lab]; ends33(land, [p_ - s_ for p_, s_ in zip(C_[g][a], C_[g][b2])], q_['sure'], f'v1.34 {tag}gamma {g}, {lab}: sure amount', mean_only=g not in (2, 4)); ends33(land, [100 * (p_ - s_) for p_, s_ in zip(Y_[g][a], Y_[g][b2])], q_['utility'], f'v1.34 {tag}gamma {g}, {lab}: utility', mean_only=g not in (2, 4))
+                if land == 'U.S.':
+                    keep = [x for x in range(ny) if y0 + x != 2008]; ends33(land, [p_ - s_ for p_, s_ in zip(money33([Y_[g][a][x] for x in keep], g), money33([Y_[g][b2][x] for x in keep], g))], q_['without 2008'], f'v1.34 {tag}gamma {g}, {lab}, without 2008', mean_only=g != 4)
+        chk(f'v1.34 {land}, {tag}sales of the farmers O, N and Y that differ between the two programs without a tie, of {15 * len(keys_):,}', far_, 0, tol=0.5); chk(f'v1.34 {land}, {tag}the same on the other side of a tie', ties_, 0, tol=2.5)
+        for lab, (a, b2) in PR34.items():
+            if all(a in C_[g] for g in G30):
+                p1, p2 = joint34([[100 * (p_ - s_) for p_, s_ in zip(Y_[g][a], Y_[g][b2])] for g in G30]); z = o['one test over gamma 1 to 5'][lab]; chk(f'v1.34 {land}, {tag}one test over gamma, {lab}: p, average', p1, z['p, average'], tol=0.005); chk(f'v1.34 {land}, {tag}one test over gamma, {lab}: p, largest', p2, z['p, largest'], tol=0.005)
+                ends33(land, [sum((g - 3) * (C_[g][a][x] - C_[g][b2][x]) for g in G30) / 10 for x in range(ny)], o['change per unit of gamma'][lab], f'v1.34 {tag}change per unit of gamma, {lab}')
+            z = o['sure amounts computed again in every sample, gamma 4'][lab]; e_ = redraw34(Y_[4][a], Y_[4][b2], 4); chk(f'v1.34 {land}, {tag}{lab}: mean, computed again', mv(C_[4][a]) - mv(C_[4][b2]), z['mean'], tol=1e-4)
+            for i_ in (0, 1): chk(f'v1.34 {land}, {tag}{lab}: end {i_}, computed again', e_[i_], z['ci90'][i_], tol=0.03 + 0.03 * max(abs(v) for v in z['ci90']))
+        for f, q_ in o['right size minus a wrong size'].items():
+            W_ = {g: yr({k: u30(parts33(land, k, ('own size', float(f)), g, before)[0], g) for k in keys_}) for g in ((4,) if before else G30)}
+            for g, w_ in W_.items():
+                cw = money33(w_, g); ends33(land, [p_ - s_ for p_, s_ in zip(C_[g]['N'], cw)], q_[str(g)]['sure'], f'v1.34 {tag}gamma {g}, right size minus {f}: sure amount', near=True, mean_only=g != 4); ends33(land, [100 * (p_ - s_) for p_, s_ in zip(Y_[g]['N'], w_)], q_[str(g)]['utility'], f'v1.34 {tag}gamma {g}, right size minus {f}: utility', near=True, mean_only=g != 4)
+                if land == 'U.S.': keep = [x for x in range(ny) if y0 + x != 2008]; ends33(land, [p_ - s_ for p_, s_ in zip(money33([Y_[g]['N'][x] for x in keep], g), money33([w_[x] for x in keep], g))], q_[str(g)]['without 2008'], f'v1.34 {tag}gamma {g}, right size minus {f}, without 2008', mean_only=g != 4)
+            if not before: p1, p2 = joint34([[100 * (p_ - s_) for p_, s_ in zip(Y_[g]['N'], W_[g])] for g in (2, 3, 4, 5)]); z = q_['one test over gamma 2 to 5']; chk(f'v1.34 {land}, one test over gamma 2 to 5, right size minus {f}: p, average', p1, z['p, average'], tol=0.01); chk(f'v1.34 {land}, one test over gamma 2 to 5, right size minus {f}: p, largest', p2, z['p, largest'], tol=0.02)      # a single sale on the other side of a tie (Pakistan, gamma 5, 1.5 times the size) moves this p-value by 0.013
+            z = q_['sure amounts computed again in every sample, gamma 4']; e_ = redraw34(Y_[4]['N'], W_[4], 4)
+            for i_ in (0, 1): chk(f'v1.34 {land}, {tag}right size minus {f}: end {i_}, computed again', e_[i_], z['ci90'][i_], tol=0.03 + 0.03 * max(abs(v) for v in z['ci90']))
+# the usual size as a review defined it, for each state and waiting time: X from the forecasts issued in 1981 to 1983, W from the forecasts of the same calendar month in all earlier years since 1981
+R34 = J34['U.S.']['the usual size as a review defined it, in the month of the sale']; var34 = {}
+for c_, C in usC.items():
+    for (u_, o_, h), q in C.Q.items(): q = np30.sort(q); var34.setdefault((c_, u_, h), {})[o_] = (float(np30.std(at33(q[9] + C.factor[(u_, o_, h)] * (q - q[9]), L33))) / SD33) ** 2
+def usual34(which, key, o_, h): v = var34[(key[0], key[1], h)]; return math.sqrt(mv([x for t, x in v.items() if 12 * 1981 <= t < 12 * 1984] if which == 'X' else [x for t, x in v.items() if t < o_ and (o_ - t) % 12 == 0]))
+def parts34(which, key, g):                                                        # rule P once more, with a standard deviation from usual34
+    t, r, R_ = case33('U.S.', key); net = lambda x, k: (x * 0.997 ** k - 0.003 * k) / (1 + r) ** (k / 12); banked, left = 0.0, 1.0
+    for k in range(8):
+        wait = np30.array([net(R_[k] * np30.exp(size33('U.S.', key, t + k, j - k)[0] + usual34(which, key, t + k, j - k) * Z33), j) for j in range(k + 1, 9)]); best, take = None, None
+        for i_ in range(10, -1, -1):
+            e = float(U33(banked + left * (i_ / 10 * net(R_[k], k) + (1 - i_ / 10) * wait), g).mean(axis=1).max())
+            if best is None or e > best + 1e-12: best, take = e, i_ / 10
+        banked += left * take * net(R_[k], k); left *= 1 - take
+        if left <= 1e-9: return banked
+    return banked + left * net(R_[8], 8)
+for g in (4,):
+    y_ = {n_: yearly_us({k: u30(parts34(n_, k, g), g) for k in keys29}) for n_ in 'XW'}; m_ = {k: D31['U.S.'][('median', 2)][k][1] for k in keys29}; y_['H'] = yearly_us({k: u30((1 + v) / 2, g) for k, v in m_.items()}); y_['N'] = yearly_us({k: u30(stored34['U.S.'][(False, 'N', g)][k], g) for k in keys29}); c4 = {n_: money33(y, g) for n_, y in y_.items()}
+    for a, b2 in (('X', 'H'), ('N', 'X'), ('W', 'H'), ('N', 'W')):
+        q_ = R34[str(g)][f'{a} - {b2}']; ends33('U.S.', [p_ - s_ for p_, s_ in zip(c4[a], c4[b2])], q_['sure'], f'v1.34 usual size of the review, gamma {g}, {a} - {b2}'); keep = [x for x in range(42) if x != 24]
+        ends33('U.S.', [p_ - s_ for p_, s_ in zip(money33([y_[a][x] for x in keep], g), money33([y_[b2][x] for x in keep], g))], q_['without 2008'], f'v1.34 usual size of the review, gamma {g}, {a} - {b2}, without 2008')
+    for n_ in 'XW': chk(f'v1.34 U.S., gamma 4, {n_} over a sale at harvest', mv(c4[n_]) - 100, J34['U.S.']['sure amounts over a sale at harvest, gamma 4'][n_], tol=1e-4)
+
+# ---- v1.34: results/orders_extra.json from the stored sales alone: the farmers against a sale at harvest, their average revenue, the size of the forecast against that of past errors; and how lopsided the distributions are
+X34 = json.load(open(B + 'orders_extra.json'))
+for land, name_ in (('Pakistan', 'Pakistan'), ('U.S.', 'United States')):
+    yr, keys_ = (yPK, cells) if land == 'Pakistan' else (yearly_us, keys29)
+    for before in (False, True):
+        for g in G30:
+            q_ = X34[name_][T33[before]][str(g)]; M_ = {k: (L32[land][('median', 2)] if before else D31[land][('median', 2)])[k][1] for k in keys_}; V_ = {n_: {k: stored34[land][(before, n_, g)][k] for k in keys_} for n_ in 'ONY'}; V_['Z'] = {k: stored33[land][(before, 'size', g)][k][0] for k in keys_}; V_['M'] = M_; V_['H'] = {k: (1 + v) / 2 for k, v in M_.items()}
+            C_ = {n_: money33(yr({k: u30(v, g) for k, v in d.items()}), g) for n_, d in V_.items()}; tag = f"v1.34 {'a month before, ' if before else ''}gamma {g}, "
+            for n_ in 'OYN': ends33(land, [x - 100 for x in C_[n_]], q_['over a sale at harvest'][n_], tag + f'{n_} over a sale at harvest', mean_only=g != 4)
+            ends33(land, [a - b_ for a, b_ in zip(C_['N'], C_['Z'])], q_['the size of the forecast over the size of past errors, sales in parts'], tag + 'N - Z', mean_only=g != 4); ends33(land, [a - b_ for a, b_ in zip(C_['O'], C_['Z'])], q_['the size, one sale, over the size of past errors in parts'], tag + 'O - Z', mean_only=g != 4)
+            if g == 4:                                                             # average revenue over a sale at harvest and its swing between the harvests
+                R_34 = {n_: [100 * (x - 1) for x in yr(d)] for n_, d in V_.items()}; sd34 = lambda y: math.sqrt(sum((v - mv(y)) ** 2 for v in y) / (len(y) - 1)); i_34 = np30.random.default_rng(2034).integers(0, len(R_34['M']), (60000, len(R_34['M'])))
+                for n_, y in R_34.items():
+                    z = q_['average revenue and its swing'][n_]; chk(f'v1.34 {land}, {tag}{n_}: average revenue', mv(y), z['mean'], tol=1e-5); chk(f'v1.34 {land}, {tag}{n_}: its swing', sd34(y), z['sd'], tol=1e-5); chk(f'v1.34 {land}, {tag}{n_}: eight worst harvests', mv(sorted(y)[:8]), z['eight worst harvests'], tol=1e-5)
+                    if n_ != 'M':
+                        ends33(land, [a - b_ for a, b_ in zip(y, R_34['M'])], z['minus the median'], tag + f'average revenue, {n_} - M'); chk(f'v1.34 {land}, {tag}{n_}: swing by that of the median', sd34(y) / sd34(R_34['M']), z['ratio'], tol=1e-6); x_ = np30.percentile(np30.array(y)[i_34].std(axis=1, ddof=1) / np30.array(R_34['M'])[i_34].std(axis=1, ddof=1), (5, 95))
+                        for i_ in (0, 1): chk(f'v1.34 {land}, {tag}{n_}: the same, end {i_}', float(x_[i_]), z['ratio90'][i_], tol=0.02)
+for land, name_ in (('Pakistan', 'Pakistan'), ('U.S.', 'United States')):         # how lopsided the distributions are, for every case and pair of months, with the weights of the main comparisons
+    keys_ = cells if land == 'Pakistan' else keys29; num_, a_, b_ = {}, [], []
+    for key in keys_: x = (key[:-2], key[-1]); num_[x] = num_.get(x, 0) + 1
+    ng_ = len({x for x, _ in num_}) * len({y for _, y in num_})
+    for key in keys_:
+        t = case33(land, key)[0]
+        for k in range(8):
+            for j in range(k + 1, 9):
+                q = np30.sort(SCM.Q[(key[0], t + k, j - k)]) if land == 'Pakistan' else np30.sort(usC[key[0]].Q[(key[1], t + k, j - k)]); w = 1 / (ng_ * num_[(key[:-2], key[-1])] * 36); z = at33(q, L33); a_.append((float(((q[18] - q[9]) - (q[9] - q[0])) / (q[18] - q[0])), w)); b_.append((float((mv(z) - q[9]) / (np30.std(z) / SD33)), w))
+    for lab, v in (('upper minus lower half of the interval, divided by its width', a_), ('mean minus median, divided by the standard deviation', b_)):
+        v.sort(); q_ = X34['how lopsided the recalibrated distributions are'][name_][lab]; c, got = 0.0, {}
+        for x, w in v:
+            c += w
+            for p_ in (0.1, 0.5, 0.9):
+                if p_ not in got and c >= p_ - 1e-9: got[p_] = x
+        chk(f'v1.34 {land}, {lab}: weights', c, 1.0, tol=1e-9); chk(f'v1.34 {land}, {lab}: median', got[0.5], q_['median'], tol=1e-4)
+        for i_, p_ in enumerate((0.1, 0.9)): chk(f'v1.34 {land}, {lab}: percentile {p_}', got[p_], q_['tenth and ninetieth percentile'][i_], tol=1e-4)
+        chk(f'v1.34 {land}, {lab}: within 0.1 of zero', 100 * sum(w for x, w in v if abs(x) <= 0.1), q_['share within 0.1 of zero, percent'], tol=0.01)
+
+COUNT = (17099, 35)                                               # comparisons, and intervals left out: since v1.34 another number stops run_all.sh, so that a comparison cannot disappear in silence
+print('\nALL MATCH' if ok_all and all(ok_all) else '\nSOME MISMATCH', f'({sum(ok_all)}/{len(ok_all)})', f'| intervals left out because they need all 13 harvests: {len(left_out)}')
+if (len(ok_all), len(left_out)) != COUNT:
+    print('the number of comparisons is not the expected one:', (len(ok_all), len(left_out)), 'instead of', COUNT); raise SystemExit(1)
+if not all(ok_all):                                            # since v1.27 a failed check, or no check at all, stops run_all.sh
     raise SystemExit(1)

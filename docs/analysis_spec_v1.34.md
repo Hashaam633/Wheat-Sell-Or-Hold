@@ -45,3 +45,13 @@ the three parts of v1.33.
 
 No sentence gives a share of the gain to diversification or to the size of the risk without naming the order. Every statement about a right or a wrong size rests on a direct difference with its interval. The program of the second registered U.S. test, whose protocol is not
 yet filed, gets the farmers O and Y as well (external_us2/PROTOCOL.md).
+
+## 7. Added after the results of parts 2 to 5 were known (December 28, 2026, between 13:22 and 13:29)
+
+Described only, for the text of draft v1.34 (`code/orders_extra.py`, `results/orders_extra.json`); nothing is decided again, everything but the last point comes from the stored sales:
+
+- the farmers O, N and Y against a sale at harvest, for gamma 1 to 5 and both times of decision;
+- the size of the forecast against the size of the recent errors (N and O minus the farmer Z of v1.33), harvest by harvest. The second review had asked for a paired comparison with decisions a month before the sale;
+- average revenue over a sale at harvest of all these farmers at gamma 4 and its standard deviation between harvests, with the functions of v1.33;
+- how lopsided the recalibrated distributions are: for every case and pair of months the upper minus the lower half of the 90 percent interval of the log price change, divided by its width, and the mean minus the median, divided by the standard deviation. It serves the
+  question why the shape adds nothing here although Blakeslee (1997) warns against the mean and the variance alone.

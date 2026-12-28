@@ -72,7 +72,8 @@ def seeds():
 US = ('external_us/results/us_extra.json', 'external_us/results/us_edge.json', 'external_us/results/us_edge_rows.csv.gz',
       'external_us/results/check_us_from_ensemble.json', 'external_us/results/us_years.csv', 'external_us/results/us_years.json', 'external_us/results/us_gross_net.json',
       'external_us/results/us_burden.json', 'external_us/results/us_carry.json', 'external_us/results/us_utility.json', 'external_us/results/us_utility_sales.csv.gz',
-      'external_us/results/us_split.json', 'external_us/results/us_split_sales.csv.gz', 'external_us/results/evidence_trail.json')   # rebuilt by run_all.sh from the stored results of the U.S. test (v1.26 to v1.33)
+      'external_us/results/us_split.json', 'external_us/results/us_split_sales.csv.gz', 'external_us/results/us_orders.json', 'external_us/results/us_orders_sales.csv.gz',
+      'external_us/results/evidence_trail.json')   # rebuilt by run_all.sh from the stored results of the U.S. test (v1.26 to v1.34)
 
 if __name__ == '__main__':
     cpu = next((line.split(':')[1].strip() for line in open('/proc/cpuinfo') if line.startswith('model name')), None) if os.path.exists('/proc/cpuinfo') else platform.processor()
