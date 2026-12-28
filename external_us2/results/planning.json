@@ -1,0 +1,127 @@
+{
+ "studies": 10000,
+ "in the month of the sale": {
+  "4 crops with 4, 4, 8 and 5 states (the counts)": {
+   "step 1 holds": 0.7254,
+   "both steps hold": 0.5397,
+   "step 1 holds if the gain is half as large": 0.3409,
+   "step 1 holds although no crop has a gain": 0.0575,
+   "step 2 would hold although the shape is worth 0.25": 0.0516,
+   "interval of step 1 below zero although the pattern is true": 0.0001,
+   "T2 past errors above zero": 0.6578,
+   "T3 total above zero": 0.6294,
+   "half of the length of the interval, step 1": 0.278,
+   "the same, step 2": 0.106
+  },
+  "4 crops with 3 states each": {
+   "step 1 holds": 0.6865,
+   "both steps hold": 0.487,
+   "step 1 holds if the gain is half as large": 0.3308,
+   "step 1 holds although no crop has a gain": 0.0713,
+   "step 2 would hold although the shape is worth 0.25": 0.0589,
+   "interval of step 1 below zero although the pattern is true": 0.0008,
+   "T2 past errors above zero": 0.6225,
+   "T3 total above zero": 0.6155,
+   "half of the length of the interval, step 1": 0.297,
+   "the same, step 2": 0.114
+  },
+  "3 crops with 4, 8 and 5 states": {
+   "step 1 holds": 0.6855,
+   "both steps hold": 0.4826,
+   "step 1 holds if the gain is half as large": 0.3205,
+   "step 1 holds although no crop has a gain": 0.0616,
+   "step 2 would hold although the shape is worth 0.25": 0.0541,
+   "interval of step 1 below zero although the pattern is true": 0.001,
+   "T2 past errors above zero": 0.6219,
+   "T3 total above zero": 0.6028,
+   "half of the length of the interval, step 1": 0.295,
+   "the same, step 2": 0.113
+  },
+  "3 crops with 3 states each": {
+   "step 1 holds": 0.6342,
+   "both steps hold": 0.4086,
+   "step 1 holds if the gain is half as large": 0.3131,
+   "step 1 holds although no crop has a gain": 0.0776,
+   "step 2 would hold although the shape is worth 0.25": 0.0617,
+   "interval of step 1 below zero although the pattern is true": 0.0016,
+   "T2 past errors above zero": 0.583,
+   "T3 total above zero": 0.5839,
+   "half of the length of the interval, step 1": 0.321,
+   "the same, step 2": 0.123
+  },
+  "2 crops with 8 and 5 states": {
+   "step 1 holds": 0.6309,
+   "both steps hold": 0.3847,
+   "step 1 holds if the gain is half as large": 0.2962,
+   "step 1 holds although no crop has a gain": 0.0653,
+   "step 2 would hold although the shape is worth 0.25": 0.0494,
+   "interval of step 1 below zero although the pattern is true": 0.001,
+   "T2 past errors above zero": 0.5904,
+   "T3 total above zero": 0.5659,
+   "half of the length of the interval, step 1": 0.321,
+   "the same, step 2": 0.123
+  }
+ },
+ "a month before the sale": {
+  "4 crops with 4, 4, 8 and 5 states (the counts)": {
+   "step 1 holds": 0.5536,
+   "both steps hold": 0.5076,
+   "step 1 holds if the gain is half as large": 0.2803,
+   "step 1 holds although no crop has a gain": 0.0873,
+   "step 2 would hold although the shape is worth 0.25": 0.0759,
+   "interval of step 1 below zero although the pattern is true": 0.0028,
+   "T2 past errors above zero": 0.1952,
+   "T3 total above zero": 0.5878,
+   "half of the length of the interval, step 1": 0.243,
+   "the same, step 2": 0.1
+  },
+  "4 crops with 3 states each": {
+   "step 1 holds": 0.5152,
+   "both steps hold": 0.4493,
+   "step 1 holds if the gain is half as large": 0.2738,
+   "step 1 holds although no crop has a gain": 0.1015,
+   "step 2 would hold although the shape is worth 0.25": 0.0831,
+   "interval of step 1 below zero although the pattern is true": 0.005,
+   "T2 past errors above zero": 0.2023,
+   "T3 total above zero": 0.5712,
+   "half of the length of the interval, step 1": 0.264,
+   "the same, step 2": 0.108
+  },
+  "3 crops with 4, 8 and 5 states": {
+   "step 1 holds": 0.5141,
+   "both steps hold": 0.4547,
+   "step 1 holds if the gain is half as large": 0.2621,
+   "step 1 holds although no crop has a gain": 0.0885,
+   "step 2 would hold although the shape is worth 0.25": 0.0752,
+   "interval of step 1 below zero although the pattern is true": 0.0036,
+   "T2 past errors above zero": 0.2012,
+   "T3 total above zero": 0.5543,
+   "half of the length of the interval, step 1": 0.262,
+   "the same, step 2": 0.107
+  },
+  "3 crops with 3 states each": {
+   "step 1 holds": 0.4772,
+   "both steps hold": 0.3858,
+   "step 1 holds if the gain is half as large": 0.2579,
+   "step 1 holds although no crop has a gain": 0.1033,
+   "step 2 would hold although the shape is worth 0.25": 0.0859,
+   "interval of step 1 below zero although the pattern is true": 0.0074,
+   "T2 past errors above zero": 0.2104,
+   "T3 total above zero": 0.5356,
+   "half of the length of the interval, step 1": 0.29,
+   "the same, step 2": 0.117
+  },
+  "2 crops with 8 and 5 states": {
+   "step 1 holds": 0.4738,
+   "both steps hold": 0.3824,
+   "step 1 holds if the gain is half as large": 0.2417,
+   "step 1 holds although no crop has a gain": 0.0903,
+   "step 2 would hold although the shape is worth 0.25": 0.0753,
+   "interval of step 1 below zero although the pattern is true": 0.0042,
+   "T2 past errors above zero": 0.2018,
+   "T3 total above zero": 0.5211,
+   "half of the length of the interval, step 1": 0.29,
+   "the same, step 2": 0.119
+  }
+ }
+}
