@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Rerun the analysis from the panels in data/derived to the numbers in results/paper_numbers.json.
 #
-#   bash run_all.sh                    full run (about 90 minutes on 2 CPU cores)
+#   bash run_all.sh                    full run (about two hours on 2 CPU cores)
 #   SKIP_FORECASTS=1 bash run_all.sh   keep the stored local forecasts (saves about 8 minutes)
 #   REBUILD_PANELS=1 bash run_all.sh   first rebuild the panels from the raw files (download them first, see data/README.md)
 #
@@ -98,8 +98,10 @@ step gross_net.py                  # how often and how much two ways differ, whe
 step crossed_forecasts.py          # the median of one ensemble with the risk around the median of the other (exploratory, v1.28)
 step same_inputs.py                # LightGBM and the forest fitted again with the inputs of the U.S. test, about 5 minutes (exploratory, v1.29)
 step carry.py                      # how far the Pakistani results carry: other costs, other prices, single markets (described, v1.29)
-step utility_value.py              # the sales scored by the utility that chose them, for risk aversion 1 to 5; one number instead of a distribution; a noise level; since v1.31 all past errors, plans that spread the sale and other wealth (exploratory)
-step ../external_us/us_utility.py  # the same for the U.S. sales, about 3 minutes (exploratory, v1.30 and v1.31)
+step utility_value.py              # the sales scored by the utility that chose them, for risk aversion 1 to 5; one number instead of a distribution; a noise level; since v1.31 all past errors, plans that spread the sale and other wealth; since v1.32 decisions a month earlier and single harvests (exploratory)
+step ../external_us/us_utility.py  # the same for the U.S. sales, about 4 minutes (exploratory, v1.30 to v1.32)
+step value_split.py                # the gain of the distribution split into diversification, the size of the risk and the shape of the distribution; a farmer who believes in another size of the risk (exploratory, v1.33)
+step ../external_us/us_split.py     # the same for the U.S. sales, about 12 minutes (exploratory, v1.33)
 step placebo_world_price.py        # placebo world prices with scrambled timing (exploratory; about 20 minutes)
 step gap_predictive_test.py        # does the price gap predict price changes? all 16 series (exploratory)
 step world_price_checks.py         # concentration of the world-price gain, placebo ranks, resampled pull coefficients (exploratory, v1.22)
@@ -118,7 +120,7 @@ step cash_credit_farmgate.py       # cash needs with or without credit; farm-gat
 step prospective_2026.py evaluate  # scores the registered 2026/2027 forecasts once new prices are in the panel (pending until then)
 step prospective_2027.py evaluate  # second addendum: the trade-aware M5's 2027 forecasts and the 2027 season (pending until then)
 step make_figures_v3.py            # figures/fig2-fig9 (in the supplement or older)
-step make_figures_v123.py          # the six figures of the main text and three of the supplement
+step make_figures_v123.py          # the five figures of the main text and five of the supplement
 step headline_numbers.py           # docs/headline_numbers.csv: file and entry behind every number of the abstract and the conclusion (v1.24)
 step make_paper_numbers.py         # results/paper_numbers.json (every number in the paper)
 step verify_numbers.py             # independent recomputation of key numbers

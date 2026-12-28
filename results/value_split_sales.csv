@@ -1,0 +1,1921 @@
+group,place,season,before,gamma,way,V,sales
+wheat,wfp_wheat_Karachi,2013,0,0,median,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,0,0,median,1.16471532,1
+wheat,wfp_wheat_Multan,2013,0,0,median,1.10612645,1
+wheat,wfp_wheat_Peshawar,2013,0,0,median,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,0,0,median,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,0,0,median,0.95295439,1
+wheat,wfp_wheat_Multan,2014,0,0,median,0.92859264,1
+wheat,wfp_wheat_Peshawar,2014,0,0,median,0.89529565,1
+wheat,wfp_wheat_Karachi,2015,0,0,median,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,0,0,median,1.00000000,1
+wheat,wfp_wheat_Multan,2015,0,0,median,0.94682557,1
+wheat,wfp_wheat_Peshawar,2015,0,0,median,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,0,0,median,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,0,0,median,1.00000000,1
+wheat,wfp_wheat_Multan,2016,0,0,median,1.00000000,1
+wheat,wfp_wheat_Peshawar,2016,0,0,median,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,0,0,median,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,0,0,median,1.00000000,1
+wheat,wfp_wheat_Multan,2017,0,0,median,1.00000000,1
+wheat,wfp_wheat_Peshawar,2017,0,0,median,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,0,0,median,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,0,0,median,1.00000000,1
+wheat,wfp_wheat_Multan,2018,0,0,median,1.02183717,1
+wheat,wfp_wheat_Peshawar,2018,0,0,median,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,0,0,median,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,0,0,median,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,0,0,median,1.00000000,1
+wheat,wfp_wheat_Multan,2019,0,0,median,1.04811814,1
+wheat,wfp_wheat_Peshawar,2019,0,0,median,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,0,0,median,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,0,0,median,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,0,0,median,1.12845638,1
+wheat,wfp_wheat_Multan,2020,0,0,median,1.42659102,1
+wheat,wfp_wheat_Peshawar,2020,0,0,median,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,0,0,median,1.00000000,1
+wheat,wfp_wheat_Karachi,2021,0,0,median,1.02341985,1
+wheat,wfp_wheat_Lahore,2021,0,0,median,1.12759808,1
+wheat,wfp_wheat_Multan,2021,0,0,median,1.09885356,1
+wheat,wfp_wheat_Peshawar,2021,0,0,median,1.06697030,1
+wheat,wfp_wheat_Quetta,2021,0,0,median,1.00000000,1
+wheat,wfp_wheat_Karachi,2022,0,0,median,1.27504007,1
+wheat,wfp_wheat_Lahore,2022,0,0,median,1.63995856,1
+wheat,wfp_wheat_Multan,2022,0,0,median,1.25532333,1
+wheat,wfp_wheat_Peshawar,2022,0,0,median,1.22237007,1
+wheat,wfp_wheat_Quetta,2022,0,0,median,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,0,0,median,1.04212919,1
+wheat,wfp_wheat_Lahore,2023,0,0,median,0.94860729,1
+wheat,wfp_wheat_Multan,2023,0,0,median,0.97745909,1
+wheat,wfp_wheat_Peshawar,2023,0,0,median,0.92462474,1
+wheat,wfp_wheat_Quetta,2023,0,0,median,0.79417144,1
+wheat,wfp_wheat_Karachi,2024,0,0,median,1.00000000,1
+wheat,wfp_wheat_Lahore,2024,0,0,median,0.74801075,1
+wheat,wfp_wheat_Multan,2024,0,0,median,0.74694296,1
+wheat,wfp_wheat_Peshawar,2024,0,0,median,1.00000000,1
+wheat,wfp_wheat_Quetta,2024,0,0,median,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,0,0,median,1.00000000,1
+wheat,wfp_wheat_Lahore,2025,0,0,median,1.00000000,1
+wheat,wfp_wheat_Multan,2025,0,0,median,1.37513403,1
+wheat,wfp_wheat_Peshawar,2025,0,0,median,1.00000000,1
+wheat,wfp_wheat_Quetta,2025,0,0,median,1.00000000,1
+wheat,wfp_wheat_Karachi,2013,0,1,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,0,1,recal,1.16471532,1
+wheat,wfp_wheat_Multan,2013,0,1,recal,1.10612645,1
+wheat,wfp_wheat_Peshawar,2013,0,1,recal,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,0,1,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,0,1,recal,0.95295439,1
+wheat,wfp_wheat_Multan,2014,0,1,recal,0.92859264,1
+wheat,wfp_wheat_Peshawar,2014,0,1,recal,0.89529565,1
+wheat,wfp_wheat_Karachi,2015,0,1,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,0,1,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2015,0,1,recal,0.94682557,1
+wheat,wfp_wheat_Peshawar,2015,0,1,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,0,1,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,0,1,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2016,0,1,recal,0.99996597,2
+wheat,wfp_wheat_Peshawar,2016,0,1,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,0,1,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,0,1,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2017,0,1,recal,0.98662058,3
+wheat,wfp_wheat_Peshawar,2017,0,1,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,0,1,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,0,1,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2018,0,1,recal,1.02183717,1
+wheat,wfp_wheat_Peshawar,2018,0,1,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,0,1,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,0,1,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,0,1,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2019,0,1,recal,1.04811814,1
+wheat,wfp_wheat_Peshawar,2019,0,1,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,0,1,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,0,1,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,0,1,recal,1.12845638,1
+wheat,wfp_wheat_Multan,2020,0,1,recal,1.43749162,2
+wheat,wfp_wheat_Peshawar,2020,0,1,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,0,1,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2021,0,1,recal,1.02341985,1
+wheat,wfp_wheat_Lahore,2021,0,1,recal,1.12759808,1
+wheat,wfp_wheat_Multan,2021,0,1,recal,1.09327175,2
+wheat,wfp_wheat_Peshawar,2021,0,1,recal,1.06697030,1
+wheat,wfp_wheat_Quetta,2021,0,1,recal,0.95520700,2
+wheat,wfp_wheat_Karachi,2022,0,1,recal,1.27504007,1
+wheat,wfp_wheat_Lahore,2022,0,1,recal,1.45440743,3
+wheat,wfp_wheat_Multan,2022,0,1,recal,1.25532333,1
+wheat,wfp_wheat_Peshawar,2022,0,1,recal,1.22237007,1
+wheat,wfp_wheat_Quetta,2022,0,1,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,0,1,recal,0.95349455,4
+wheat,wfp_wheat_Lahore,2023,0,1,recal,0.94860729,1
+wheat,wfp_wheat_Multan,2023,0,1,recal,0.97745909,1
+wheat,wfp_wheat_Peshawar,2023,0,1,recal,0.86854060,4
+wheat,wfp_wheat_Quetta,2023,0,1,recal,0.81475429,2
+wheat,wfp_wheat_Karachi,2024,0,1,recal,0.88421393,2
+wheat,wfp_wheat_Lahore,2024,0,1,recal,0.84880645,2
+wheat,wfp_wheat_Multan,2024,0,1,recal,0.80320931,2
+wheat,wfp_wheat_Peshawar,2024,0,1,recal,0.87149621,2
+wheat,wfp_wheat_Quetta,2024,0,1,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,0,1,recal,1.12216773,2
+wheat,wfp_wheat_Lahore,2025,0,1,recal,1.24493170,5
+wheat,wfp_wheat_Multan,2025,0,1,recal,1.27027112,4
+wheat,wfp_wheat_Peshawar,2025,0,1,recal,1.21070913,3
+wheat,wfp_wheat_Quetta,2025,0,1,recal,1.13291207,2
+wheat,wfp_wheat_Karachi,2013,0,2,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,0,2,recal,1.16471532,1
+wheat,wfp_wheat_Multan,2013,0,2,recal,1.10612645,1
+wheat,wfp_wheat_Peshawar,2013,0,2,recal,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,0,2,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,0,2,recal,0.95295439,1
+wheat,wfp_wheat_Multan,2014,0,2,recal,0.92859264,1
+wheat,wfp_wheat_Peshawar,2014,0,2,recal,0.89529565,1
+wheat,wfp_wheat_Karachi,2015,0,2,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,0,2,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2015,0,2,recal,0.95746045,2
+wheat,wfp_wheat_Peshawar,2015,0,2,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,0,2,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,0,2,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2016,0,2,recal,0.99998298,2
+wheat,wfp_wheat_Peshawar,2016,0,2,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,0,2,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,0,2,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2017,0,2,recal,0.99563974,3
+wheat,wfp_wheat_Peshawar,2017,0,2,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,0,2,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,0,2,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2018,0,2,recal,1.02183717,1
+wheat,wfp_wheat_Peshawar,2018,0,2,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,0,2,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,0,2,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,0,2,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2019,0,2,recal,1.04811814,1
+wheat,wfp_wheat_Peshawar,2019,0,2,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,0,2,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,0,2,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,0,2,recal,1.06422819,2
+wheat,wfp_wheat_Multan,2020,0,2,recal,1.41994634,3
+wheat,wfp_wheat_Peshawar,2020,0,2,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,0,2,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2021,0,2,recal,1.01639390,2
+wheat,wfp_wheat_Lahore,2021,0,2,recal,1.09433966,3
+wheat,wfp_wheat_Multan,2021,0,2,recal,1.07924820,3
+wheat,wfp_wheat_Peshawar,2021,0,2,recal,1.04715982,2
+wheat,wfp_wheat_Quetta,2021,0,2,recal,0.98208280,2
+wheat,wfp_wheat_Karachi,2022,0,2,recal,1.17707527,3
+wheat,wfp_wheat_Lahore,2022,0,2,recal,1.35097362,4
+wheat,wfp_wheat_Multan,2022,0,2,recal,1.22557350,2
+wheat,wfp_wheat_Peshawar,2022,0,2,recal,1.19924628,3
+wheat,wfp_wheat_Quetta,2022,0,2,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,0,2,recal,0.97674727,5
+wheat,wfp_wheat_Lahore,2023,0,2,recal,0.96672788,3
+wheat,wfp_wheat_Multan,2023,0,2,recal,1.01250106,2
+wheat,wfp_wheat_Peshawar,2023,0,2,recal,0.93875290,4
+wheat,wfp_wheat_Quetta,2023,0,2,recal,0.91766857,2
+wheat,wfp_wheat_Karachi,2024,0,2,recal,0.93052836,2
+wheat,wfp_wheat_Lahore,2024,0,2,recal,0.92440323,2
+wheat,wfp_wheat_Multan,2024,0,2,recal,0.89049014,4
+wheat,wfp_wheat_Peshawar,2024,0,2,recal,0.94859849,2
+wheat,wfp_wheat_Quetta,2024,0,2,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,0,2,recal,1.04072258,2
+wheat,wfp_wheat_Lahore,2025,0,2,recal,1.11983607,4
+wheat,wfp_wheat_Multan,2025,0,2,recal,1.13196795,5
+wheat,wfp_wheat_Peshawar,2025,0,2,recal,1.10535456,3
+wheat,wfp_wheat_Quetta,2025,0,2,recal,1.06645604,2
+wheat,wfp_wheat_Karachi,2013,0,3,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,0,3,recal,1.16471532,1
+wheat,wfp_wheat_Multan,2013,0,3,recal,1.10612645,1
+wheat,wfp_wheat_Peshawar,2013,0,3,recal,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,0,3,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,0,3,recal,0.95295439,1
+wheat,wfp_wheat_Multan,2014,0,3,recal,0.92859264,1
+wheat,wfp_wheat_Peshawar,2014,0,3,recal,0.89529565,1
+wheat,wfp_wheat_Karachi,2015,0,3,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,0,3,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2015,0,3,recal,0.97341278,2
+wheat,wfp_wheat_Peshawar,2015,0,3,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,0,3,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,0,3,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2016,0,3,recal,0.99998298,2
+wheat,wfp_wheat_Peshawar,2016,0,3,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,0,3,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,0,3,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2017,0,3,recal,0.99554019,3
+wheat,wfp_wheat_Peshawar,2017,0,3,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,0,3,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,0,3,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2018,0,3,recal,1.02183717,1
+wheat,wfp_wheat_Peshawar,2018,0,3,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,0,3,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,0,3,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,0,3,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2019,0,3,recal,1.04811814,1
+wheat,wfp_wheat_Peshawar,2019,0,3,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,0,3,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,0,3,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,0,3,recal,1.03853692,2
+wheat,wfp_wheat_Multan,2020,0,3,recal,1.39042737,4
+wheat,wfp_wheat_Peshawar,2020,0,3,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,0,3,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2021,0,3,recal,1.01170993,2
+wheat,wfp_wheat_Lahore,2021,0,3,recal,1.05776536,5
+wheat,wfp_wheat_Multan,2021,0,3,recal,1.06220715,4
+wheat,wfp_wheat_Peshawar,2021,0,3,recal,1.03395284,2
+wheat,wfp_wheat_Quetta,2021,0,3,recal,0.98208280,2
+wheat,wfp_wheat_Karachi,2022,0,3,recal,1.12096348,3
+wheat,wfp_wheat_Lahore,2022,0,3,recal,1.29742553,5
+wheat,wfp_wheat_Multan,2022,0,3,recal,1.21069859,2
+wheat,wfp_wheat_Peshawar,2022,0,3,recal,1.17963091,2
+wheat,wfp_wheat_Quetta,2022,0,3,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,0,3,recal,0.98390075,6
+wheat,wfp_wheat_Lahore,2023,0,3,recal,0.97816475,3
+wheat,wfp_wheat_Multan,2023,0,3,recal,1.00974119,4
+wheat,wfp_wheat_Peshawar,2023,0,3,recal,0.95618020,4
+wheat,wfp_wheat_Quetta,2023,0,3,recal,0.93825143,2
+wheat,wfp_wheat_Karachi,2024,0,3,recal,0.95368557,2
+wheat,wfp_wheat_Lahore,2024,0,3,recal,0.94960215,2
+wheat,wfp_wheat_Multan,2024,0,3,recal,0.91568540,3
+wheat,wfp_wheat_Peshawar,2024,0,3,recal,0.94859849,2
+wheat,wfp_wheat_Quetta,2024,0,3,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,0,3,recal,1.04072258,2
+wheat,wfp_wheat_Lahore,2025,0,3,recal,1.07989072,4
+wheat,wfp_wheat_Multan,2025,0,3,recal,1.08834505,5
+wheat,wfp_wheat_Peshawar,2025,0,3,recal,1.05472414,3
+wheat,wfp_wheat_Quetta,2025,0,3,recal,1.06645604,2
+wheat,wfp_wheat_Karachi,2013,0,4,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,0,4,recal,1.16471532,1
+wheat,wfp_wheat_Multan,2013,0,4,recal,1.10612645,1
+wheat,wfp_wheat_Peshawar,2013,0,4,recal,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,0,4,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,0,4,recal,0.95704717,2
+wheat,wfp_wheat_Multan,2014,0,4,recal,0.95365818,3
+wheat,wfp_wheat_Peshawar,2014,0,4,recal,0.91520169,2
+wheat,wfp_wheat_Karachi,2015,0,4,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,0,4,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2015,0,4,recal,0.97873023,2
+wheat,wfp_wheat_Peshawar,2015,0,4,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,0,4,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,0,4,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2016,0,4,recal,1.00000000,1
+wheat,wfp_wheat_Peshawar,2016,0,4,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,0,4,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,0,4,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2017,0,4,recal,0.99781987,3
+wheat,wfp_wheat_Peshawar,2017,0,4,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,0,4,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,0,4,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2018,0,4,recal,1.01746974,2
+wheat,wfp_wheat_Peshawar,2018,0,4,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,0,4,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,0,4,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,0,4,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2019,0,4,recal,1.04811814,1
+wheat,wfp_wheat_Peshawar,2019,0,4,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,0,4,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,0,4,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,0,4,recal,1.02569128,2
+wheat,wfp_wheat_Multan,2020,0,4,recal,1.36441745,4
+wheat,wfp_wheat_Peshawar,2020,0,4,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,0,4,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2021,0,4,recal,1.00702596,2
+wheat,wfp_wheat_Lahore,2021,0,4,recal,1.04268548,5
+wheat,wfp_wheat_Multan,2021,0,4,recal,1.04967807,5
+wheat,wfp_wheat_Peshawar,2021,0,4,recal,1.02211381,3
+wheat,wfp_wheat_Quetta,2021,0,4,recal,0.99104140,2
+wheat,wfp_wheat_Karachi,2022,0,4,recal,1.07920071,3
+wheat,wfp_wheat_Lahore,2022,0,4,recal,1.20598459,6
+wheat,wfp_wheat_Multan,2022,0,4,recal,1.18045984,3
+wheat,wfp_wheat_Peshawar,2022,0,4,recal,1.12985077,4
+wheat,wfp_wheat_Quetta,2022,0,4,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,0,4,recal,0.99028590,5
+wheat,wfp_wheat_Lahore,2023,0,4,recal,0.98423873,4
+wheat,wfp_wheat_Multan,2023,0,4,recal,1.01501103,3
+wheat,wfp_wheat_Peshawar,2023,0,4,recal,0.96937645,4
+wheat,wfp_wheat_Quetta,2023,0,4,recal,0.95883429,2
+wheat,wfp_wheat_Karachi,2024,0,4,recal,0.97684279,2
+wheat,wfp_wheat_Lahore,2024,0,4,recal,0.97480108,2
+wheat,wfp_wheat_Multan,2024,0,4,recal,0.94524507,4
+wheat,wfp_wheat_Peshawar,2024,0,4,recal,0.97429924,2
+wheat,wfp_wheat_Quetta,2024,0,4,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,0,4,recal,1.03268957,4
+wheat,wfp_wheat_Lahore,2025,0,4,recal,1.04289719,4
+wheat,wfp_wheat_Multan,2025,0,4,recal,1.05218149,5
+wheat,wfp_wheat_Peshawar,2025,0,4,recal,1.05267728,3
+wheat,wfp_wheat_Quetta,2025,0,4,recal,1.06359555,3
+wheat,wfp_wheat_Karachi,2013,0,5,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,0,5,recal,1.16471532,1
+wheat,wfp_wheat_Multan,2013,0,5,recal,1.10612645,1
+wheat,wfp_wheat_Peshawar,2013,0,5,recal,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,0,5,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,0,5,recal,0.96523272,2
+wheat,wfp_wheat_Multan,2014,0,5,recal,0.97682727,3
+wheat,wfp_wheat_Peshawar,2014,0,5,recal,0.92183704,2
+wheat,wfp_wheat_Karachi,2015,0,5,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,0,5,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2015,0,5,recal,0.98404767,2
+wheat,wfp_wheat_Peshawar,2015,0,5,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,0,5,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,0,5,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2016,0,5,recal,1.00000000,1
+wheat,wfp_wheat_Peshawar,2016,0,5,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,0,5,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,0,5,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2017,0,5,recal,0.99623372,3
+wheat,wfp_wheat_Peshawar,2017,0,5,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,0,5,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,0,5,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2018,0,5,recal,1.01528602,2
+wheat,wfp_wheat_Peshawar,2018,0,5,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,0,5,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,0,5,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,0,5,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2019,0,5,recal,1.04330633,2
+wheat,wfp_wheat_Peshawar,2019,0,5,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,0,5,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,0,5,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,0,5,recal,1.02569128,2
+wheat,wfp_wheat_Multan,2020,0,5,recal,1.32972644,5
+wheat,wfp_wheat_Peshawar,2020,0,5,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,0,5,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2021,0,5,recal,1.00702596,2
+wheat,wfp_wheat_Lahore,2021,0,5,recal,1.03425732,4
+wheat,wfp_wheat_Multan,2021,0,5,recal,1.03974246,6
+wheat,wfp_wheat_Peshawar,2021,0,5,recal,1.02084036,3
+wheat,wfp_wheat_Quetta,2021,0,5,recal,0.99104140,2
+wheat,wfp_wheat_Karachi,2022,0,5,recal,1.07257809,3
+wheat,wfp_wheat_Lahore,2022,0,5,recal,1.16709612,7
+wheat,wfp_wheat_Multan,2022,0,5,recal,1.17038026,3
+wheat,wfp_wheat_Peshawar,2022,0,5,recal,1.10777855,3
+wheat,wfp_wheat_Quetta,2022,0,5,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,0,5,recal,0.99069891,5
+wheat,wfp_wheat_Lahore,2023,0,5,recal,0.98689885,3
+wheat,wfp_wheat_Multan,2023,0,5,recal,1.01200882,3
+wheat,wfp_wheat_Peshawar,2023,0,5,recal,0.97219715,4
+wheat,wfp_wheat_Quetta,2023,0,5,recal,0.95883429,2
+wheat,wfp_wheat_Karachi,2024,0,5,recal,0.97684279,2
+wheat,wfp_wheat_Lahore,2024,0,5,recal,0.97480108,2
+wheat,wfp_wheat_Multan,2024,0,5,recal,0.95893380,4
+wheat,wfp_wheat_Peshawar,2024,0,5,recal,0.97429924,2
+wheat,wfp_wheat_Quetta,2024,0,5,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,0,5,recal,1.02519000,4
+wheat,wfp_wheat_Lahore,2025,0,5,recal,1.04082195,5
+wheat,wfp_wheat_Multan,2025,0,5,recal,1.04898570,4
+wheat,wfp_wheat_Peshawar,2025,0,5,recal,1.05267728,3
+wheat,wfp_wheat_Quetta,2025,0,5,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2013,0,1,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,0,1,own size,1.16471532,1
+wheat,wfp_wheat_Multan,2013,0,1,own size,1.10612645,1
+wheat,wfp_wheat_Peshawar,2013,0,1,own size,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,0,1,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,0,1,own size,0.95295439,1
+wheat,wfp_wheat_Multan,2014,0,1,own size,0.92859264,1
+wheat,wfp_wheat_Peshawar,2014,0,1,own size,0.89529565,1
+wheat,wfp_wheat_Karachi,2015,0,1,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,0,1,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2015,0,1,own size,0.96277790,2
+wheat,wfp_wheat_Peshawar,2015,0,1,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,0,1,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,0,1,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2016,0,1,own size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2016,0,1,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,0,1,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,0,1,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2017,0,1,own size,0.99940602,2
+wheat,wfp_wheat_Peshawar,2017,0,1,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,0,1,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,0,1,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2018,0,1,own size,1.02183717,1
+wheat,wfp_wheat_Peshawar,2018,0,1,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,0,1,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,0,1,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,0,1,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2019,0,1,own size,1.04811814,1
+wheat,wfp_wheat_Peshawar,2019,0,1,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,0,1,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,0,1,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,0,1,own size,1.12845638,1
+wheat,wfp_wheat_Multan,2020,0,1,own size,1.42659102,1
+wheat,wfp_wheat_Peshawar,2020,0,1,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,0,1,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2021,0,1,own size,1.02107787,2
+wheat,wfp_wheat_Lahore,2021,0,1,own size,1.11233865,2
+wheat,wfp_wheat_Multan,2021,0,1,own size,1.09662084,2
+wheat,wfp_wheat_Peshawar,2021,0,1,own size,1.06697030,1
+wheat,wfp_wheat_Quetta,2021,0,1,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2022,0,1,own size,1.27504007,1
+wheat,wfp_wheat_Lahore,2022,0,1,own size,1.60143454,2
+wheat,wfp_wheat_Multan,2022,0,1,own size,1.25532333,1
+wheat,wfp_wheat_Peshawar,2022,0,1,own size,1.21806945,2
+wheat,wfp_wheat_Quetta,2022,0,1,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,0,1,own size,0.99510762,4
+wheat,wfp_wheat_Lahore,2023,0,1,own size,0.95246840,2
+wheat,wfp_wheat_Multan,2023,0,1,own size,0.97745909,1
+wheat,wfp_wheat_Peshawar,2023,0,1,own size,0.88632140,4
+wheat,wfp_wheat_Quetta,2023,0,1,own size,0.87650286,2
+wheat,wfp_wheat_Karachi,2024,0,1,own size,0.94824944,3
+wheat,wfp_wheat_Lahore,2024,0,1,own size,0.81138253,3
+wheat,wfp_wheat_Multan,2024,0,1,own size,0.83439235,3
+wheat,wfp_wheat_Peshawar,2024,0,1,own size,0.89719697,2
+wheat,wfp_wheat_Quetta,2024,0,1,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,0,1,own size,1.10415650,3
+wheat,wfp_wheat_Lahore,2025,0,1,own size,1.25318342,3
+wheat,wfp_wheat_Multan,2025,0,1,own size,1.26897697,5
+wheat,wfp_wheat_Peshawar,2025,0,1,own size,1.18873478,3
+wheat,wfp_wheat_Quetta,2025,0,1,own size,1.13291207,2
+wheat,wfp_wheat_Karachi,2013,0,2,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,0,2,own size,1.16471532,1
+wheat,wfp_wheat_Multan,2013,0,2,own size,1.10612645,1
+wheat,wfp_wheat_Peshawar,2013,0,2,own size,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,0,2,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,0,2,own size,0.95295439,1
+wheat,wfp_wheat_Multan,2014,0,2,own size,0.92859264,1
+wheat,wfp_wheat_Peshawar,2014,0,2,own size,0.90193099,2
+wheat,wfp_wheat_Karachi,2015,0,2,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,0,2,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2015,0,2,own size,0.98404767,2
+wheat,wfp_wheat_Peshawar,2015,0,2,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,0,2,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,0,2,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2016,0,2,own size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2016,0,2,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,0,2,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,0,2,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2017,0,2,own size,0.99970301,2
+wheat,wfp_wheat_Peshawar,2017,0,2,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,0,2,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,0,2,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2018,0,2,own size,1.02183717,1
+wheat,wfp_wheat_Peshawar,2018,0,2,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,0,2,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,0,2,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,0,2,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2019,0,2,own size,1.03849451,2
+wheat,wfp_wheat_Peshawar,2019,0,2,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,0,2,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,0,2,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,0,2,own size,1.06422819,2
+wheat,wfp_wheat_Multan,2020,0,2,own size,1.41691504,2
+wheat,wfp_wheat_Peshawar,2020,0,2,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,0,2,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2021,0,2,own size,1.01170993,2
+wheat,wfp_wheat_Lahore,2021,0,2,own size,1.06495411,3
+wheat,wfp_wheat_Multan,2021,0,2,own size,1.08103438,3
+wheat,wfp_wheat_Peshawar,2021,0,2,own size,1.03395284,2
+wheat,wfp_wheat_Quetta,2021,0,2,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2022,0,2,own size,1.13752003,2
+wheat,wfp_wheat_Lahore,2022,0,2,own size,1.40793775,3
+wheat,wfp_wheat_Multan,2022,0,2,own size,1.21813604,2
+wheat,wfp_wheat_Peshawar,2022,0,2,own size,1.19129693,3
+wheat,wfp_wheat_Quetta,2022,0,2,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,0,2,own size,0.99611096,5
+wheat,wfp_wheat_Lahore,2023,0,2,own size,0.97213343,3
+wheat,wfp_wheat_Multan,2023,0,2,own size,1.01484943,3
+wheat,wfp_wheat_Peshawar,2023,0,2,own size,0.94703234,4
+wheat,wfp_wheat_Quetta,2023,0,2,own size,0.93825143,2
+wheat,wfp_wheat_Karachi,2024,0,2,own size,0.96845314,3
+wheat,wfp_wheat_Lahore,2024,0,2,own size,0.90569127,3
+wheat,wfp_wheat_Multan,2024,0,2,own size,0.90258489,3
+wheat,wfp_wheat_Peshawar,2024,0,2,own size,0.94859849,2
+wheat,wfp_wheat_Quetta,2024,0,2,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,0,2,own size,1.05577359,4
+wheat,wfp_wheat_Lahore,2025,0,2,own size,1.10348119,3
+wheat,wfp_wheat_Multan,2025,0,2,own size,1.13316290,6
+wheat,wfp_wheat_Peshawar,2025,0,2,own size,1.11763574,3
+wheat,wfp_wheat_Quetta,2025,0,2,own size,1.06645604,2
+wheat,wfp_wheat_Karachi,2013,0,3,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,0,3,own size,1.16471532,1
+wheat,wfp_wheat_Multan,2013,0,3,own size,1.10612645,1
+wheat,wfp_wheat_Peshawar,2013,0,3,own size,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,0,3,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,0,3,own size,0.95295439,1
+wheat,wfp_wheat_Multan,2014,0,3,own size,0.94849525,3
+wheat,wfp_wheat_Peshawar,2014,0,3,own size,0.92183704,2
+wheat,wfp_wheat_Karachi,2015,0,3,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,0,3,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2015,0,3,own size,0.98936511,2
+wheat,wfp_wheat_Peshawar,2015,0,3,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,0,3,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,0,3,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2016,0,3,own size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2016,0,3,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,0,3,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,0,3,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2017,0,3,own size,0.99970301,2
+wheat,wfp_wheat_Peshawar,2017,0,3,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,0,3,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,0,3,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2018,0,3,own size,1.02183717,1
+wheat,wfp_wheat_Peshawar,2018,0,3,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,0,3,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,0,3,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,0,3,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2019,0,3,own size,1.02405907,2
+wheat,wfp_wheat_Peshawar,2019,0,3,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,0,3,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,0,3,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,0,3,own size,1.05138255,2
+wheat,wfp_wheat_Multan,2020,0,3,own size,1.39950811,3
+wheat,wfp_wheat_Peshawar,2020,0,3,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,0,3,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2021,0,3,own size,1.00702596,2
+wheat,wfp_wheat_Lahore,2021,0,3,own size,1.04365624,5
+wheat,wfp_wheat_Multan,2021,0,3,own size,1.06425367,4
+wheat,wfp_wheat_Peshawar,2021,0,3,own size,1.02473158,3
+wheat,wfp_wheat_Quetta,2021,0,3,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2022,0,3,own size,1.08251202,2
+wheat,wfp_wheat_Lahore,2022,0,3,own size,1.30557026,4
+wheat,wfp_wheat_Multan,2022,0,3,own size,1.19053942,3
+wheat,wfp_wheat_Peshawar,2022,0,3,own size,1.16614342,4
+wheat,wfp_wheat_Quetta,2022,0,3,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,0,3,own size,0.99836921,4
+wheat,wfp_wheat_Lahore,2023,0,3,own size,0.98202586,3
+wheat,wfp_wheat_Multan,2023,0,3,own size,1.02245381,4
+wheat,wfp_wheat_Peshawar,2023,0,3,own size,0.96225279,4
+wheat,wfp_wheat_Quetta,2023,0,3,own size,0.95883429,2
+wheat,wfp_wheat_Karachi,2024,0,3,own size,0.98127306,3
+wheat,wfp_wheat_Lahore,2024,0,3,own size,0.93413367,3
+wheat,wfp_wheat_Multan,2024,0,3,own size,0.92973783,3
+wheat,wfp_wheat_Peshawar,2024,0,3,own size,0.97429924,2
+wheat,wfp_wheat_Quetta,2024,0,3,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,0,3,own size,1.03538591,3
+wheat,wfp_wheat_Lahore,2025,0,3,own size,1.05284451,2
+wheat,wfp_wheat_Multan,2025,0,3,own size,1.08877527,6
+wheat,wfp_wheat_Peshawar,2025,0,3,own size,1.06291159,3
+wheat,wfp_wheat_Quetta,2025,0,3,own size,1.06645604,2
+wheat,wfp_wheat_Karachi,2013,0,4,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,0,4,own size,1.16471532,1
+wheat,wfp_wheat_Multan,2013,0,4,own size,1.10612645,1
+wheat,wfp_wheat_Peshawar,2013,0,4,own size,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,0,4,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,0,4,own size,0.96113995,2
+wheat,wfp_wheat_Multan,2014,0,4,own size,0.98755133,2
+wheat,wfp_wheat_Peshawar,2014,0,4,own size,0.93510773,2
+wheat,wfp_wheat_Karachi,2015,0,4,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,0,4,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2015,0,4,own size,0.98936511,2
+wheat,wfp_wheat_Peshawar,2015,0,4,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,0,4,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,0,4,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2016,0,4,own size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2016,0,4,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,0,4,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,0,4,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2017,0,4,own size,0.99970301,2
+wheat,wfp_wheat_Peshawar,2017,0,4,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,0,4,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,0,4,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2018,0,4,own size,1.02183717,1
+wheat,wfp_wheat_Peshawar,2018,0,4,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,0,4,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,0,4,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,0,4,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2019,0,4,own size,1.01924726,2
+wheat,wfp_wheat_Peshawar,2019,0,4,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,0,4,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,0,4,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,0,4,own size,1.03853692,2
+wheat,wfp_wheat_Multan,2020,0,4,own size,1.37437024,3
+wheat,wfp_wheat_Peshawar,2020,0,4,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,0,4,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2021,0,4,own size,1.00468397,2
+wheat,wfp_wheat_Lahore,2021,0,4,own size,1.03274218,5
+wheat,wfp_wheat_Multan,2021,0,4,own size,1.05140294,5
+wheat,wfp_wheat_Peshawar,2021,0,4,own size,1.02074586,2
+wheat,wfp_wheat_Quetta,2021,0,4,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2022,0,4,own size,1.07920071,3
+wheat,wfp_wheat_Lahore,2022,0,4,own size,1.22331853,5
+wheat,wfp_wheat_Multan,2022,0,4,own size,1.16516057,4
+wheat,wfp_wheat_Peshawar,2022,0,4,own size,1.12453746,4
+wheat,wfp_wheat_Quetta,2022,0,4,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,0,4,own size,0.99840892,4
+wheat,wfp_wheat_Lahore,2023,0,4,own size,0.98689885,3
+wheat,wfp_wheat_Multan,2023,0,4,own size,1.01552473,4
+wheat,wfp_wheat_Peshawar,2023,0,4,own size,0.97351617,4
+wheat,wfp_wheat_Quetta,2023,0,4,own size,0.95943661,3
+wheat,wfp_wheat_Karachi,2024,0,4,own size,0.98422657,3
+wheat,wfp_wheat_Lahore,2024,0,4,own size,0.95284563,3
+wheat,wfp_wheat_Multan,2024,0,4,own size,0.95129244,3
+wheat,wfp_wheat_Peshawar,2024,0,4,own size,0.97429924,2
+wheat,wfp_wheat_Quetta,2024,0,4,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,0,4,own size,1.02842046,4
+wheat,wfp_wheat_Lahore,2025,0,4,own size,1.05063668,3
+wheat,wfp_wheat_Multan,2025,0,4,own size,1.05393806,3
+wheat,wfp_wheat_Peshawar,2025,0,4,own size,1.05881787,3
+wheat,wfp_wheat_Quetta,2025,0,4,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2013,0,5,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,0,5,own size,1.16471532,1
+wheat,wfp_wheat_Multan,2013,0,5,own size,1.10745831,2
+wheat,wfp_wheat_Peshawar,2013,0,5,own size,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,0,5,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,0,5,own size,0.96716363,3
+wheat,wfp_wheat_Multan,2014,0,5,own size,1.00229101,2
+wheat,wfp_wheat_Peshawar,2014,0,5,own size,0.94174308,2
+wheat,wfp_wheat_Karachi,2015,0,5,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,0,5,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2015,0,5,own size,0.99468256,2
+wheat,wfp_wheat_Peshawar,2015,0,5,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,0,5,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,0,5,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2016,0,5,own size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2016,0,5,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,0,5,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,0,5,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2017,0,5,own size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2017,0,5,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,0,5,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,0,5,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2018,0,5,own size,1.01746974,2
+wheat,wfp_wheat_Peshawar,2018,0,5,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,0,5,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,0,5,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,0,5,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2019,0,5,own size,1.01443544,2
+wheat,wfp_wheat_Peshawar,2019,0,5,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,0,5,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,0,5,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,0,5,own size,1.02569128,2
+wheat,wfp_wheat_Multan,2020,0,5,own size,1.33907638,4
+wheat,wfp_wheat_Peshawar,2020,0,5,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,0,5,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2021,0,5,own size,1.00468397,2
+wheat,wfp_wheat_Lahore,2021,0,5,own size,1.02598164,4
+wheat,wfp_wheat_Multan,2021,0,5,own size,1.04245604,6
+wheat,wfp_wheat_Peshawar,2021,0,5,own size,1.01284530,3
+wheat,wfp_wheat_Quetta,2021,0,5,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2022,0,5,own size,1.05500801,2
+wheat,wfp_wheat_Lahore,2022,0,5,own size,1.17273609,6
+wheat,wfp_wheat_Multan,2022,0,5,own size,1.13487516,5
+wheat,wfp_wheat_Peshawar,2022,0,5,own size,1.09230190,4
+wheat,wfp_wheat_Quetta,2022,0,5,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,0,5,own size,0.99844439,5
+wheat,wfp_wheat_Lahore,2023,0,5,own size,0.98921552,3
+wheat,wfp_wheat_Multan,2023,0,5,own size,1.01241979,4
+wheat,wfp_wheat_Peshawar,2023,0,5,own size,0.97586868,4
+wheat,wfp_wheat_Quetta,2023,0,5,own size,0.97941714,2
+wheat,wfp_wheat_Karachi,2024,0,5,own size,0.98570333,3
+wheat,wfp_wheat_Lahore,2024,0,5,own size,0.95933260,3
+wheat,wfp_wheat_Multan,2024,0,5,own size,0.95784270,3
+wheat,wfp_wheat_Peshawar,2024,0,5,own size,0.97792606,3
+wheat,wfp_wheat_Quetta,2024,0,5,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,0,5,own size,1.02203793,5
+wheat,wfp_wheat_Lahore,2025,0,5,own size,1.04783607,4
+wheat,wfp_wheat_Multan,2025,0,5,own size,1.04922471,5
+wheat,wfp_wheat_Peshawar,2025,0,5,own size,1.05677101,3
+wheat,wfp_wheat_Quetta,2025,0,5,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2013,0,1,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,0,1,size,1.16471532,1
+wheat,wfp_wheat_Multan,2013,0,1,size,1.10612645,1
+wheat,wfp_wheat_Peshawar,2013,0,1,size,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,0,1,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,0,1,size,0.95295439,1
+wheat,wfp_wheat_Multan,2014,0,1,size,0.92859264,1
+wheat,wfp_wheat_Peshawar,2014,0,1,size,0.89529565,1
+wheat,wfp_wheat_Karachi,2015,0,1,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,0,1,size,1.00000000,1
+wheat,wfp_wheat_Multan,2015,0,1,size,0.94682557,1
+wheat,wfp_wheat_Peshawar,2015,0,1,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,0,1,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,0,1,size,1.00000000,1
+wheat,wfp_wheat_Multan,2016,0,1,size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2016,0,1,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,0,1,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,0,1,size,1.00000000,1
+wheat,wfp_wheat_Multan,2017,0,1,size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2017,0,1,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,0,1,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,0,1,size,1.00000000,1
+wheat,wfp_wheat_Multan,2018,0,1,size,1.02183717,1
+wheat,wfp_wheat_Peshawar,2018,0,1,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,0,1,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,0,1,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,0,1,size,1.00000000,1
+wheat,wfp_wheat_Multan,2019,0,1,size,1.04811814,1
+wheat,wfp_wheat_Peshawar,2019,0,1,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,0,1,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,0,1,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,0,1,size,1.12845638,1
+wheat,wfp_wheat_Multan,2020,0,1,size,1.42659102,1
+wheat,wfp_wheat_Peshawar,2020,0,1,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,0,1,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2021,0,1,size,1.02107787,2
+wheat,wfp_wheat_Lahore,2021,0,1,size,1.11742512,2
+wheat,wfp_wheat_Multan,2021,0,1,size,1.09885356,1
+wheat,wfp_wheat_Peshawar,2021,0,1,size,1.06036681,2
+wheat,wfp_wheat_Quetta,2021,0,1,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2022,0,1,size,1.19252805,2
+wheat,wfp_wheat_Lahore,2022,0,1,size,1.63995856,1
+wheat,wfp_wheat_Multan,2022,0,1,size,1.25532333,1
+wheat,wfp_wheat_Peshawar,2022,0,1,size,1.22237007,1
+wheat,wfp_wheat_Quetta,2022,0,1,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,0,1,size,1.04212919,1
+wheat,wfp_wheat_Lahore,2023,0,1,size,0.94860729,1
+wheat,wfp_wheat_Multan,2023,0,1,size,0.97745909,1
+wheat,wfp_wheat_Peshawar,2023,0,1,size,0.90669486,3
+wheat,wfp_wheat_Quetta,2023,0,1,size,0.79417144,1
+wheat,wfp_wheat_Karachi,2024,0,1,size,0.99161036,2
+wheat,wfp_wheat_Lahore,2024,0,1,size,0.78044558,2
+wheat,wfp_wheat_Multan,2024,0,1,size,0.82196476,2
+wheat,wfp_wheat_Peshawar,2024,0,1,size,0.92289773,2
+wheat,wfp_wheat_Quetta,2024,0,1,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,0,1,size,1.03672008,3
+wheat,wfp_wheat_Lahore,2025,0,1,size,1.19813108,3
+wheat,wfp_wheat_Multan,2025,0,1,size,1.26941232,5
+wheat,wfp_wheat_Peshawar,2025,0,1,size,1.10535456,3
+wheat,wfp_wheat_Quetta,2025,0,1,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2013,0,2,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,0,2,size,1.16471532,1
+wheat,wfp_wheat_Multan,2013,0,2,size,1.10612645,1
+wheat,wfp_wheat_Peshawar,2013,0,2,size,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,0,2,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,0,2,size,0.95295439,1
+wheat,wfp_wheat_Multan,2014,0,2,size,0.92859264,1
+wheat,wfp_wheat_Peshawar,2014,0,2,size,0.91520169,2
+wheat,wfp_wheat_Karachi,2015,0,2,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,0,2,size,1.00000000,1
+wheat,wfp_wheat_Multan,2015,0,2,size,0.96809534,2
+wheat,wfp_wheat_Peshawar,2015,0,2,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,0,2,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,0,2,size,1.00000000,1
+wheat,wfp_wheat_Multan,2016,0,2,size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2016,0,2,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,0,2,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,0,2,size,1.00000000,1
+wheat,wfp_wheat_Multan,2017,0,2,size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2017,0,2,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,0,2,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,0,2,size,1.00000000,1
+wheat,wfp_wheat_Multan,2018,0,2,size,1.02183717,1
+wheat,wfp_wheat_Peshawar,2018,0,2,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,0,2,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,0,2,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,0,2,size,1.00000000,1
+wheat,wfp_wheat_Multan,2019,0,2,size,1.04330633,2
+wheat,wfp_wheat_Peshawar,2019,0,2,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,0,2,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,0,2,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,0,2,size,1.08991947,2
+wheat,wfp_wheat_Multan,2020,0,2,size,1.42659102,1
+wheat,wfp_wheat_Peshawar,2020,0,2,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,0,2,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2021,0,2,size,1.00936794,2
+wheat,wfp_wheat_Lahore,2021,0,2,size,1.09707922,2
+wheat,wfp_wheat_Multan,2021,0,2,size,1.09885356,1
+wheat,wfp_wheat_Peshawar,2021,0,2,size,1.03395284,2
+wheat,wfp_wheat_Quetta,2021,0,2,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2022,0,2,size,1.11001603,2
+wheat,wfp_wheat_Lahore,2022,0,2,size,1.45988759,3
+wheat,wfp_wheat_Multan,2022,0,2,size,1.21400643,3
+wheat,wfp_wheat_Peshawar,2022,0,2,size,1.20812368,2
+wheat,wfp_wheat_Quetta,2022,0,2,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,0,2,size,1.02949043,2
+wheat,wfp_wheat_Lahore,2023,0,2,size,0.94860729,1
+wheat,wfp_wheat_Multan,2023,0,2,size,0.97745909,1
+wheat,wfp_wheat_Peshawar,2023,0,2,size,0.90852142,3
+wheat,wfp_wheat_Quetta,2023,0,2,size,0.87650286,2
+wheat,wfp_wheat_Karachi,2024,0,2,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2024,0,2,size,0.87799779,3
+wheat,wfp_wheat_Multan,2024,0,2,size,0.87823111,2
+wheat,wfp_wheat_Peshawar,2024,0,2,size,0.97429924,2
+wheat,wfp_wheat_Quetta,2024,0,2,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,0,2,size,1.03002146,4
+wheat,wfp_wheat_Lahore,2025,0,2,size,1.09906554,3
+wheat,wfp_wheat_Multan,2025,0,2,size,1.12515923,6
+wheat,wfp_wheat_Peshawar,2025,0,2,size,1.05267728,3
+wheat,wfp_wheat_Quetta,2025,0,2,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2013,0,3,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,0,3,size,1.16471532,1
+wheat,wfp_wheat_Multan,2013,0,3,size,1.10612645,1
+wheat,wfp_wheat_Peshawar,2013,0,3,size,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,0,3,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,0,3,size,0.95295439,1
+wheat,wfp_wheat_Multan,2014,0,3,size,0.92859264,1
+wheat,wfp_wheat_Peshawar,2014,0,3,size,0.92847238,2
+wheat,wfp_wheat_Karachi,2015,0,3,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,0,3,size,1.00000000,1
+wheat,wfp_wheat_Multan,2015,0,3,size,0.97873023,2
+wheat,wfp_wheat_Peshawar,2015,0,3,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,0,3,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,0,3,size,1.00000000,1
+wheat,wfp_wheat_Multan,2016,0,3,size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2016,0,3,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,0,3,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,0,3,size,1.00000000,1
+wheat,wfp_wheat_Multan,2017,0,3,size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2017,0,3,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,0,3,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,0,3,size,1.00000000,1
+wheat,wfp_wheat_Multan,2018,0,3,size,1.02183717,1
+wheat,wfp_wheat_Peshawar,2018,0,3,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,0,3,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,0,3,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,0,3,size,1.00000000,1
+wheat,wfp_wheat_Multan,2019,0,3,size,1.02887089,2
+wheat,wfp_wheat_Peshawar,2019,0,3,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,0,3,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,0,3,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,0,3,size,1.06422819,2
+wheat,wfp_wheat_Multan,2020,0,3,size,1.41933403,2
+wheat,wfp_wheat_Peshawar,2020,0,3,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,0,3,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2021,0,3,size,1.00702596,2
+wheat,wfp_wheat_Lahore,2021,0,3,size,1.08060617,3
+wheat,wfp_wheat_Multan,2021,0,3,size,1.08192747,2
+wheat,wfp_wheat_Peshawar,2021,0,3,size,1.02074586,2
+wheat,wfp_wheat_Quetta,2021,0,3,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2022,0,3,size,1.05500801,2
+wheat,wfp_wheat_Lahore,2022,0,3,size,1.36793304,3
+wheat,wfp_wheat_Multan,2022,0,3,size,1.16744490,4
+wheat,wfp_wheat_Peshawar,2022,0,3,size,1.17448957,3
+wheat,wfp_wheat_Quetta,2022,0,3,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,0,3,size,1.02106459,2
+wheat,wfp_wheat_Lahore,2023,0,3,size,0.96019061,2
+wheat,wfp_wheat_Multan,2023,0,3,size,0.97745909,1
+wheat,wfp_wheat_Peshawar,2023,0,3,size,0.93596500,4
+wheat,wfp_wheat_Quetta,2023,0,3,size,0.91766857,2
+wheat,wfp_wheat_Karachi,2024,0,3,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2024,0,3,size,0.91866520,3
+wheat,wfp_wheat_Multan,2024,0,3,size,0.89698656,2
+wheat,wfp_wheat_Peshawar,2024,0,3,size,0.97429924,2
+wheat,wfp_wheat_Quetta,2024,0,3,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,0,3,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2025,0,3,size,1.05174060,3
+wheat,wfp_wheat_Multan,2025,0,3,size,1.07966958,6
+wheat,wfp_wheat_Peshawar,2025,0,3,size,1.05063042,3
+wheat,wfp_wheat_Quetta,2025,0,3,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2013,0,4,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,0,4,size,1.16471532,1
+wheat,wfp_wheat_Multan,2013,0,4,size,1.10612645,1
+wheat,wfp_wheat_Peshawar,2013,0,4,size,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,0,4,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,0,4,size,0.95295439,1
+wheat,wfp_wheat_Multan,2014,0,4,size,0.95807199,2
+wheat,wfp_wheat_Peshawar,2014,0,4,size,0.93851765,3
+wheat,wfp_wheat_Karachi,2015,0,4,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,0,4,size,1.00000000,1
+wheat,wfp_wheat_Multan,2015,0,4,size,0.98404767,2
+wheat,wfp_wheat_Peshawar,2015,0,4,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,0,4,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,0,4,size,1.00000000,1
+wheat,wfp_wheat_Multan,2016,0,4,size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2016,0,4,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,0,4,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,0,4,size,1.00000000,1
+wheat,wfp_wheat_Multan,2017,0,4,size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2017,0,4,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,0,4,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,0,4,size,1.00000000,1
+wheat,wfp_wheat_Multan,2018,0,4,size,1.02183717,1
+wheat,wfp_wheat_Peshawar,2018,0,4,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,0,4,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,0,4,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,0,4,size,1.00000000,1
+wheat,wfp_wheat_Multan,2019,0,4,size,1.02405907,2
+wheat,wfp_wheat_Peshawar,2019,0,4,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,0,4,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,0,4,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,0,4,size,1.03853692,2
+wheat,wfp_wheat_Multan,2020,0,4,size,1.41449604,2
+wheat,wfp_wheat_Peshawar,2020,0,4,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,0,4,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2021,0,4,size,1.00468397,2
+wheat,wfp_wheat_Lahore,2021,0,4,size,1.06311710,4
+wheat,wfp_wheat_Multan,2021,0,4,size,1.06531588,3
+wheat,wfp_wheat_Peshawar,2021,0,4,size,1.01414237,2
+wheat,wfp_wheat_Quetta,2021,0,4,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2022,0,4,size,1.05500801,2
+wheat,wfp_wheat_Lahore,2022,0,4,size,1.28617014,3
+wheat,wfp_wheat_Multan,2022,0,4,size,1.13245044,4
+wheat,wfp_wheat_Peshawar,2022,0,4,size,1.13072787,3
+wheat,wfp_wheat_Quetta,2022,0,4,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,0,4,size,1.01685168,2
+wheat,wfp_wheat_Lahore,2023,0,4,size,0.96764655,3
+wheat,wfp_wheat_Multan,2023,0,4,size,0.99630103,3
+wheat,wfp_wheat_Peshawar,2023,0,4,size,0.95426071,4
+wheat,wfp_wheat_Quetta,2023,0,4,size,0.93825143,2
+wheat,wfp_wheat_Karachi,2024,0,4,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2024,0,4,size,0.93899890,3
+wheat,wfp_wheat_Multan,2024,0,4,size,0.91574201,2
+wheat,wfp_wheat_Peshawar,2024,0,4,size,0.97792606,3
+wheat,wfp_wheat_Quetta,2024,0,4,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,0,4,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2025,0,4,size,1.04842886,3
+wheat,wfp_wheat_Multan,2025,0,4,size,1.05953871,6
+wheat,wfp_wheat_Peshawar,2025,0,4,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2025,0,4,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2013,0,5,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,0,5,size,1.16471532,1
+wheat,wfp_wheat_Multan,2013,0,5,size,1.10612645,1
+wheat,wfp_wheat_Peshawar,2013,0,5,size,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,0,5,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,0,5,size,0.95295439,1
+wheat,wfp_wheat_Multan,2014,0,5,size,0.97281166,2
+wheat,wfp_wheat_Peshawar,2014,0,5,size,0.94171260,4
+wheat,wfp_wheat_Karachi,2015,0,5,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,0,5,size,1.00000000,1
+wheat,wfp_wheat_Multan,2015,0,5,size,0.98936511,2
+wheat,wfp_wheat_Peshawar,2015,0,5,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,0,5,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,0,5,size,1.00000000,1
+wheat,wfp_wheat_Multan,2016,0,5,size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2016,0,5,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,0,5,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,0,5,size,1.00000000,1
+wheat,wfp_wheat_Multan,2017,0,5,size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2017,0,5,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,0,5,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,0,5,size,1.00000000,1
+wheat,wfp_wheat_Multan,2018,0,5,size,1.02183717,1
+wheat,wfp_wheat_Peshawar,2018,0,5,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,0,5,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,0,5,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,0,5,size,1.00000000,1
+wheat,wfp_wheat_Multan,2019,0,5,size,1.01924726,2
+wheat,wfp_wheat_Peshawar,2019,0,5,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,0,5,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,0,5,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,0,5,size,1.03853692,2
+wheat,wfp_wheat_Multan,2020,0,5,size,1.39950811,3
+wheat,wfp_wheat_Peshawar,2020,0,5,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,0,5,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2021,0,5,size,1.00468397,2
+wheat,wfp_wheat_Lahore,2021,0,5,size,1.04989016,5
+wheat,wfp_wheat_Multan,2021,0,5,size,1.05977868,3
+wheat,wfp_wheat_Peshawar,2021,0,5,size,1.01414237,2
+wheat,wfp_wheat_Quetta,2021,0,5,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2022,0,5,size,1.02750401,2
+wheat,wfp_wheat_Lahore,2022,0,5,size,1.20440724,3
+wheat,wfp_wheat_Multan,2022,0,5,size,1.09638867,6
+wheat,wfp_wheat_Peshawar,2022,0,5,size,1.09693865,3
+wheat,wfp_wheat_Quetta,2022,0,5,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,0,5,size,1.01263876,2
+wheat,wfp_wheat_Lahore,2023,0,5,size,0.97483620,3
+wheat,wfp_wheat_Multan,2023,0,5,size,1.01484943,3
+wheat,wfp_wheat_Peshawar,2023,0,5,size,0.96340857,4
+wheat,wfp_wheat_Quetta,2023,0,5,size,0.95883429,2
+wheat,wfp_wheat_Karachi,2024,0,5,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2024,0,5,size,0.95608912,3
+wheat,wfp_wheat_Multan,2024,0,5,size,0.92416781,3
+wheat,wfp_wheat_Peshawar,2024,0,5,size,0.97973946,3
+wheat,wfp_wheat_Quetta,2024,0,5,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,0,5,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2025,0,5,size,1.04684255,4
+wheat,wfp_wheat_Multan,2025,0,5,size,1.04874933,6
+wheat,wfp_wheat_Peshawar,2025,0,5,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2025,0,5,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2013,1,0,median,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,1,0,median,1.16471532,1
+wheat,wfp_wheat_Multan,2013,1,0,median,1.10612645,1
+wheat,wfp_wheat_Peshawar,2013,1,0,median,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,1,0,median,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,1,0,median,0.95295439,1
+wheat,wfp_wheat_Multan,2014,1,0,median,0.94863683,1
+wheat,wfp_wheat_Peshawar,2014,1,0,median,0.89529565,1
+wheat,wfp_wheat_Karachi,2015,1,0,median,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,1,0,median,1.00000000,1
+wheat,wfp_wheat_Multan,2015,1,0,median,0.94682557,1
+wheat,wfp_wheat_Peshawar,2015,1,0,median,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,1,0,median,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,1,0,median,1.00000000,1
+wheat,wfp_wheat_Multan,2016,1,0,median,1.00000000,1
+wheat,wfp_wheat_Peshawar,2016,1,0,median,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,1,0,median,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,1,0,median,1.00000000,1
+wheat,wfp_wheat_Multan,2017,1,0,median,1.00000000,1
+wheat,wfp_wheat_Peshawar,2017,1,0,median,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,1,0,median,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,1,0,median,1.00000000,1
+wheat,wfp_wheat_Multan,2018,1,0,median,1.00000000,1
+wheat,wfp_wheat_Peshawar,2018,1,0,median,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,1,0,median,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,1,0,median,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,1,0,median,1.00000000,1
+wheat,wfp_wheat_Multan,2019,1,0,median,1.00000000,1
+wheat,wfp_wheat_Peshawar,2019,1,0,median,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,1,0,median,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,1,0,median,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,1,0,median,1.00000000,1
+wheat,wfp_wheat_Multan,2020,1,0,median,1.42659102,1
+wheat,wfp_wheat_Peshawar,2020,1,0,median,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,1,0,median,1.00000000,1
+wheat,wfp_wheat_Karachi,2021,1,0,median,1.00000000,1
+wheat,wfp_wheat_Lahore,2021,1,0,median,1.12759808,1
+wheat,wfp_wheat_Multan,2021,1,0,median,1.09885356,1
+wheat,wfp_wheat_Peshawar,2021,1,0,median,1.06697030,1
+wheat,wfp_wheat_Quetta,2021,1,0,median,1.00000000,1
+wheat,wfp_wheat_Karachi,2022,1,0,median,1.00000000,1
+wheat,wfp_wheat_Lahore,2022,1,0,median,1.63995856,1
+wheat,wfp_wheat_Multan,2022,1,0,median,1.25532333,1
+wheat,wfp_wheat_Peshawar,2022,1,0,median,1.22237007,1
+wheat,wfp_wheat_Quetta,2022,1,0,median,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,1,0,median,1.00000000,1
+wheat,wfp_wheat_Lahore,2023,1,0,median,0.94860729,1
+wheat,wfp_wheat_Multan,2023,1,0,median,0.97745909,1
+wheat,wfp_wheat_Peshawar,2023,1,0,median,0.83040892,1
+wheat,wfp_wheat_Quetta,2023,1,0,median,0.79417144,1
+wheat,wfp_wheat_Karachi,2024,1,0,median,1.00000000,1
+wheat,wfp_wheat_Lahore,2024,1,0,median,1.00000000,1
+wheat,wfp_wheat_Multan,2024,1,0,median,0.74694296,1
+wheat,wfp_wheat_Peshawar,2024,1,0,median,1.00000000,1
+wheat,wfp_wheat_Quetta,2024,1,0,median,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,1,0,median,1.00000000,1
+wheat,wfp_wheat_Lahore,2025,1,0,median,1.00000000,1
+wheat,wfp_wheat_Multan,2025,1,0,median,1.00000000,1
+wheat,wfp_wheat_Peshawar,2025,1,0,median,1.00000000,1
+wheat,wfp_wheat_Quetta,2025,1,0,median,1.00000000,1
+wheat,wfp_wheat_Karachi,2013,1,1,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,1,1,recal,1.16471532,1
+wheat,wfp_wheat_Multan,2013,1,1,recal,1.10612645,1
+wheat,wfp_wheat_Peshawar,2013,1,1,recal,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,1,1,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,1,1,recal,0.95295439,1
+wheat,wfp_wheat_Multan,2014,1,1,recal,0.94061915,2
+wheat,wfp_wheat_Peshawar,2014,1,1,recal,0.89529565,1
+wheat,wfp_wheat_Karachi,2015,1,1,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,1,1,recal,0.99824016,2
+wheat,wfp_wheat_Multan,2015,1,1,recal,0.94682557,1
+wheat,wfp_wheat_Peshawar,2015,1,1,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,1,1,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,1,1,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2016,1,1,recal,1.00000000,1
+wheat,wfp_wheat_Peshawar,2016,1,1,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,1,1,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,1,1,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2017,1,1,recal,0.97442583,2
+wheat,wfp_wheat_Peshawar,2017,1,1,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,1,1,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,1,1,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2018,1,1,recal,1.00000000,1
+wheat,wfp_wheat_Peshawar,2018,1,1,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,1,1,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,1,1,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,1,1,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2019,1,1,recal,1.00000000,1
+wheat,wfp_wheat_Peshawar,2019,1,1,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,1,1,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,1,1,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,1,1,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2020,1,1,recal,1.42659102,1
+wheat,wfp_wheat_Peshawar,2020,1,1,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,1,1,recal,1.10411599,3
+wheat,wfp_wheat_Karachi,2021,1,1,recal,1.00468397,2
+wheat,wfp_wheat_Lahore,2021,1,1,recal,1.11233865,2
+wheat,wfp_wheat_Multan,2021,1,1,recal,1.09885356,1
+wheat,wfp_wheat_Peshawar,2021,1,1,recal,1.07484881,2
+wheat,wfp_wheat_Quetta,2021,1,1,recal,0.95520700,2
+wheat,wfp_wheat_Karachi,2022,1,1,recal,1.05500801,2
+wheat,wfp_wheat_Lahore,2022,1,1,recal,1.60143454,2
+wheat,wfp_wheat_Multan,2022,1,1,recal,1.25532333,1
+wheat,wfp_wheat_Peshawar,2022,1,1,recal,1.22237007,1
+wheat,wfp_wheat_Quetta,2022,1,1,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,1,1,recal,0.95668935,2
+wheat,wfp_wheat_Lahore,2023,1,1,recal,0.95374656,2
+wheat,wfp_wheat_Multan,2023,1,1,recal,0.97745909,1
+wheat,wfp_wheat_Peshawar,2023,1,1,recal,0.88788135,3
+wheat,wfp_wheat_Quetta,2023,1,1,recal,0.83533715,2
+wheat,wfp_wheat_Karachi,2024,1,1,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2024,1,1,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2024,1,1,recal,0.84268660,3
+wheat,wfp_wheat_Peshawar,2024,1,1,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2024,1,1,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,1,1,recal,1.08144515,2
+wheat,wfp_wheat_Lahore,2025,1,1,recal,1.04180537,2
+wheat,wfp_wheat_Multan,2025,1,1,recal,1.25457363,4
+wheat,wfp_wheat_Peshawar,2025,1,1,recal,1.18733384,4
+wheat,wfp_wheat_Quetta,2025,1,1,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2013,1,2,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,1,2,recal,1.16471532,1
+wheat,wfp_wheat_Multan,2013,1,2,recal,1.10612645,1
+wheat,wfp_wheat_Peshawar,2013,1,2,recal,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,1,2,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,1,2,recal,0.95295439,1
+wheat,wfp_wheat_Multan,2014,1,2,recal,0.94262357,2
+wheat,wfp_wheat_Peshawar,2014,1,2,recal,0.89529565,1
+wheat,wfp_wheat_Karachi,2015,1,2,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,1,2,recal,0.99824016,2
+wheat,wfp_wheat_Multan,2015,1,2,recal,0.94682557,1
+wheat,wfp_wheat_Peshawar,2015,1,2,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,1,2,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,1,2,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2016,1,2,recal,1.00000000,1
+wheat,wfp_wheat_Peshawar,2016,1,2,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,1,2,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,1,2,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2017,1,2,recal,0.98295056,2
+wheat,wfp_wheat_Peshawar,2017,1,2,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,1,2,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,1,2,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2018,1,2,recal,1.00000000,1
+wheat,wfp_wheat_Peshawar,2018,1,2,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,1,2,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,1,2,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,1,2,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2019,1,2,recal,1.00000000,1
+wheat,wfp_wheat_Peshawar,2019,1,2,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,1,2,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,1,2,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,1,2,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2020,1,2,recal,1.42659102,1
+wheat,wfp_wheat_Peshawar,2020,1,2,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,1,2,recal,1.04627377,3
+wheat,wfp_wheat_Karachi,2021,1,2,recal,1.00468397,2
+wheat,wfp_wheat_Lahore,2021,1,2,recal,1.08905012,3
+wheat,wfp_wheat_Multan,2021,1,2,recal,1.09125758,3
+wheat,wfp_wheat_Peshawar,2021,1,2,recal,1.04444636,3
+wheat,wfp_wheat_Quetta,2021,1,2,recal,0.97312420,2
+wheat,wfp_wheat_Karachi,2022,1,2,recal,1.02750401,2
+wheat,wfp_wheat_Lahore,2022,1,2,recal,1.44733850,2
+wheat,wfp_wheat_Multan,2022,1,2,recal,1.25532333,1
+wheat,wfp_wheat_Peshawar,2022,1,2,recal,1.22237007,1
+wheat,wfp_wheat_Quetta,2022,1,2,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,1,2,recal,0.96475351,3
+wheat,wfp_wheat_Lahore,2023,1,2,recal,0.97430365,2
+wheat,wfp_wheat_Multan,2023,1,2,recal,0.99163637,3
+wheat,wfp_wheat_Peshawar,2023,1,2,recal,0.93049287,4
+wheat,wfp_wheat_Quetta,2023,1,2,recal,0.91766857,2
+wheat,wfp_wheat_Karachi,2024,1,2,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2024,1,2,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2024,1,2,recal,0.90939531,5
+wheat,wfp_wheat_Peshawar,2024,1,2,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2024,1,2,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,1,2,recal,1.04072258,2
+wheat,wfp_wheat_Lahore,2025,1,2,recal,1.04180537,2
+wheat,wfp_wheat_Multan,2025,1,2,recal,1.12371485,6
+wheat,wfp_wheat_Peshawar,2025,1,2,recal,1.11564852,4
+wheat,wfp_wheat_Quetta,2025,1,2,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2013,1,3,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,1,3,recal,1.16471532,1
+wheat,wfp_wheat_Multan,2013,1,3,recal,1.10612645,1
+wheat,wfp_wheat_Peshawar,2013,1,3,recal,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,1,3,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,1,3,recal,0.95295439,1
+wheat,wfp_wheat_Multan,2014,1,3,recal,0.94262357,2
+wheat,wfp_wheat_Peshawar,2014,1,3,recal,0.89529565,1
+wheat,wfp_wheat_Karachi,2015,1,3,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,1,3,recal,0.99824016,2
+wheat,wfp_wheat_Multan,2015,1,3,recal,0.95746045,2
+wheat,wfp_wheat_Peshawar,2015,1,3,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,1,3,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,1,3,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2016,1,3,recal,1.00000000,1
+wheat,wfp_wheat_Peshawar,2016,1,3,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,1,3,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,1,3,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2017,1,3,recal,0.98721292,2
+wheat,wfp_wheat_Peshawar,2017,1,3,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,1,3,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,1,3,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2018,1,3,recal,1.00000000,1
+wheat,wfp_wheat_Peshawar,2018,1,3,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,1,3,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,1,3,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,1,3,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2019,1,3,recal,1.00000000,1
+wheat,wfp_wheat_Peshawar,2019,1,3,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,1,3,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,1,3,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,1,3,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2020,1,3,recal,1.42547697,3
+wheat,wfp_wheat_Peshawar,2020,1,3,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,1,3,recal,1.03470533,3
+wheat,wfp_wheat_Karachi,2021,1,3,recal,1.00234199,2
+wheat,wfp_wheat_Lahore,2021,1,3,recal,1.05839354,4
+wheat,wfp_wheat_Multan,2021,1,3,recal,1.06938048,4
+wheat,wfp_wheat_Peshawar,2021,1,3,recal,1.03356862,3
+wheat,wfp_wheat_Quetta,2021,1,3,recal,0.98208280,2
+wheat,wfp_wheat_Karachi,2022,1,3,recal,1.02750401,2
+wheat,wfp_wheat_Lahore,2022,1,3,recal,1.28617014,3
+wheat,wfp_wheat_Multan,2022,1,3,recal,1.25532333,1
+wheat,wfp_wheat_Peshawar,2022,1,3,recal,1.25813943,2
+wheat,wfp_wheat_Quetta,2022,1,3,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,1,3,recal,0.97650234,3
+wheat,wfp_wheat_Lahore,2023,1,3,recal,0.97944292,2
+wheat,wfp_wheat_Multan,2023,1,3,recal,1.00237304,3
+wheat,wfp_wheat_Peshawar,2023,1,3,recal,0.95618020,4
+wheat,wfp_wheat_Quetta,2023,1,3,recal,0.93825143,2
+wheat,wfp_wheat_Karachi,2024,1,3,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2024,1,3,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2024,1,3,recal,0.94074962,4
+wheat,wfp_wheat_Peshawar,2024,1,3,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2024,1,3,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,1,3,recal,1.04072258,2
+wheat,wfp_wheat_Lahore,2025,1,3,recal,1.04180537,2
+wheat,wfp_wheat_Multan,2025,1,3,recal,1.08125212,5
+wheat,wfp_wheat_Peshawar,2025,1,3,recal,1.06090449,4
+wheat,wfp_wheat_Quetta,2025,1,3,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2013,1,4,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,1,4,recal,1.16471532,1
+wheat,wfp_wheat_Multan,2013,1,4,recal,1.10612645,1
+wheat,wfp_wheat_Peshawar,2013,1,4,recal,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,1,4,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,1,4,recal,0.95295439,1
+wheat,wfp_wheat_Multan,2014,1,4,recal,0.94876104,3
+wheat,wfp_wheat_Peshawar,2014,1,4,recal,0.89529565,1
+wheat,wfp_wheat_Karachi,2015,1,4,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,1,4,recal,0.99824016,2
+wheat,wfp_wheat_Multan,2015,1,4,recal,0.96809534,2
+wheat,wfp_wheat_Peshawar,2015,1,4,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,1,4,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,1,4,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2016,1,4,recal,1.00000000,1
+wheat,wfp_wheat_Peshawar,2016,1,4,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,1,4,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,1,4,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2017,1,4,recal,0.98773651,3
+wheat,wfp_wheat_Peshawar,2017,1,4,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,1,4,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,1,4,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2018,1,4,recal,1.00000000,1
+wheat,wfp_wheat_Peshawar,2018,1,4,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,1,4,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,1,4,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,1,4,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2019,1,4,recal,1.00000000,1
+wheat,wfp_wheat_Peshawar,2019,1,4,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,1,4,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,1,4,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,1,4,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2020,1,4,recal,1.40741438,5
+wheat,wfp_wheat_Peshawar,2020,1,4,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,1,4,recal,1.02313689,3
+wheat,wfp_wheat_Karachi,2021,1,4,recal,1.00234199,2
+wheat,wfp_wheat_Lahore,2021,1,4,recal,1.04665331,5
+wheat,wfp_wheat_Multan,2021,1,4,recal,1.05734407,5
+wheat,wfp_wheat_Peshawar,2021,1,4,recal,1.02273813,4
+wheat,wfp_wheat_Quetta,2021,1,4,recal,0.99104140,2
+wheat,wfp_wheat_Karachi,2022,1,4,recal,1.02750401,2
+wheat,wfp_wheat_Lahore,2022,1,4,recal,1.24528869,3
+wheat,wfp_wheat_Multan,2022,1,4,recal,1.25532333,1
+wheat,wfp_wheat_Peshawar,2022,1,4,recal,1.21969091,4
+wheat,wfp_wheat_Quetta,2022,1,4,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,1,4,recal,0.98309261,5
+wheat,wfp_wheat_Lahore,2023,1,4,recal,0.98458219,2
+wheat,wfp_wheat_Multan,2023,1,4,recal,1.00311229,4
+wheat,wfp_wheat_Peshawar,2023,1,4,recal,0.96041125,4
+wheat,wfp_wheat_Quetta,2023,1,4,recal,0.95883429,2
+wheat,wfp_wheat_Karachi,2024,1,4,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2024,1,4,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2024,1,4,recal,0.95531067,5
+wheat,wfp_wheat_Peshawar,2024,1,4,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2024,1,4,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,1,4,recal,1.02893979,4
+wheat,wfp_wheat_Lahore,2025,1,4,recal,1.03995745,3
+wheat,wfp_wheat_Multan,2025,1,4,recal,1.05726295,6
+wheat,wfp_wheat_Peshawar,2025,1,4,recal,1.05782426,4
+wheat,wfp_wheat_Quetta,2025,1,4,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2013,1,5,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,1,5,recal,1.16471532,1
+wheat,wfp_wheat_Multan,2013,1,5,recal,1.10612645,1
+wheat,wfp_wheat_Peshawar,2013,1,5,recal,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,1,5,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,1,5,recal,0.95704717,2
+wheat,wfp_wheat_Multan,2014,1,5,recal,0.95701090,4
+wheat,wfp_wheat_Peshawar,2014,1,5,recal,0.89529565,1
+wheat,wfp_wheat_Karachi,2015,1,5,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,1,5,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2015,1,5,recal,0.97341278,2
+wheat,wfp_wheat_Peshawar,2015,1,5,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,1,5,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,1,5,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2016,1,5,recal,1.00000000,1
+wheat,wfp_wheat_Peshawar,2016,1,5,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,1,5,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,1,5,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2017,1,5,recal,0.99159163,3
+wheat,wfp_wheat_Peshawar,2017,1,5,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,1,5,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,1,5,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2018,1,5,recal,1.00000000,1
+wheat,wfp_wheat_Peshawar,2018,1,5,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,1,5,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,1,5,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,1,5,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2019,1,5,recal,1.00000000,1
+wheat,wfp_wheat_Peshawar,2019,1,5,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,1,5,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,1,5,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,1,5,recal,1.00000000,1
+wheat,wfp_wheat_Multan,2020,1,5,recal,1.35457027,6
+wheat,wfp_wheat_Peshawar,2020,1,5,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,1,5,recal,1.02018678,4
+wheat,wfp_wheat_Karachi,2021,1,5,recal,1.00234199,2
+wheat,wfp_wheat_Lahore,2021,1,5,recal,1.03567767,6
+wheat,wfp_wheat_Multan,2021,1,5,recal,1.04587525,6
+wheat,wfp_wheat_Peshawar,2021,1,5,recal,1.01734651,4
+wheat,wfp_wheat_Quetta,2021,1,5,recal,0.99104140,2
+wheat,wfp_wheat_Karachi,2022,1,5,recal,1.02750401,2
+wheat,wfp_wheat_Lahore,2022,1,5,recal,1.20440724,3
+wheat,wfp_wheat_Multan,2022,1,5,recal,1.20681954,2
+wheat,wfp_wheat_Peshawar,2022,1,5,recal,1.17320751,4
+wheat,wfp_wheat_Quetta,2022,1,5,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,1,5,recal,0.98556728,5
+wheat,wfp_wheat_Lahore,2023,1,5,recal,0.98577605,3
+wheat,wfp_wheat_Multan,2023,1,5,recal,1.00248984,4
+wheat,wfp_wheat_Peshawar,2023,1,5,recal,0.97219715,4
+wheat,wfp_wheat_Quetta,2023,1,5,recal,0.96090164,3
+wheat,wfp_wheat_Karachi,2024,1,5,recal,1.00000000,1
+wheat,wfp_wheat_Lahore,2024,1,5,recal,0.97617286,3
+wheat,wfp_wheat_Multan,2024,1,5,recal,0.96141706,5
+wheat,wfp_wheat_Peshawar,2024,1,5,recal,1.00000000,1
+wheat,wfp_wheat_Quetta,2024,1,5,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,1,5,recal,1.02219175,4
+wheat,wfp_wheat_Lahore,2025,1,5,recal,1.03810953,3
+wheat,wfp_wheat_Multan,2025,1,5,recal,1.04504519,4
+wheat,wfp_wheat_Peshawar,2025,1,5,recal,1.05628414,4
+wheat,wfp_wheat_Quetta,2025,1,5,recal,1.00000000,1
+wheat,wfp_wheat_Karachi,2013,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,1,1,own size,1.16471532,1
+wheat,wfp_wheat_Multan,2013,1,1,own size,1.10612645,1
+wheat,wfp_wheat_Peshawar,2013,1,1,own size,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,1,1,own size,0.95295439,1
+wheat,wfp_wheat_Multan,2014,1,1,own size,0.94863683,1
+wheat,wfp_wheat_Peshawar,2014,1,1,own size,0.89529565,1
+wheat,wfp_wheat_Karachi,2015,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2015,1,1,own size,0.94682557,1
+wheat,wfp_wheat_Peshawar,2015,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2016,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2016,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2017,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2017,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2018,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2018,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2019,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2019,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2020,1,1,own size,1.42659102,1
+wheat,wfp_wheat_Peshawar,2020,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,1,1,own size,1.02645038,3
+wheat,wfp_wheat_Karachi,2021,1,1,own size,1.00747871,3
+wheat,wfp_wheat_Lahore,2021,1,1,own size,1.10725217,2
+wheat,wfp_wheat_Multan,2021,1,1,own size,1.09885356,1
+wheat,wfp_wheat_Peshawar,2021,1,1,own size,1.06190074,2
+wheat,wfp_wheat_Quetta,2021,1,1,own size,0.98208280,2
+wheat,wfp_wheat_Karachi,2022,1,1,own size,1.02750401,2
+wheat,wfp_wheat_Lahore,2022,1,1,own size,1.60143454,2
+wheat,wfp_wheat_Multan,2022,1,1,own size,1.25915629,2
+wheat,wfp_wheat_Peshawar,2022,1,1,own size,1.22237007,1
+wheat,wfp_wheat_Quetta,2022,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,1,1,own size,0.96928651,3
+wheat,wfp_wheat_Lahore,2023,1,1,own size,0.95374656,2
+wheat,wfp_wheat_Multan,2023,1,1,own size,0.97745909,1
+wheat,wfp_wheat_Peshawar,2023,1,1,own size,0.89447646,3
+wheat,wfp_wheat_Quetta,2023,1,1,own size,0.87650286,2
+wheat,wfp_wheat_Karachi,2024,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2024,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2024,1,1,own size,0.84072021,2
+wheat,wfp_wheat_Peshawar,2024,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2024,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,1,1,own size,1.07877682,3
+wheat,wfp_wheat_Lahore,2025,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2025,1,1,own size,1.23958176,4
+wheat,wfp_wheat_Peshawar,2025,1,1,own size,1.13810436,2
+wheat,wfp_wheat_Quetta,2025,1,1,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2013,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,1,2,own size,1.16471532,1
+wheat,wfp_wheat_Multan,2013,1,2,own size,1.10612645,1
+wheat,wfp_wheat_Peshawar,2013,1,2,own size,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,1,2,own size,0.95295439,1
+wheat,wfp_wheat_Multan,2014,1,2,own size,0.95236900,2
+wheat,wfp_wheat_Peshawar,2014,1,2,own size,0.89529565,1
+wheat,wfp_wheat_Karachi,2015,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2015,1,2,own size,0.95746045,2
+wheat,wfp_wheat_Peshawar,2015,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2016,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2016,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2017,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2017,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2018,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2018,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2019,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2019,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2020,1,2,own size,1.43098228,2
+wheat,wfp_wheat_Peshawar,2020,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,1,2,own size,1.01322519,3
+wheat,wfp_wheat_Karachi,2021,1,2,own size,1.00502354,3
+wheat,wfp_wheat_Lahore,2021,1,2,own size,1.09199274,2
+wheat,wfp_wheat_Multan,2021,1,2,own size,1.09039051,2
+wheat,wfp_wheat_Peshawar,2021,1,2,own size,1.03651375,3
+wheat,wfp_wheat_Quetta,2021,1,2,own size,0.99104140,2
+wheat,wfp_wheat_Karachi,2022,1,2,own size,1.02750401,2
+wheat,wfp_wheat_Lahore,2022,1,2,own size,1.44733850,2
+wheat,wfp_wheat_Multan,2022,1,2,own size,1.25915629,2
+wheat,wfp_wheat_Peshawar,2022,1,2,own size,1.22237007,1
+wheat,wfp_wheat_Quetta,2022,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,1,2,own size,0.98464325,3
+wheat,wfp_wheat_Lahore,2023,1,2,own size,0.97430365,2
+wheat,wfp_wheat_Multan,2023,1,2,own size,0.99163637,3
+wheat,wfp_wheat_Peshawar,2023,1,2,own size,0.94214467,4
+wheat,wfp_wheat_Quetta,2023,1,2,own size,0.93825143,2
+wheat,wfp_wheat_Karachi,2024,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2024,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2024,1,2,own size,0.90416953,4
+wheat,wfp_wheat_Peshawar,2024,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2024,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,1,2,own size,1.03938841,3
+wheat,wfp_wheat_Lahore,2025,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2025,1,2,own size,1.11345179,6
+wheat,wfp_wheat_Peshawar,2025,1,2,own size,1.06736303,3
+wheat,wfp_wheat_Quetta,2025,1,2,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2013,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,1,3,own size,1.16471532,1
+wheat,wfp_wheat_Multan,2013,1,3,own size,1.10612645,1
+wheat,wfp_wheat_Peshawar,2013,1,3,own size,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,1,3,own size,0.95295439,1
+wheat,wfp_wheat_Multan,2014,1,3,own size,0.96356551,2
+wheat,wfp_wheat_Peshawar,2014,1,3,own size,0.89529565,1
+wheat,wfp_wheat_Karachi,2015,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2015,1,3,own size,0.96809534,2
+wheat,wfp_wheat_Peshawar,2015,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2016,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2016,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2017,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2017,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2018,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2018,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2019,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2019,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2020,1,3,own size,1.42579820,3
+wheat,wfp_wheat_Peshawar,2020,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,1,3,own size,1.00987748,3
+wheat,wfp_wheat_Karachi,2021,1,3,own size,1.00502354,3
+wheat,wfp_wheat_Lahore,2021,1,3,own size,1.07359419,3
+wheat,wfp_wheat_Multan,2021,1,3,own size,1.06877353,3
+wheat,wfp_wheat_Peshawar,2021,1,3,own size,1.02634851,3
+wheat,wfp_wheat_Quetta,2021,1,3,own size,0.99104140,2
+wheat,wfp_wheat_Karachi,2022,1,3,own size,1.02750401,2
+wheat,wfp_wheat_Lahore,2022,1,3,own size,1.31313695,3
+wheat,wfp_wheat_Multan,2022,1,3,own size,1.25915629,2
+wheat,wfp_wheat_Peshawar,2022,1,3,own size,1.21262632,2
+wheat,wfp_wheat_Quetta,2022,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,1,3,own size,0.98590297,3
+wheat,wfp_wheat_Lahore,2023,1,3,own size,0.97977529,3
+wheat,wfp_wheat_Multan,2023,1,3,own size,1.00691052,4
+wheat,wfp_wheat_Peshawar,2023,1,3,own size,0.95844138,4
+wheat,wfp_wheat_Quetta,2023,1,3,own size,0.95883429,2
+wheat,wfp_wheat_Karachi,2024,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2024,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2024,1,3,own size,0.93154967,4
+wheat,wfp_wheat_Peshawar,2024,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2024,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,1,3,own size,1.04005549,3
+wheat,wfp_wheat_Lahore,2025,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2025,1,3,own size,1.07563453,6
+wheat,wfp_wheat_Peshawar,2025,1,3,own size,1.06225582,4
+wheat,wfp_wheat_Quetta,2025,1,3,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2013,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,1,4,own size,1.16471532,1
+wheat,wfp_wheat_Multan,2013,1,4,own size,1.10612645,1
+wheat,wfp_wheat_Peshawar,2013,1,4,own size,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,1,4,own size,0.95295439,1
+wheat,wfp_wheat_Multan,2014,1,4,own size,0.97231220,3
+wheat,wfp_wheat_Peshawar,2014,1,4,own size,0.89529565,1
+wheat,wfp_wheat_Karachi,2015,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2015,1,4,own size,0.97341278,2
+wheat,wfp_wheat_Peshawar,2015,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2016,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2016,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2017,1,4,own size,0.99573764,2
+wheat,wfp_wheat_Peshawar,2017,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2018,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2018,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2019,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2019,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2020,1,4,own size,1.42111877,4
+wheat,wfp_wheat_Peshawar,2020,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,1,4,own size,1.00661260,3
+wheat,wfp_wheat_Karachi,2021,1,4,own size,1.00502354,3
+wheat,wfp_wheat_Lahore,2021,1,4,own size,1.05519564,3
+wheat,wfp_wheat_Multan,2021,1,4,own size,1.05459866,5
+wheat,wfp_wheat_Peshawar,2021,1,4,own size,1.01928531,4
+wheat,wfp_wheat_Quetta,2021,1,4,own size,0.99104140,2
+wheat,wfp_wheat_Karachi,2022,1,4,own size,1.02750401,2
+wheat,wfp_wheat_Lahore,2022,1,4,own size,1.22366925,3
+wheat,wfp_wheat_Multan,2022,1,4,own size,1.25915629,2
+wheat,wfp_wheat_Peshawar,2022,1,4,own size,1.19528081,4
+wheat,wfp_wheat_Quetta,2022,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,1,4,own size,0.99128079,5
+wheat,wfp_wheat_Lahore,2023,1,4,own size,0.98483147,3
+wheat,wfp_wheat_Multan,2023,1,4,own size,1.00493609,4
+wheat,wfp_wheat_Peshawar,2023,1,4,own size,0.97107234,4
+wheat,wfp_wheat_Quetta,2023,1,4,own size,0.96090164,3
+wheat,wfp_wheat_Karachi,2024,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2024,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2024,1,4,own size,0.94668920,4
+wheat,wfp_wheat_Peshawar,2024,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2024,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,1,4,own size,1.03583898,4
+wheat,wfp_wheat_Lahore,2025,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2025,1,4,own size,1.05253265,6
+wheat,wfp_wheat_Peshawar,2025,1,4,own size,1.05312500,5
+wheat,wfp_wheat_Quetta,2025,1,4,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2013,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,1,5,own size,1.16471532,1
+wheat,wfp_wheat_Multan,2013,1,5,own size,1.10612645,1
+wheat,wfp_wheat_Peshawar,2013,1,5,own size,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,1,5,own size,0.95704717,2
+wheat,wfp_wheat_Multan,2014,1,5,own size,0.97732671,3
+wheat,wfp_wheat_Peshawar,2014,1,5,own size,0.89529565,1
+wheat,wfp_wheat_Karachi,2015,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2015,1,5,own size,0.97873023,2
+wheat,wfp_wheat_Peshawar,2015,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2016,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2016,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2017,1,5,own size,0.99557563,3
+wheat,wfp_wheat_Peshawar,2017,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2018,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2018,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2019,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2019,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2020,1,5,own size,1.39417256,5
+wheat,wfp_wheat_Peshawar,2020,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,1,5,own size,1.00498015,3
+wheat,wfp_wheat_Karachi,2021,1,5,own size,1.00251177,3
+wheat,wfp_wheat_Lahore,2021,1,5,own size,1.04187416,4
+wheat,wfp_wheat_Multan,2021,1,5,own size,1.04552997,5
+wheat,wfp_wheat_Peshawar,2021,1,5,own size,1.01542825,5
+wheat,wfp_wheat_Quetta,2021,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2022,1,5,own size,1.02750401,2
+wheat,wfp_wheat_Lahore,2022,1,5,own size,1.20440724,3
+wheat,wfp_wheat_Multan,2022,1,5,own size,1.20988591,3
+wheat,wfp_wheat_Peshawar,2022,1,5,own size,1.16247868,5
+wheat,wfp_wheat_Quetta,2022,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,1,5,own size,0.99187035,6
+wheat,wfp_wheat_Lahore,2023,1,5,own size,0.98597548,4
+wheat,wfp_wheat_Multan,2023,1,5,own size,1.00394887,4
+wheat,wfp_wheat_Peshawar,2023,1,5,own size,0.97351617,4
+wheat,wfp_wheat_Quetta,2023,1,5,own size,0.96296899,3
+wheat,wfp_wheat_Karachi,2024,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Lahore,2024,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2024,1,5,own size,0.95408132,5
+wheat,wfp_wheat_Peshawar,2024,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Quetta,2024,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,1,5,own size,1.02845949,5
+wheat,wfp_wheat_Lahore,2025,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Multan,2025,1,5,own size,1.04192430,5
+wheat,wfp_wheat_Peshawar,2025,1,5,own size,1.04089465,6
+wheat,wfp_wheat_Quetta,2025,1,5,own size,1.00000000,1
+wheat,wfp_wheat_Karachi,2013,1,1,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,1,1,size,1.16471532,1
+wheat,wfp_wheat_Multan,2013,1,1,size,1.10612645,1
+wheat,wfp_wheat_Peshawar,2013,1,1,size,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,1,1,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,1,1,size,0.95295439,1
+wheat,wfp_wheat_Multan,2014,1,1,size,0.94863683,1
+wheat,wfp_wheat_Peshawar,2014,1,1,size,0.89529565,1
+wheat,wfp_wheat_Karachi,2015,1,1,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,1,1,size,1.00000000,1
+wheat,wfp_wheat_Multan,2015,1,1,size,0.94682557,1
+wheat,wfp_wheat_Peshawar,2015,1,1,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,1,1,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,1,1,size,1.00000000,1
+wheat,wfp_wheat_Multan,2016,1,1,size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2016,1,1,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,1,1,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,1,1,size,1.00000000,1
+wheat,wfp_wheat_Multan,2017,1,1,size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2017,1,1,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,1,1,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,1,1,size,1.00000000,1
+wheat,wfp_wheat_Multan,2018,1,1,size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2018,1,1,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,1,1,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,1,1,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,1,1,size,1.00000000,1
+wheat,wfp_wheat_Multan,2019,1,1,size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2019,1,1,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,1,1,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,1,1,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,1,1,size,1.00000000,1
+wheat,wfp_wheat_Multan,2020,1,1,size,1.42659102,1
+wheat,wfp_wheat_Peshawar,2020,1,1,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,1,1,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2021,1,1,size,1.00713915,3
+wheat,wfp_wheat_Lahore,2021,1,1,size,1.11233865,2
+wheat,wfp_wheat_Multan,2021,1,1,size,1.09885356,1
+wheat,wfp_wheat_Peshawar,2021,1,1,size,1.06190074,2
+wheat,wfp_wheat_Quetta,2021,1,1,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2022,1,1,size,1.08251202,2
+wheat,wfp_wheat_Lahore,2022,1,1,size,1.63995856,1
+wheat,wfp_wheat_Multan,2022,1,1,size,1.25915629,2
+wheat,wfp_wheat_Peshawar,2022,1,1,size,1.22237007,1
+wheat,wfp_wheat_Quetta,2022,1,1,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,1,1,size,0.96751701,2
+wheat,wfp_wheat_Lahore,2023,1,1,size,0.94860729,1
+wheat,wfp_wheat_Multan,2023,1,1,size,0.97745909,1
+wheat,wfp_wheat_Peshawar,2023,1,1,size,0.84925209,2
+wheat,wfp_wheat_Quetta,2023,1,1,size,0.79417144,1
+wheat,wfp_wheat_Karachi,2024,1,1,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2024,1,1,size,1.00000000,1
+wheat,wfp_wheat_Multan,2024,1,1,size,0.84072021,2
+wheat,wfp_wheat_Peshawar,2024,1,1,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2024,1,1,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,1,1,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2025,1,1,size,1.00000000,1
+wheat,wfp_wheat_Multan,2025,1,1,size,1.15005361,2
+wheat,wfp_wheat_Peshawar,2025,1,1,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2025,1,1,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2013,1,2,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,1,2,size,1.16471532,1
+wheat,wfp_wheat_Multan,2013,1,2,size,1.10612645,1
+wheat,wfp_wheat_Peshawar,2013,1,2,size,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,1,2,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,1,2,size,0.95295439,1
+wheat,wfp_wheat_Multan,2014,1,2,size,0.94863683,1
+wheat,wfp_wheat_Peshawar,2014,1,2,size,0.89529565,1
+wheat,wfp_wheat_Karachi,2015,1,2,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,1,2,size,1.00000000,1
+wheat,wfp_wheat_Multan,2015,1,2,size,0.94682557,1
+wheat,wfp_wheat_Peshawar,2015,1,2,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,1,2,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,1,2,size,1.00000000,1
+wheat,wfp_wheat_Multan,2016,1,2,size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2016,1,2,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,1,2,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,1,2,size,1.00000000,1
+wheat,wfp_wheat_Multan,2017,1,2,size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2017,1,2,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,1,2,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,1,2,size,1.00000000,1
+wheat,wfp_wheat_Multan,2018,1,2,size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2018,1,2,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,1,2,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,1,2,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,1,2,size,1.00000000,1
+wheat,wfp_wheat_Multan,2019,1,2,size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2019,1,2,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,1,2,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,1,2,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,1,2,size,1.00000000,1
+wheat,wfp_wheat_Multan,2020,1,2,size,1.42659102,1
+wheat,wfp_wheat_Peshawar,2020,1,2,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,1,2,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2021,1,2,size,1.00483489,3
+wheat,wfp_wheat_Lahore,2021,1,2,size,1.09199274,2
+wheat,wfp_wheat_Multan,2021,1,2,size,1.09885356,1
+wheat,wfp_wheat_Peshawar,2021,1,2,size,1.03296506,3
+wheat,wfp_wheat_Quetta,2021,1,2,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2022,1,2,size,1.02750401,2
+wheat,wfp_wheat_Lahore,2022,1,2,size,1.44733850,2
+wheat,wfp_wheat_Multan,2022,1,2,size,1.25723981,2
+wheat,wfp_wheat_Peshawar,2022,1,2,size,1.22237007,1
+wheat,wfp_wheat_Quetta,2022,1,2,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,1,2,size,0.98917234,2
+wheat,wfp_wheat_Lahore,2023,1,2,size,0.95374656,2
+wheat,wfp_wheat_Multan,2023,1,2,size,0.97745909,1
+wheat,wfp_wheat_Peshawar,2023,1,2,size,0.88408306,3
+wheat,wfp_wheat_Quetta,2023,1,2,size,0.87650286,2
+wheat,wfp_wheat_Karachi,2024,1,2,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2024,1,2,size,1.00000000,1
+wheat,wfp_wheat_Multan,2024,1,2,size,0.87823111,2
+wheat,wfp_wheat_Peshawar,2024,1,2,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2024,1,2,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,1,2,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2025,1,2,size,1.00000000,1
+wheat,wfp_wheat_Multan,2025,1,2,size,1.07502681,2
+wheat,wfp_wheat_Peshawar,2025,1,2,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2025,1,2,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2013,1,3,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,1,3,size,1.16471532,1
+wheat,wfp_wheat_Multan,2013,1,3,size,1.10612645,1
+wheat,wfp_wheat_Peshawar,2013,1,3,size,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,1,3,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,1,3,size,0.95295439,1
+wheat,wfp_wheat_Multan,2014,1,3,size,0.95983334,2
+wheat,wfp_wheat_Peshawar,2014,1,3,size,0.89529565,1
+wheat,wfp_wheat_Karachi,2015,1,3,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,1,3,size,1.00000000,1
+wheat,wfp_wheat_Multan,2015,1,3,size,0.95746045,2
+wheat,wfp_wheat_Peshawar,2015,1,3,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,1,3,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,1,3,size,1.00000000,1
+wheat,wfp_wheat_Multan,2016,1,3,size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2016,1,3,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,1,3,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,1,3,size,1.00000000,1
+wheat,wfp_wheat_Multan,2017,1,3,size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2017,1,3,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,1,3,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,1,3,size,1.00000000,1
+wheat,wfp_wheat_Multan,2018,1,3,size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2018,1,3,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,1,3,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,1,3,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,1,3,size,1.00000000,1
+wheat,wfp_wheat_Multan,2019,1,3,size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2019,1,3,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,1,3,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,1,3,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,1,3,size,1.00000000,1
+wheat,wfp_wheat_Multan,2020,1,3,size,1.42659102,1
+wheat,wfp_wheat_Peshawar,2020,1,3,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,1,3,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2021,1,3,size,1.00237972,3
+wheat,wfp_wheat_Lahore,2021,1,3,size,1.08690626,2
+wheat,wfp_wheat_Multan,2021,1,3,size,1.08192747,2
+wheat,wfp_wheat_Peshawar,2021,1,3,size,1.02381373,3
+wheat,wfp_wheat_Quetta,2021,1,3,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2022,1,3,size,1.02750401,2
+wheat,wfp_wheat_Lahore,2022,1,3,size,1.31313695,3
+wheat,wfp_wheat_Multan,2022,1,3,size,1.21303870,3
+wheat,wfp_wheat_Peshawar,2022,1,3,size,1.22237007,1
+wheat,wfp_wheat_Quetta,2022,1,3,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,1,3,size,0.98917234,2
+wheat,wfp_wheat_Lahore,2023,1,3,size,0.96916437,2
+wheat,wfp_wheat_Multan,2023,1,3,size,0.97745909,1
+wheat,wfp_wheat_Peshawar,2023,1,3,size,0.89393241,3
+wheat,wfp_wheat_Quetta,2023,1,3,size,0.91766857,2
+wheat,wfp_wheat_Karachi,2024,1,3,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2024,1,3,size,1.00000000,1
+wheat,wfp_wheat_Multan,2024,1,3,size,0.90728790,3
+wheat,wfp_wheat_Peshawar,2024,1,3,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2024,1,3,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,1,3,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2025,1,3,size,1.00000000,1
+wheat,wfp_wheat_Multan,2025,1,3,size,1.03751340,2
+wheat,wfp_wheat_Peshawar,2025,1,3,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2025,1,3,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2013,1,4,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,1,4,size,1.16471532,1
+wheat,wfp_wheat_Multan,2013,1,4,size,1.10612645,1
+wheat,wfp_wheat_Peshawar,2013,1,4,size,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,1,4,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,1,4,size,0.95295439,1
+wheat,wfp_wheat_Multan,2014,1,4,size,0.96729768,2
+wheat,wfp_wheat_Peshawar,2014,1,4,size,0.89529565,1
+wheat,wfp_wheat_Karachi,2015,1,4,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,1,4,size,1.00000000,1
+wheat,wfp_wheat_Multan,2015,1,4,size,0.96809534,2
+wheat,wfp_wheat_Peshawar,2015,1,4,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,1,4,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,1,4,size,1.00000000,1
+wheat,wfp_wheat_Multan,2016,1,4,size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2016,1,4,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,1,4,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,1,4,size,1.00000000,1
+wheat,wfp_wheat_Multan,2017,1,4,size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2017,1,4,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,1,4,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,1,4,size,1.00000000,1
+wheat,wfp_wheat_Multan,2018,1,4,size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2018,1,4,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,1,4,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,1,4,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,1,4,size,1.00000000,1
+wheat,wfp_wheat_Multan,2019,1,4,size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2019,1,4,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,1,4,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,1,4,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,1,4,size,1.00000000,1
+wheat,wfp_wheat_Multan,2020,1,4,size,1.43976481,2
+wheat,wfp_wheat_Peshawar,2020,1,4,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,1,4,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2021,1,4,size,1.00241744,3
+wheat,wfp_wheat_Lahore,2021,1,4,size,1.07753172,3
+wheat,wfp_wheat_Multan,2021,1,4,size,1.06500138,2
+wheat,wfp_wheat_Peshawar,2021,1,4,size,1.01743142,4
+wheat,wfp_wheat_Quetta,2021,1,4,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2022,1,4,size,1.02750401,2
+wheat,wfp_wheat_Lahore,2022,1,4,size,1.22366925,3
+wheat,wfp_wheat_Multan,2022,1,4,size,1.17191861,3
+wheat,wfp_wheat_Peshawar,2022,1,4,size,1.15565905,2
+wheat,wfp_wheat_Quetta,2022,1,4,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,1,4,size,0.99043205,3
+wheat,wfp_wheat_Lahore,2023,1,4,size,0.97430365,2
+wheat,wfp_wheat_Multan,2023,1,4,size,0.97971318,2
+wheat,wfp_wheat_Peshawar,2023,1,4,size,0.91514593,4
+wheat,wfp_wheat_Quetta,2023,1,4,size,0.93825143,2
+wheat,wfp_wheat_Karachi,2024,1,4,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2024,1,4,size,1.00000000,1
+wheat,wfp_wheat_Multan,2024,1,4,size,0.92789059,3
+wheat,wfp_wheat_Peshawar,2024,1,4,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2024,1,4,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,1,4,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2025,1,4,size,1.00000000,1
+wheat,wfp_wheat_Multan,2025,1,4,size,1.03751340,2
+wheat,wfp_wheat_Peshawar,2025,1,4,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2025,1,4,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2013,1,5,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2013,1,5,size,1.16471532,1
+wheat,wfp_wheat_Multan,2013,1,5,size,1.10612645,1
+wheat,wfp_wheat_Peshawar,2013,1,5,size,1.12572121,1
+wheat,wfp_wheat_Karachi,2014,1,5,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2014,1,5,size,0.95295439,1
+wheat,wfp_wheat_Multan,2014,1,5,size,0.97231220,3
+wheat,wfp_wheat_Peshawar,2014,1,5,size,0.90856634,2
+wheat,wfp_wheat_Karachi,2015,1,5,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2015,1,5,size,1.00000000,1
+wheat,wfp_wheat_Multan,2015,1,5,size,0.97341278,2
+wheat,wfp_wheat_Peshawar,2015,1,5,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2016,1,5,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2016,1,5,size,1.00000000,1
+wheat,wfp_wheat_Multan,2016,1,5,size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2016,1,5,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2017,1,5,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2017,1,5,size,1.00000000,1
+wheat,wfp_wheat_Multan,2017,1,5,size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2017,1,5,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2018,1,5,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2018,1,5,size,1.00000000,1
+wheat,wfp_wheat_Multan,2018,1,5,size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2018,1,5,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2018,1,5,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2019,1,5,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2019,1,5,size,1.00000000,1
+wheat,wfp_wheat_Multan,2019,1,5,size,1.00000000,1
+wheat,wfp_wheat_Peshawar,2019,1,5,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2019,1,5,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2020,1,5,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2020,1,5,size,1.00000000,1
+wheat,wfp_wheat_Multan,2020,1,5,size,1.43250299,3
+wheat,wfp_wheat_Peshawar,2020,1,5,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2020,1,5,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2021,1,5,size,1.00243631,3
+wheat,wfp_wheat_Lahore,2021,1,5,size,1.06229631,4
+wheat,wfp_wheat_Multan,2021,1,5,size,1.05653833,2
+wheat,wfp_wheat_Peshawar,2021,1,5,size,1.01381813,4
+wheat,wfp_wheat_Quetta,2021,1,5,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2022,1,5,size,1.02750401,2
+wheat,wfp_wheat_Lahore,2022,1,5,size,1.17893540,3
+wheat,wfp_wheat_Multan,2022,1,5,size,1.13214006,3
+wheat,wfp_wheat_Peshawar,2022,1,5,size,1.13342204,2
+wheat,wfp_wheat_Quetta,2022,1,5,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2023,1,5,size,0.99169177,3
+wheat,wfp_wheat_Lahore,2023,1,5,size,0.97944292,2
+wheat,wfp_wheat_Multan,2023,1,5,size,0.98422136,2
+wheat,wfp_wheat_Peshawar,2023,1,5,size,0.93635945,4
+wheat,wfp_wheat_Quetta,2023,1,5,size,0.95883429,2
+wheat,wfp_wheat_Karachi,2024,1,5,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2024,1,5,size,1.00000000,1
+wheat,wfp_wheat_Multan,2024,1,5,size,0.93819193,3
+wheat,wfp_wheat_Peshawar,2024,1,5,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2024,1,5,size,1.00000000,1
+wheat,wfp_wheat_Karachi,2025,1,5,size,1.00000000,1
+wheat,wfp_wheat_Lahore,2025,1,5,size,1.00000000,1
+wheat,wfp_wheat_Multan,2025,1,5,size,1.03751340,2
+wheat,wfp_wheat_Peshawar,2025,1,5,size,1.00000000,1
+wheat,wfp_wheat_Quetta,2025,1,5,size,1.00000000,1

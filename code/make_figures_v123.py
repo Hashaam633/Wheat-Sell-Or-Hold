@@ -1,12 +1,13 @@
 """
-The six main-text figures and three supplement figures (the figure of scores and coverage by model, in the supplement since v1.30, comes from make_figures_v3.py).
+The five main-text figures and five supplement figures (the figure of scores and coverage by model, in the supplement since v1.30, comes from make_figures_v3.py).
 Data: results of the scripts named in each part.
   fig1_prices.png              prices, support price and world price; the policy events of 2024-2026 by date
   fig3_value_by_season.png     figure 2: calibration and value (a); the 13 season differences of the two main comparisons (b)
   fig4_sixty_market_seasons.png figure 3: the same 60 market-seasons: sale month and value (rule B) and shortfall below cost (rule SF), three ways of advice
   fig_us_test.png              figure 4: the registered U.S. test by harvest year, and next to the Pakistani estimates (external_us/results)
-  fig_risk_aversion.png        figure 5 (new in v1.30): the value of a description of risk to farmers with different risk aversion (utility_value.py, us_utility.py)
-  fig_gains_and_losses.png     figure 6: how often and how far two ways of advice differ, and where their gains and losses cancel (gross_net.py, us_gross_net.py)
+  fig_value_split.png          figure 5 (new in v1.33): the gain of the distribution split into diversification, the size of the risk and its shape; average revenue and its swing (value_split.py, us_split.py)
+  fig_risk_aversion.png        supplement since v1.33 (main text v1.30 to v1.32): the value of a description of risk to farmers with different risk aversion (utility_value.py, us_utility.py)
+  fig_gains_and_losses.png     supplement since v1.33: how often and how far two ways of advice differ, and where their gains and losses cancel (gross_net.py, us_gross_net.py)
   fig5_m5_by_season.png        supplement since v1.28: M5 and its ablations minus SARIMA, with the share of two harvests
   fig6_guarantee_value.png     supplement since v1.26: what a price guarantee was worth in the forecasts, and the hypothetical shortfall
   figs_gap_by_harvest.png      supplement: the gap to the world price in May and what M5 did and earned, by harvest (v1.23)
@@ -246,6 +247,38 @@ def figure_us():
     fig.subplots_adjust(left=0.07, right=0.985, top=0.957, bottom=0.085, hspace=0.27); q = b.get_position(); b.set_position([L, q.y0, WD, q.height]); fig.savefig(OUT + 'fig_us_test.png'); return fig
 
 
+def figure_split():
+    """What the gain of the distribution over its median is made of, for risk aversion 1 to 5 (a, b), the gain if the farmer believes in another size of the risk (c), and average revenue next to its swing between harvests (d)."""
+    U, K = json.load(open(B + '../external_us/results/us_split.json'))['in the month of the sale'], json.load(open(B + 'value_split.json'))['in the month of the sale']; g = np.arange(1, 6); rows = []
+    parts = [('diversification', 'diversification (half sold at harvest)', C['orange'], 'D', 'white'), ('magnitude', 'magnitude of the risk', C['blue'], 'o', C['blue']), ('shape', 'shape of the distribution', C['aqua'], 's', C['aqua'])]
+    fig, ax = plt.subplots(2, 2, figsize=(W, 5.2), gridspec_kw={'wspace': 0.2, 'hspace': 0.62}); ax = ax.ravel()
+    for q, J, where, key, lim in ((ax[0], U, 'United States', 'wide90', (-1.9, 3.1)), (ax[1], K, 'Pakistan', 'ci90', (-3.6, 5.1))):
+        q.axhline(0, color=C['grey'], lw=0.8, zorder=1)
+        for i, (lab, name, col, mk, fc) in enumerate(parts):
+            o = [J['gamma'][str(x)][lab]['sure'] for x in g]; x = g + (i - 1) * 0.2; m = np.array([v['mean'] for v in o]); e = np.array([v[key] for v in o])
+            q.vlines(x, e[:, 0], e[:, 1], color=col, lw=1.1, alpha=0.8, zorder=2); q.plot(x, m, ls='', marker=mk, ms=4.6 if mk != 'D' else 4.0, color=col, mfc=fc, mew=1.1, zorder=4)
+            rows += [{'panel': where, 'risk_aversion': int(a), 'part': name, 'gain_percent_of_the_harvest_price': v['mean'], 'lower_90': v[key][0], 'upper_90': v[key][1]} for a, v in zip(g, o)]
+        t = [J['gamma'][str(x)]['total']['sure'] for x in g]; q.plot(g, [v['mean'] for v in t], color=C['ink2'], lw=1.1, ls=(0, (4, 2)), zorder=3); rows += [{'panel': where, 'risk_aversion': int(a), 'part': 'total', 'gain_percent_of_the_harvest_price': v['mean'], 'lower_90': v[key][0], 'upper_90': v[key][1]} for a, v in zip(g, t)]
+        q.set_xticks(g); q.set_xlim(0.55, 5.45); q.set_ylim(*lim); q.set_xlabel('Relative risk aversion'); q.grid(False, axis='x')
+    ax[0].set_ylabel('Gain, percent of the harvest price'); title(ax[0], 'a', 'United States, 42 harvests'); title(ax[1], 'b', 'Pakistan, 13 harvests')
+    q, F = ax[2], [k for k in U['another size of the risk']['4'] if k not in ('typical size', 'best factor')]; x = np.array([float(k) for k in F]); q.axhline(0, color=C['grey'], lw=0.8, zorder=1); q.axvline(1, color=C['light'], lw=1.4, zorder=0)
+    for J, where, key, col, mk, fc, ls in ((K, 'Pakistan', 'ci90', C['ink2'], 'o', 'white', (0, (4, 2))), (U, 'United States', 'wide90', C['blue'], 'o', C['blue'], '-')):
+        o = [J['another size of the risk']['4'][k]['over H']['sure'] for k in F]; m = np.array([v['mean'] for v in o]); q.plot(x, m, ls=ls, lw=1.1, marker=mk, ms=4.4, color=col, mfc=fc, mew=1.0, zorder=4 if where != 'Pakistan' else 3)
+        if where != 'Pakistan':
+            q.vlines(x, [v[key][0] for v in o], [v[key][1] for v in o], color=col, lw=1.1, alpha=0.8, zorder=2)
+        rows += [{'panel': f'{where}, risk aversion 4: gain over the half-and-half farmer by the size of the risk that the farmer believes in', 'risk_aversion': 4, 'part': k, 'gain_percent_of_the_harvest_price': v['mean'], 'lower_90': v[key][0], 'upper_90': v[key][1]} for k, v in zip(F, o)]
+    q.annotate('Pakistan', (1.5, K['another size of the risk']['4']['1.5']['over H']['sure']['mean']), textcoords='offset points', xytext=(5, 5), fontsize=7.4, color=C['ink']); q.annotate('United States', (3, U['another size of the risk']['4']['3']['over H']['sure']['mean']), textcoords='offset points', xytext=(-5, -21), fontsize=7.4, color=C['ink'], ha='right')
+    q.set_xticks(x[[0, 2, 4, 6, 7, 8]]); q.set_xticklabels(['0\nmedian,\nwhole crop', '0.5', '1\nas in the\nforecast', '1.5', '2', '3']); q.set_xlim(-0.14, 3.14); q.set_ylim(-2.05, 1.05); q.grid(False, axis='x'); q.set_xlabel('Size of the risk that the farmer believes in'); q.set_ylabel('Gain over half and half, percent'); title(q, 'c', 'Must the size be right?')
+    q, R = ax[3], U['average revenue and its swing']['4']; v = {k: (R[k]['sd'], R[k]['mean']) for k in ('M', 'H', 'Z', 'D', 'D, one sale')}; v['0'] = (0.0, 0.0); q.plot([0, v['M'][0]], [0, v['M'][1]], color=C['light'], lw=1.4, zorder=1)
+    text = {'0': ('sale at harvest', C['ink2'], 'o', C['ink2'], (6, -9), 'left'), 'H': ('half at harvest', C['orange'], 'D', 'white', (7, -8), 'left'), 'M': ('median,\nwhole crop', C['ink2'], 'o', C['ink2'], (0, 6), 'center'), 'Z': ('size of\npast errors', C['blue'], 'o', 'white', (-6, -4), 'right'), 'D': ('distribution', C['blue'], 'o', C['blue'], (-1, -14), 'right'), 'D, one sale': ('distribution,\none sale', C['blue'], '^', C['blue'], (3, 6), 'right')}
+    for k, (name, col, mk, fc, off, ha) in text.items():
+        q.plot(*v[k], ls='', marker=mk, ms=5.0 if mk != 'D' else 4.2, color=col, mfc=fc, mew=1.1, zorder=4); q.annotate(name, v[k], textcoords='offset points', xytext=off, fontsize=7.2, color=C['ink'], ha=ha, va='bottom', linespacing=0.95); rows.append({'panel': 'United States, risk aversion 4: average revenue and swing', 'risk_aversion': 4, 'part': name.replace('\n', ' '), 'mean_over_a_harvest_sale_pp': v[k][1], 'standard_deviation_between_harvests_pp': v[k][0]})
+    q.set_xlim(-0.4, 9.3); q.set_ylim(-0.25, 2.35); q.set_xlabel('Standard deviation, points'); q.set_ylabel('Mean, points'); title(q, 'd', 'U.S. revenue over a harvest sale')
+    h = [plt.Line2D([], [], color=c, marker=m, ms=4.6, lw=1.1, mfc=f) for _, _, c, m, f in parts] + [plt.Line2D([], [], color=C['ink2'], lw=1.1, ls=(0, (4, 2)))]
+    fig.legend(h, [n for _, n, _, _, _ in parts] + ['total gain over the median'], loc='upper center', bbox_to_anchor=(0.525, 0.56), ncol=4, fontsize=7.4, handlelength=1.8, columnspacing=1.3)
+    data('figure5_value_split', pd.DataFrame(rows)); fig.subplots_adjust(left=0.075, right=0.99, top=0.95, bottom=0.135); fig.savefig(OUT + 'fig_value_split.png'); return fig
+
+
 def figure_risk():
     """What a description of risk is worth to a farmer who is scored by the utility that he decides by, for risk aversion 1 to 5 (a, b), and the worst fifth of the sales (c)."""
     U, K = json.load(open(B + '../external_us/results/us_utility.json')), json.load(open(B + 'utility_value.json')); g = np.arange(1, 6); rows = []
@@ -260,14 +293,14 @@ def figure_risk():
             rows += [{'panel': where, 'risk_aversion': int(a), 'way': name, 'gain_over_the_median_in_utility_pp': v['mean'], 'lower_90': v[key][0], 'upper_90': v[key][1], 'gain_in_average_revenue_pp': J['gamma'][str(a)]['money'][lab]['mean']} for a, v in zip(g, o)]
         q.plot(g, [J['gamma'][str(x)]['money']['D - M']['mean'] for x in g], color=C['ink2'], lw=1.0, ls=(0, (4, 2)), zorder=3)
         q.set_xticks(g); q.set_xlim(0.55, 5.45); q.set_ylim(*lim); q.set_xlabel('Relative risk aversion'); q.grid(False, axis='x')
-    ax[0].set_ylabel('Gain over the median, points'); title(ax[0], 'a', 'United States, 42 harvests'); title(ax[1], 'b', 'Pakistan, 13 harvests')
+    ax[0].set_ylabel('Gain over the median\n(scaled utility points)'); title(ax[0], 'a', 'United States, 42 harvests'); title(ax[1], 'b', 'Pakistan, 13 harvests')
     q = ax[2]
     for w, name, col, mk, fc in [('median', 'median treated as certain', C['ink2'], None, C['ink2'])] + [(w, n, c, m, f) for _, w, n, c, m, f in ways]:
         v = [U['gamma'][str(x)]['tails'][w]['worst fifth'] for x in g]; q.plot(g, v, color=col, lw=1.2, marker=mk, ms=4.0, mfc=fc, mew=1.0, zorder=3); rows += [{'panel': 'United States, worst fifth of sales', 'risk_aversion': int(a), 'way': name, 'mean_over_a_harvest_sale_pp': x} for a, x in zip(g, v)]
     q.set_xticks(g); q.set_xlim(0.55, 5.45); q.set_ylim(-12.5, 0); q.set_xlabel('Relative risk aversion'); q.set_ylabel('Points over a sale at harvest'); q.grid(False, axis='x'); title(q, 'c', 'U.S., worst fifth of sales')
     h = [plt.Line2D([], [], color=c, marker=m, ms=4.6, lw=1.0, mfc=f) for _, _, _, c, m, f in ways] + [plt.Line2D([], [], color=C['ink2'], lw=1.0, ls=(0, (4, 2))), plt.Line2D([], [], color=C['ink2'], lw=1.2)]
     fig.legend(h, [n for _, _, n, _, _, _ in ways] + ['full distribution, average revenue (a, b)', 'median treated as certain (c)'], loc='lower center', bbox_to_anchor=(0.5, -0.01), ncol=3, fontsize=7.4, handlelength=1.8, columnspacing=1.6, labelspacing=0.35)
-    data('figure5_risk_aversion', pd.DataFrame(rows)); fig.subplots_adjust(left=0.075, right=0.99, top=0.91, bottom=0.31); fig.savefig(OUT + 'fig_risk_aversion.png'); return fig
+    data('figureS_risk_aversion', pd.DataFrame(rows)); fig.subplots_adjust(left=0.09, right=0.99, top=0.91, bottom=0.31); fig.savefig(OUT + 'fig_risk_aversion.png'); return fig
 
 
 def figure_same_average():
@@ -305,10 +338,10 @@ def figure_same_average():
     fig.legend(h, ['gains', 'losses', 'net difference'], loc='upper left', bbox_to_anchor=(0.0, 0.215), fontsize=7.2, handlelength=1.1, handletextpad=0.5, labelspacing=0.3, borderaxespad=0.0, title='Panel c', title_fontsize=7.2, alignment='left')
     h = [plt.Rectangle((0, 0), 1, 1, color=col) for col, _ in ramp.values()] + [plt.Rectangle((0, 0), 1, 1, color=C['ink'])]
     fig.legend(h, ['cancels between ' + s for _, s in ramp.values()] + ['is left: the net difference without its sign'], loc='upper right', bbox_to_anchor=(1.0, 0.215), fontsize=7.2, handlelength=1.1, handletextpad=0.5, labelspacing=0.3, borderaxespad=0.0, ncol=2, columnspacing=1.4, title='Panel d: part of the gross difference that', title_fontsize=7.2, alignment='left')
-    data('figure6_gains_and_losses', pd.DataFrame(rows)); fig.subplots_adjust(left=0.275, right=0.985, top=0.93, bottom=0.345); fig.savefig(OUT + 'fig_gains_and_losses.png'); return fig
+    data('figureS_gains_and_losses', pd.DataFrame(rows)); fig.subplots_adjust(left=0.275, right=0.985, top=0.93, bottom=0.345); fig.savefig(OUT + 'fig_gains_and_losses.png'); return fig
 
 
-FIGURES = {'fig1_prices': figure1, 'fig3_value_by_season': figure3, 'fig4_sixty_market_seasons': figure4, 'fig5_m5_by_season': figure5, 'fig6_guarantee_value': figure6, 'figs_gap_by_harvest': figure_gap, 'fig_us_test': figure_us, 'fig_risk_aversion': figure_risk, 'fig_gains_and_losses': figure_same_average}
+FIGURES = {'fig1_prices': figure1, 'fig3_value_by_season': figure3, 'fig4_sixty_market_seasons': figure4, 'fig5_m5_by_season': figure5, 'fig6_guarantee_value': figure6, 'figs_gap_by_harvest': figure_gap, 'fig_us_test': figure_us, 'fig_value_split': figure_split, 'fig_risk_aversion': figure_risk, 'fig_gains_and_losses': figure_same_average}
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); plt.rcParams.update(STYLE)
     for n, f in FIGURES.items():

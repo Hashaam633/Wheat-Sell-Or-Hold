@@ -575,6 +575,97 @@ def test_a_crop_that_is_a_part_of_wealth():
             u = lambda v: UV.util(1 - s + s * v, rho) / s; h = 1e-4; assert (u(1 + h) - u(1 - h)) / (2 * h) == pytest.approx(1, abs=1e-5) and (u(1 + h) - 2 * u(1.0) + u(1 - h)) / h ** 2 == pytest.approx(-rho * s, abs=1e-2)
 
 
+def test_decisions_a_month_earlier_judged_by_utility():
+    """v1.32: a way over a harvest sale minus another way over it is the difference between the two; the change is the new number minus the usual one; equal forecasts differ by nothing."""
+    UV, S = small_study(11, n=24); h = UV.JL - UV.KL + 1; z = UV.norm.ppf(DV.QL); q = 0.08 * np.sqrt(h)[None, :, None] * z[None, None, :] + np.random.default_rng(5).normal(0, 0.02, (24, 44, 1)); ways = ('median', 'recal', 'pr36', 'raw', 'pr', 'one number')
+    S.lag, S.lag_s2 = {w: q for w in ('raw', 'recal', 'pr36', 'pr')}, np.tile(0.08 ** 2 * h, (24, 1)); sold = {(w, g): S.sales(w, g) for w in ways for g in UV.GAMMAS}; J = UV.earlier(S, sold, False)
+    for g in UV.GAMMAS:
+        a, b = J[str(g)]['over a harvest sale'], J[str(g)]['between the ways']; old = {w: 100 * float((S.w * UV.util(sold[w, g][1], g)).sum()) for w in ways}
+        assert b['D - M']['utility']['mean'] == pytest.approx(a['recal']['utility']['mean'] - a['median']['utility']['mean'], abs=1e-9) and b['R - D']['utility']['mean'] == 0 and b['R - D']['change']['mean'] == pytest.approx(old['recal'] - old['pr36'], abs=1e-9)
+        assert all(a[w]['change']['mean'] == pytest.approx(a[w]['utility']['mean'] - old[w], abs=1e-9) for w in ways)
+
+
+def test_with_a_certain_price_the_earlier_decision_is_the_same():
+    """v1.32: if every forecast is right and certain, a farmer who decides a month earlier sells in the same month: at once if prices fall, at the end if they rise by more than waiting costs."""
+    UV, S = small_study(12, n=6)
+    for step, month in ((-0.05, 0), (0.05, 8)):
+        R = np.tile(np.exp(step * np.arange(9)), (6, 1)); q, lag = np.tile(step * (UV.J0 - UV.K0)[None, :, None], (6, 1, 19)), np.tile(step * (UV.JL - UV.KL + 1)[None, :, None], (6, 1, 19)); W = ('raw', 'recal', 'pr36', 'pr')
+        T = UV.Study(S.index, R, S.r, {w: q for w in W}, np.zeros((6, 36)), {w: lag for w in W}, np.zeros((6, 44)), np.zeros(6, int))
+        assert all((T.sales(w, g)[0] == month).all() and (T.lagged(w, g)[0] == month).all() for w in ('median', 'recal', 'one number') for g in (1, 2, 4))
+
+
+def test_a_risk_aversion_without_any_difference_does_not_count():
+    """v1.33: at gamma 1 the discount rule is the median itself; differences that are only rounding (1e-8) have the t value zero and change no p-value."""
+    import utility_value as UV
+    d = np.random.default_rng(14).normal(0.4, 1, 10); J = UV.joint(np.column_stack([1e-8 * np.arange(10), d, 2 * d])); assert J['t'][0] == 0 and J['p, average'] == pytest.approx(DV.signflip_p(d))
+
+
+def test_the_share_sold_now_is_the_best_of_all_shares_and_months():
+    """v1.33: the farmer who sells in parts finds what a search over every share and every later month finds."""
+    import value_split as VS
+    r = np.random.default_rng(21); n = 40; A, w, now, later = r.uniform(0, 0.5, n), r.uniform(0.2, 1, n), r.uniform(0.9, 1.1, n), np.exp(r.normal(0.02, 0.15, (n, 3, 50)))
+    for g in (1, 2, 4):
+        share = VS.choose(A, w, now, later, g, None)
+        for i in range(n):
+            value = {t: max(float(np.mean(VS.UV.util(A[i] + w[i] * (t / 10 * now[i] + (1 - t / 10) * later[i, j]), g))) for j in range(3)) for t in range(11)}
+            assert value[round(10 * share[i])] >= max(value.values()) - 1e-10
+        lots = VS.choose(A, np.full(n, 0.75), now, later, g, 4); assert np.allclose(3 * lots, np.rint(3 * lots))                          # three of four lots are left: thirds of what remains
+
+
+def test_the_parts_of_the_gain_add_up():
+    """v1.33: diversification, size and shape add up to the gain; what the farmers store is what they do not sell; the normal distribution of the same size has that size."""
+    import value_split as VS
+    UV, S = small_study(13, n=30, spread=0.12); T = {(w, g): VS.in_parts(S, w, g) for w in VS.WAYS for g in UV.GAMMAS}; vm = S.sales('median', 2)[1]; J = VS.split(S, vm, {k: t[0] for k, t in T.items()}, False)
+    for g in UV.GAMMAS:
+        o = {k: J['gamma'][str(g)][k]['sure']['mean'] for k in VS.PARTS}; over = {k: v['sure']['mean'] for k, v in J['gamma'][str(g)]['over a harvest sale'].items()}
+        assert o['total'] == pytest.approx(o['diversification'] + o['magnitude'] + o['shape']) == pytest.approx(over['D'] - over['M']) and o['information'] == pytest.approx(o['magnitude'] + o['shape']) == pytest.approx(o['magnitude from past errors'] + o['distribution over past errors'])
+        U = S.annual(UV.util(vm, g)); assert VS.contributions(U, g).mean() == pytest.approx(UV.inverse(U.mean(), g)); v, count, first, stored = T['recal', g]; assert (count >= 1).all() and ((first > 1 - 1e-9) == (stored < 1e-9)).all()
+    assert np.allclose(VS.z_same(S, 'own size').std(2), VS.z_same(S, 'recal').std(2)) and np.allclose(VS.z_same(S, 'own size').mean(2), S.q['raw'][:, :, 9])
+
+
+def test_a_certain_forecast_is_sold_in_one_go():
+    """v1.33: without risk in the forecast the farmers who may sell in parts do what the median says, in both cases of timing."""
+    import value_split as VS
+    UV, S = small_study(15, n=24); S.q = {w: np.repeat(q[:, :, 9:10], 19, axis=2) for w, q in S.q.items()}; S.s2 = 0 * S.s2; h = UV.JL - UV.KL + 1
+    S.lag, S.lag_s2 = {w: np.tile(np.random.default_rng(16).normal(0, 0.05, (24, 44, 1)), (1, 1, 19)) for w in ('raw', 'recal')}, np.zeros((24, 44)); S.lag['recal'] = S.lag['raw']; assert len(h) == 44
+    for w in VS.WAYS:
+        for g in (1, 2, 4):
+            for before in (False, True):
+                v, count, *_ = VS.in_parts(S, w, g, before); assert (count == 1).all() and np.allclose(v, (S.lagged('median', 2) if before else S.sales('median', 2))[1]), (w, g, before)
+
+
+def test_this_month_and_a_later_month_are_linked_as_in_a_random_walk():
+    """v1.33: for a decision a month before the sale the two prices have the spreads of their own forecasts and the correlation 1 over the square root of h."""
+    import value_split as VS
+    UV, S = small_study(17, n=3); S.lag = {w: np.zeros((3, 44, 19)) for w in ('raw', 'recal')}; h = UV.JL - UV.KL + 1; S.lag_s2 = np.tile(0.01 * h, (3, 1)).astype(float); now, later = VS.z_before(S, 'size', 0, VS.WALK)
+    assert np.allclose(now.std(1), 0.1, rtol=0.03) and later.shape == (3, 8, VS.SIDE ** 2)
+    for j in range(8):
+        assert later[0, j].std() == pytest.approx(0.1 * np.sqrt(j + 2), rel=0.03) and np.corrcoef(now[0], later[0, j])[0, 1] == pytest.approx((j + 2) ** -0.5, abs=0.01)
+
+
+def test_the_believed_size_of_the_risk():
+    """v1.33: a farmer who believes in no risk follows the median with the whole crop; with the right size this is the farmer with the normal distribution; who believes in a very large risk sells most of the crop at harvest."""
+    import value_split as VS
+    UV, S = small_study(18, n=24, spread=0.1, drift=0.02); med = S.sales('median', 2); half = 0.5 + 0.5 * med[1]
+    for g in (2, 4):
+        T = {f: VS.in_parts(S, ('own size', f), g) for f in (0, 1, 30)}; N = VS.in_parts(S, 'own size', g)
+        assert np.allclose(T[0][0], med[1]) and (T[0][1] == 1).all() and np.array_equal(T[1][0], N[0]) and T[30][2].mean() > 0.6 > T[1][2].mean() > T[0][2].mean()
+    J = VS.belief(S, med, N, 4, False, False)
+    over = lambda v: 100 * float(UV.inverse(S.annual(UV.util(v, g)).mean(), g) - 1); assert J['0']['over a harvest sale']['mean'] == pytest.approx(over(med[1])) and J['1']['minus the right size']['sure']['mean'] == 0
+    for f in (*VS.FACTORS, 'typical size'):
+        q = J[str(f)]; assert q['over H']['sure']['mean'] + over(half) == pytest.approx(q['over a harvest sale']['mean']) == pytest.approx(q['minus the right size']['sure']['mean'] + over(N[0]))
+    assert J['best factor'] == max(VS.FACTORS, key=lambda f: J[str(f)]['over a harvest sale']['mean']) and J['3']['share sold in the harvest month, percent'] > J['0.5']['share sold in the harvest month, percent'] and J['0']['share sold in the harvest month, percent'] == pytest.approx(100 * float((S.w * (med[0] == 0)).sum()))
+
+
+def test_the_size_of_the_earlier_harvests_knows_nothing_of_later_ones():
+    """v1.33: the size that does not follow the forecasts is the root of the mean variance of the earlier harvests; later forecasts do not change it, and the first harvest has its own mean."""
+    import value_split as VS
+    UV, S = small_study(19, n=20); y = S.index.season.to_numpy(); S.q['recal'] = S.q['recal'] * np.random.default_rng(20).uniform(0.5, 1.5, (20, 1, 1)); v = VS.spread(S.q['recal']) ** 2; a = VS.typical(S, False)
+    for s in range(2000, 2010):
+        assert np.allclose(a[y == s] ** 2, v[y < s if s > 2000 else y == s].mean(0))
+    S.q['recal'] = np.where((y > 2005)[:, None, None], 3, 1) * S.q['recal']; b = VS.typical(S, False); assert np.array_equal(a[y <= 2006], b[y <= 2006]) and (b[y > 2006] > a[y > 2006]).all()
+
+
 def test_a_missing_file_of_the_us_test_is_an_error():
     sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'external_us'))
     import check_trail as CT
