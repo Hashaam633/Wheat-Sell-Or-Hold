@@ -516,6 +516,10 @@ N['us_utility'] = json.load(open(B + '../external_us/results/us_utility.json'))
 # ---------------------------------------------------------------- v1.33: after a review of v1.32 (docs/analysis_spec_v1.33.md)
 N['split'] = json.load(open(B + 'value_split.json'))
 N['us_split'] = json.load(open(B + '../external_us/results/us_split.json'))
+# ---------------------------------------------------------------- v1.34: after two reviews of v1.33 (docs/analysis_spec_v1.34.md)
+N['orders'] = json.load(open(B + 'split_orders.json'))
+N['us_orders'] = json.load(open(B + '../external_us/results/us_orders.json'))
+N['orders_extra'] = json.load(open(B + 'orders_extra.json'))
 # status of the registered 2026 decisions at the registration cutoff, by forecaster and form (sold before the cutoff or still open)
 _st = json.load(open(B + 'prospective_2026_registration.json'))['status']
 N['prospective_2026_status'] = {f"{m}|{f}": {k: sum(1 for x in _st if x['model'] == m and x['form'] == f and x['status'] == k) for k in ['sold', 'open']}

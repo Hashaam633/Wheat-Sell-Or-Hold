@@ -666,6 +666,30 @@ def test_the_size_of_the_earlier_harvests_knows_nothing_of_later_ones():
     S.q['recal'] = np.where((y > 2005)[:, None, None], 3, 1) * S.q['recal']; b = VS.typical(S, False); assert np.array_equal(a[y <= 2006], b[y <= 2006]) and (b[y > 2006] > a[y > 2006]).all()
 
 
+def test_both_orders_of_the_split_end_at_the_same_farmer():
+    """v1.34: over half at harvest or over one sale by the size of the risk, the steps add up to the same gain over the median; a sale in one part is the one sale of the paper."""
+    import split_orders as SO
+    UV, S = small_study(22, n=30, spread=0.12)
+    for g in (1, 2, 4):
+        V = SO.farmers(S, g, False); d = {k: SO.VS.compare(S, V[a], V[b], g, False)['sure']['mean'] for k, (a, b) in SO.PAIRS.items()}
+        assert d['half at harvest over the median'] + d['then the size and the share'] == pytest.approx(d['the size, one sale, over the median'] + d['then the share']) == pytest.approx(d['the size over the median'])
+        assert d['the size, one sale, over half at harvest'] == pytest.approx(d['the size, one sale, over the median'] - d['half at harvest over the median']) and np.allclose(V['D1'], S.sales('recal', g)[1])
+        now = S.now; assert all(np.isclose(np.abs(now - V['O'][:, None]).min(1), 0, atol=1e-12))                                               # one sale: the value of a single month
+        o = SO.redraw(S, V['N'], V['H'], g); assert o['mean'] == pytest.approx(d['then the size and the share']) and o['ci90'][0] <= o['mean'] <= o['ci90'][1]
+
+
+def test_a_wrong_size_is_compared_with_the_right_one_directly():
+    """v1.34: the difference between two sizes is that of the same farmer with two beliefs; without 2008 one harvest less is used."""
+    import split_orders as SO
+    UV, S = small_study(23, n=24, spread=0.1, drift=0.02); h = np.sqrt(UV.JL - UV.KL + 1)[None, :, None]; S.lag = {w: np.tile(0.02 * h + 0.1 * h * UV.norm.ppf(DV.QL), (24, 1, 1)) for w in ('raw', 'recal')}
+    J, rows = SO.analyse(S, False); o = J['in the month of the sale']; med = S.sales('median', 2); T = SO.VS.in_parts(S, 'own size', 4)
+    old = SO.VS.belief(S, med, T, 4, False, False)
+    for f in ('0.25', '0.5', '2'):
+        assert o['right size minus a wrong size'][f]['4']['sure']['mean'] == pytest.approx(-old[f]['minus the right size']['sure']['mean'])
+    assert set(rows.farmer) == {'O', 'N', 'Y'} and len(rows) == 24 * 3 * 5 * 2 and J['cases'] == 24
+    q = o['gamma']['4']['then the size and the share']; assert ('without 2008' in q) == bool((S.years == 2008).any())
+
+
 def test_a_missing_file_of_the_us_test_is_an_error():
     sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'external_us'))
     import check_trail as CT

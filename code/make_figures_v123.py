@@ -5,7 +5,7 @@ Data: results of the scripts named in each part.
   fig3_value_by_season.png     figure 2: calibration and value (a); the 13 season differences of the two main comparisons (b)
   fig4_sixty_market_seasons.png figure 3: the same 60 market-seasons: sale month and value (rule B) and shortfall below cost (rule SF), three ways of advice
   fig_us_test.png              figure 4: the registered U.S. test by harvest year, and next to the Pakistani estimates (external_us/results)
-  fig_value_split.png          figure 5 (new in v1.33): the gain of the distribution split into diversification, the size of the risk and its shape; average revenue and its swing (value_split.py, us_split.py)
+  fig_value_split.png          figure 5 (new in v1.33, redrawn in v1.34): the gain over the median of the farmers between the median and the distribution; what a wrong size of the risk costs; average revenue and its swing (split_orders.py, us_orders.py, value_split.py, us_split.py)
   fig_risk_aversion.png        supplement since v1.33 (main text v1.30 to v1.32): the value of a description of risk to farmers with different risk aversion (utility_value.py, us_utility.py)
   fig_gains_and_losses.png     supplement since v1.33: how often and how far two ways of advice differ, and where their gains and losses cancel (gross_net.py, us_gross_net.py)
   fig5_m5_by_season.png        supplement since v1.28: M5 and its ablations minus SARIMA, with the share of two harvests
@@ -248,35 +248,36 @@ def figure_us():
 
 
 def figure_split():
-    """What the gain of the distribution over its median is made of, for risk aversion 1 to 5 (a, b), the gain if the farmer believes in another size of the risk (c), and average revenue next to its swing between harvests (d)."""
-    U, K = json.load(open(B + '../external_us/results/us_split.json'))['in the month of the sale'], json.load(open(B + 'value_split.json'))['in the month of the sale']; g = np.arange(1, 6); rows = []
-    parts = [('diversification', 'diversification (half sold at harvest)', C['orange'], 'D', 'white'), ('magnitude', 'magnitude of the risk', C['blue'], 'o', C['blue']), ('shape', 'shape of the distribution', C['aqua'], 's', C['aqua'])]
+    """What the farmers between the median and the distribution gain over the median's advice, for risk aversion 1 to 5 (a, b); what a wrong size of the risk costs (c); average revenue next to its swing between harvests (d)."""
+    NOW, G4 = 'in the month of the sale', 4; U, K = json.load(open(B + '../external_us/results/us_orders.json'))[NOW], json.load(open(B + 'split_orders.json'))[NOW]; T = {'United States': json.load(open(B + '../external_us/results/us_split.json'))[NOW], 'Pakistan': json.load(open(B + 'value_split.json'))[NOW]}
+    g = np.arange(1, 6); rows = []; who = [('half at harvest, nothing known about the risk', C['orange'], 'D', 'white'), ('size of the risk known, one sale', C['blue'], '^', C['blue']), ('whole distribution, sales in parts', C['aqua'], 's', C['aqua'])]
     fig, ax = plt.subplots(2, 2, figsize=(W, 5.2), gridspec_kw={'wspace': 0.2, 'hspace': 0.62}); ax = ax.ravel()
-    for q, J, where, key, lim in ((ax[0], U, 'United States', 'wide90', (-1.9, 3.1)), (ax[1], K, 'Pakistan', 'ci90', (-3.6, 5.1))):
-        q.axhline(0, color=C['grey'], lw=0.8, zorder=1)
-        for i, (lab, name, col, mk, fc) in enumerate(parts):
-            o = [J['gamma'][str(x)][lab]['sure'] for x in g]; x = g + (i - 1) * 0.2; m = np.array([v['mean'] for v in o]); e = np.array([v[key] for v in o])
+    for q, J, where, key, lim in ((ax[0], U, 'United States', 'wide90', (-1.9, 3.95)), (ax[1], K, 'Pakistan', 'ci90', (-3.6, 5.6))):
+        q.axhline(0, color=C['grey'], lw=0.8, zorder=1); gain = [[J['gamma'][str(x)]['half at harvest over the median']['sure'] for x in g], [J['gamma'][str(x)]['the size, one sale, over the median']['sure'] for x in g], [T[where]['gamma'][str(x)]['total']['sure'] for x in g]]
+        for i, ((name, col, mk, fc), o) in enumerate(zip(who, gain)):
+            x = g + (i - 1) * 0.2; m = np.array([v['mean'] for v in o]); e = np.array([v[key] for v in o])
             q.vlines(x, e[:, 0], e[:, 1], color=col, lw=1.1, alpha=0.8, zorder=2); q.plot(x, m, ls='', marker=mk, ms=4.6 if mk != 'D' else 4.0, color=col, mfc=fc, mew=1.1, zorder=4)
-            rows += [{'panel': where, 'risk_aversion': int(a), 'part': name, 'gain_percent_of_the_harvest_price': v['mean'], 'lower_90': v[key][0], 'upper_90': v[key][1]} for a, v in zip(g, o)]
-        t = [J['gamma'][str(x)]['total']['sure'] for x in g]; q.plot(g, [v['mean'] for v in t], color=C['ink2'], lw=1.1, ls=(0, (4, 2)), zorder=3); rows += [{'panel': where, 'risk_aversion': int(a), 'part': 'total', 'gain_percent_of_the_harvest_price': v['mean'], 'lower_90': v[key][0], 'upper_90': v[key][1]} for a, v in zip(g, t)]
+            rows += [{'panel': where, 'risk_aversion': int(a), 'farmer': name, 'gain_percent_of_the_harvest_price': v['mean'], 'lower_90': v[key][0], 'upper_90': v[key][1]} for a, v in zip(g, o)]
         q.set_xticks(g); q.set_xlim(0.55, 5.45); q.set_ylim(*lim); q.set_xlabel('Relative risk aversion'); q.grid(False, axis='x')
-    ax[0].set_ylabel('Gain, percent of the harvest price'); title(ax[0], 'a', 'United States, 42 harvests'); title(ax[1], 'b', 'Pakistan, 13 harvests')
-    q, F = ax[2], [k for k in U['another size of the risk']['4'] if k not in ('typical size', 'best factor')]; x = np.array([float(k) for k in F]); q.axhline(0, color=C['grey'], lw=0.8, zorder=1); q.axvline(1, color=C['light'], lw=1.4, zorder=0)
-    for J, where, key, col, mk, fc, ls in ((K, 'Pakistan', 'ci90', C['ink2'], 'o', 'white', (0, (4, 2))), (U, 'United States', 'wide90', C['blue'], 'o', C['blue'], '-')):
-        o = [J['another size of the risk']['4'][k]['over H']['sure'] for k in F]; m = np.array([v['mean'] for v in o]); q.plot(x, m, ls=ls, lw=1.1, marker=mk, ms=4.4, color=col, mfc=fc, mew=1.0, zorder=4 if where != 'Pakistan' else 3)
+    ax[0].set_ylabel('Gain over the median, percent'); title(ax[0], 'a', 'United States, 42 harvests'); title(ax[1], 'b', 'Pakistan, 13 harvests')
+    q, F = ax[2], ['0', '0.25', '0.5', '0.75', '1', '1.25', '1.5', '2', '3']; x = np.array([float(k) for k in F]); q.axhline(0, color=C['grey'], lw=0.8, zorder=1); q.axvline(1, color=C['light'], lw=1.4, zorder=0)
+    for J, where, key, col, fc, ls in ((K, 'Pakistan', 'ci90', C['ink2'], 'white', (0, (4, 2))), (U, 'United States', 'wide90', C['blue'], C['blue'], '-')):
+        o = [J['gamma']['4']['the size over the median']['sure'] if k == '0' else None if k == '1' else J['right size minus a wrong size'][k]['4']['sure'] for k in F]; m = np.array([0.0 if v is None else -v['mean'] for v in o]); e = [(0.0, 0.0) if v is None else (-v[key][1], -v[key][0]) for v in o]
+        q.plot(x, m, ls=ls, lw=1.1, marker='o', ms=4.4, color=col, mfc=fc, mew=1.0, zorder=4 if where != 'Pakistan' else 3)
         if where != 'Pakistan':
-            q.vlines(x, [v[key][0] for v in o], [v[key][1] for v in o], color=col, lw=1.1, alpha=0.8, zorder=2)
-        rows += [{'panel': f'{where}, risk aversion 4: gain over the half-and-half farmer by the size of the risk that the farmer believes in', 'risk_aversion': 4, 'part': k, 'gain_percent_of_the_harvest_price': v['mean'], 'lower_90': v[key][0], 'upper_90': v[key][1]} for k, v in zip(F, o)]
-    q.annotate('Pakistan', (1.5, K['another size of the risk']['4']['1.5']['over H']['sure']['mean']), textcoords='offset points', xytext=(5, 5), fontsize=7.4, color=C['ink']); q.annotate('United States', (3, U['another size of the risk']['4']['3']['over H']['sure']['mean']), textcoords='offset points', xytext=(-5, -21), fontsize=7.4, color=C['ink'], ha='right')
-    q.set_xticks(x[[0, 2, 4, 6, 7, 8]]); q.set_xticklabels(['0\nmedian,\nwhole crop', '0.5', '1\nas in the\nforecast', '1.5', '2', '3']); q.set_xlim(-0.14, 3.14); q.set_ylim(-2.05, 1.05); q.grid(False, axis='x'); q.set_xlabel('Size of the risk that the farmer believes in'); q.set_ylabel('Gain over half and half, percent'); title(q, 'c', 'Must the size be right?')
-    q, R = ax[3], U['average revenue and its swing']['4']; v = {k: (R[k]['sd'], R[k]['mean']) for k in ('M', 'H', 'Z', 'D', 'D, one sale')}; v['0'] = (0.0, 0.0); q.plot([0, v['M'][0]], [0, v['M'][1]], color=C['light'], lw=1.4, zorder=1)
-    text = {'0': ('sale at harvest', C['ink2'], 'o', C['ink2'], (6, -9), 'left'), 'H': ('half at harvest', C['orange'], 'D', 'white', (7, -8), 'left'), 'M': ('median,\nwhole crop', C['ink2'], 'o', C['ink2'], (0, 6), 'center'), 'Z': ('size of\npast errors', C['blue'], 'o', 'white', (-6, -4), 'right'), 'D': ('distribution', C['blue'], 'o', C['blue'], (-1, -14), 'right'), 'D, one sale': ('distribution,\none sale', C['blue'], '^', C['blue'], (3, 6), 'right')}
+            q.vlines(x, [a for a, _ in e], [b for _, b in e], color=col, lw=1.1, alpha=0.8, zorder=2)
+        rows += [{'panel': f'{where}, risk aversion 4: difference from the farmer who uses the size of the forecast, by the size that the farmer believes in', 'risk_aversion': 4, 'farmer': k, 'gain_percent_of_the_harvest_price': a, 'lower_90': b[0], 'upper_90': b[1]} for k, a, b in zip(F, m, e)]
+    mid = lambda J: -(J['right size minus a wrong size']['2']['4']['sure']['mean'] + J['right size minus a wrong size']['3']['4']['sure']['mean']) / 2
+    q.annotate('United States', (2.5, mid(U)), textcoords='offset points', xytext=(0, 5), fontsize=7.4, color=C['ink'], ha='center'); q.annotate('Pakistan', (2.5, mid(K)), textcoords='offset points', xytext=(0, -13), fontsize=7.4, color=C['ink'], ha='center')
+    q.set_xticks(x[[0, 2, 4, 6, 7, 8]]); q.set_xticklabels(['0\nmedian,\nwhole crop', '0.5', '1\nas in the\nforecast', '1.5', '2', '3']); q.set_xlim(-0.14, 3.14); q.set_ylim(-2.65, 0.75); q.grid(False, axis='x'); q.set_xlabel('Size of the risk that the farmer believes in'); q.set_ylabel('Difference from size 1, percent'); title(q, 'c', 'What does a wrong size cost?')
+    q, R = ax[3], T['United States']['average revenue and its swing']['4']; v = {k: (R[k]['sd'], R[k]['mean']) for k in ('M', 'H', 'N', 'D')}; v['0'] = (0.0, 0.0); q.plot([0, v['M'][0]], [0, v['M'][1]], color=C['light'], lw=1.4, zorder=1)
+    X = pd.read_csv(B + '../external_us/results/us_orders_sales.csv.gz'); y = X[(X.before == 0) & (X.gamma == G4) & (X.farmer == 'O')].groupby(['season', 'group']).V.mean().groupby('season').mean(); v['O'] = (100 * float(y.std(ddof=1)), 100 * float(y.mean() - 1))
+    text = {'0': ('sale at harvest', C['ink2'], 'o', C['ink2'], (6, -9), 'left'), 'H': ('half at harvest', C['orange'], 'D', 'white', (7, -8), 'left'), 'M': ('median,\nwhole crop', C['ink2'], 'o', C['ink2'], (0, 6), 'center'), 'O': ('size known,\none sale', C['blue'], '^', C['blue'], (2, 7), 'center'), 'N': ('in parts: size known,\ndistribution', C['blue'], 'o', 'white', (-7, -3), 'right'), 'D': ('', C['aqua'], 's', C['aqua'], (0, 0), 'left')}
     for k, (name, col, mk, fc, off, ha) in text.items():
-        q.plot(*v[k], ls='', marker=mk, ms=5.0 if mk != 'D' else 4.2, color=col, mfc=fc, mew=1.1, zorder=4); q.annotate(name, v[k], textcoords='offset points', xytext=off, fontsize=7.2, color=C['ink'], ha=ha, va='bottom', linespacing=0.95); rows.append({'panel': 'United States, risk aversion 4: average revenue and swing', 'risk_aversion': 4, 'part': name.replace('\n', ' '), 'mean_over_a_harvest_sale_pp': v[k][1], 'standard_deviation_between_harvests_pp': v[k][0]})
-    q.set_xlim(-0.4, 9.3); q.set_ylim(-0.25, 2.35); q.set_xlabel('Standard deviation, points'); q.set_ylabel('Mean, points'); title(q, 'd', 'U.S. revenue over a harvest sale')
-    h = [plt.Line2D([], [], color=c, marker=m, ms=4.6, lw=1.1, mfc=f) for _, _, c, m, f in parts] + [plt.Line2D([], [], color=C['ink2'], lw=1.1, ls=(0, (4, 2)))]
-    fig.legend(h, [n for _, n, _, _, _ in parts] + ['total gain over the median'], loc='upper center', bbox_to_anchor=(0.525, 0.56), ncol=4, fontsize=7.4, handlelength=1.8, columnspacing=1.3)
-    data('figure5_value_split', pd.DataFrame(rows)); fig.subplots_adjust(left=0.075, right=0.99, top=0.95, bottom=0.135); fig.savefig(OUT + 'fig_value_split.png'); return fig
+        q.plot(*v[k], ls='', marker=mk, ms=5.0 if mk != 'D' else 4.2, color=col, mfc=fc, mew=1.1, zorder=4 if k != 'N' else 5); q.annotate(name, v[k], textcoords='offset points', xytext=off, fontsize=7.2, color=C['ink'], ha=ha, va='bottom', linespacing=0.95); rows.append({'panel': 'United States, risk aversion 4: average revenue and swing', 'risk_aversion': 4, 'farmer': {'N': 'size known, in parts', 'D': 'distribution, in parts'}.get(k, name.replace('\n', ' ')), 'mean_over_a_harvest_sale_pp': v[k][1], 'standard_deviation_between_harvests_pp': v[k][0]})
+    q.set_xlim(-0.4, 9.3); q.set_ylim(-0.25, 2.55); q.set_xlabel('Standard deviation between harvests, points'); q.set_ylabel('Mean, points'); title(q, 'd', 'U.S. revenue over a harvest sale')
+    fig.legend([plt.Line2D([], [], color=c, marker=m, ms=4.6, lw=1.1, mfc=f) for _, c, m, f in who], [n for n, *_ in who], loc='upper center', bbox_to_anchor=(0.525, 0.56), ncol=3, fontsize=7.4, handlelength=1.8, columnspacing=1.3)
+    data('figure5_value_split', pd.DataFrame(rows)); fig.subplots_adjust(left=0.082, right=0.99, top=0.95, bottom=0.135); fig.savefig(OUT + 'fig_value_split.png'); return fig
 
 
 def figure_risk():

@@ -6,7 +6,7 @@
 
 <img src="docs/readme/result.svg" width="100%" alt="Gain from the full forecast over a single number, in percent of the harvest price. Pakistan: minus 0.36, interval minus 2.48 to plus 1.76. United States: minus 0.01, interval minus 0.35 to plus 0.31. United States, very risk-averse farmer: plus 1.02, interval 0.14 to 2.15.">
 
-Code and data for the paper *When Does Probabilistic Forecasting Pay? Evidence From Grain Sell-or-Hold Decisions in Pakistan and the United States* (draft v1.33, in preparation).
+Code and data for the paper *When Does Probabilistic Forecasting Pay? Evidence From Grain Sell-or-Hold Decisions in Pakistan and the United States* (draft v1.34, in preparation).
 
 ## What we found
 
@@ -18,7 +18,8 @@ All gains are in points: percent of the price at harvest. Brackets are 90% inter
 | The same question | U.S., 42 harvests | Equivalent within one point: −0.01 (−0.35 to +0.31) |
 | Can a simple range from recent forecast errors replace the full forecast? This was the main registered test. | U.S., 42 harvests | Yes, within one point: −0.04 (−0.49 to +0.41) |
 | Does the full forecast help a very risk-averse farmer? (exploratory) | U.S., 42 harvests | Yes, by utility: +1.02 (+0.14 to +2.15) |
-| What is this gain made of, if the farmer may sell in parts? (exploratory) | U.S., 42 harvests | +1.06 in all: +0.72 from selling half at harvest, +0.39 from knowing the size of the risk, −0.05 from the shape of the forecast |
+| What does this farmer need for the gain? (exploratory) | U.S., 42 harvests | Only the size of the risk. One sale by it gains +1.13 (+0.28 to +2.26), as much as the full forecast with sales in parts (+1.06). The shape of the forecast adds nothing we could detect |
+| And without any forecast of the risk? (exploratory) | U.S., 42 harvests | Selling half at harvest gains +0.72 (−0.18 to +1.90) |
 | Is any advice reliably better than selling at harvest? (by utility, exploratory) | U.S., 42 harvests | No |
 
 For U.S. wheat alone, the simple range did slightly worse than the full forecast: −0.55 (−1.10 to −0.04).
@@ -37,7 +38,7 @@ For U.S. wheat alone, the simple range did slightly worse than the full forecast
 
 ## Check it yourself
 
-A fresh copy takes about eleven minutes to check:
+A fresh copy takes about eighteen minutes to check:
 
 ```bash
 pip install -r requirements.txt -r requirements-tests.txt
@@ -48,11 +49,11 @@ python external_us/check_trail.py    # must end with "everything fits"
 python -m pytest -q tests
 ```
 
-`bash run_all.sh` rebuilds everything in about 110 minutes on two CPU cores. It needs a Unix shell; on Windows, use Git Bash or WSL.
+`bash run_all.sh` rebuilds everything in a little over two hours on two CPU cores. It needs a Unix shell; on Windows, use Git Bash or WSL.
 
 **Why you can trust the numbers**
 
-- Separate code recomputes the paper's results: 15,092 of 15,092 checks match ([log](docs/checks_v1.33.txt)).
+- Separate code recomputes the paper's results: 17,107 of 17,107 checks match ([log](docs/checks_v1.34.txt)).
 - A leakage test deletes all data after a forecast date and confirms that the forecasts of the models run locally do not change.
 - Every number in the abstract and conclusion is [mapped to the file it comes from](docs/headline_numbers.csv).
 - Earlier mistakes are kept and [explained](docs/REPRODUCIBILITY.md#notes-on-reproducibility), not hidden.
@@ -66,6 +67,7 @@ python -m pytest -q tests
 | [`results/`](results) | Forecasts, scores, decisions and tests |
 | [`figures/`](figures) | Figures of the paper and its supplement |
 | [`external_us/`](external_us) | The registered U.S. test: protocol, log, code and results |
+| [`external_us2/`](external_us2) | The plan and the programs of a second U.S. test, on sorghum, barley, oats and spring wheat. It has not been run |
 | [`colab/`](colab), [`gpu/`](gpu) | Neural and foundation models, which need a GPU |
 | [`tests/`](tests) | Unit tests |
 | [`docs/`](docs) | [Full reproduction guide](docs/REPRODUCIBILITY.md), analysis specifications and check logs |

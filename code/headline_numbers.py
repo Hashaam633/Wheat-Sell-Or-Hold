@@ -2,7 +2,7 @@
 Added in v1.24 (docs/analysis_spec_v1.24.md, part 5; no new analysis): where every number of the abstract and of the conclusion comes from.
 Since v1.26 the list follows the new abstract and conclusion, with the registered U.S. test (external_us/); since v1.28 also how often two methods
 agree and the average shortfall; since v1.29 the shorter abstract and conclusion; since v1.30 the sales judged by utility; since v1.32 the distribution against the discount and U.S. wheat with the other reading
-of the error window; since v1.33 the gain of the distribution split into diversification, the magnitude of the risk and the shape of the distribution, in sure amounts.
+of the error window; since v1.33 the farmers between the median and the distribution, in sure amounts; since v1.34 in both orders (one sale by the size of the risk, half at harvest), so that none of them is given a share of the gain.
 
 For each number: how it is printed, what it is, the result file, the entry in that file and the script that writes the file. The script
 opens the file, rounds the entry as the paper does and stops if the result is not the printed number.
@@ -26,6 +26,7 @@ RP, US = 'risk_pair.json', 'external_us/results/us_results.json'
 UX, UE, WE = 'external_us/results/us_extra.json', 'external_us/results/us_edge.json', ['crops', 'with the month at the edge', 'wheat']
 SP, IN = 'external_us/results/us_split.json', ['in the month of the sale', 'gamma', '4']
 PK = 'value_split.json'
+SO, SR = 'external_us/results/us_orders.json', ['in the month of the sale', 'right size minus a wrong size']
 PR, S1, T4 = ['all crops', 'primary'], ['all crops', 'secondary', 'S1'], ['all crops', 'table4']
 # (printed, format, where, what it is, file, path to the entry, script)
 ROWS = [
@@ -51,22 +52,30 @@ ROWS = [
     ('+1.06', signed, AC, 'gain of the distribution (sales in parts) over its median taken literally, United States, risk aversion 4, sure amount in percent of the harvest price (abstract: 1.1)', SP, IN + ['total', 'sure', 'mean'], 'us_split.py'),
     ('+0.25', signed, C, 'lower end of its combined 90 percent interval', SP, IN + ['total', 'sure', 'wide90', 0], 'us_split.py'),
     ('+2.28', signed, C, 'upper end of its combined 90 percent interval', SP, IN + ['total', 'sure', 'wide90', 1], 'us_split.py'),
-    ('+0.72', signed, AC, 'the part of it that selling half at harvest and following the median with the other half brings: diversification (abstract: 0.7)', SP, IN + ['diversification', 'sure', 'mean'], 'us_split.py'),
-    ('−0.18', signed, AC, 'lower end of its combined 90 percent interval (abstract: −0.2)', SP, IN + ['diversification', 'sure', 'wide90', 0], 'us_split.py'),
-    ('+1.90', signed, AC, 'upper end of its combined 90 percent interval (abstract: +1.9)', SP, IN + ['diversification', 'sure', 'wide90', 1], 'us_split.py'),
-    ('+0.39', signed, AC, 'the part that the magnitude of the risk adds (abstract: 0.4)', SP, IN + ['magnitude', 'sure', 'mean'], 'us_split.py'),
-    ('+0.19', signed, AC, 'lower end of its combined 90 percent interval (abstract: +0.2)', SP, IN + ['magnitude', 'sure', 'wide90', 0], 'us_split.py'),
-    ('+0.61', signed, AC, 'upper end of its combined 90 percent interval (abstract: +0.6)', SP, IN + ['magnitude', 'sure', 'wide90', 1], 'us_split.py'),
-    ('−0.05', signed, AC, 'the part that the shape of the distribution adds (abstract, in words: nothing detectable)', SP, IN + ['shape', 'sure', 'mean'], 'us_split.py'),
+    ('+1.13', signed, AC, 'one sale of the whole crop by the size of the risk (a normal distribution with the variance of the recalibrated one) over the median (abstract: +1.1)', SO, IN + ['the size, one sale, over the median', 'sure', 'mean'], 'us_orders.py'),
+    ('+0.28', signed, AC, 'lower end of its combined 90 percent interval (abstract: +0.3)', SO, IN + ['the size, one sale, over the median', 'sure', 'wide90', 0], 'us_orders.py'),
+    ('+2.26', signed, AC, 'upper end of its combined 90 percent interval (abstract: +2.3)', SO, IN + ['the size, one sale, over the median', 'sure', 'wide90', 1], 'us_orders.py'),
+    ('+0.72', signed, AC, 'half of the crop sold at harvest and half on the median’s advice, over the median (nothing known about the risk) (abstract: +0.7)', SO, IN + ['half at harvest over the median', 'sure', 'mean'], 'us_orders.py'),
+    ('−0.18', signed, AC, 'lower end of its combined 90 percent interval (abstract: −0.2)', SO, IN + ['half at harvest over the median', 'sure', 'wide90', 0], 'us_orders.py'),
+    ('+1.90', signed, AC, 'upper end of its combined 90 percent interval (abstract: +1.9)', SO, IN + ['half at harvest over the median', 'sure', 'wide90', 1], 'us_orders.py'),
+    ('+0.41', signed, C, 'one sale by the size of the risk over half at harvest', SO, IN + ['the size, one sale, over half at harvest', 'sure', 'mean'], 'us_orders.py'),
+    ('+0.11', signed, C, 'lower end of its combined 90 percent interval', SO, IN + ['the size, one sale, over half at harvest', 'sure', 'wide90', 0], 'us_orders.py'),
+    ('+0.73', signed, C, 'upper end of its combined 90 percent interval', SO, IN + ['the size, one sale, over half at harvest', 'sure', 'wide90', 1], 'us_orders.py'),
+    ('+0.39', signed, C, 'sales in parts by the size of the risk over half at harvest', SO, IN + ['then the size and the share', 'sure', 'mean'], 'us_orders.py'),
+    ('+0.19', signed, C, 'lower end of its combined 90 percent interval', SO, IN + ['then the size and the share', 'sure', 'wide90', 0], 'us_orders.py'),
+    ('+0.61', signed, C, 'upper end of its combined 90 percent interval', SO, IN + ['then the size and the share', 'sure', 'wide90', 1], 'us_orders.py'),
+    ('−0.05', signed, AC, 'the shape: recalibrated against normal distribution of the same variance, both with sales in parts (abstract, in words: nothing detectable)', SP, IN + ['shape', 'sure', 'mean'], 'us_split.py'),
     ('−0.14', signed, AC, 'lower end of its combined 90 percent interval', SP, IN + ['shape', 'sure', 'wide90', 0], 'us_split.py'),
     ('+0.03', signed, AC, 'upper end of its combined 90 percent interval', SP, IN + ['shape', 'sure', 'wide90', 1], 'us_split.py'),
-    ('+0.36', signed, C, 'the magnitude of the risk known from past errors alone', SP, IN + ['magnitude from past errors', 'sure', 'mean'], 'us_split.py'),
+    ('+0.36', signed, C, 'sales in parts by the size of past errors over half at harvest', SP, IN + ['magnitude from past errors', 'sure', 'mean'], 'us_split.py'),
     ('+0.13', signed, C, 'lower end of its combined 90 percent interval', SP, IN + ['magnitude from past errors', 'sure', 'wide90', 0], 'us_split.py'),
     ('+0.59', signed, C, 'upper end of its combined 90 percent interval', SP, IN + ['magnitude from past errors', 'sure', 'wide90', 1], 'us_split.py'),
     ('−0.08', signed, AC, 'the shape of the distribution in Pakistan, risk aversion 4 (in words: nothing detectable)', PK, IN + ['shape', 'sure', 'mean'], 'value_split.py'),
     ('−0.41', signed, AC, 'lower end of its 90 percent interval', PK, IN + ['shape', 'sure', 'ci90', 0], 'value_split.py'),
     ('+0.21', signed, AC, 'upper end of its 90 percent interval', PK, IN + ['shape', 'sure', 'ci90', 1], 'value_split.py'),
-    ('−0.37', signed, AC, 'distribution (sales in parts) over a sale at harvest, United States, risk aversion 4: lower end of the combined interval (in words: no advice was reliably better)', SP, IN + ['over a harvest sale', 'D', 'sure', 'wide90', 0], 'us_split.py'),
+    ('+0.16', signed, C, 'the size of the forecast over a quarter of it, compared directly: lower end of the combined interval (in words: a size that was far too small clearly cost money)', SO, SR + ['0.25', '4', 'sure', 'wide90', 0], 'us_orders.py'),
+    ('−0.28', signed, C, 'the size of the forecast over twice the size: lower end of the combined interval (in words: only a size that was far too small)', SO, SR + ['2', '4', 'sure', 'wide90', 0], 'us_orders.py'),
+    ('−0.37', signed, AC, 'distribution (sales in parts) over a sale at harvest, United States, risk aversion 4: lower end of the combined interval (in words: no strategy was reliably better)', SP, IN + ['over a harvest sale', 'D', 'sure', 'wide90', 0], 'us_split.py'),
     ('49', pct, C, 'percent of U.S. sales below the reference price, safety-first rule, median', US, T4 + ['SF|base|median', 'below_reference_pct'], 'us_test.py'),
     ('42', pct, C, 'the same with the distribution', US, T4 + ['SF|base|recal', 'below_reference_pct'], 'us_test.py'),
     ('45', pct, C, 'the same with the distribution when all methods share one fallback', US, T4 + ['SF|common fallback|recal', 'below_reference_pct'], 'us_test.py'),
