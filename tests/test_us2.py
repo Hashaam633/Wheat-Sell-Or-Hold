@@ -1,6 +1,6 @@
 """
 Tests of the second U.S. test (external_us2/) on made-up prices: harvest months, the rule for states and crops, the table of readings, the weights, no look-ahead, test T7, and the second program.
-The settings of the two U.S. tests cannot be loaded in one process, so pytest starts this file in a process of its own:  python -m pytest -q tests/test_us2.py   (about three minutes)
+The settings of the two U.S. tests cannot be loaded in one process, so pytest starts this file in a process of its own:  python -m pytest -q tests/test_us2.py   (about six minutes)
 """
 import itertools
 import json
@@ -104,5 +104,5 @@ if __name__ == '__main__':
         N = T.UT.Panel(folder, crop); keep.append(artificial(N))
     E = pd.concat(keep); true = T.UT.ensemble, T.UT.load_forecasts; T.UT.load_forecasts, T.UT.ensemble = (lambda o, N: E[E.unique_id.isin(N.states)].reset_index(drop=True)), (lambda F: F)
     J = quiet(T.main, folder); T.UT.ensemble, T.UT.load_forecasts = true; assert J['state-seasons'] == len(S.r) and set(J['registered']['other tests, p']['p']) == set(J['registered']['other tests']) and len(J['registered']['other tests']) == 7
-    assert J['described']['split']['in the month of the sale']['4']['magnitude']['mean'] == J['registered']['step 1: magnitude, N - H']['mean'] and quiet(check2.main, folder) == 0, open(os.path.join(out, 'check2.json')).read()[:1500]; done += 1
+    assert J['described']['split']['in the month of the sale']['4']['magnitude']['mean'] == J['registered'][list(T.STEPS)[0]]['mean'] and quiet(check2.main, folder) == 0, open(os.path.join(out, 'check2.json')).read()[:1500]; done += 1
     print(done, 'checks passed')

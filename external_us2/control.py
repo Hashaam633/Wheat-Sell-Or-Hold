@@ -1,6 +1,5 @@
 """
-Control before the registration: the program of the second test, run on the three crops of the first test, must give the numbers that the paper already has (external_us/results/us_split.json; Table 6
-and Table S98 of draft v1.33). It uses the stored average forecast (external_us/results/us_ensemble.csv.xz) and nothing of the new crops. The first test is not run again.
+Control before the registration: the program of the second test, run on the three crops of the first test, must give the numbers that the paper already has (external_us/results/us_split.json, us_orders.json). It uses the stored average forecast (external_us/results/us_ensemble.csv.xz) and nothing of the new crops. The first test is not run again.
 Usage: python external_us2/control.py
 """
 import json
@@ -25,7 +24,7 @@ def average(N):
 
 
 def main():
-    old = json.load(open(os.path.join(RES, 'us_split.json'))); S, left, Qs, errors = T.study(os.path.join(settings.FIRST_TEST, 'data'), C.CROPS, average); far, n = 0.0, 0
+    old, more = (json.load(open(os.path.join(RES, f))) for f in ('us_split.json', 'us_orders.json')); S, left, Qs, errors = T.study(os.path.join(settings.FIRST_TEST, 'data'), C.CROPS, average); far, n = 0.0, 0
     assert len(S.r) == old['cases'] and len(S.years) == old['harvests'], (len(S.r), len(S.years))
     for time, before in (('in the month of the sale', False), ('a month before the sale', True)):
         for g in T.VS.GAMMAS:
@@ -34,12 +33,17 @@ def main():
                 new, was = T.VS.compare(S, V[a], V[b], g, True)['sure'], old[time]['gamma'][str(g)][lab]['sure']; far = max(far, abs(new['mean'] - was['mean']), *(abs(x - y) for x, y in zip(new['wide90'], was['wide90']))); n += 3
                 if g == T.G:
                     print(f"{time}, {lab}: {T.text(new)}")
+            for lab, (a, b) in T.LINES.items():
+                if lab not in T.VS.PARTS:
+                    new, was = T.VS.compare(S, V[a], V[b], g, True)['sure'], more[time]['gamma'][str(g)][lab]['sure']; far = max(far, abs(new['mean'] - was['mean']), *(abs(x - y) for x, y in zip(new['wide90'], was['wide90']))); n += 3
+                    if g == T.G:
+                        print(f"{time}, {lab}: {T.text(new)}")
             if g == T.G and not before:
                 for f in settings.WRONG:
                     new, was = T.VS.compare(S, V[f'N x {f:g}'], V['H'], g, True)['sure'], old[time]['another size of the risk'][str(g)][str(f)]['over H']['sure']; far = max(far, abs(new['mean'] - was['mean'])); n += 1
     J, V, _, Y = T.registered(S, T.first_years()); first = T.first_years()
-    far2 = max(abs(Y.set_index('harvest')[c] - first[c]).max() for c in ('magnitude', 'shape', 'diversification', 'total'))
-    print(f'{n} numbers compared with the stored ones: largest difference {far:.1e}; 168 yearly numbers: largest difference {far2:.1e}')
+    far2 = max(abs(Y.set_index('harvest')[c] - first[c]).max() for c in Y.columns if c != 'harvest')
+    print(f'{n} numbers compared with the stored ones: largest difference {far:.1e}; {42 * (Y.shape[1] - 1)} yearly numbers: largest difference {far2:.1e}')
     print('reading of the two steps on the old crops (not a test, the numbers were known):', J['reading'], {k: round(p, 4) for k, p in J['p-values of the two steps'].items()})
     assert far < 1e-6 and far2 < 1e-6; print('the program gives the numbers of the paper')
 

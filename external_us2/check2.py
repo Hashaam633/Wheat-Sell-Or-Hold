@@ -1,7 +1,7 @@
 """
 The two registered steps and the seven other tests computed a second time, by a program that shares no code with second_test.py and the programs it uses. It was written before any price of the new crops
 was opened. It reads the four Quick Stats exports, FEDFUNDS, the rule that panel2.py wrote down (which it checks), the forecasts of the seven models or their stored average, and first_years.csv, and
-goes from there to the states that enter, the average forecast, the recalibration factors, the past errors, every sale in parts, the yearly numbers and the two intervals. Every sale value must agree
+goes from there to the states that enter, the average forecast, the recalibration factors, the past errors, the usual size of the risk, every sale, the yearly numbers and the two intervals. Every sale value must agree
 with results/second_test_sales.csv.gz and every mean with results/second_test.json. The intervals use other random draws, so their ends may differ by the random error of the draws.
 From settings.py it takes only the names of the data items and the harvest months. Months are whole numbers (12 x year + month - 1).
 Usage: python external_us2/check2.py [data folder]      Output: results/check2.json
@@ -93,7 +93,7 @@ class Crop:
             y = self.change(u, o, h)
             if y is not None:
                 self.err[h][0].append(o); self.err[h][1].append(y - q[9])
-        self.err = {h: (np.array(a), np.array(e)) for h, (a, e) in self.err.items()}; self.memo = {}
+        self.err = {h: (np.array(a), np.array(e)) for h, (a, e) in self.err.items()}; self.memo, self.known = {}, {}
 
     def change(self, u, o, h):
         return None if (u, o) in self.gap or (u, o + h) in self.gap or (u, o + h) not in self.price or (u, o) not in self.price else math.log(self.price[u, o + h] / self.price[u, o])
@@ -104,13 +104,31 @@ class Crop:
         return self.memo[o, h]
 
     def law(self, who, u, o, h, z):
-        """Log price change h months ahead, as farmer D, N or Z sees it, at the standard normal numbers z."""
+        """Log price change h months ahead, as farmer D, N (or O), Z or Y sees it, at the standard normal numbers z. Y comes as a pair with his standard deviation."""
         q = np.sort(self.Q[u, o, h]); w = self.factor[u, o, h]; r = q[9] + w * (q - q[9])
         if who == 'D':
             return np.array([stretch(r, NORMAL.cdf(x)) for x in np.atleast_1d(z)])
         if who == 'Z':
             return q[9] + self.error_sd(o, h) * z
-        sd = float(np.std([stretch(r, p) for p in LEVELS])) / SD100; return q[9] + (who[1] if isinstance(who, tuple) else 1) * sd * z
+        if isinstance(who, tuple) and who[0] == 'Y':
+            return q[9] + who[1][o, h] * z
+        return q[9] + (who[1] if isinstance(who, tuple) else 1) * self.size(u, o, h) * z
+
+    def size(self, u, o, h):
+        """Standard deviation of the recalibrated distribution, from a hundred equally likely levels."""
+        if (u, o, h) not in self.known:
+            q = np.sort(self.Q[u, o, h]); w = self.factor[u, o, h]; r = q[9] + w * (q - q[9]); self.known[u, o, h] = float(np.std([stretch(r, p) for p in LEVELS])) / SD100
+        return self.known[u, o, h]
+
+    def usual(self, cases, early):
+        """The usual size of farmer Y for every case: root of the mean variance, over the cases of all earlier harvests of the crop, of the forecasts for the same pair of months (first harvest: its own mean)."""
+        e = 1 if early else 0; pairs = [(k - e, j - k + e) for k in range(8) for j in range(k if early else k + 1, 9)]; by = {}
+        for u, y, t in cases:
+            by.setdefault(y, []).append([self.size(u, t + a, h) ** 2 for a, h in pairs])
+        out = {}
+        for y in by:
+            v = [x for z in by for x in by[z] if z < y] or by[y]; m = [math.sqrt(statistics.fmean(x[i] for x in v)) for i in range(len(pairs))]; out[y] = dict(zip(pairs, m))
+        return {(u, y): {(t + a, h): v for (a, h), v in out[y].items()} for u, y, t in cases}
 
     def cases(self):
         out = []
@@ -140,8 +158,8 @@ def one_sale(C, u, t, r, early):
     return net(R[8], 8, r)
 
 
-def in_parts(C, who, u, t, r, early):
-    """Every month the share of the remaining grain (in tenths) with the highest expected utility, one later month for the rest; the larger share on a tie."""
+def in_parts(C, who, u, t, r, early, shares=TENTHS):
+    """Every month the share of the remaining grain (in tenths) with the highest expected utility, one later month for the rest; the larger share on a tie. With the shares 0 and 1 the crop is sold at once."""
     R = [C.price[u, t + k] / C.price[u, t] for k in range(9)]; bank, left = 0.0, 1.0
     for k in range(8):
         if early:
@@ -152,7 +170,7 @@ def in_parts(C, who, u, t, r, early):
         else:
             now, later = net(R[k], k, r), [net(R[k] * np.exp(C.law(who, u, t + k, j - k, Z100)), j, r) for j in range(k + 1, 9)]
         best, share = -math.inf, 1.0
-        for s in reversed(TENTHS):
+        for s in reversed(shares):
             e = max(float(np.mean(u4(bank + left * (s * now + (1 - s) * x)))) for x in later)
             if e > best + 1e-12:
                 best, share = e, s
@@ -197,14 +215,16 @@ def main(folder=None):
         if len(keep) >= 3:
             break
     assert keep == rule['crops that enter'] and share == rule['share of months'] and run == rule['longest run of missing months'], (keep, share, run, rule)
-    ways = {'V M': 'M', 'V N': 'N', 'V D': 'D', 'V Z': 'Z', 'V N x 0.5': ('N', 0.5), 'V N x 2': ('N', 2)}; cells, V = [], {}
+    ways = {'V M': 'M', 'V O': 'O', 'V N': 'N', 'V D': 'D', 'V Z': 'Z', 'V Y': 'Y', 'V N x 0.5': ('N', 0.5), 'V N x 2': ('N', 2)}; cells, V = [], {}
     for c in keep:
-        for u, y, t in crops[c].cases():
+        cases = crops[c].cases(); usual = {early: crops[c].usual(cases, early) for early in (False, True)}
+        for u, y, t in cases:
             cells.append((c, u, y)); r = rate[t]
             for early in (False, True):
                 for col, who in ways.items():
-                    if not early or col in ('V M', 'V N', 'V D', 'V Z'):
-                        V.setdefault(col + (', a month earlier' if early else ''), []).append(one_sale(crops[c], u, t, r, early) if who == 'M' else in_parts(crops[c], who, u, t, r, early))
+                    if not early or ' x ' not in col:
+                        v = one_sale(crops[c], u, t, r, early) if who == 'M' else in_parts(crops[c], 'N', u, t, r, early, (0.0, 1.0)) if who == 'O' else in_parts(crops[c], ('Y', usual[early][u, y]) if who == 'Y' else who, u, t, r, early)
+                        V.setdefault(col + (', a month earlier' if early else ''), []).append(v)
         print(c, len(crops[c].states), 'states ready', flush=True)
     for tag in ('', ', a month earlier'):
         V['V H' + tag] = [0.5 + 0.5 * v for v in V['V M' + tag]]
@@ -212,11 +232,11 @@ def main(folder=None):
         rows = {(r['group'], r['place'], int(r['season'])): r for r in csv.DictReader(f)}
     assert set(rows) == set(cells) and len(rows) == len(cells); bad = [(k, col) for col in V for k, v in zip(cells, V[col]) if abs(v - float(rows[k][col])) > 1.5e-8 * 10]; n = sum(map(len, V.values()))
     Y = lambda a, b, tag='', only=None: (lambda i: sure(yearly([cells[j] for j in i], [V[f'V {a}{tag}'][j] for j in i])[0]) - sure(yearly([cells[j] for j in i], [V[f'V {b}{tag}'][j] for j in i])[0]))([j for j, c in enumerate(cells) if only is None or c[0] in only])
-    old = {int(r['harvest']): float(r['magnitude']) for r in csv.DictReader(open(os.path.join(HERE, 'first_years.csv'), newline=''))}; o = np.array([old[y] for y in yearly(cells, V['V M'])[1]]); x = Y('N', 'H'); s = float((x * o).sum() / (o * o).sum())
-    D = {'step 1: magnitude, N - H': x, 'step 2: shape, D - N': Y('D', 'N'), 'T1': Y('N', 'H', ', a month earlier'), 'T2': Y('Z', 'H'), 'T3': Y('D', 'M'), 'T4': Y('N', 'N x 0.5'), 'T5': Y('N', 'N x 2'), 'T7': x - s * o}
+    old = {int(r['harvest']): float(r['N - H']) for r in csv.DictReader(open(os.path.join(HERE, 'first_years.csv'), newline=''))}; o = np.array([old[y] for y in yearly(cells, V['V M'])[1]]); x = Y('N', 'H'); s = float((x * o).sum() / (o * o).sum())
+    D = {'step 1, N - H: by the size of the risk, over half at harvest': x, 'step 2, D - N: shape of the distribution': Y('D', 'N'), 'T1': Y('N', 'H', ', a month earlier'), 'T2': Y('Z', 'H'), 'T3': Y('D', 'M'), 'T4': Y('N', 'N x 0.5'), 'T5': Y('O', 'H'), 'N - Y': Y('N', 'Y'), 'T7': x - s * o}
     if {'barley', 'oats'} & set(keep):
         D['T6'] = Y('N', 'H', '', ('barley', 'oats'))
-    J = json.load(open(os.path.join(res, 'second_test.json')))['registered']; stored = {**{k: J[k] for k in list(D)[:2]}, **{k[:2]: v for k, v in J['other tests'].items()}}; out = {}
+    J = json.load(open(os.path.join(res, 'second_test.json')))['registered']; stored = {**{k: J[k] for k in list(D)[:2]}, **{k[:2]: v for k, v in J['other tests'].items()}, 'N - Y': next(v for k, v in J.items() if k.startswith('fixed in advance'))}; out = {}
     for k, d in D.items():
         ends, up, down = both(d); w = stored[k]; out[k] = {'mean': float(d.mean()), 'interval': [float(e) for e in ends], 'p above zero': float(up(0.0)), 'same mean': bool(abs(d.mean() - w['mean']) < 1e-6), 'ends differ by': float(max(abs(a - b) for a, b in zip(ends, w['wide90']))), 'half width': float(w['wide90'][1] - w['wide90'][0]) / 2}
         if k.startswith('step 2'):

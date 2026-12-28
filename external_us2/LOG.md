@@ -14,6 +14,9 @@ Times are Pakistan time (UTC+5). Every line is written when the event happens an
 | The whole test run on made-up prices with three states for each crop: forecasts of the seven models, sales, both steps, other tests. The second program finds the same 6,000 sale values, the same means and the same reading | December 28, 2026, 11:36 to 12:27 | authors | made_up.py, check2.py |
 | Planning calculation of Section 8 of the protocol | December 28, 2026, 11:54 | authors | results/planning.json |
 | Tests of the program passed | December 28, 2026, 12:31 | authors | tests/test_us2.py |
+| First version of the protocol and the programs finished; two files prepared for OSF at 12:37 and not filed | December 28, 2026, 12:32 | authors | commit 2fac83e |
+| Two reviews of draft v1.33 ask for changes to the plan before it is registered. Step 1 becomes a comparison of two strategies in words; the farmers O and Y, both orders of the split and the comparison N - Y are added; T5 is changed. Crops, rules, forecasts, the two steps and the margin stay | December 28, 2026, 12:44 | two reviewers; changes by the authors | docs/analysis_spec_v1.34.md; "Changed before the registration" in the protocol |
+| The changed program run on the three old crops (332 numbers, largest difference 0.00000004) and on the made-up prices (the second program finds the same 8,000 sale values, means and reading); planning calculation repeated; tests passed | December 28, 2026, 12:57 to 13:13 | authors | control.py, check2.py, results/planning.json, tests/test_us2.py |
 
 ## Departures from the protocol
 

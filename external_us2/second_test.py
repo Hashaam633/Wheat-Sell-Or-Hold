@@ -3,20 +3,22 @@ Step 3 of the second test: from the forecasts to the sales, the two registered s
 
 What is taken over
   external_us/us_test.py (registered)   prices, ensemble of the seven models, recalibration, past errors
-  code/utility_value.py, value_split.py the farmers, the sales in parts and the sure amounts of Section 7.3 of the paper, unchanged
+  code/utility_value.py, value_split.py, split_orders.py   the farmers, the sales in parts and the sure amounts of Section 7.3 of the paper, unchanged
   code/paired_tests.py (registered)     the sign-flip test of whole harvests, the studentized bootstrap over harvests, Holm's correction
 
 The farmers. All have the same median forecast and relative risk aversion 4.
   M  follows the median with the whole crop, one sale                    H  sells half at harvest and follows the median with the other half
-  N  sells in parts and knows the median and the size of the risk: a normal distribution with the variance of the recalibrated distribution
+  O  knows the median and the size of the risk, a normal distribution with the variance of the recalibrated distribution, and sells the whole crop in one month
+  N  knows the same as O and sells in parts                              Y  as N, with the usual size of the risk: the mean variance of the forecasts of all earlier harvests of the crop
   D  sells in parts and knows the recalibrated distribution              Z  as N, with the variance of the forecast's own errors of the last 36 months
 A difference between two farmers is a difference of sure amounts in percent of the harvest price: the mean utility over the states of a crop, the crops and the harvests, turned back into the sure
 amount with the same utility. Each harvest contributes c + c^4 (U - mean U); the tests and intervals use these 42 yearly contributions. The combined interval runs from the smaller lower end to the
 larger upper end of two 90 percent intervals (sign-flip test, studentized bootstrap), and a p-value is the larger one of the two methods.
 
-  STEP 1  N - H above zero: does the size of the risk help beyond selling half at harvest?
+  STEP 1  N - H above zero: does a farmer who sells in parts by the size of the risk do better than one who sells half at harvest and knows nothing about it? It compares two strategies.
   STEP 2  read only if step 1 holds. D - N between -0.25 and +0.25: does the shape of the distribution add less than a quarter of a percent?
   OTHER   seven tests, corrected together (Holm); they cannot change the reading of the two steps
+  N - Y   the size of the risk today against its usual size: fixed in advance and reported with its interval, without a test, because a test of this difference would have almost no power
 Everything else is described without a test and reported whatever it shows.
 Which harvests enter: a state and year whose ten prices from the month before the harvest month to eight months after it were published, and whose forecasts all exist. If a crop has no state in a
 harvest year, the number of that year is the average over the other crops.
@@ -34,11 +36,13 @@ C = settings.install()
 import paired_tests as PT  # noqa: E402
 import us_test as UT  # noqa: E402  (the registered program)
 import utility_value as UV  # noqa: E402
+import split_orders as SO  # noqa: E402
 import value_split as VS  # noqa: E402
 
 G, MARGIN = settings.GAMMA, settings.SHAPE_MARGIN
-STEPS = {'step 1: magnitude, N - H': ('N', 'H'), 'step 2: shape, D - N': ('D', 'N')}
-CASES = {1: 'both steps hold', 2: 'only step 1 holds', 3: 'step 1 does not hold', 4: 'the size of the risk lowers the sure amount'}
+STEPS = {'step 1, N - H: by the size of the risk, over half at harvest': ('N', 'H'), 'step 2, D - N: shape of the distribution': ('D', 'N')}
+CASES = {1: 'both steps hold', 2: 'only step 1 holds', 3: 'step 1 does not hold', 4: 'selling half at harvest did better'}
+LINES = {**VS.PARTS, 'the size, one sale, over the median': ('O', 'M'), 'then the share': ('N', 'O'), 'the size, one sale, over half at harvest': ('O', 'H'), 'size of today over the usual size': ('N', 'Y')}
 
 
 class Study(UV.Study):
@@ -98,7 +102,8 @@ def study(folder, crops, average):
 def farmers(S, g=G, before=False, sizes=()):
     """Value of the whole crop for each farmer, relative to a sale at harvest without a cost of waiting."""
     vm = (S.lagged if before else S.sales)('median', 2)[1]; V = {'M': vm, 'H': VS.HALF + (1 - VS.HALF) * vm}; T = {n: VS.in_parts(S, w, g, before) for w, n in VS.WAYS.items()}
-    V |= {n: T[n][0] for n in 'ZND'}; V |= {f'N x {f:g}': VS.in_parts(S, ('own size', f), g, before)[0] for f in sizes}; return V, T
+    V |= {n: T[n][0] for n in 'ZND'}; V |= {'O': VS.in_parts(S, 'own size', g, before, lots=1)[0], 'Y': VS.in_parts(S, ('typical size', 1), g, before)[0]}
+    V |= {f'N x {f:g}': VS.in_parts(S, ('own size', f), g, before)[0] for f in sizes}; return V, T
 
 
 def yearly(S, a, b, g=G):
@@ -142,17 +147,19 @@ def registered(S, old):
     J['reading'] = {'case': c, 'text': CASES[c], 'shape': shape_note(J[k2]['wide90']) if c < 3 else 'not read, because step 1 does not hold'}
     e = J[k2]['p_both']; J['p-values of the two steps'] = {k1: J[k1]['p_both']['above_zero'], k2: max(e['above_minus_margin'], e['below_plus_margin'])}
     x = {'T1 the size of the risk, every decision a month earlier, N - H': yearly(S, L['N'], L['H']), 'T2 the size taken from past errors alone, Z - H': yearly(S, V['Z'], V['H']),
-         'T3 the whole gain over the median, D - M': yearly(S, V['D'], V['M']), 'T4 the right size against half of it': yearly(S, V['N'], V['N x 0.5']), 'T5 the right size against twice that size': yearly(S, V['N'], V['N x 2'])}
+         'T3 the whole gain over the median, D - M': yearly(S, V['D'], V['M']), 'T4 the right size against half of it': yearly(S, V['N'], V['N x 0.5']), 'T5 one sale by the size of the risk, over half at harvest, O - H': yearly(S, V['O'], V['H'])}
     years = {k: S.years for k in x}; two = S.index.group.isin(['barley', 'oats']).to_numpy()
     if two.any():
         B = S.some(two); W, _ = farmers(B); k = 'T6 the size of the risk, barley and oats alone, N - H'; x[k], years[k] = yearly(B, W['N'], W['H']), B.years
     else:
         J['T6'] = 'not possible: neither barley nor oats entered'
-    k = 'T7 the size of the risk, beyond what goes with the first three crops in the same years'; x[k], slope = beyond_first(d[k1], old.magnitude.reindex(S.years).to_numpy()); years[k] = S.years
+    k = 'T7 the size of the risk, beyond what goes with the first three crops in the same years'; x[k], slope = beyond_first(d[k1], old['N - H'].reindex(S.years).to_numpy()); years[k] = S.years
     O = J['other tests'] = {k: told(v, years[k]) for k, v in x.items()}; p = {k: o['p_both']['above_zero'] for k, o in O.items()}; h = PT.holm(p); J['other tests, p'] = {'p': p, 'p, corrected (Holm)': h, 'holds': {k: bool(v <= 0.05) for k, v in h.items()}}
     J['reading']['T7'] = 'not read, because step 1 does not hold' if c > 2 else 'T7 holds' if h[k] <= 0.05 else 'T7 does not hold: the confirmation may partly be the same good years seen again'
-    J['T7, slope and correlation'] = {'slope': slope, 'correlation': float(np.corrcoef(d[k1], old.magnitude.reindex(S.years))[0, 1])}
-    return J, V, L, pd.DataFrame({'harvest': S.years, 'magnitude': d[k1], 'shape': d[k2], 'diversification': yearly(S, V['H'], V['M']), 'total': yearly(S, V['D'], V['M'])})
+    z = J['fixed in advance, without a test: the size of today against the usual size, N - Y'] = told(yearly(S, V['N'], V['Y']), S.years); a, b = z['wide90']
+    J['reading']['N - Y'] = 'the size of today adds something' if a > 0 else 'the size of today costs something' if b < 0 else 'the two sizes cannot be told apart'
+    J['T7, slope and correlation'] = {'slope': slope, 'correlation': float(np.corrcoef(d[k1], old['N - H'].reindex(S.years))[0, 1])}
+    return J, V, L, pd.DataFrame({'harvest': S.years, 'N - H': d[k1], 'D - N': d[k2], **{f'{a} - {b}': yearly(S, V[a], V[b]) for a, b in ('HM', 'DM', 'OM', 'NO', 'OH', 'NY')}})
 
 
 # ------------------------------------------------------------------------------------------------ descriptions
@@ -161,14 +168,15 @@ def described(S, Qs, errors, V):
     for time in ('in the month of the sale', 'a month before the sale'):
         before = time != 'in the month of the sale'; P = J['split'][time] = {}; O = J['over a sale at harvest'][time] = {}; A = J['habits'][time] = {}
         for g in VS.GAMMAS:
-            W, T = farmers(S, g, before); one = np.ones(len(S.r)); P[str(g)] = {lab: line(W[a], W[b], g) for lab, (a, b) in VS.PARTS.items()}; O[str(g)] = {n: line(W[n], one, g) for n in 'MHZND'}
+            W, T = farmers(S, g, before); one = np.ones(len(S.r)); P[str(g)] = {lab: line(W[a], W[b], g) for lab, (a, b) in VS.PARTS.items()}; O[str(g)] = {n: line(W[n], one, g) for n in 'MHOYZND'}
             A[str(g)] = {n: {'sales a season': float((S.w * T[n][1]).sum()), 'share sold in the harvest month, percent': 100 * float((S.w * T[n][2]).sum()), 'months stored': float((S.w * T[n][3]).sum())} for n in 'ZND'}
     late = S.index.season.to_numpy() >= 2005; parts = {'harvests 1984 to 2004': ~late, 'harvests 2005 to 2025': late, **{c: (S.index.group == c).to_numpy() for c in sorted(S.index.group.unique())}}; J['parts of the data'] = {}
     for name, keep in parts.items():
-        B = S.some(keep); W, _ = farmers(B); J['parts of the data'][name] = {'harvests': len(B.years), 'state-seasons': len(B.r), **{lab: line(W[a], W[b], G, B) for lab, (a, b) in VS.PARTS.items()}}
+        B = S.some(keep); W, _ = farmers(B); J['parts of the data'][name] = {'harvests': len(B.years), 'state-seasons': len(B.r), **{lab: line(W[a], W[b], G, B) for lab, (a, b) in LINES.items()}}
+    J['both orders, right and wrong sizes, usual size'] = SO.analyse(S, True)[0]       # with and without the harvest of 2008, and with the sure amounts computed again in every sample
     J['another size of the risk, over H'] = {str(f): line(VS.in_parts(S, ('own size', f), G)[0] if f else V['M'], V['H']) for f in VS.FACTORS}
-    share = VS.best_share(S, V['M'], G); fixed = 1 - share + share * V['M']; J['best fixed share on the median\'s advice, with hindsight'] = {'share': share, **{f'{n} over it': line(V[n], fixed) for n in 'HZND'}}
-    J['average revenue and its swing'] = VS.swing(S, {k: V[k] for k in 'MHZND'}, True)
+    share = VS.best_share(S, V['M'], G); fixed = 1 - share + share * V['M']; J['best fixed share on the median\'s advice, with hindsight'] = {'share': share, **{f'{n} over it': line(V[n], fixed) for n in 'HOYZND'}}
+    J['average revenue and its swing'] = VS.swing(S, {k: V[k] for k in 'MHOYZND'}, True)
     k = {w: S.sales(w, 2) for w in ('median', 'recal', 'pr36')}; money = lambda a, b: UV.line(S.annual(100 * (k[a][1] - k[b][1])), S.years, True)
     J['first test on the new crops: average revenue, one sale, risk aversion 2'] = {'recent errors - distribution': money('pr36', 'recal'), 'distribution - median': money('recal', 'median'), 'recent errors - median': money('pr36', 'median'),
                                                                                   'sales in the same month, recent errors and distribution': int((k['pr36'][0] == k['recal'][0]).sum())}
@@ -188,20 +196,20 @@ def main(folder=None, crops=None):
     J = {'harvests': len(S.years), 'state-seasons': len(S.r), 'crops': n.to_dict('index'), 'left out': left, 'crops in each harvest': {str(y): int(c) for y, c in S.index.groupby('season').group.nunique().items()}}
     J['registered'], V, L, Y = registered(S, old); show_registered(J)                 # printed before anything else is computed
     json.dump(J, open(os.path.join(out, 'second_test.json'), 'w'), indent=1)
-    J['described'] = described(S, Qs, errors, V); k = len(J['crops']); W = yearly_by_crop(S, V); o = old.magnitude.reindex(S.years)
-    J['described']['first and new crops together, every crop with the same weight'] = {p: UV.line((3 * old[p].reindex(S.years).to_numpy() + k * Y[p].to_numpy()) / (3 + k), S.years, True) for p in ('total', 'diversification', 'magnitude', 'shape')}
+    J['described'] = described(S, Qs, errors, V); k = len(J['crops']); W = yearly_by_crop(S, V)
+    J['described']['first and new crops together, every crop with the same weight'] = {p: UV.line((3 * old[p].reindex(S.years).to_numpy() + k * Y[p].to_numpy()) / (3 + k), S.years, True) for p in Y.columns if p != 'harvest'}
     Y = Y.merge(W, on='harvest', how='left')
-    J['described']['correlation of the yearly magnitude'] = {'new crops, among each other': W.set_index('harvest').corr().round(6).to_dict(), 'each new crop with each of the first crops': {a: {b: float(W.set_index('harvest')[a].corr(old[b])) for b in old.columns if b.startswith('magnitude')} for a in W.columns if a != 'harvest'}}
+    J['described']['correlation of the yearly numbers N - H'] = {'new crops, among each other': W.set_index('harvest').corr().round(6).to_dict(), 'each new crop with each of the first crops': {a: {b: float(W.set_index('harvest')[a].corr(old[b])) for b in old.columns if b.startswith('N - H')} for a in W.columns if a != 'harvest'}}
     Y.to_csv(os.path.join(out, 'second_test_years.csv'), index=False, float_format='%.10f')
     rows = S.index.assign(**{f'V {k}': v for k, v in V.items()}, **{f'V {k}, a month earlier': v for k, v in L.items()}); rows.to_csv(os.path.join(out, 'second_test_sales.csv.gz'), index=False, float_format='%.8f', compression={'method': 'gzip', 'mtime': 0})
     json.dump(J, open(os.path.join(out, 'second_test.json'), 'w'), indent=1); show_described(J); return J
 
 
 def yearly_by_crop(S, V):
-    """The yearly magnitude of every single crop (N - H), for the harvests that it has."""
+    """The yearly numbers of step 1 (N - H) for every single crop, for the harvests that it has."""
     out = None
     for c in sorted(S.index.group.unique()):
-        keep = (S.index.group == c).to_numpy(); B = S.some(keep); d = pd.DataFrame({'harvest': B.years, f'magnitude {c}': yearly(B, V['N'][keep], V['H'][keep])}); out = d if out is None else out.merge(d, on='harvest', how='outer')
+        keep = (S.index.group == c).to_numpy(); B = S.some(keep); d = pd.DataFrame({'harvest': B.years, f'N - H {c}': yearly(B, V['N'][keep], V['H'][keep])}); out = d if out is None else out.merge(d, on='harvest', how='outer')
     return out.sort_values('harvest').reset_index(drop=True)
 
 
@@ -218,7 +226,7 @@ def show_registered(J):
     print(f"READING: case {R['reading']['case']}, {R['reading']['text']}; shape: {R['reading']['shape']}; T7: {R['reading']['T7']}")
     for k, o in R['other tests'].items():
         print(f"  {k}: {text(o)}; p {R['other tests, p']['p'][k]:.4f}, corrected {R['other tests, p']['p, corrected (Holm)'][k]:.4f}")
-    print('  T7:', {k: round(v, 2) for k, v in R['T7, slope and correlation'].items()}, flush=True)
+    print('  T7:', {k: round(v, 2) for k, v in R['T7, slope and correlation'].items()}); k = next(k for k in R if k.startswith('fixed in advance')); print(f"  {k}: {text(R[k])}; {R['reading']['N - Y']}", flush=True)
 
 
 def show_described(J):
@@ -228,14 +236,15 @@ def show_described(J):
             print(f'  {time}, risk aversion {g}: ' + ' | '.join(f'{k} {text(v)}' for k, v in o.items()))
         print(f'  {time}, over a sale at harvest, risk aversion 4:', {k: text(v) for k, v in D['over a sale at harvest'][time]['4'].items()})
     for name, o in D['parts of the data'].items():
-        print(f"  {name} ({o['harvests']} harvests, {o['state-seasons']} state-seasons): " + ' | '.join(f'{k} {text(o[k])}' for k in ('total', 'diversification', 'magnitude', 'shape')))
+        print(f"  {name} ({o['harvests']} harvests, {o['state-seasons']} state-seasons): " + ' | '.join(f'{k} {text(o[k])}' for k in LINES))
+    SO.show(D['both orders, right and wrong sizes, usual size'])
     print('  another size of the risk, over H:', {k: text(v) for k, v in D['another size of the risk, over H'].items()})
     b = D['best fixed share on the median\'s advice, with hindsight']; print('  best fixed share with hindsight:', b['share'], {k: text(v) for k, v in b.items() if k != 'share'})
     print('  average revenue:', {k: (round(v['mean'], 2), round(v['sd'], 2)) for k, v in D['average revenue and its swing'].items()})
     print('  first test on the new crops:', {k: text(v) if isinstance(v, dict) else v for k, v in D['first test on the new crops: average revenue, one sale, risk aversion 2'].items()})
     print('  scores:', {w: {k: round(x, 2) for k, x in v.items()} for w, v in D['forecast scores'].items()}); print('  risk as interest:', {k: v for k, v in D['risk as interest'].items() if k != 'variance by months of waiting'})
     print('  first and new crops together:', {k: text(v) for k, v in D['first and new crops together, every crop with the same weight'].items()})
-    print('  correlations of the yearly magnitude:', json.dumps(D['correlation of the yearly magnitude']['each new crop with each of the first crops']))
+    print('  correlations of the yearly numbers N - H:', json.dumps(D['correlation of the yearly numbers N - H']['each new crop with each of the first crops']))
 
 
 if __name__ == '__main__':

@@ -8,9 +8,9 @@
 | `settings.py` | every setting that differs from the first test: data items, harvest months, the rule for states and crops, risk aversion 4, the margin of 0.25; puts them where the programs of the first test look for their settings |
 | `panel2.py` | builds the state panels with `external_us/us_panel.py` and applies the rule for the crops |
 | `forecast2.py` | the forecasts of the seven models with `external_us/us_forecast.py` |
-| `second_test.py` | the farmers, their sales, the two registered steps, the seven other tests and the descriptions; uses `external_us/us_test.py`, `code/utility_value.py`, `code/value_split.py` and `code/paired_tests.py` |
-| `first_years.py`, `first_years.csv` | the 42 yearly numbers of the first three crops that test T7 needs |
-| `control.py` | the program of this test on the three crops of the first test: it must give the numbers of Table 6 of the paper |
+| `second_test.py` | the farmers, their sales, the two registered steps, the seven other tests, the comparison of today's size of the risk with the usual size and the descriptions; uses `external_us/us_test.py`, `code/utility_value.py`, `code/value_split.py`, `code/split_orders.py` and `code/paired_tests.py` |
+| `first_years.py`, `first_years.csv` | the 42 yearly numbers of the first three crops that test T7 and the comparison of old and new crops need |
+| `control.py` | the program of this test on the three crops of the first test: it must give the numbers that the paper already has |
 | `check2.py` | a second program that shares no code with the first: from the downloads and the forecasts to every sale, the yearly numbers and the intervals |
 | `made_up.py` | made-up data in the format of the downloads, for trying the programs |
 | `planning.py` | the planning calculation of Section 8 (no price of the new crops) |
