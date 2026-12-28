@@ -2256,7 +2256,7 @@ for land, name_ in (('Pakistan', 'Pakistan'), ('U.S.', 'United States')):       
         for i_, p_ in enumerate((0.1, 0.9)): chk(f'v1.34 {land}, {lab}: percentile {p_}', got[p_], q_['tenth and ninetieth percentile'][i_], tol=1e-4)
         chk(f'v1.34 {land}, {lab}: within 0.1 of zero', 100 * sum(w for x, w in v if abs(x) <= 0.1), q_['share within 0.1 of zero, percent'], tol=0.01)
 
-COUNT = (17099, 35)                                               # comparisons, and intervals left out: since v1.34 another number stops run_all.sh, so that a comparison cannot disappear in silence
+COUNT = (17107, 35)                                               # comparisons, and intervals left out: since v1.34 another number stops run_all.sh, so that a comparison cannot disappear in silence
 print('\nALL MATCH' if ok_all and all(ok_all) else '\nSOME MISMATCH', f'({sum(ok_all)}/{len(ok_all)})', f'| intervals left out because they need all 13 harvests: {len(left_out)}')
 if (len(ok_all), len(left_out)) != COUNT:
     print('the number of comparisons is not the expected one:', (len(ok_all), len(left_out)), 'instead of', COUNT); raise SystemExit(1)
