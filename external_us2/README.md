@@ -21,7 +21,7 @@
 Geographic Level STATE, all states, the years 1977 to 2026 and Period Type MONTHLY, then "Get Data" and "Spreadsheet". Names: `data/nass_prices_received_sorghum.csv`, `..._barley.csv`, `..._oats.csv`,
 `..._spring_wheat.csv`. The interest rates are the file of the first test (`external_us/data/fedfunds.csv`); `run_us2.sh` copies it.
 
-**The archive on OSF.** `OSF_Second_US_Test_Code.zip` holds the programs named in the registration. `code/benchmark_local.py` reads three files of the Pakistani data when it is loaded
+**The archive on OSF.** `OSF_Second_US_Test_Code_v2.zip` holds the programs named in the registration. `code/benchmark_local.py` reads three files of the Pakistani data when it is loaded
 (`data/derived/colab_panel.csv`, `data/derived/monthly_panel.csv`, `data/compiled/support_prices.csv`) but the U.S. forecasts do not use them. They are in the repository of the paper.
 
 **Trying the programs on made-up prices** (about half an hour):
