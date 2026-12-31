@@ -690,6 +690,19 @@ def test_a_wrong_size_is_compared_with_the_right_one_directly():
     q = o['gamma']['4']['then the size and the share']; assert ('without 2008' in q) == bool((S.years == 2008).any())
 
 
+def test_every_version_is_set_against_the_same_rival():
+    """v1.35: leads over the same rival differ by the direct difference; a harvest counts as ahead by its mean utility; the harvest of 2008 is left out or shown alone."""
+    import split_orders as SO
+    import versions_over_half as VH
+    UV, S = small_study(24, n=30, spread=0.12); keep, name = S.years != 2008, 'harvests ahead, behind, equal, by mean utility'; assert (~keep).sum() == 1
+    for g in (1, 4):
+        V = SO.farmers(S, g, False); a, b, c = (VH.versus(S, V[x], V[y], g, False) for x, y in ('NH', 'DH', 'ND')); assert a['all harvests']['mean'] - b['all harvests']['mean'] == pytest.approx(c['all harvests']['mean'])
+        d = S.annual(UV.util(V['N'], g)) - S.annual(UV.util(V['H'], g)); assert a[name] == [int((d > 1e-7).sum()), int((d < -1e-7).sum()), int((np.abs(d) <= 1e-7).sum())] and sum(a[name]) == len(S.years)
+        assert VH.versus(S, np.round(V['N'], 8), V['H'], g, False)[name] == a[name] and VH.versus(S, np.round(V['N'], 8), V['N'], g, False)[name] == [0, 0, len(S.years)]      # sales stored with eight digits
+        assert VH.versus(S, V['N'], V['N'], g, False)[name] == [0, 0, len(S.years)] and a['2008 alone'] == pytest.approx(float(VH.yearly(S, V['N'], V['H'], g)[~keep][0]))
+        u, w = (S.annual(UV.util(V[x], g))[keep].mean() for x in 'NH'); assert a['without 2008']['mean'] == pytest.approx(100 * float(UV.inverse(u, g) - UV.inverse(w, g)))
+
+
 def test_a_missing_file_of_the_us_test_is_an_error():
     sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'external_us'))
     import check_trail as CT

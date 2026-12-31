@@ -268561,6 +268561,6694 @@
    }
   }
  },
+ "versions": {
+  "versions": {
+   "N": "size of the forecast, in parts",
+   "D": "whole distribution, in parts",
+   "O": "size of the forecast, one sale",
+   "Z": "size of past errors, in parts",
+   "S": "discount from past errors, one sale",
+   "Y": "usual size, in parts"
+  },
+  "Pakistan": {
+   "in the month of the sale": {
+    "over half at harvest": {
+     "N": {
+      "1": {
+       "all harvests": {
+        "mean": 1.8794275148663573,
+        "ci90": [
+         -0.9072866537754123,
+         4.683372337878194
+        ],
+        "p": 0.133056640625,
+        "positive": 7,
+        "negative": 6,
+        "zero": 0,
+        "sd": 5.621676483209048,
+        "without one harvest": [
+         0.8490960020925288,
+         2.532841868130279
+        ],
+        "without two harvests": [
+         -0.04217780885369813,
+         3.0829562503138175
+        ],
+        "most influential harvest": 2025
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        7,
+        5,
+        1
+       ]
+      },
+      "2": {
+       "all harvests": {
+        "mean": 1.1310230484874937,
+        "ci90": [
+         0.005589729999644355,
+         2.2932188072039374
+        ],
+        "p": 0.0487060546875,
+        "positive": 9,
+        "negative": 4,
+        "zero": 0,
+        "sd": 2.383241974295061,
+        "without one harvest": [
+         0.7450474170011203,
+         1.4927599975073766
+        ],
+        "without two harvests": [
+         0.41796413212982325,
+         1.6627703028520358
+        ],
+        "most influential harvest": 2025
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        9,
+        3,
+        1
+       ]
+      },
+      "3": {
+       "all harvests": {
+        "mean": 0.885206500259936,
+        "ci90": [
+         0.08708736469384415,
+         1.6778902804125573
+        ],
+        "p": 0.033935546875,
+        "positive": 8,
+        "negative": 5,
+        "zero": 0,
+        "sd": 1.5993583862136687,
+        "without one harvest": [
+         0.6249229356286069,
+         1.136009484494288
+        ],
+        "without two harvests": [
+         0.42222263905409174,
+         1.2685494256743952
+        ],
+        "most influential harvest": 2013
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        8,
+        3,
+        2
+       ]
+      },
+      "4": {
+       "all harvests": {
+        "mean": 0.7642109609277377,
+        "ci90": [
+         -0.0197922395098545,
+         1.515040207633722
+        ],
+        "p": 0.054443359375,
+        "positive": 7,
+        "negative": 6,
+        "zero": 0,
+        "sd": 1.523258038743952,
+        "without one harvest": [
+         0.5201527419938328,
+         0.8984693371071885
+        ],
+        "without two harvests": [
+         0.23474906695761105,
+         1.043679694324139
+        ],
+        "most influential harvest": 2013
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        7,
+        5,
+        1
+       ]
+      },
+      "5": {
+       "all harvests": {
+        "mean": 0.7328641647026418,
+        "ci90": [
+         -0.2215095555286132,
+         1.6598667564019196
+        ],
+        "p": 0.090576171875,
+        "positive": 8,
+        "negative": 5,
+        "zero": 0,
+        "sd": 1.8591706474486793,
+        "without one harvest": [
+         0.41390284768625935,
+         0.964711421337148
+        ],
+        "without two harvests": [
+         0.13962534900671716,
+         1.1649768859639127
+        ],
+        "most influential harvest": 2024
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        8,
+        3,
+        2
+       ]
+      }
+     },
+     "D": {
+      "1": {
+       "all harvests": {
+        "mean": 1.3118603484070652,
+        "ci90": [
+         -1.620753510692328,
+         4.2758000753999275
+        ],
+        "p": 0.2298583984375,
+        "positive": 7,
+        "negative": 6,
+        "zero": 0,
+        "sd": 5.980587494951334,
+        "without one harvest": [
+         0.19152276956815406,
+         2.0687775566896733
+        ],
+        "without two harvests": [
+         -0.57609035025604,
+         2.8333398542128405
+        ],
+        "most influential harvest": 2025
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        7,
+        6,
+        0
+       ]
+      },
+      "2": {
+       "all harvests": {
+        "mean": 0.945794329360466,
+        "ci90": [
+         -0.27152218406628625,
+         2.179152029977094
+        ],
+        "p": 0.1011962890625,
+        "positive": 7,
+        "negative": 6,
+        "zero": 0,
+        "sd": 2.4989458324616787,
+        "without one harvest": [
+         0.5661257103699598,
+         1.3074111464526788
+        ],
+        "without two harvests": [
+         0.22503835424610077,
+         1.5237097988712707
+        ],
+        "most influential harvest": 2025
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        7,
+        6,
+        0
+       ]
+      },
+      "3": {
+       "all harvests": {
+        "mean": 0.6509680464632065,
+        "ci90": [
+         -0.2722375304482605,
+         1.5383590407654977
+        ],
+        "p": 0.111572265625,
+        "positive": 8,
+        "negative": 5,
+        "zero": 0,
+        "sd": 1.836273188571681,
+        "without one harvest": [
+         0.37510704601441963,
+         1.008346528165066
+        ],
+        "without two harvests": [
+         0.11436829693484953,
+         1.1202190843557298
+        ],
+        "most influential harvest": 2014
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        8,
+        4,
+        1
+       ]
+      },
+      "4": {
+       "all harvests": {
+        "mean": 0.6792643256775336,
+        "ci90": [
+         -0.1770186775671719,
+         1.538395493849151
+        ],
+        "p": 0.0970458984375,
+        "positive": 8,
+        "negative": 5,
+        "zero": 0,
+        "sd": 1.7406229591232112,
+        "without one harvest": [
+         0.41193111531204013,
+         0.9178972450104489
+        ],
+        "without two harvests": [
+         0.11568020767712785,
+         1.0754616959916712
+        ],
+        "most influential harvest": 2024
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        8,
+        4,
+        1
+       ]
+      },
+      "5": {
+       "all harvests": {
+        "mean": 0.6220966121382574,
+        "ci90": [
+         -0.273223828140531,
+         1.5015694113076055
+        ],
+        "p": 0.1260986328125,
+        "positive": 8,
+        "negative": 5,
+        "zero": 0,
+        "sd": 1.7765486330970228,
+        "without one harvest": [
+         0.28171550019204245,
+         0.7810436125923257
+        ],
+        "without two harvests": [
+         0.0005641002922714057,
+         0.9543697708336406
+        ],
+        "most influential harvest": 2024
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        8,
+        4,
+        1
+       ]
+      }
+     },
+     "O": {
+      "1": {
+       "all harvests": {
+        "mean": 0.9911900538995538,
+        "ci90": [
+         -1.1672194168301915,
+         3.1821469553968935
+        ],
+        "p": 0.21875,
+        "positive": 7,
+        "negative": 6,
+        "zero": 0,
+        "sd": 4.429381545087472,
+        "without one harvest": [
+         0.15428053290883734,
+         1.6122681576204878
+        ],
+        "without two harvests": [
+         -0.2529702013691659,
+         2.097625620378746
+        ],
+        "most influential harvest": 2022
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        7,
+        4,
+        2
+       ]
+      },
+      "2": {
+       "all harvests": {
+        "mean": 1.0784506928131181,
+        "ci90": [
+         -0.21349040266033395,
+         2.3666810984222018
+        ],
+        "p": 0.08251953125,
+        "positive": 9,
+        "negative": 4,
+        "zero": 0,
+        "sd": 2.5882081895710494,
+        "without one harvest": [
+         0.8005294150096414,
+         1.4529771177031332
+        ],
+        "without two harvests": [
+         0.4791260402119979,
+         1.8823038285309928
+        ],
+        "most influential harvest": 2014
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        9,
+        2,
+        2
+       ]
+      },
+      "3": {
+       "all harvests": {
+        "mean": 0.4560453565447747,
+        "ci90": [
+         -0.7636591891414279,
+         1.673069487275913
+        ],
+        "p": 0.25048828125,
+        "positive": 8,
+        "negative": 5,
+        "zero": 0,
+        "sd": 2.453248562847769,
+        "without one harvest": [
+         0.08982206245958431,
+         0.7932351084229924
+        ],
+        "without two harvests": [
+         -0.25845459868744797,
+         1.139188322814127
+        ],
+        "most influential harvest": 2024
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        8,
+        3,
+        2
+       ]
+      },
+      "4": {
+       "all harvests": {
+        "mean": 0.8156412370559334,
+        "ci90": [
+         -0.7100084043994629,
+         2.2868043551638806
+        ],
+        "p": 0.177001953125,
+        "positive": 6,
+        "negative": 7,
+        "zero": 0,
+        "sd": 2.967227884683491,
+        "without one harvest": [
+         0.31429795728796334,
+         1.118049538923388
+        ],
+        "without two harvests": [
+         -0.2297275824119587,
+         1.365600783897103
+        ],
+        "most influential harvest": 2024
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        6,
+        5,
+        2
+       ]
+      },
+      "5": {
+       "all harvests": {
+        "mean": 0.4562484752194579,
+        "ci90": [
+         -1.0562129703896028,
+         1.9719709704679085
+        ],
+        "p": 0.2967529296875,
+        "positive": 6,
+        "negative": 7,
+        "zero": 0,
+        "sd": 3.055953987560129,
+        "without one harvest": [
+         -0.11965562965858179,
+         0.8664125562446093
+        ],
+        "without two harvests": [
+         -0.4975454688340779,
+         1.1802157205745822
+        ],
+        "most influential harvest": 2024
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        6,
+        5,
+        2
+       ]
+      }
+     },
+     "Z": {
+      "1": {
+       "all harvests": {
+        "mean": 1.2788775108845114,
+        "ci90": [
+         -0.9385814072592201,
+         3.507811117407933
+        ],
+        "p": 0.167236328125,
+        "positive": 7,
+        "negative": 6,
+        "zero": 0,
+        "sd": 4.501301797304949,
+        "without one harvest": [
+         0.575390873452943,
+         1.842642925361255
+        ],
+        "without two harvests": [
+         -0.08993717340702968,
+         2.3879269032867865
+        ],
+        "most influential harvest": 2022
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        7,
+        4,
+        2
+       ]
+      },
+      "2": {
+       "all harvests": {
+        "mean": 0.7728120078995413,
+        "ci90": [
+         -0.3201621211563732,
+         1.8781909246643422
+        ],
+        "p": 0.115478515625,
+        "positive": 7,
+        "negative": 6,
+        "zero": 0,
+        "sd": 2.226186061618178,
+        "without one harvest": [
+         0.4793556025712344,
+         1.0650484235399318
+        ],
+        "without two harvests": [
+         0.1570495739071208,
+         1.3940479319124293
+        ],
+        "most influential harvest": 2013
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        7,
+        4,
+        2
+       ]
+      },
+      "3": {
+       "all harvests": {
+        "mean": 0.4685190398309135,
+        "ci90": [
+         -0.2506077387553346,
+         1.1935795282023802
+        ],
+        "p": 0.1414794921875,
+        "positive": 9,
+        "negative": 4,
+        "zero": 0,
+        "sd": 1.4627309540084878,
+        "without one harvest": [
+         0.1806054733802557,
+         0.7117660388928906
+        ],
+        "without two harvests": [
+         0.019248349246231925,
+         0.8410467419734008
+        ],
+        "most influential harvest": 2013
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        9,
+        2,
+        2
+       ]
+      },
+      "4": {
+       "all harvests": {
+        "mean": 0.42498439925686865,
+        "ci90": [
+         -0.26489570060610895,
+         1.1184690134172037
+        ],
+        "p": 0.162353515625,
+        "positive": 6,
+        "negative": 7,
+        "zero": 0,
+        "sd": 1.4038196447609699,
+        "without one harvest": [
+         0.16016486453459358,
+         0.5669184319247003
+        ],
+        "without two harvests": [
+         -0.07976749626351441,
+         0.7072732223282913
+        ],
+        "most influential harvest": 2013
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        6,
+        4,
+        3
+       ]
+      },
+      "5": {
+       "all harvests": {
+        "mean": 0.4488043481177159,
+        "ci90": [
+         -0.4530549636340364,
+         1.33309557381058
+        ],
+        "p": 0.2021484375,
+        "positive": 6,
+        "negative": 7,
+        "zero": 0,
+        "sd": 1.7887393475130409,
+        "without one harvest": [
+         0.15931423782150989,
+         0.7140301003554699
+        ],
+        "without two harvests": [
+         -0.1278871360952677,
+         0.8505408354737796
+        ],
+        "most influential harvest": 2024
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        6,
+        5,
+        2
+       ]
+      }
+     },
+     "S": {
+      "1": {
+       "all harvests": {
+        "mean": 0.9911900538995538,
+        "ci90": [
+         -1.1672194168301915,
+         3.1821469553968935
+        ],
+        "p": 0.21875,
+        "positive": 7,
+        "negative": 6,
+        "zero": 0,
+        "sd": 4.429381545087472,
+        "without one harvest": [
+         0.15428053290883734,
+         1.6122681576204878
+        ],
+        "without two harvests": [
+         -0.2529702013691659,
+         2.097625620378746
+        ],
+        "most influential harvest": 2022
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        7,
+        4,
+        2
+       ]
+      },
+      "2": {
+       "all harvests": {
+        "mean": -0.09883979761229013,
+        "ci90": [
+         -1.4893808357519485,
+         1.2840484774446919
+        ],
+        "p": 0.5318603515625,
+        "positive": 8,
+        "negative": 5,
+        "zero": 0,
+        "sd": 2.7851667935400295,
+        "without one harvest": [
+         -0.4542482708630966,
+         0.2436761287942937
+        ],
+        "without two harvests": [
+         -0.8631511994217462,
+         0.577870505641303
+        ],
+        "most influential harvest": 2013
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        6,
+        5,
+        2
+       ]
+      },
+      "3": {
+       "all harvests": {
+        "mean": 0.49380273386465745,
+        "ci90": [
+         -0.537435464317968,
+         1.5063694202597546
+        ],
+        "p": 0.190185546875,
+        "positive": 8,
+        "negative": 5,
+        "zero": 0,
+        "sd": 2.051164181407704,
+        "without one harvest": [
+         0.13100507395009572,
+         0.803399168361484
+        ],
+        "without two harvests": [
+         -0.21424658342251118,
+         1.0062851858000497
+        ],
+        "most influential harvest": 2024
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        8,
+        3,
+        2
+       ]
+      },
+      "4": {
+       "all harvests": {
+        "mean": 0.36318115496066006,
+        "ci90": [
+         -0.65974631104723,
+         1.4039593827125643
+        ],
+        "p": 0.2801513671875,
+        "positive": 7,
+        "negative": 6,
+        "zero": 0,
+        "sd": 2.094620491061724,
+        "without one harvest": [
+         -0.04685718185857005,
+         0.6257576523866696
+        ],
+        "without two harvests": [
+         -0.37711823855677995,
+         0.8186764047151875
+        ],
+        "most influential harvest": 2024
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        7,
+        4,
+        2
+       ]
+      },
+      "5": {
+       "all harvests": {
+        "mean": 0.20975234375520102,
+        "ci90": [
+         -0.8698826092171382,
+         1.319373999530608
+        ],
+        "p": 0.3798828125,
+        "positive": 5,
+        "negative": 8,
+        "zero": 0,
+        "sd": 2.2351187789216818,
+        "without one harvest": [
+         -0.25246454924579004,
+         0.44167920118577025
+        ],
+        "without two harvests": [
+         -0.569932388160376,
+         0.6779527518428605
+        ],
+        "most influential harvest": 2024
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        5,
+        6,
+        2
+       ]
+      }
+     },
+     "Y": {
+      "1": {
+       "all harvests": {
+        "mean": 1.164037696516668,
+        "ci90": [
+         -0.9811348147139956,
+         3.329982856964527
+        ],
+        "p": 0.186279296875,
+        "positive": 7,
+        "negative": 6,
+        "zero": 0,
+        "sd": 4.389265141680751,
+        "without one harvest": [
+         0.3385207325028265,
+         1.7219331933338262
+        ],
+        "without two harvests": [
+         -0.0530626487504702,
+         2.21871718016551
+        ],
+        "most influential harvest": 2022
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        7,
+        5,
+        1
+       ]
+      },
+      "2": {
+       "all harvests": {
+        "mean": 0.4085249027627755,
+        "ci90": [
+         -1.042092262202459,
+         1.857365076550974
+        ],
+        "p": 0.3128662109375,
+        "positive": 6,
+        "negative": 7,
+        "zero": 0,
+        "sd": 2.9282972691301135,
+        "without one harvest": [
+         -0.06444886062994819,
+         0.8124631114652855
+        ],
+        "without two harvests": [
+         -0.45597932640731464,
+         1.1676734863373455
+        ],
+        "most influential harvest": 2022
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        6,
+        5,
+        2
+       ]
+      },
+      "3": {
+       "all harvests": {
+        "mean": 0.31993070841547233,
+        "ci90": [
+         -0.6660967828078401,
+         1.3021960959393897
+        ],
+        "p": 0.289306640625,
+        "positive": 6,
+        "negative": 7,
+        "zero": 0,
+        "sd": 1.984569301623726,
+        "without one harvest": [
+         0.02225355426775007,
+         0.635505565768002
+        ],
+        "without two harvests": [
+         -0.2615711102730188,
+         0.9132953815321169
+        ],
+        "most influential harvest": 2023
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        6,
+        5,
+        2
+       ]
+      },
+      "4": {
+       "all harvests": {
+        "mean": 0.25163910916801147,
+        "ci90": [
+         -0.5464683470837006,
+         1.0670978289834965
+        ],
+        "p": 0.296630859375,
+        "positive": 7,
+        "negative": 6,
+        "zero": 0,
+        "sd": 1.6282283576625787,
+        "without one harvest": [
+         -0.02367279553263657,
+         0.4898101785019584
+        ],
+        "without two harvests": [
+         -0.1872690852259364,
+         0.7458750179789032
+        ],
+        "most influential harvest": 2013
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        7,
+        5,
+        1
+       ]
+      },
+      "5": {
+       "all harvests": {
+        "mean": 0.2920333396547301,
+        "ci90": [
+         -0.44565580156309775,
+         1.02913674780321
+        ],
+        "p": 0.2520751953125,
+        "positive": 6,
+        "negative": 7,
+        "zero": 0,
+        "sd": 1.4816738008303685,
+        "without one harvest": [
+         0.04411479859060822,
+         0.46198308292137263
+        ],
+        "without two harvests": [
+         -0.22925317224004438,
+         0.6515579267130998
+        ],
+        "most influential harvest": 2013
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        6,
+        6,
+        1
+       ]
+      }
+     }
+    },
+    "one test over gamma 1 to 5": {
+     "N": {
+      "t": [
+       1.2322266994283058,
+       1.783366884093269,
+       2.047272926061008,
+       1.7758263210036613,
+       1.3728226217016586
+      ],
+      "average": 1.6423030904575806,
+      "p, average": 0.01904296875,
+      "largest": 2.047272926061008,
+      "p, largest": 0.091796875
+     },
+     "D": {
+      "t": [
+       0.8023909119853682,
+       1.4148881207538713,
+       1.3193520694788599,
+       1.402840385567422,
+       1.2351523282636743
+      ],
+      "average": 1.2349247632098392,
+      "p, average": 0.071533203125,
+      "largest": 1.4148881207538713,
+      "p, largest": 0.22802734375
+     },
+     "O": {
+      "t": [
+       0.8191804869785505,
+       1.5343197246145457,
+       0.6692330814043503,
+       0.9814899851969561,
+       0.5316407043583177
+      ],
+      "average": 0.907172796510544,
+      "p, average": 0.103515625,
+      "largest": 1.5343197246145457,
+      "p, largest": 0.23828125
+     },
+     "Z": {
+      "t": [
+       1.0436727993328982,
+       1.2957005343526964,
+       1.1831845922379585,
+       1.0875532840330648,
+       0.8873312932624416
+      ],
+      "average": 1.099488500643812,
+      "p, average": 0.08154296875,
+      "largest": 1.2957005343526964,
+      "p, largest": 0.271484375
+     },
+     "S": {
+      "t": [
+       0.8191804869785505,
+       -0.12751966686255822,
+       0.8663042091645604,
+       0.6220350078784753,
+       0.33654574624243
+      ],
+      "average": 0.5033091566802916,
+      "p, average": 0.24755859375,
+      "largest": 0.8663042091645604,
+      "p, largest": 0.49462890625
+     },
+     "Y": {
+      "t": [
+       0.97349581031342,
+       0.5110485124108777,
+       0.5930685144362292,
+       0.5665708145433418,
+       0.7178403441605586
+      ],
+      "average": 0.6724047991728854,
+      "p, average": 0.230224609375,
+      "largest": 0.97349581031342,
+      "p, largest": 0.35546875
+     }
+    },
+    "one sale by the size against the whole distribution, O - D": {
+     "1": {
+      "all harvests": {
+       "mean": -0.3206702945075114,
+       "ci90": [
+        -2.07311016474405,
+        1.012586175871183
+       ],
+       "p": 0.5093994140625,
+       "positive": 10,
+       "negative": 3,
+       "zero": 0,
+       "sd": 3.558814725522983,
+       "without one harvest": [
+        -0.565288134328538,
+        0.6307884445650948
+       ],
+       "without two harvests": [
+        -0.8347540754633015,
+        0.7043953151657129
+       ],
+       "most influential harvest": 2025
+      },
+      "harvests ahead, behind, equal, by mean utility": [
+       6,
+       2,
+       5
+      ]
+     },
+     "2": {
+      "all harvests": {
+       "mean": 0.132656363452652,
+       "ci90": [
+        -1.4206418358282824,
+        1.5040582879527715
+       ],
+       "p": 0.4197998046875,
+       "positive": 7,
+       "negative": 6,
+       "zero": 0,
+       "sd": 3.0917255529585783,
+       "without one harvest": [
+        -0.31340394431018287,
+        0.8746639319611949
+       ],
+       "without two harvests": [
+        -0.5433244788794468,
+        0.9634402323816667
+       ],
+       "most influential harvest": 2025
+      },
+      "harvests ahead, behind, equal, by mean utility": [
+       7,
+       2,
+       4
+      ]
+     },
+     "3": {
+      "all harvests": {
+       "mean": -0.19492268991843176,
+       "ci90": [
+        -1.411506971893647,
+        0.9987051746336564
+       ],
+       "p": 0.5850830078125,
+       "positive": 9,
+       "negative": 4,
+       "zero": 0,
+       "sd": 2.4652059980042784,
+       "without one harvest": [
+        -0.5339318654407288,
+        0.3101240472357973
+       ],
+       "without two harvests": [
+        -0.8189107089450188,
+        0.6440576555598174
+       ],
+       "most influential harvest": 2025
+      },
+      "harvests ahead, behind, equal, by mean utility": [
+       6,
+       3,
+       4
+      ]
+     },
+     "4": {
+      "all harvests": {
+       "mean": 0.1363769113783997,
+       "ci90": [
+        -0.9202781018048908,
+        1.146707376024214
+       ],
+       "p": 0.440673828125,
+       "positive": 7,
+       "negative": 6,
+       "zero": 0,
+       "sd": 2.073003346767774,
+       "without one harvest": [
+        -0.2144466311721077,
+        0.5393909788326129
+       ],
+       "without two harvests": [
+        -0.5016233925703101,
+        0.6737293216191723
+       ],
+       "most influential harvest": 2025
+      },
+      "harvests ahead, behind, equal, by mean utility": [
+       6,
+       5,
+       2
+      ]
+     },
+     "5": {
+      "all harvests": {
+       "mean": -0.16584813691879943,
+       "ci90": [
+        -1.0112562398357534,
+        0.682977662506049
+       ],
+       "p": 0.6357421875,
+       "positive": 7,
+       "negative": 6,
+       "zero": 0,
+       "sd": 1.7034527593181759,
+       "without one harvest": [
+        -0.4013711298506242,
+        0.086613182625081
+       ],
+       "without two harvests": [
+        -0.6071626497165539,
+        0.3836192086611607
+       ],
+       "most influential harvest": 2025
+      },
+      "harvests ahead, behind, equal, by mean utility": [
+       6,
+       5,
+       2
+      ]
+     }
+    },
+    "shape in parts minus shape with one sale, gamma 4": {
+     "mean": 0.04534061978964836,
+     "ci90": [
+      -0.14180501946600513,
+      0.23655413247393176
+     ],
+     "p": 0.3525390625,
+     "positive": 6,
+     "negative": 7,
+     "zero": 0,
+     "sd": 0.38684024288456764,
+     "without one harvest": [
+      -0.03313239682100899,
+      0.08224614274010833
+     ],
+     "without two harvests": [
+      -0.08159243090333425,
+      0.12110637711650178
+     ],
+     "most influential harvest": 2025
+    },
+    "shape with one sale, gamma 4": {
+     "mean": -0.13028725503985236,
+     "ci90": [
+      -0.4761715260176147,
+      0.17428940735825904
+     ],
+     "p": 0.7203369140625,
+     "positive": 7,
+     "negative": 6,
+     "zero": 0,
+     "sd": 0.7201978512518562,
+     "without one harvest": [
+      -0.2193268019253273,
+      0.054332350759820715
+     ],
+     "without two harvests": [
+      -0.24001219930733886,
+      0.0813859698378499
+     ],
+     "most influential harvest": 2014
+    }
+   },
+   "a month before the sale": {
+    "over half at harvest": {
+     "N": {
+      "1": {
+       "all harvests": {
+        "mean": 1.6323926116396992,
+        "ci90": [
+         -0.2827168385753165,
+         3.521073095954304
+        ],
+        "p": 0.0806884765625,
+        "positive": 5,
+        "negative": 8,
+        "zero": 0,
+        "sd": 3.8070313041685395,
+        "without one harvest": [
+         1.029260473046282,
+         2.004599344991164
+        ],
+        "without two harvests": [
+         0.3427881837137441,
+         2.4013878101579382
+        ],
+        "most influential harvest": 2022
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        5,
+        4,
+        4
+       ]
+      },
+      "2": {
+       "all harvests": {
+        "mean": 1.2940123695179377,
+        "ci90": [
+         0.13224471397930593,
+         2.486119164122315
+        ],
+        "p": 0.037109375,
+        "positive": 7,
+        "negative": 6,
+        "zero": 0,
+        "sd": 2.403573771005041,
+        "without one harvest": [
+         0.9204090247217719,
+         1.6502528111290087
+        ],
+        "without two harvests": [
+         0.6098541087231273,
+         1.845515094251691
+        ],
+        "most influential harvest": 2022
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        7,
+        2,
+        4
+       ]
+      },
+      "3": {
+       "all harvests": {
+        "mean": 1.1321927430789165,
+        "ci90": [
+         0.13240054059157227,
+         2.11016630195181
+        ],
+        "p": 0.0333251953125,
+        "positive": 7,
+        "negative": 6,
+        "zero": 0,
+        "sd": 2.0053451790691823,
+        "without one harvest": [
+         0.8914709252994341,
+         1.4676028384763165
+        ],
+        "without two harvests": [
+         0.632161356753588,
+         1.6205631793397473
+        ],
+        "most influential harvest": 2014
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        7,
+        2,
+        4
+       ]
+      },
+      "4": {
+       "all harvests": {
+        "mean": 0.9684354865610693,
+        "ci90": [
+         0.03370839923913824,
+         1.9057801155799958
+        ],
+        "p": 0.04736328125,
+        "positive": 6,
+        "negative": 7,
+        "zero": 0,
+        "sd": 1.8759633409311811,
+        "without one harvest": [
+         0.7404532687404718,
+         1.2861937190248631
+        ],
+        "without two harvests": [
+         0.49265700105786636,
+         1.4342787034589446
+        ],
+        "most influential harvest": 2014
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        6,
+        3,
+        4
+       ]
+      },
+      "5": {
+       "all harvests": {
+        "mean": 0.8439050596534577,
+        "ci90": [
+         -0.03552484338786993,
+         1.7442639931285697
+        ],
+        "p": 0.0609130859375,
+        "positive": 7,
+        "negative": 6,
+        "zero": 0,
+        "sd": 1.8098364990423481,
+        "without one harvest": [
+         0.5960865760643067,
+         1.1445611839703596
+        ],
+        "without two harvests": [
+         0.341056513501268,
+         1.3057095634790377
+        ],
+        "most influential harvest": 2014
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        7,
+        3,
+        3
+       ]
+      }
+     },
+     "D": {
+      "1": {
+       "all harvests": {
+        "mean": 1.7409665580664597,
+        "ci90": [
+         -0.5117406015206034,
+         3.9625020845003744
+        ],
+        "p": 0.0946044921875,
+        "positive": 5,
+        "negative": 8,
+        "zero": 0,
+        "sd": 4.474328384595328,
+        "without one harvest": [
+         1.0032727849371879,
+         2.2008355267097763
+        ],
+        "without two harvests": [
+         0.24294615593210686,
+         2.6791133740131774
+        ],
+        "most influential harvest": 2025
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        5,
+        5,
+        3
+       ]
+      },
+      "2": {
+       "all harvests": {
+        "mean": 1.2931805355900639,
+        "ci90": [
+         -0.03462126815328981,
+         2.6781223570197317
+        ],
+        "p": 0.056396484375,
+        "positive": 7,
+        "negative": 6,
+        "zero": 0,
+        "sd": 2.7748193867438373,
+        "without one harvest": [
+         0.8958956129202938,
+         1.6728641396458643
+        ],
+        "without two harvests": [
+         0.45674096694103966,
+         1.90207549339122
+        ],
+        "most influential harvest": 2025
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        7,
+        3,
+        3
+       ]
+      },
+      "3": {
+       "all harvests": {
+        "mean": 1.0756380331820241,
+        "ci90": [
+         -0.04002159356740753,
+         2.147231205333966
+        ],
+        "p": 0.0582275390625,
+        "positive": 6,
+        "negative": 7,
+        "zero": 0,
+        "sd": 2.267458699551666,
+        "without one harvest": [
+         0.8082677797418207,
+         1.458225364714542
+        ],
+        "without two harvests": [
+         0.5172649765543911,
+         1.6425791480267784
+        ],
+        "most influential harvest": 2014
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        6,
+        4,
+        3
+       ]
+      },
+      "4": {
+       "all harvests": {
+        "mean": 0.9622414886940831,
+        "ci90": [
+         -0.14070453950998366,
+         1.9932910112782465
+        ],
+        "p": 0.064453125,
+        "positive": 6,
+        "negative": 7,
+        "zero": 0,
+        "sd": 2.1009764939775186,
+        "without one harvest": [
+         0.7338804112139803,
+         1.3402554096017723
+        ],
+        "without two harvests": [
+         0.48242514854342156,
+         1.50145944846376
+        ],
+        "most influential harvest": 2014
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        6,
+        4,
+        3
+       ]
+      },
+      "5": {
+       "all harvests": {
+        "mean": 0.7954389915703732,
+        "ci90": [
+         -0.16669685955771896,
+         1.7384522490132002
+        ],
+        "p": 0.0838623046875,
+        "positive": 6,
+        "negative": 7,
+        "zero": 0,
+        "sd": 1.9637286606869555,
+        "without one harvest": [
+         0.564698307424639,
+         1.1435301542211878
+        ],
+        "without two harvests": [
+         0.30824395612081984,
+         1.3285918793934763
+        ],
+        "most influential harvest": 2014
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        6,
+        3,
+        4
+       ]
+      }
+     },
+     "O": {
+      "1": {
+       "all harvests": {
+        "mean": 0.5591777028587144,
+        "ci90": [
+         -1.1940977212357184,
+         2.3104635084240073
+        ],
+        "p": 0.306640625,
+        "positive": 4,
+        "negative": 9,
+        "zero": 0,
+        "sd": 3.590199202824902,
+        "without one harvest": [
+         -0.10765165847057283,
+         1.0432888713506856
+        ],
+        "without two harvests": [
+         -0.5340373880305171,
+         1.4285900641849505
+        ],
+        "most influential harvest": 2022
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        4,
+        4,
+        5
+       ]
+      },
+      "2": {
+       "all harvests": {
+        "mean": 1.098356713252823,
+        "ci90": [
+         -0.10988504354183155,
+         2.3212011231072673
+        ],
+        "p": 0.067626953125,
+        "positive": 6,
+        "negative": 7,
+        "zero": 0,
+        "sd": 2.4656801591521345,
+        "without one harvest": [
+         0.622913960035538,
+         1.4447970866827549
+        ],
+        "without two harvests": [
+         0.28780516577836934,
+         1.6479322947678428
+        ],
+        "most influential harvest": 2022
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        6,
+        2,
+        5
+       ]
+      },
+      "3": {
+       "all harvests": {
+        "mean": 0.8799894710218982,
+        "ci90": [
+         -0.1819703779337184,
+         1.900802535347416
+        ],
+        "p": 0.0789794921875,
+        "positive": 6,
+        "negative": 7,
+        "zero": 0,
+        "sd": 2.108778832384947,
+        "without one harvest": [
+         0.5616031381798011,
+         1.2270709488405658
+        ],
+        "without two harvests": [
+         0.2518677073310558,
+         1.413977091753792
+        ],
+        "most influential harvest": 2014
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        6,
+        2,
+        5
+       ]
+      },
+      "4": {
+       "all harvests": {
+        "mean": 1.2976753880981748,
+        "ci90": [
+         0.10484095347199213,
+         2.5237044483945
+        ],
+        "p": 0.035888671875,
+        "positive": 7,
+        "negative": 6,
+        "zero": 0,
+        "sd": 2.4709456013124624,
+        "without one harvest": [
+         0.7957145246817406,
+         1.61758414112102
+        ],
+        "without two harvests": [
+         0.5235016377138805,
+         1.7697258159156932
+        ],
+        "most influential harvest": 2023
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        7,
+        1,
+        5
+       ]
+      },
+      "5": {
+       "all harvests": {
+        "mean": 0.9043634055267997,
+        "ci90": [
+         -0.3578581299314136,
+         2.198371289257046
+        ],
+        "p": 0.1270751953125,
+        "positive": 5,
+        "negative": 8,
+        "zero": 0,
+        "sd": 2.609730720615805,
+        "without one harvest": [
+         0.35591109310461805,
+         1.202202273163384
+        ],
+        "without two harvests": [
+         0.06026614685814969,
+         1.404089372987395
+        ],
+        "most influential harvest": 2023
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        5,
+        3,
+        5
+       ]
+      }
+     },
+     "Z": {
+      "1": {
+       "all harvests": {
+        "mean": 1.0573559205010454,
+        "ci90": [
+         -0.8301439766841374,
+         2.9800765306507704
+        ],
+        "p": 0.1856689453125,
+        "positive": 5,
+        "negative": 8,
+        "zero": 0,
+        "sd": 3.8572756569330386,
+        "without one harvest": [
+         0.2852285414751048,
+         1.60572223024119
+        ],
+        "without two harvests": [
+         -0.10890788940814372,
+         2.0054451831034896
+        ],
+        "most influential harvest": 2022
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        5,
+        4,
+        4
+       ]
+      },
+      "2": {
+       "all harvests": {
+        "mean": 0.711207914499343,
+        "ci90": [
+         -0.4616511077922558,
+         1.8868375624507543
+        ],
+        "p": 0.154296875,
+        "positive": 6,
+        "negative": 7,
+        "zero": 0,
+        "sd": 2.3943673826018443,
+        "without one harvest": [
+         0.30376123239823355,
+         1.0207424542318395
+        ],
+        "without two harvests": [
+         -0.055244967955449926,
+         1.3257742927422766
+        ],
+        "most influential harvest": 2022
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        6,
+        3,
+        4
+       ]
+      },
+      "3": {
+       "all harvests": {
+        "mean": 0.5689773103763952,
+        "ci90": [
+         -0.30635090876145943,
+         1.424431703638913
+        ],
+        "p": 0.13134765625,
+        "positive": 6,
+        "negative": 7,
+        "zero": 0,
+        "sd": 1.7359996351982545,
+        "without one harvest": [
+         0.29121368539140063,
+         0.8567993247621875
+        ],
+        "without two harvests": [
+         0.029307667825663245,
+         0.9998396881329612
+        ],
+        "most influential harvest": 2014
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        6,
+        3,
+        4
+       ]
+      },
+      "4": {
+       "all harvests": {
+        "mean": 0.4898127489530122,
+        "ci90": [
+         -0.23221012646708616,
+         1.1906438560712884
+        ],
+        "p": 0.1314697265625,
+        "positive": 7,
+        "negative": 6,
+        "zero": 0,
+        "sd": 1.4482661897557978,
+        "without one harvest": [
+         0.2328519092281073,
+         0.7693186280038086
+        ],
+        "without two harvests": [
+         0.10491750134326933,
+         0.8558271652339436
+        ],
+        "most influential harvest": 2014
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        7,
+        2,
+        4
+       ]
+      },
+      "5": {
+       "all harvests": {
+        "mean": 0.5348011200857492,
+        "ci90": [
+         -0.10920905664123237,
+         1.2342655243545209
+        ],
+        "p": 0.10791015625,
+        "positive": 6,
+        "negative": 7,
+        "zero": 0,
+        "sd": 1.4174643378957266,
+        "without one harvest": [
+         0.3043944377808463,
+         0.7766233663808176
+        ],
+        "without two harvests": [
+         0.131776465088318,
+         0.8624183414619669
+        ],
+        "most influential harvest": 2014
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        5,
+        3,
+        5
+       ]
+      }
+     },
+     "S": {
+      "1": {
+       "all harvests": {
+        "mean": 0.5591777028587144,
+        "ci90": [
+         -1.1940977212357184,
+         2.3104635084240073
+        ],
+        "p": 0.306640625,
+        "positive": 4,
+        "negative": 9,
+        "zero": 0,
+        "sd": 3.590199202824902,
+        "without one harvest": [
+         -0.10765165847057283,
+         1.0432888713506856
+        ],
+        "without two harvests": [
+         -0.5340373880305171,
+         1.4285900641849505
+        ],
+        "most influential harvest": 2022
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        4,
+        4,
+        5
+       ]
+      },
+      "2": {
+       "all harvests": {
+        "mean": 0.6398082747447884,
+        "ci90": [
+         -0.7228357539339635,
+         2.0019026940406093
+        ],
+        "p": 0.2091064453125,
+        "positive": 5,
+        "negative": 8,
+        "zero": 0,
+        "sd": 2.7279891085721477,
+        "without one harvest": [
+         0.13699919711713168,
+         0.9951840022918056
+        ],
+        "without two harvests": [
+         -0.23619642498784543,
+         1.3577712519623335
+        ],
+        "most influential harvest": 2022
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        5,
+        3,
+        5
+       ]
+      },
+      "3": {
+       "all harvests": {
+        "mean": 0.16801042097478372,
+        "ci90": [
+         -0.8886260436896923,
+         1.2277705953725015
+        ],
+        "p": 0.390625,
+        "positive": 5,
+        "negative": 8,
+        "zero": 0,
+        "sd": 2.1221882497708355,
+        "without one harvest": [
+         -0.13571548861175306,
+         0.5252694847682546
+        ],
+        "without two harvests": [
+         -0.3663465309829175,
+         0.8581535266946362
+        ],
+        "most influential harvest": 2023
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        5,
+        3,
+        5
+       ]
+      },
+      "4": {
+       "all harvests": {
+        "mean": 0.37794326620679447,
+        "ci90": [
+         -0.5204622305238485,
+         1.2778036035541065
+        ],
+        "p": 0.2384033203125,
+        "positive": 5,
+        "negative": 8,
+        "zero": 0,
+        "sd": 1.8284819077365437,
+        "without one harvest": [
+         0.11429551451455633,
+         0.6933847806113779
+        ],
+        "without two harvests": [
+         -0.16075169676062637,
+         0.8667313088094057
+        ],
+        "most influential harvest": 2014
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        5,
+        3,
+        5
+       ]
+      },
+      "5": {
+       "all harvests": {
+        "mean": 0.3061111236824416,
+        "ci90": [
+         -0.5678059261512166,
+         1.181407820238517
+        ],
+        "p": 0.26171875,
+        "positive": 5,
+        "negative": 8,
+        "zero": 0,
+        "sd": 1.7500095402022011,
+        "without one harvest": [
+         0.06310558901155654,
+         0.5390808117398449
+        ],
+        "without two harvests": [
+         -0.19136443277368045,
+         0.8137502030019292
+        ],
+        "most influential harvest": 2013
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        5,
+        3,
+        5
+       ]
+      }
+     },
+     "Y": {
+      "1": {
+       "all harvests": {
+        "mean": 0.835666972237071,
+        "ci90": [
+         -0.9123731693921666,
+         2.6403766217253968
+        ],
+        "p": 0.21826171875,
+        "positive": 6,
+        "negative": 7,
+        "zero": 0,
+        "sd": 3.60659080317412,
+        "without one harvest": [
+         0.141997653615745,
+         1.3454378782509675
+        ],
+        "without two harvests": [
+         -0.2636443234735876,
+         1.7200752535126702
+        ],
+        "most influential harvest": 2022
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        6,
+        4,
+        3
+       ]
+      },
+      "2": {
+       "all harvests": {
+        "mean": 0.5741741363913818,
+        "ci90": [
+         -0.9301907173902862,
+         2.104866362091731
+        ],
+        "p": 0.2646484375,
+        "positive": 6,
+        "negative": 7,
+        "zero": 0,
+        "sd": 3.0508714632986473,
+        "without one harvest": [
+         0.021722308921513278,
+         1.043382462753703
+        ],
+        "without two harvests": [
+         -0.3610531811522519,
+         1.4095301034045469
+        ],
+        "most influential harvest": 2022
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        6,
+        4,
+        3
+       ]
+      },
+      "3": {
+       "all harvests": {
+        "mean": 0.46173273777103674,
+        "ci90": [
+         -0.6712333061425676,
+         1.5908700171868724
+        ],
+        "p": 0.2408447265625,
+        "positive": 7,
+        "negative": 6,
+        "zero": 0,
+        "sd": 2.273426449627468,
+        "without one harvest": [
+         0.09830907861126208,
+         0.7665150529074941
+        ],
+        "without two harvests": [
+         -0.24535581763393088,
+         1.1072970581001378
+        ],
+        "most influential harvest": 2022
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        7,
+        4,
+        2
+       ]
+      },
+      "4": {
+       "all harvests": {
+        "mean": 0.41833073725230296,
+        "ci90": [
+         -0.5126514636817477,
+         1.3571739062653707
+        ],
+        "p": 0.21630859375,
+        "positive": 7,
+        "negative": 6,
+        "zero": 0,
+        "sd": 1.8698320765174592,
+        "without one harvest": [
+         0.15709335902380506,
+         0.7185333077436556
+        ],
+        "without two harvests": [
+         -0.1508896295802883,
+         0.9459651681699277
+        ],
+        "most influential harvest": 2014
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        7,
+        4,
+        2
+       ]
+      },
+      "5": {
+       "all harvests": {
+        "mean": 0.3910246110303986,
+        "ci90": [
+         -0.40996820340022944,
+         1.1822001523352998
+        ],
+        "p": 0.197998046875,
+        "positive": 7,
+        "negative": 6,
+        "zero": 0,
+        "sd": 1.6150339790262185,
+        "without one harvest": [
+         0.15267867908505264,
+         0.6972282537834839
+        ],
+        "without two harvests": [
+         -0.06383435462163503,
+         0.8432321014921338
+        ],
+        "most influential harvest": 2014
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        7,
+        4,
+        2
+       ]
+      }
+     }
+    },
+    "one test over gamma 1 to 5": {
+     "N": {
+      "t": [
+       1.5785314715874335,
+       2.022797497101732,
+       2.1259023661685204,
+       1.9210643317006846,
+       1.7114089520720699
+      ],
+      "average": 1.871940923726088,
+      "p, average": 0.0341796875,
+      "largest": 2.1259023661685204,
+      "p, largest": 0.064453125
+     },
+     "D": {
+      "t": [
+       1.430667003892914,
+       1.7421747724407353,
+       1.78047993660094,
+       1.7100432233359524,
+       1.4922305670239566
+      ],
+      "average": 1.6311191006588994,
+      "p, average": 0.0537109375,
+      "largest": 1.78047993660094,
+      "p, largest": 0.1025390625
+     },
+     "O": {
+      "t": [
+       0.5664732419995735,
+       1.6661261998483314,
+       1.5401249062185414,
+       1.9245525825846035,
+       1.2456277342043531
+      ],
+      "average": 1.3885809329710805,
+      "p, average": 0.0546875,
+      "largest": 1.9245525825846035,
+      "p, largest": 0.109375
+     },
+     "Z": {
+      "t": [
+       1.0036492547395488,
+       1.1008852448900968,
+       1.2252256377743946,
+       1.254869233867225,
+       1.3785150639163166
+      ],
+      "average": 1.1926288870375163,
+      "p, average": 0.103515625,
+      "largest": 1.3785150639163166,
+      "p, largest": 0.212890625
+     },
+     "S": {
+      "t": [
+       0.5664732419995735,
+       0.8644818110034173,
+       0.2880100542157841,
+       0.7496009098672379,
+       0.6295621969580002
+      ],
+      "average": 0.6196256428088026,
+      "p, average": 0.22265625,
+      "largest": 0.8644818110034173,
+      "p, largest": 0.45703125
+     },
+     "Y": {
+      "t": [
+       0.8462664902743322,
+       0.6916992011727594,
+       0.7524262788456895,
+       0.8351809109327982,
+       0.9077316517935554
+      ],
+      "average": 0.8066609066038269,
+      "p, average": 0.2138671875,
+      "largest": 0.9077316517935554,
+      "p, largest": 0.279296875
+     }
+    },
+    "one sale by the size against the whole distribution, O - D": {
+     "1": {
+      "all harvests": {
+       "mean": -1.1817888552077456,
+       "ci90": [
+        -2.6393515789592317,
+        0.035888608599715655
+       ],
+       "p": 0.942138671875,
+       "positive": 7,
+       "negative": 6,
+       "zero": 0,
+       "sd": 3.0071225535229127,
+       "without one harvest": [
+        -1.357796689131748,
+        -0.39697635725735037
+       ],
+       "without two harvests": [
+        -1.5437546421838155,
+        -0.21650240381168837
+       ],
+       "most influential harvest": 2025
+      },
+      "harvests ahead, behind, equal, by mean utility": [
+       4,
+       5,
+       4
+      ]
+     },
+     "2": {
+      "all harvests": {
+       "mean": -0.1948238223372406,
+       "ci90": [
+        -1.0964114344826046,
+        0.5311680729766214
+       ],
+       "p": 0.5284423828125,
+       "positive": 10,
+       "negative": 3,
+       "zero": 0,
+       "sd": 1.8598886524355784,
+       "without one harvest": [
+        -0.3169156306155663,
+        0.2962629554590507
+       ],
+       "without two harvests": [
+        -0.44364187277772255,
+        0.40832322997362025
+       ],
+       "most influential harvest": 2025
+      },
+      "harvests ahead, behind, equal, by mean utility": [
+       7,
+       2,
+       4
+      ]
+     },
+     "3": {
+      "all harvests": {
+       "mean": -0.1956485621601257,
+       "ci90": [
+        -0.9676912203256267,
+        0.5451335247222033
+       ],
+       "p": 0.675048828125,
+       "positive": 7,
+       "negative": 6,
+       "zero": 0,
+       "sd": 1.562388897579307,
+       "without one harvest": [
+        -0.44861589722021517,
+        0.14724404600938343
+       ],
+       "without two harvests": [
+        -0.5612939937357594,
+        0.281114595291567
+       ],
+       "most influential harvest": 2025
+      },
+      "harvests ahead, behind, equal, by mean utility": [
+       4,
+       5,
+       4
+      ]
+     },
+     "4": {
+      "all harvests": {
+       "mean": 0.3354338994040917,
+       "ci90": [
+        -0.49354626346368724,
+        1.1740626292583305
+       ],
+       "p": 0.250732421875,
+       "positive": 7,
+       "negative": 6,
+       "zero": 0,
+       "sd": 1.6954002568472133,
+       "without one harvest": [
+        -0.00246683378374953,
+        0.6597086062053087
+       ],
+       "without two harvests": [
+        -0.09657253812974669,
+        0.7496426274678463
+       ],
+       "most influential harvest": 2023
+      },
+      "harvests ahead, behind, equal, by mean utility": [
+       6,
+       3,
+       4
+      ]
+     },
+     "5": {
+      "all harvests": {
+       "mean": 0.10892441395642642,
+       "ci90": [
+        -0.7038171191117572,
+        0.969507402075988
+       ],
+       "p": 0.4302978515625,
+       "positive": 7,
+       "negative": 6,
+       "zero": 0,
+       "sd": 1.6854722297922882,
+       "without one harvest": [
+        -0.20878721432002104,
+        0.37416454811724603
+       ],
+       "without two harvests": [
+        -0.35755163296890996,
+        0.6355486338702058
+       ],
+       "most influential harvest": 2023
+      },
+      "harvests ahead, behind, equal, by mean utility": [
+       6,
+       3,
+       4
+      ]
+     }
+    },
+    "shape in parts minus shape with one sale, gamma 4": {
+     "mean": 0.20301539943703942,
+     "ci90": [
+      -0.028874669061407232,
+      0.4423159476682608
+     ],
+     "p": 0.079833984375,
+     "positive": 7,
+     "negative": 6,
+     "zero": 0,
+     "sd": 0.4798424083968735,
+     "without one harvest": [
+      0.10678125248255084,
+      0.26436778725350923
+     ],
+     "without two harvests": [
+      0.04382460389003433,
+      0.3094692610604577
+     ],
+     "most influential harvest": 2015
+    },
+    "shape with one sale, gamma 4": {
+     "mean": -0.20920939730402552,
+     "ci90": [
+      -0.44893691727789786,
+      0.0007711969948664965
+     ],
+     "p": 0.9407958984375,
+     "positive": 6,
+     "negative": 7,
+     "zero": 0,
+     "sd": 0.5031689913534727,
+     "without one harvest": [
+      -0.2277843097724321,
+      -0.09647168879938033
+     ],
+     "without two harvests": [
+      -0.24973647905327623,
+      -0.007444308274767214
+     ],
+     "most influential harvest": 2015
+    }
+   }
+  },
+  "United States": {
+   "in the month of the sale": {
+    "over half at harvest": {
+     "N": {
+      "1": {
+       "all harvests": {
+        "mean": 0.5494879849604393,
+        "ci90": [
+         -0.36318626182013836,
+         1.4610762851266805
+        ],
+        "p": 0.15903,
+        "positive": 20,
+        "negative": 22,
+        "zero": 0,
+        "sd": 3.516562876879999,
+        "without one harvest": [
+         0.3255678849076654,
+         0.7175441887006845
+        ],
+        "without two harvests": [
+         0.0935897392863431,
+         0.8194449261525115
+        ],
+        "most influential harvest": 2020,
+        "wide90": [
+         -0.36318626182013836,
+         1.6194695612227827
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        20,
+        22,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.7179798153170738,
+        "ci90": [
+         -0.17981954535765385,
+         1.6131834347918925
+        ],
+        "p": 0.09442,
+        "positive": 20,
+        "negative": 21,
+        "zero": 0,
+        "sd": 3.4029382345249157,
+        "without one harvest": [
+         0.4914522826243992,
+         0.8204017706753983
+        ],
+        "without two harvests": [
+         0.2565421967116058,
+         0.9198551956568668
+        ],
+        "most influential harvest": 2020,
+        "wide90": [
+         -0.17981954535765385,
+         1.8382923287964514
+        ]
+       },
+       "2008 alone": -6.340816368389612
+      },
+      "2": {
+       "all harvests": {
+        "mean": 0.4284605034487132,
+        "ci90": [
+         -0.14445703902279,
+         1.0032620846194895
+        ],
+        "p": 0.10969,
+        "positive": 23,
+        "negative": 19,
+        "zero": 0,
+        "sd": 2.215176391576706,
+        "without one harvest": [
+         0.2597799668831455,
+         0.5373592146400319
+        ],
+        "without two harvests": [
+         0.11016941516428402,
+         0.6095364024759858
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         -0.14445703902279,
+         1.1159828595537982
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        25,
+        17,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.537888317949743,
+        "ci90": [
+         -0.02878610610049621,
+         1.1018523469736339
+        ],
+        "p": 0.05988,
+        "positive": 23,
+        "negative": 18,
+        "zero": 0,
+        "sd": 2.145913452312935,
+        "without one harvest": [
+         0.3661998324112676,
+         0.6106752857658948
+        ],
+        "without two harvests": [
+         0.21405622784438086,
+         0.6784735256537869
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         -0.02878610610049621,
+         1.2714894061922482
+        ]
+       },
+       "2008 alone": -4.0363866553953525
+      },
+      "3": {
+       "all harvests": {
+        "mean": 0.38127642533154504,
+        "ci90": [
+         0.047898685551031356,
+         0.7152426106694022
+        ],
+        "p": 0.02915,
+        "positive": 29,
+        "negative": 13,
+        "zero": 0,
+        "sd": 1.2852723585851418,
+        "without one harvest": [
+         0.27860686411350205,
+         0.4425699823135697
+        ],
+        "without two harvests": [
+         0.18967179128929113,
+         0.4990357448825116
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         0.047898685551031356,
+         0.7823006927010575
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        29,
+        13,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.41995127106910696,
+        "ci90": [
+         0.08052571667812541,
+         0.7585776827262452
+        ],
+        "p": 0.02041,
+        "positive": 28,
+        "negative": 13,
+        "zero": 0,
+        "sd": 1.2891957458972136,
+        "without one harvest": [
+         0.31466921302536777,
+         0.4842577233193518
+        ],
+        "without two harvests": [
+         0.223474064958061,
+         0.5437464993696481
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         0.08052571667812541,
+         0.8363419462266223
+        ]
+       },
+       "2008 alone": -1.1939643559581659
+      },
+      "4": {
+       "all harvests": {
+        "mean": 0.3946008696367192,
+        "ci90": [
+         0.18951567427802352,
+         0.5999467386713087
+        ],
+        "p": 0.00088,
+        "positive": 34,
+        "negative": 8,
+        "zero": 0,
+        "sd": 0.7894974784310816,
+        "without one harvest": [
+         0.34176877137443723,
+         0.45045335920381974
+        ],
+        "without two harvests": [
+         0.2951861201385697,
+         0.4930996292334413
+        ],
+        "most influential harvest": 2004,
+        "wide90": [
+         0.18951567427802352,
+         0.6059185021800918
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        34,
+        8,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.3696901029305319,
+        "ci90": [
+         0.16218392942801418,
+         0.5753403975625965
+        ],
+        "p": 0.00195,
+        "positive": 33,
+        "negative": 8,
+        "zero": 0,
+        "sd": 0.7868269127837165,
+        "without one harvest": [
+         0.314709086275459,
+         0.42670955463277094
+        ],
+        "without two harvests": [
+         0.2660991280272171,
+         0.4700815492744507
+        ],
+        "most influential harvest": 2004,
+        "wide90": [
+         0.16218392942801418,
+         0.5866507414040096
+        ]
+       },
+       "2008 alone": 1.4074201074295467
+      },
+      "5": {
+       "all harvests": {
+        "mean": 0.429068513217534,
+        "ci90": [
+         0.2268598851831657,
+         0.633071645721092
+        ],
+        "p": 0.00012,
+        "positive": 32,
+        "negative": 10,
+        "zero": 0,
+        "sd": 0.7842066588701153,
+        "without one harvest": [
+         0.3483213319796892,
+         0.4719775881891612
+        ],
+        "without two harvests": [
+         0.32267445442267917,
+         0.5104576857867532
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         0.2268598851831657,
+         0.6698563352102382
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        32,
+        10,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.34752689050552177,
+        "ci90": [
+         0.19110670009364747,
+         0.5048972946800339
+        ],
+        "p": 0.00035,
+        "positive": 31,
+        "negative": 10,
+        "zero": 0,
+        "sd": 0.5970048870496975,
+        "without one harvest": [
+         0.3221352427633245,
+         0.3896087468456943
+        ],
+        "without two harvests": [
+         0.2957944583713715,
+         0.42773103611986785
+        ],
+        "most influential harvest": 2004,
+        "wide90": [
+         0.18066302183710187,
+         0.5048972946800339
+        ]
+       },
+       "2008 alone": 3.73970294396917
+      }
+     },
+     "D": {
+      "1": {
+       "all harvests": {
+        "mean": 0.4866572361709167,
+        "ci90": [
+         -0.4758151029563988,
+         1.4514804060867619
+        ],
+        "p": 0.20111,
+        "positive": 19,
+        "negative": 23,
+        "zero": 0,
+        "sd": 3.718936689620339,
+        "without one harvest": [
+         0.25946674730272423,
+         0.6788981647384325
+        ],
+        "without two harvests": [
+         0.02219850563103214,
+         0.787866711580942
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         -0.4758151029563988,
+         1.5917355074412358
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        19,
+        23,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.6794200403416513,
+        "ci90": [
+         -0.2599740029623516,
+         1.6177779802278576
+        ],
+        "p": 0.11836,
+        "positive": 18,
+        "negative": 23,
+        "zero": 0,
+        "sd": 3.5675480832423294,
+        "without one harvest": [
+         0.4500564474868531,
+         0.7889800692651959
+        ],
+        "without two harvests": [
+         0.21020891249461002,
+         0.9007158410271956
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         -0.2599740029623516,
+         1.8142373568819044
+        ]
+       },
+       "2008 alone": -7.395220835097227
+      },
+      "2": {
+       "all harvests": {
+        "mean": 0.3318476078925775,
+        "ci90": [
+         -0.2974997657742292,
+         0.9618933753647818
+        ],
+        "p": 0.19147,
+        "positive": 21,
+        "negative": 21,
+        "zero": 0,
+        "sd": 2.4295512683773106,
+        "without one harvest": [
+         0.16009752588087706,
+         0.48015349091136333
+        ],
+        "without two harvests": [
+         -0.00035864430573071535,
+         0.5547081267789868
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         -0.2974997657742292,
+         1.0433446238460076
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        21,
+        21,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.4809340283347785,
+        "ci90": [
+         -0.12324725669839995,
+         1.080751371969505
+        ],
+        "p": 0.09507,
+        "positive": 21,
+        "negative": 20,
+        "zero": 0,
+        "sd": 2.284463544785537,
+        "without one harvest": [
+         0.30675078777297804,
+         0.5562379934017242
+        ],
+        "without two harvests": [
+         0.14412575941966482,
+         0.6294781272219493
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         -0.12324725669839995,
+         1.2294420577933356
+        ]
+       },
+       "2008 alone": -5.748693595877641
+      },
+      "3": {
+       "all harvests": {
+        "mean": 0.30960078815052167,
+        "ci90": [
+         -0.07898668234158451,
+         0.6989515377996447
+        ],
+        "p": 0.09494,
+        "positive": 23,
+        "negative": 19,
+        "zero": 0,
+        "sd": 1.5029109181314873,
+        "without one harvest": [
+         0.19397625743981395,
+         0.38530222221971233
+        ],
+        "without two harvests": [
+         0.09597114220089713,
+         0.44845801887350295
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         -0.07898668234158451,
+         0.7554861172741384
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        23,
+        19,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.3858489703374868,
+        "ci90": [
+         0.001327053183335863,
+         0.7684947176145317
+        ],
+        "p": 0.04934,
+        "positive": 23,
+        "negative": 18,
+        "zero": 0,
+        "sd": 1.4570542190343643,
+        "without one harvest": [
+         0.2677501001033255,
+         0.44972272882380065
+        ],
+        "without two harvests": [
+         0.16778438125352146,
+         0.5165340699034253
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         0.001327053183335863,
+         0.8534799109627822
+        ]
+       },
+       "2008 alone": -2.7941580086862983
+      },
+      "4": {
+       "all harvests": {
+        "mean": 0.3444255484457368,
+        "ci90": [
+         0.11914685192679908,
+         0.5712278313735605
+        ],
+        "p": 0.00622,
+        "positive": 31,
+        "negative": 11,
+        "zero": 0,
+        "sd": 0.8695537407403805,
+        "without one harvest": [
+         0.28815917581775663,
+         0.39813132429860826
+        ],
+        "without two harvests": [
+         0.23442634074976798,
+         0.4466325227024582
+        ],
+        "most influential harvest": 2020,
+        "wide90": [
+         0.11914685192679908,
+         0.5827931991439526
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        31,
+        11,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.3523790897541409,
+        "ci90": [
+         0.11845399850858183,
+         0.5852071449829016
+        ],
+        "p": 0.00678,
+        "positive": 30,
+        "negative": 11,
+        "zero": 0,
+        "sd": 0.8874118159717798,
+        "without one harvest": [
+         0.2943212257570263,
+         0.4081407768060452
+        ],
+        "without two harvests": [
+         0.2388195781676059,
+         0.4586061792591735
+        ],
+        "most influential harvest": 2020,
+        "wide90": [
+         0.11845399850858183,
+         0.6029968705345163
+        ]
+       },
+       "2008 alone": 0.021080066113488005
+      },
+      "5": {
+       "all harvests": {
+        "mean": 0.39454278703676965,
+        "ci90": [
+         0.207522441582308,
+         0.5822467678765509
+        ],
+        "p": 0.00025,
+        "positive": 31,
+        "negative": 11,
+        "zero": 0,
+        "sd": 0.7180866530164886,
+        "without one harvest": [
+         0.34135353171368016,
+         0.437554250465592
+        ],
+        "without two harvests": [
+         0.30440274370587517,
+         0.46438771665507295
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         0.207522441582308,
+         0.5924831448308963
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        31,
+        11,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.3407914318240604,
+        "ci90": [
+         0.17177433142496015,
+         0.509575893824056
+        ],
+        "p": 0.00076,
+        "positive": 29,
+        "negative": 12,
+        "zero": 0,
+        "sd": 0.6424193983442501,
+        "without one harvest": [
+         0.30403244434743926,
+         0.38380213213659137
+        ],
+        "without two harvests": [
+         0.27052006840550746,
+         0.4099541952534058
+        ],
+        "most influential harvest": 2004,
+        "wide90": [
+         0.17169115252941347,
+         0.5103911799267151
+        ]
+       },
+       "2008 alone": 2.5753022552834404
+      }
+     },
+     "O": {
+      "1": {
+       "all harvests": {
+        "mean": 0.4727463457529601,
+        "ci90": [
+         -0.4641937865766853,
+         1.4101737154188423
+        ],
+        "p": 0.2006,
+        "positive": 20,
+        "negative": 22,
+        "zero": 0,
+        "sd": 3.609779725207034,
+        "without one harvest": [
+         0.24456246392970424,
+         0.6792312843791447
+        ],
+        "without two harvests": [
+         0.005646897297382658,
+         0.7827603606768431
+        ],
+        "most influential harvest": 2020,
+        "wide90": [
+         -0.4641937865766853,
+         1.5420909775712224
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        20,
+        22,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.6798065541619344,
+        "ci90": [
+         -0.22075188088004832,
+         1.5811597848329242
+        ],
+        "p": 0.10764,
+        "positive": 20,
+        "negative": 21,
+        "zero": 0,
+        "sd": 3.4147500400608224,
+        "without one harvest": [
+         0.4496682817663136,
+         0.7839361367290665
+        ],
+        "without two harvests": [
+         0.20843147526060016,
+         0.8931701756332823
+        ],
+        "most influential harvest": 2020,
+        "wide90": [
+         -0.22075188088004832,
+         1.8208239351483555
+        ]
+       },
+       "2008 alone": -7.993136137920609
+      },
+      "2": {
+       "all harvests": {
+        "mean": 0.3805458408679072,
+        "ci90": [
+         -0.2656835092378623,
+         1.0262784072065998
+        ],
+        "p": 0.16579,
+        "positive": 26,
+        "negative": 16,
+        "zero": 0,
+        "sd": 2.4837429907057422,
+        "without one harvest": [
+         0.22123384382964095,
+         0.5686938943348846
+        ],
+        "without two harvests": [
+         0.06133482049181991,
+         0.6505925551634395
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         -0.2656835092378623,
+         1.0652775878142735
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        26,
+        16,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.5697586787515536,
+        "ci90": [
+         -0.016610278346257945,
+         1.154212854354073
+        ],
+        "p": 0.05544,
+        "positive": 26,
+        "negative": 15,
+        "zero": 0,
+        "sd": 2.219442523564651,
+        "without one harvest": [
+         0.40910338919068157,
+         0.6525875160822737
+        ],
+        "without two harvests": [
+         0.24778575020673707,
+         0.7305941338985824
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         -0.016610278346257945,
+         1.306544391505505
+        ]
+       },
+       "2008 alone": -7.3335243512781645
+      },
+      "3": {
+       "all harvests": {
+        "mean": 0.3956807729785345,
+        "ci90": [
+         0.005310957439937786,
+         0.7857690380587213
+        ],
+        "p": 0.04751,
+        "positive": 28,
+        "negative": 14,
+        "zero": 0,
+        "sd": 1.5060611780464654,
+        "without one harvest": [
+         0.26527939461921146,
+         0.47073402184382057
+        ],
+        "without two harvests": [
+         0.17611157318564613,
+         0.5415334387286526
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         0.005310957439937786,
+         0.8452185984391586
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        28,
+        14,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.4712743393851175,
+        "ci90": [
+         0.08642558391427749,
+         0.8552466293615097
+        ],
+        "p": 0.02072,
+        "positive": 28,
+        "negative": 13,
+        "zero": 0,
+        "sd": 1.4601932350954328,
+        "without one harvest": [
+         0.337895216700305,
+         0.5427782717909958
+        ],
+        "without two harvests": [
+         0.24705143070631352,
+         0.6162548094598922
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         0.08642558391427749,
+         0.9374314985583363
+        ]
+       },
+       "2008 alone": -2.681502430498195
+      },
+      "4": {
+       "all harvests": {
+        "mean": 0.4105864325236744,
+        "ci90": [
+         0.1096546768052206,
+         0.7115536997022641
+        ],
+        "p": 0.01226,
+        "positive": 30,
+        "negative": 12,
+        "zero": 0,
+        "sd": 1.1575320031029945,
+        "without one harvest": [
+         0.3165572979623829,
+         0.47895960307008456
+        ],
+        "without two harvests": [
+         0.26505084477256163,
+         0.5320801348720388
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         0.1096546768052206,
+         0.7314303943346901
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        28,
+        14,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.44036435337329194,
+        "ci90": [
+         0.13261229371352248,
+         0.7463133222500845
+        ],
+        "p": 0.00893,
+        "positive": 30,
+        "negative": 11,
+        "zero": 0,
+        "sd": 1.168731050707992,
+        "without one harvest": [
+         0.3435291321419403,
+         0.5119467258404292
+        ],
+        "without two harvests": [
+         0.2906375034222487,
+         0.5676644920294698
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         0.13261229371352248,
+         0.7767156727921425
+        ]
+       },
+       "2008 alone": -0.7991551765477611
+      },
+      "5": {
+       "all harvests": {
+        "mean": 0.41851164609570096,
+        "ci90": [
+         0.09911256308701526,
+         0.7364801188624979
+        ],
+        "p": 0.01591,
+        "positive": 30,
+        "negative": 12,
+        "zero": 0,
+        "sd": 1.2246697425546689,
+        "without one harvest": [
+         0.363061652335302,
+         0.5001505518995372
+        ],
+        "without two harvests": [
+         0.30940927877736163,
+         0.5749277318035814
+        ],
+        "most influential harvest": 2004,
+        "wide90": [
+         0.08514777450185756,
+         0.7364801188624979
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        30,
+        12,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.36247887239564325,
+        "ci90": [
+         0.04801511316367312,
+         0.6764571430713365
+        ],
+        "p": 0.02965,
+        "positive": 29,
+        "negative": 12,
+        "zero": 0,
+        "sd": 1.1976870107714321,
+        "without one harvest": [
+         0.30891143859008513,
+         0.44537136096468394
+        ],
+        "without two harvests": [
+         0.2534739389635338,
+         0.5216576514426453
+        ],
+        "most influential harvest": 2004,
+        "wide90": [
+         0.024376401497404776,
+         0.6764571430713365
+        ]
+       },
+       "2008 alone": 2.6919613902720574
+      }
+     },
+     "Z": {
+      "1": {
+       "all harvests": {
+        "mean": 0.5591654598584123,
+        "ci90": [
+         -0.3590456841490938,
+         1.476763479750614
+        ],
+        "p": 0.15658,
+        "positive": 21,
+        "negative": 21,
+        "zero": 0,
+        "sd": 3.544643191340161,
+        "without one harvest": [
+         0.33116131092936957,
+         0.7465277328563145
+        ],
+        "without two harvests": [
+         0.09704589809819911,
+         0.8490428095270124
+        ],
+        "most influential harvest": 2007,
+        "wide90": [
+         -0.3590456841490938,
+         1.6241487686129008
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        21,
+        21,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.7470313427896635,
+        "ci90": [
+         -0.14615367636584892,
+         1.6403330088054153
+        ],
+        "p": 0.08539,
+        "positive": 21,
+        "negative": 20,
+        "zero": 0,
+        "sd": 3.39060174051205,
+        "without one harvest": [
+         0.5166985135860147,
+         0.8501091451178795
+        ],
+        "without two harvests": [
+         0.2800326612812123,
+         0.9500728710892102
+        ],
+        "most influential harvest": 2007,
+        "wide90": [
+         -0.14615367636584892,
+         1.8649684940401232
+        ]
+       },
+       "2008 alone": -7.122687733055577
+      },
+      "2": {
+       "all harvests": {
+        "mean": 0.4141740282130002,
+        "ci90": [
+         -0.20830580968553136,
+         1.0384684599141283
+        ],
+        "p": 0.13845,
+        "positive": 24,
+        "negative": 18,
+        "zero": 0,
+        "sd": 2.406057215996617,
+        "without one harvest": [
+         0.2366885115252028,
+         0.590727285181946
+        ],
+        "without two harvests": [
+         0.08246067833626196,
+         0.6636149751168802
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         -0.20830580968553136,
+         1.1010228528409183
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        24,
+        18,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.591705461728664,
+        "ci90": [
+         0.019993906969447646,
+         1.1613502326944656
+        ],
+        "p": 0.04439,
+        "positive": 24,
+        "negative": 17,
+        "zero": 0,
+        "sd": 2.170576457587118,
+        "without one harvest": [
+         0.41208567991134615,
+         0.6654186609890306
+        ],
+        "without two harvests": [
+         0.2564023893650325,
+         0.7275602587713197
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         0.019993906969447646,
+         1.3442010208891766
+        ]
+       },
+       "2008 alone": -6.824509507513776
+      },
+      "3": {
+       "all harvests": {
+        "mean": 0.37213326552418907,
+        "ci90": [
+         -0.02891867086397215,
+         0.7712399123004475
+        ],
+        "p": 0.06378,
+        "positive": 29,
+        "negative": 13,
+        "zero": 0,
+        "sd": 1.5413187620485242,
+        "without one harvest": [
+         0.2593371234561455,
+         0.5044891222059287
+        ],
+        "without two harvests": [
+         0.15299143119549086,
+         0.5696418473106669
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         -0.02891867086397215,
+         0.7865905525283912
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        29,
+        13,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.5055585614289522,
+        "ci90": [
+         0.15749894493713948,
+         0.8531858432982115
+        ],
+        "p": 0.00674,
+        "positive": 29,
+        "negative": 12,
+        "zero": 0,
+        "sd": 1.3212458173343482,
+        "without one harvest": [
+         0.39124413022500193,
+         0.5716990925676072
+        ],
+        "without two harvests": [
+         0.2835537332447717,
+         0.6192732692166396
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         0.15749894493713948,
+         0.9653284214531861
+        ]
+       },
+       "2008 alone": -5.0544568584271365
+      },
+      "4": {
+       "all harvests": {
+        "mean": 0.36033161255501966,
+        "ci90": [
+         0.13199021666675176,
+         0.5899851927019537
+        ],
+        "p": 0.00481,
+        "positive": 33,
+        "negative": 9,
+        "zero": 0,
+        "sd": 0.8823296948723792,
+        "without one harvest": [
+         0.2956088639548037,
+         0.4313962267522694
+        ],
+        "without two harvests": [
+         0.24651445181262194,
+         0.48090880036969486
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         0.12540382955206167,
+         0.5899851927019537
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        33,
+        9,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.43211745186784384,
+        "ci90": [
+         0.22766380749132745,
+         0.6364283367458499
+        ],
+        "p": 0.00017,
+        "positive": 33,
+        "negative": 8,
+        "zero": 0,
+        "sd": 0.7758673892725065,
+        "without one harvest": [
+         0.3661899050440532,
+         0.48244243414797083
+        ],
+        "without two harvests": [
+         0.3164728613130868,
+         0.5152968269005832
+        ],
+        "most influential harvest": 2007,
+        "wide90": [
+         0.22766380749132745,
+         0.65858204318688
+        ]
+       },
+       "2008 alone": -2.5533175695322208
+      },
+      "5": {
+       "all harvests": {
+        "mean": 0.3983012896968906,
+        "ci90": [
+         0.24054006554870289,
+         0.5555902650630314
+        ],
+        "p": 4e-05,
+        "positive": 34,
+        "negative": 8,
+        "zero": 0,
+        "sd": 0.6050781638389628,
+        "without one harvest": [
+         0.36373125935695577,
+         0.440891254099343
+        ],
+        "without two harvests": [
+         0.3312387254267276,
+         0.4706149904429404
+        ],
+        "most influential harvest": 2010,
+        "wide90": [
+         0.23911539322544856,
+         0.5556651030082612
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        33,
+        9,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.40486286015910317,
+        "ci90": [
+         0.2421241609492729,
+         0.5675518988062312
+        ],
+        "p": 5e-05,
+        "positive": 33,
+        "negative": 8,
+        "zero": 0,
+        "sd": 0.6184032011446984,
+        "without one harvest": [
+         0.369105536369897,
+         0.44918076462343304
+        ],
+        "without two harvests": [
+         0.33555356811827225,
+         0.4802603468405431
+        ],
+        "most influential harvest": 2010,
+        "wide90": [
+         0.24167713283946252,
+         0.5698090384508548
+        ]
+       },
+       "2008 alone": 0.13223635985620819
+      }
+     },
+     "S": {
+      "1": {
+       "all harvests": {
+        "mean": 0.485826905881481,
+        "ci90": [
+         -0.45605040828677024,
+         1.4292259865896686
+        ],
+        "p": 0.19547,
+        "positive": 20,
+        "negative": 22,
+        "zero": 0,
+        "sd": 3.6282345498692887,
+        "without one harvest": [
+         0.2542027512192273,
+         0.692680678964478
+        ],
+        "without two harvests": [
+         0.014785662416903777,
+         0.7965711966545757
+        ],
+        "most influential harvest": 2007,
+        "wide90": [
+         -0.45605040828677024,
+         1.5572180952587513
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        20,
+        22,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.693257260513905,
+        "ci90": [
+         -0.21215552300242185,
+         1.5982867717137452
+        ],
+        "p": 0.1046,
+        "positive": 20,
+        "negative": 21,
+        "zero": 0,
+        "sd": 3.433994235078918,
+        "without one harvest": [
+         0.45959270674428865,
+         0.7977503106854258
+        ],
+        "without two harvests": [
+         0.21783968272978294,
+         0.9073668165537765
+        ],
+        "most influential harvest": 2007,
+        "wide90": [
+         -0.21215552300242185,
+         1.8347037116974159
+        ]
+       },
+       "2008 alone": -7.995177790521401
+      },
+      "2": {
+       "all harvests": {
+        "mean": 0.3709165646078816,
+        "ci90": [
+         -0.31579118907142956,
+         1.0595173950890813
+        ],
+        "p": 0.18848,
+        "positive": 25,
+        "negative": 17,
+        "zero": 0,
+        "sd": 2.653465347283108,
+        "without one harvest": [
+         0.18726575202343337,
+         0.5859026047766658
+        ],
+        "without two harvests": [
+         0.03146442508290159,
+         0.6728930209593351
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         -0.31579118907142956,
+         1.0869848736215961
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        25,
+        17,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.5871773060728727,
+        "ci90": [
+         -0.025091309371886354,
+         1.196378733374612
+        ],
+        "p": 0.05726,
+        "positive": 25,
+        "negative": 16,
+        "zero": 0,
+        "sd": 2.31903989577152,
+        "without one harvest": [
+         0.40183923313185177,
+         0.6753141243863022
+        ],
+        "without two harvests": [
+         0.24522541281715982,
+         0.7634111123782054
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         -0.025091309371886354,
+         1.3641825032208774
+        ]
+       },
+       "2008 alone": -8.443511082312272
+      },
+      "3": {
+       "all harvests": {
+        "mean": 0.3260698309274668,
+        "ci90": [
+         -0.14870238650682904,
+         0.7986321451765942
+        ],
+        "p": 0.13523,
+        "positive": 29,
+        "negative": 13,
+        "zero": 0,
+        "sd": 1.8332984786012605,
+        "without one harvest": [
+         0.19714072221262624,
+         0.5156790860797593
+        ],
+        "without two harvests": [
+         0.11545531085263902,
+         0.587266841432823
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         -0.1996157602537426,
+         0.7986321451765942
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        29,
+        13,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.5173771829048318,
+        "ci90": [
+         0.14744844598415607,
+         0.8855844174088472
+        ],
+        "p": 0.0097,
+        "positive": 29,
+        "negative": 12,
+        "zero": 0,
+        "sd": 1.4080300556121472,
+        "without one harvest": [
+         0.3872006042488085,
+         0.5900994224450975
+        ],
+        "without two harvests": [
+         0.3060105352109663,
+         0.652982606991416
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         0.14744844598415607,
+         0.9778226514523993
+        ]
+       },
+       "2008 alone": -7.447909630316529
+      },
+      "4": {
+       "all harvests": {
+        "mean": 0.2556827166986678,
+        "ci90": [
+         -0.19725123572323686,
+         0.704801664685149
+        ],
+        "p": 0.1822,
+        "positive": 28,
+        "negative": 14,
+        "zero": 0,
+        "sd": 1.7447732768346667,
+        "without one harvest": [
+         0.14508069228941864,
+         0.4356541578956247
+        ],
+        "without two harvests": [
+         0.09021069259910283,
+         0.5118908674715964
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         -0.2838861906368031,
+         0.704801664685149
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        28,
+        14,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.43788687767429824,
+        "ci90": [
+         0.08482913991976046,
+         0.7901971775141471
+        ],
+        "p": 0.02069,
+        "positive": 28,
+        "negative": 13,
+        "zero": 0,
+        "sd": 1.3403339287020826,
+        "without one harvest": [
+         0.3257430768624102,
+         0.5155170885233892
+        ],
+        "without two harvests": [
+         0.271645387194932,
+         0.5960994302769448
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         0.08482913991976046,
+         0.809429188117544
+        ]
+       },
+       "2008 alone": -7.123146372376565
+      },
+      "5": {
+       "all harvests": {
+        "mean": 0.34224304165617636,
+        "ci90": [
+         -0.026677314933860982,
+         0.7117671146668725
+        ],
+        "p": 0.06348,
+        "positive": 28,
+        "negative": 14,
+        "zero": 0,
+        "sd": 1.4243365948783446,
+        "without one harvest": [
+         0.2648261662474305,
+         0.46646745953604757
+        ],
+        "without two harvests": [
+         0.20531870312648937,
+         0.5479257447153065
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         -0.06722273010946272,
+         0.7117671146668725
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        28,
+        14,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.4683242164434276,
+        "ci90": [
+         0.15075072450292767,
+         0.7855441629100598
+        ],
+        "p": 0.00803,
+        "positive": 28,
+        "negative": 13,
+        "zero": 0,
+        "sd": 1.207395496231176,
+        "without one harvest": [
+         0.39133768330460894,
+         0.5505680423089337
+        ],
+        "without two harvests": [
+         0.33301240072847577,
+         0.6085525307099049
+        ],
+        "most influential harvest": 2010,
+        "wide90": [
+         0.14733842773674904,
+         0.7855441629100598
+        ]
+       },
+       "2008 alone": -4.7509580914185445
+      }
+     },
+     "Y": {
+      "1": {
+       "all harvests": {
+        "mean": 0.544307998601189,
+        "ci90": [
+         -0.36758456602904105,
+         1.45587702034492
+        ],
+        "p": 0.16139,
+        "positive": 20,
+        "negative": 22,
+        "zero": 0,
+        "sd": 3.516598450789121,
+        "without one harvest": [
+         0.3201185132615253,
+         0.7439471269433223
+        ],
+        "without two harvests": [
+         0.08937251695170514,
+         0.8423825709864797
+        ],
+        "most influential harvest": 2007,
+        "wide90": [
+         -0.36758456602904105,
+         1.5834989554163843
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        20,
+        22,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.7444960281236542,
+        "ci90": [
+         -0.1330996510863834,
+         1.6232483554890196
+        ],
+        "p": 0.08214,
+        "positive": 20,
+        "negative": 21,
+        "zero": 0,
+        "sd": 3.330254781134924,
+        "without one harvest": [
+         0.5183359219734254,
+         0.8435041475450176
+        ],
+        "without two harvests": [
+         0.28540501276310887,
+         0.9455060075845754
+        ],
+        "most influential harvest": 2007,
+        "wide90": [
+         -0.1330996510863834,
+         1.8473361939262718
+        ]
+       },
+       "2008 alone": -7.640896263426278
+      },
+      "2": {
+       "all harvests": {
+        "mean": 0.403258450756882,
+        "ci90": [
+         -0.23000935100000283,
+         1.0330061355908287
+        ],
+        "p": 0.1488,
+        "positive": 22,
+        "negative": 20,
+        "zero": 0,
+        "sd": 2.4316788786373174,
+        "without one harvest": [
+         0.23761055279262544,
+         0.6367067619790941
+        ],
+        "without two harvests": [
+         0.09126566859504462,
+         0.7097510874897407
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         -0.23237118063366452,
+         1.0330061355908287
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        22,
+        20,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.6381335801406652,
+        "ci90": [
+         0.12107448605547727,
+         1.153066016794026
+        ],
+        "p": 0.01993,
+        "positive": 22,
+        "negative": 19,
+        "zero": 0,
+        "sd": 1.9596209676686223,
+        "without one harvest": [
+         0.4717175999204555,
+         0.7122697823538606
+        ],
+        "without two harvests": [
+         0.3252343145581983,
+         0.7609170401143781
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         0.12107448605547727,
+         1.3133468719868573
+        ]
+       },
+       "2008 alone": -9.168122309353821
+      },
+      "3": {
+       "all harvests": {
+        "mean": 0.3339043184781508,
+        "ci90": [
+         -0.1009354019827771,
+         0.7567969005929966
+        ],
+        "p": 0.11007,
+        "positive": 35,
+        "negative": 7,
+        "zero": 0,
+        "sd": 1.6683428691591462,
+        "without one harvest": [
+         0.22212305779448996,
+         0.530866157458591
+        ],
+        "without two harvests": [
+         0.12762848612894598,
+         0.5897108384681627
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         -0.1936912146255409,
+         0.7567969005929966
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        35,
+        7,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.5326519013506786,
+        "ci90": [
+         0.23824590190459288,
+         0.8261631200910012
+        ],
+        "p": 0.00034,
+        "positive": 34,
+        "negative": 7,
+        "zero": 0,
+        "sd": 1.1167596067770305,
+        "without one harvest": [
+         0.4203725697385819,
+         0.592818071853799
+        ],
+        "without two harvests": [
+         0.3260220361149494,
+         0.627236657587554
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         0.23824590190459288,
+         0.9618437692445034
+        ]
+       },
+       "2008 alone": -7.741531079719898
+      },
+      "4": {
+       "all harvests": {
+        "mean": 0.3149951345266411,
+        "ci90": [
+         0.04006807905477907,
+         0.5797151021707624
+        ],
+        "p": 0.02668,
+        "positive": 36,
+        "negative": 6,
+        "zero": 0,
+        "sd": 1.0916572376549651,
+        "without one harvest": [
+         0.2646882793345933,
+         0.4561879740267194
+        ],
+        "without two harvests": [
+         0.2158521651351819,
+         0.4849319775478322
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         -0.09594486527042656,
+         0.5797151021707624
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        34,
+        8,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.4578261721348128,
+        "ci90": [
+         0.2946828803486773,
+         0.6199389914108844
+        ],
+        "p": 1e-05,
+        "positive": 35,
+        "negative": 6,
+        "zero": 0,
+        "sd": 0.616326166608358,
+        "without one harvest": [
+         0.4079033964458708,
+         0.4875820634979894
+        ],
+        "without two harvests": [
+         0.3595317153532673,
+         0.5059394433189194
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         0.2946828803486773,
+         0.6506565626020138
+        ]
+       },
+       "2008 alone": -5.473911284976573
+      },
+      "5": {
+       "all harvests": {
+        "mean": 0.3354446756912684,
+        "ci90": [
+         0.0978661800193628,
+         0.5678791501966758
+        ],
+        "p": 0.00884,
+        "positive": 34,
+        "negative": 8,
+        "zero": 0,
+        "sd": 0.9229234790185328,
+        "without one harvest": [
+         0.2913509758838084,
+         0.4426504241482147
+        ],
+        "without two harvests": [
+         0.25561845264323146,
+         0.47326074176679145
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         0.02356467083669167,
+         0.5678791501966758
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        32,
+        10,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.4442056992644205,
+        "ci90": [
+         0.2811993415146242,
+         0.6080462716898485
+        ],
+        "p": 1e-05,
+        "positive": 34,
+        "negative": 7,
+        "zero": 0,
+        "sd": 0.6171001634201653,
+        "without one harvest": [
+         0.40151045061156065,
+         0.4744468582741817
+        ],
+        "without two harvests": [
+         0.3675437442374563,
+         0.5037140406868147
+        ],
+        "most influential harvest": 2014,
+        "wide90": [
+         0.2811993415146242,
+         0.6174390289975238
+        ]
+       },
+       "2008 alone": -4.059991011043529
+      }
+     }
+    },
+    "one test over gamma 1 to 5": {
+     "N": {
+      "t": [
+       1.021510704514506,
+       1.2766208320308559,
+       1.988264255860827,
+       3.3621375611436983,
+       3.4576101451031693
+      ],
+      "average": 2.221228699730611,
+      "p, average": 0.00192,
+      "largest": 3.4576101451031693,
+      "p, largest": 0.00093
+     },
+     "D": {
+      "t": [
+       0.8543274551210808,
+       0.8969039000257626,
+       1.3683358291963312,
+       2.6721122723832846,
+       3.5465319984487857
+      ],
+      "average": 1.867642291035049,
+      "p, average": 0.01264,
+      "largest": 3.5465319984487857,
+      "p, largest": 0.00087
+     },
+     "O": {
+      "t": [
+       0.8549933265608188,
+       1.0071632964405755,
+       1.7473407602878455,
+       2.3632364625544917,
+       2.1966359240670483
+      ],
+      "average": 1.633873953982156,
+      "p, average": 0.01772,
+      "largest": 2.3632364625544917,
+      "p, largest": 0.03631
+     },
+     "Z": {
+      "t": [
+       1.0313670619832485,
+       1.1340344738089103,
+       1.6099034216766586,
+       2.76374676174618,
+       4.233018814460033
+      ],
+      "average": 2.154414106735006,
+      "p, average": 0.00437,
+      "largest": 4.233018814460033,
+      "p, largest": 9e-05
+     },
+     "S": {
+      "t": [
+       0.8743368378484386,
+       0.9180553705685226,
+       1.1751945475380319,
+       0.96272164886122,
+       1.5758920719742884
+      ],
+      "average": 1.1012400953581003,
+      "p, average": 0.10456,
+      "largest": 1.5758920719742884,
+      "p, largest": 0.15094
+     },
+     "Y": {
+      "t": [
+       1.0117725579818664,
+       1.0913722805760706,
+       1.3250642030115571,
+       1.9164874464596853,
+       2.3748814061178787
+      ],
+      "average": 1.5439155788294117,
+      "p, average": 0.03397,
+      "largest": 2.3748814061178787,
+      "p, largest": 0.0242
+     }
+    },
+    "one sale by the size against the whole distribution, O - D": {
+     "1": {
+      "all harvests": {
+       "mean": -0.013910890417956609,
+       "ci90": [
+        -0.16437575551827102,
+        0.1362776718879309
+       ],
+       "p": 0.55657,
+       "positive": 25,
+       "negative": 17,
+       "zero": 0,
+       "sd": 0.5838914017586856,
+       "without one harvest": [
+        -0.041913825424622346,
+        0.04671338036596568
+       ],
+       "without two harvests": [
+        -0.06281815798994866,
+        0.0758405902040607
+       ],
+       "most influential harvest": 2010,
+       "wide90": [
+        -0.20911894716471197,
+        0.1362776718879309
+       ]
+      },
+      "harvests ahead, behind, equal, by mean utility": [
+       25,
+       17,
+       0
+      ],
+      "without 2008": {
+       "mean": 0.0003865138202832562,
+       "ci90": [
+        -0.15302317571687998,
+        0.15328771502828725
+       ],
+       "p": 0.49995,
+       "positive": 25,
+       "negative": 16,
+       "zero": 0,
+       "sd": 0.5856731044774305,
+       "without one harvest": [
+        -0.028079687017942,
+        0.06307641692878924
+       ],
+       "without two harvests": [
+        -0.04929644429934527,
+        0.093456364813014
+       ],
+       "most influential harvest": 2010,
+       "wide90": [
+        -0.20461657928380003,
+        0.15328771502828725
+       ]
+      },
+      "2008 alone": -0.5979153028233819
+     },
+     "2": {
+      "all harvests": {
+       "mean": 0.0486982329753297,
+       "ci90": [
+        -0.15976039317711702,
+        0.2535696486774068
+       ],
+       "p": 0.35166,
+       "positive": 24,
+       "negative": 18,
+       "zero": 0,
+       "sd": 0.7918261054871901,
+       "without one harvest": [
+        -0.012874930168707216,
+        0.10442666536273834
+       ],
+       "without two harvests": [
+        -0.04952250685883758,
+        0.1466581008818199
+       ],
+       "most influential harvest": 2003,
+       "wide90": [
+        -0.15976039317711702,
+        0.25791206602017835
+       ]
+      },
+      "harvests ahead, behind, equal, by mean utility": [
+       24,
+       18,
+       0
+      ],
+      "without 2008": {
+       "mean": 0.08882465041677527,
+       "ci90": [
+        -0.1126862500782997,
+        0.29114774680416355
+       ],
+       "p": 0.23698,
+       "positive": 24,
+       "negative": 17,
+       "zero": 0,
+       "sd": 0.7624539654662426,
+       "without one harvest": [
+        0.026020784889969895,
+        0.14722353580872677
+       ],
+       "without two harvests": [
+        -0.010838545258394755,
+        0.1851730006189542
+       ],
+       "most influential harvest": 2003,
+       "wide90": [
+        -0.1126862500782997,
+        0.29473370285545797
+       ]
+      },
+      "2008 alone": -1.5848307554005236
+     },
+     "3": {
+      "all harvests": {
+       "mean": 0.08607998482801282,
+       "ci90": [
+        -0.09921712669581892,
+        0.26766039940739544
+       ],
+       "p": 0.21988,
+       "positive": 21,
+       "negative": 21,
+       "zero": 0,
+       "sd": 0.7072293158764391,
+       "without one harvest": [
+        0.050184236622014405,
+        0.14592872987334365
+       ],
+       "without two harvests": [
+        0.01696520904049038,
+        0.1803550687357039
+       ],
+       "most influential harvest": 2010,
+       "wide90": [
+        -0.10809381445060973,
+        0.26766039940739544
+       ]
+      },
+      "harvests ahead, behind, equal, by mean utility": [
+       22,
+       20,
+       0
+      ],
+      "without 2008": {
+       "mean": 0.08542536904763061,
+       "ci90": [
+        -0.10503061762657964,
+        0.2747223733737021
+       ],
+       "p": 0.2318,
+       "positive": 20,
+       "negative": 21,
+       "zero": 0,
+       "sd": 0.7220376569640123,
+       "without one harvest": [
+        0.04830726465018004,
+        0.1472707230411277
+       ],
+       "without two harvests": [
+        0.013909497605127741,
+        0.18289928088849042
+       ],
+       "most influential harvest": 2010,
+       "wide90": [
+        -0.11373394731420654,
+        0.2747223733737021
+       ]
+      },
+      "2008 alone": 0.11265557818810334
+     },
+     "4": {
+      "all harvests": {
+       "mean": 0.0661608840779376,
+       "ci90": [
+        -0.09013419472913989,
+        0.22053153383019186
+       ],
+       "p": 0.24073,
+       "positive": 25,
+       "negative": 17,
+       "zero": 0,
+       "sd": 0.5961214220481952,
+       "without one harvest": [
+        0.023181677079855086,
+        0.10898306297586859
+       ],
+       "without two harvests": [
+        -0.007401695861448676,
+        0.13221352061679653
+       ],
+       "most influential harvest": 2021,
+       "wide90": [
+        -0.09013419472913989,
+        0.22053153383019186
+       ]
+      },
+      "harvests ahead, behind, equal, by mean utility": [
+       25,
+       17,
+       0
+      ],
+      "without 2008": {
+       "mean": 0.08798526361915109,
+       "ci90": [
+        -0.06772523818085532,
+        0.24346589672114613
+       ],
+       "p": 0.17668,
+       "positive": 25,
+       "negative": 16,
+       "zero": 0,
+       "sd": 0.5920342139444246,
+       "without one harvest": [
+        0.043812702187556465,
+        0.13276783504676842
+       ],
+       "without two harvests": [
+        0.01269946396538755,
+        0.15407308523470947
+       ],
+       "most influential harvest": 2010,
+       "wide90": [
+        -0.06772523818085532,
+        0.2471080294061495
+       ]
+      },
+      "2008 alone": -0.8202352426612491
+     },
+     "5": {
+      "all harvests": {
+       "mean": 0.02396885905893124,
+       "ci90": [
+        -0.17924431935811927,
+        0.22615823227691903
+       ],
+       "p": 0.42301,
+       "positive": 25,
+       "negative": 17,
+       "zero": 0,
+       "sd": 0.7786102725625457,
+       "without one harvest": [
+        -0.01837507476246754,
+        0.07429266490677722
+       ],
+       "without two harvests": [
+        -0.061721924309173816,
+        0.11855039623280075
+       ],
+       "most influential harvest": 2010,
+       "wide90": [
+        -0.1873283016582286,
+        0.22615823227691903
+       ]
+      },
+      "harvests ahead, behind, equal, by mean utility": [
+       25,
+       17,
+       0
+      ],
+      "without 2008": {
+       "mean": 0.021687440571582794,
+       "ci90": [
+        -0.18779657578013206,
+        0.2314437956768667
+       ],
+       "p": 0.43191,
+       "positive": 24,
+       "negative": 17,
+       "zero": 0,
+       "sd": 0.7953557495466698,
+       "without one harvest": [
+        -0.022171338410330577,
+        0.07368719572705963
+       ],
+       "without two harvests": [
+        -0.06709237325874862,
+        0.11947865860221658
+       ],
+       "most influential harvest": 2010,
+       "wide90": [
+        -0.19821037241930026,
+        0.2314437956768667
+       ]
+      },
+      "2008 alone": 0.11665913498861702
+     }
+    },
+    "shape in parts minus shape with one sale, gamma 4": {
+     "mean": 0.053766124957221884,
+     "ci90": [
+      -0.034741754209184114,
+      0.14206938406471833
+     ],
+     "p": 0.15531,
+     "positive": 26,
+     "negative": 16,
+     "zero": 0,
+     "sd": 0.34078378144124877,
+     "without one harvest": [
+      0.0311904637502939,
+      0.07152313623171984
+     ],
+     "without two harvests": [
+      0.013859573388586566,
+      0.08822693331791559
+     ],
+     "most influential harvest": 1993,
+     "wide90": [
+      -0.034741754209184114,
+      0.144676912920323
+     ]
+    },
+    "shape with one sale, gamma 4": {
+     "mean": -0.10394144614820436,
+     "ci90": [
+      -0.19780444219272011,
+      -0.009669453779852413
+     ],
+     "p": 0.96491,
+     "positive": 10,
+     "negative": 32,
+     "zero": 0,
+     "sd": 0.3640210659347227,
+     "without one harvest": [
+      -0.12415028929251119,
+      -0.07583847890981901
+     ],
+     "without two harvests": [
+      -0.14443551340029281,
+      -0.05502295426470351
+     ],
+     "most influential harvest": 1993,
+     "wide90": [
+      -0.20144030116404782,
+      -0.009669453779852413
+     ]
+    }
+   },
+   "a month before the sale": {
+    "over half at harvest": {
+     "N": {
+      "1": {
+       "all harvests": {
+        "mean": 0.3137905441487729,
+        "ci90": [
+         -0.5829496225932312,
+         1.2096455721402495
+        ],
+        "p": 0.2791,
+        "positive": 23,
+        "negative": 19,
+        "zero": 0,
+        "sd": 3.449304440617297,
+        "without one harvest": [
+         0.09716436443085974,
+         0.516880182470047
+        ],
+        "without two harvests": [
+         -0.12420724091108029,
+         0.633888539093096
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         -0.5829496225932312,
+         1.3051315070722358
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        23,
+        19,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.5174221794917337,
+        "ci90": [
+         -0.339686452617004,
+         1.3713190879059038
+        ],
+        "p": 0.16043,
+        "positive": 22,
+        "negative": 19,
+        "zero": 0,
+        "sd": 3.2469054718353108,
+        "without one harvest": [
+         0.29911574642440303,
+         0.6350950501658541
+        ],
+        "without two harvests": [
+         0.07596535612188514,
+         0.7583308284662931
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         -0.339686452617004,
+         1.5421309030309402
+        ]
+       },
+       "2008 alone": -8.012884627023464
+      },
+      "2": {
+       "all harvests": {
+        "mean": 0.22487303675311543,
+        "ci90": [
+         -0.2878015113196631,
+         0.7367447261159887
+        ],
+        "p": 0.23441,
+        "positive": 26,
+        "negative": 16,
+        "zero": 0,
+        "sd": 1.972265258840769,
+        "without one harvest": [
+         0.09885896488059283,
+         0.3681077107878632
+        ],
+        "without two harvests": [
+         -0.03170057289387571,
+         0.4427987651378018
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         -0.2878015113196631,
+         0.7682675826112031
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        26,
+        16,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.3688261431359157,
+        "ci90": [
+         -0.10002479572617459,
+         0.8365082464065223
+        ],
+        "p": 0.09918,
+        "positive": 26,
+        "negative": 15,
+        "zero": 0,
+        "sd": 1.782285838062688,
+        "without one harvest": [
+         0.24170216900320396,
+         0.44430134854611525
+        ],
+        "without two harvests": [
+         0.10999101766949196,
+         0.5128117729889619
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         -0.10002479572617459,
+         0.9355255374376563
+        ]
+       },
+       "2008 alone": -5.6477485986715426
+      },
+      "3": {
+       "all harvests": {
+        "mean": 0.23072358051363495,
+        "ci90": [
+         -0.024108192106583125,
+         0.48621869325155204
+        ],
+        "p": 0.06786,
+        "positive": 26,
+        "negative": 16,
+        "zero": 0,
+        "sd": 0.9835557111233932,
+        "without one harvest": [
+         0.16321982920430425,
+         0.28108463987478466
+        ],
+        "without two harvests": [
+         0.10922584471746047,
+         0.3337481353489783
+        ],
+        "most influential harvest": 2007,
+        "wide90": [
+         -0.024108192106583125,
+         0.49659251533173254
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        26,
+        16,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.2814145983912172,
+        "ci90": [
+         0.030419098410366698,
+         0.5301253594956745
+        ],
+        "p": 0.03246,
+        "positive": 26,
+        "negative": 15,
+        "zero": 0,
+        "sd": 0.9496283461878559,
+        "without one harvest": [
+         0.21268048580288826,
+         0.3345116186721192
+        ],
+        "without two harvests": [
+         0.15790596664116632,
+         0.3796800053564884
+        ],
+        "most influential harvest": 2007,
+        "wide90": [
+         0.030419098410366698,
+         0.5548236458158172
+        ]
+       },
+       "2008 alone": -1.834079853293502
+      },
+      "4": {
+       "all harvests": {
+        "mean": 0.27134439953528905,
+        "ci90": [
+         0.10825233576000379,
+         0.43488071502579895
+        ],
+        "p": 0.00361,
+        "positive": 34,
+        "negative": 8,
+        "zero": 0,
+        "sd": 0.6254791351100396,
+        "without one harvest": [
+         0.24155186696938058,
+         0.31693035706848816
+        ],
+        "without two harvests": [
+         0.21071359494722802,
+         0.3636059544632181
+        ],
+        "most influential harvest": 2004,
+        "wide90": [
+         0.09792092189846818,
+         0.43488071502579895
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        31,
+        11,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.2562078850183658,
+        "ci90": [
+         0.09046018932274413,
+         0.4226238031142481
+        ],
+        "p": 0.00587,
+        "positive": 33,
+        "negative": 8,
+        "zero": 0,
+        "sd": 0.6306219642975649,
+        "without one harvest": [
+         0.22501121921466746,
+         0.3029001362401159
+        ],
+        "without two harvests": [
+         0.19265119878094106,
+         0.35084831730401317
+        ],
+        "most influential harvest": 2004,
+        "wide90": [
+         0.07893281560604912,
+         0.4226238031142481
+        ]
+       },
+       "2008 alone": 0.8868581722890512
+      },
+      "5": {
+       "all harvests": {
+        "mean": 0.3499577060158939,
+        "ci90": [
+         0.11919691678232279,
+         0.5816741312163569
+        ],
+        "p": 0.00584,
+        "positive": 34,
+        "negative": 8,
+        "zero": 0,
+        "sd": 0.8852091558834331,
+        "without one harvest": [
+         0.2829403393179034,
+         0.40719559667758465
+        ],
+        "without two harvests": [
+         0.23798993652512954,
+         0.44595009743320874
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         0.11919691678232279,
+         0.5856678367144001
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        34,
+        8,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.2822859110873649,
+        "ci90": [
+         0.07267877902793941,
+         0.4911654700116312
+        ],
+        "p": 0.01357,
+        "positive": 33,
+        "negative": 8,
+        "zero": 0,
+        "sd": 0.7943395885675412,
+        "without one harvest": [
+         0.23662187983020164,
+         0.34010145045314577
+        ],
+        "without two harvests": [
+         0.19147393489272288,
+         0.3785349903340264
+        ],
+        "most influential harvest": 2010,
+        "wide90": [
+         0.062152796949355216,
+         0.4911654700116312
+        ]
+       },
+       "2008 alone": 3.097669740633502
+      }
+     },
+     "D": {
+      "1": {
+       "all harvests": {
+        "mean": 0.3164184724725006,
+        "ci90": [
+         -0.6253187519923729,
+         1.2597665846447317
+        ],
+        "p": 0.28891,
+        "positive": 20,
+        "negative": 22,
+        "zero": 0,
+        "sd": 3.6402312890584163,
+        "without one harvest": [
+         0.09086451505106956,
+         0.5248744046652405
+        ],
+        "without two harvests": [
+         -0.14300854604274882,
+         0.6576792808148411
+        ],
+        "most influential harvest": 2007,
+        "wide90": [
+         -0.6253187519923729,
+         1.349042126131404
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        20,
+        22,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.5254362776314183,
+        "ci90": [
+         -0.38215360351973354,
+         1.431931818452001
+        ],
+        "p": 0.16979,
+        "positive": 20,
+        "negative": 21,
+        "zero": 0,
+        "sd": 3.442270659865866,
+        "without one harvest": [
+         0.2981398264315579,
+         0.658951949780441
+        ],
+        "without two harvests": [
+         0.0621443083665025,
+         0.7939693877628147
+        ],
+        "most influential harvest": 2007,
+        "wide90": [
+         -0.38215360351973354,
+         1.5841520761530465
+        ]
+       },
+       "2008 alone": -8.230274747429833
+      },
+      "2": {
+       "all harvests": {
+        "mean": 0.2054473829506105,
+        "ci90": [
+         -0.3569298466231872,
+         0.7685162285423112
+        ],
+        "p": 0.27346,
+        "positive": 25,
+        "negative": 17,
+        "zero": 0,
+        "sd": 2.169787585541584,
+        "without one harvest": [
+         0.06438114652573738,
+         0.36762918193955896
+        ],
+        "without two harvests": [
+         -0.07721231346959431,
+         0.46065132229538086
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         -0.3569298466231872,
+         0.7814305481983336
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        25,
+        17,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.36847375945772287,
+        "ci90": [
+         -0.14413950544226006,
+         0.8803961062183193
+        ],
+        "p": 0.11883,
+        "positive": 25,
+        "negative": 16,
+        "zero": 0,
+        "sd": 1.9451706697013922,
+        "without one harvest": [
+         0.22614745516880067,
+         0.46247418098085147
+        ],
+        "without two harvests": [
+         0.08339772075871989,
+         0.5424933540351258
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         -0.14413950544226006,
+         0.9507862114787737
+        ]
+       },
+       "2008 alone": -6.444006375596278
+      },
+      "3": {
+       "all harvests": {
+        "mean": 0.2168904900438748,
+        "ci90": [
+         -0.08620288121849128,
+         0.5206237498120478
+        ],
+        "p": 0.11839,
+        "positive": 26,
+        "negative": 16,
+        "zero": 0,
+        "sd": 1.1692096816246254,
+        "without one harvest": [
+         0.1415947936451395,
+         0.2946920866950993
+        ],
+        "without two harvests": [
+         0.07271952644047204,
+         0.35540920209816224
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         -0.08620288121849128,
+         0.5230126905719251
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        26,
+        16,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.29523492977079485,
+        "ci90": [
+         0.009461987195571083,
+         0.5791271355248919
+        ],
+        "p": 0.04497,
+        "positive": 26,
+        "negative": 15,
+        "zero": 0,
+        "sd": 1.0821899203359222,
+        "without one harvest": [
+         0.2189167183760951,
+         0.3565210775290939
+        ],
+        "without two harvests": [
+         0.14912064491340418,
+         0.4120964911295268
+        ],
+        "most influential harvest": 2007,
+        "wide90": [
+         0.009461987195571083,
+         0.5989224211112238
+        ]
+       },
+       "2008 alone": -2.972974972656328
+      },
+      "4": {
+       "all harvests": {
+        "mean": 0.2722982713784471,
+        "ci90": [
+         0.0945389461960262,
+         0.4507809802081284
+        ],
+        "p": 0.00622,
+        "positive": 31,
+        "negative": 11,
+        "zero": 0,
+        "sd": 0.6843904851015135,
+        "without one harvest": [
+         0.23322181028392555,
+         0.32411339635330444
+        ],
+        "without two harvests": [
+         0.19300596881169024,
+         0.3542846524281398
+        ],
+        "most influential harvest": 2004,
+        "wide90": [
+         0.0945389461960262,
+         0.4507809802081284
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        30,
+        12,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.2709958692924905,
+        "ci90": [
+         0.08734009524159188,
+         0.4544942528279841
+        ],
+        "p": 0.00793,
+        "positive": 29,
+        "negative": 12,
+        "zero": 0,
+        "sd": 0.6986206921703526,
+        "without one harvest": [
+         0.23057039640507707,
+         0.32451506063062296
+        ],
+        "without two harvests": [
+         0.18891145687412988,
+         0.3557261143139567
+        ],
+        "most influential harvest": 2004,
+        "wide90": [
+         0.08657682357956287,
+         0.4570094414760353
+        ]
+       },
+       "2008 alone": 0.32515567110777965
+      },
+      "5": {
+       "all harvests": {
+        "mean": 0.34827407930067106,
+        "ci90": [
+         0.1205411704866724,
+         0.5775814061149198
+        ],
+        "p": 0.00564,
+        "positive": 31,
+        "negative": 11,
+        "zero": 0,
+        "sd": 0.8765743354691804,
+        "without one harvest": [
+         0.28563960982632264,
+         0.3923465183362071
+        ],
+        "without two harvests": [
+         0.23109863115811366,
+         0.43751531513490816
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         0.1205411704866724,
+         0.5888809374077301
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        31,
+        11,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.2850207449572447,
+        "ci90": [
+         0.07516735014876143,
+         0.4957026215689054
+        ],
+        "p": 0.01298,
+        "positive": 30,
+        "negative": 11,
+        "zero": 0,
+        "sd": 0.7988143921715235,
+        "without one harvest": [
+         0.22970014537419647,
+         0.32933023142192624
+        ],
+        "without two harvests": [
+         0.18042239229147852,
+         0.3743151337101358
+        ],
+        "most influential harvest": 1997,
+        "wide90": [
+         0.07516735014876143,
+         0.5035240703216664
+        ]
+       },
+       "2008 alone": 2.9162873277489565
+      }
+     },
+     "O": {
+      "1": {
+       "all harvests": {
+        "mean": 0.3259384623587773,
+        "ci90": [
+         -0.575948930693629,
+         1.2292278627527156
+        ],
+        "p": 0.27405,
+        "positive": 21,
+        "negative": 21,
+        "zero": 0,
+        "sd": 3.476565753313392,
+        "without one harvest": [
+         0.08432982423824134,
+         0.5134652892632096
+        ],
+        "without two harvests": [
+         -0.1292489237791362,
+         0.6312948064211781
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         -0.575948930693629,
+         1.351243069135958
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        21,
+        21,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.5139511358422724,
+        "ci90": [
+         -0.36099012405614067,
+         1.3849359182800431
+        ],
+        "p": 0.16735,
+        "positive": 21,
+        "negative": 20,
+        "zero": 0,
+        "sd": 3.31589805122994,
+        "without one harvest": [
+         0.26963254743078113,
+         0.6324118624323202
+        ],
+        "without two harvests": [
+         0.05414830050078374,
+         0.7475080149283393
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         -0.36099012405614067,
+         1.5858207879624204
+        ]
+       },
+       "2008 alone": -7.36266144072294
+      },
+      "2": {
+       "all harvests": {
+        "mean": 0.18753954628181296,
+        "ci90": [
+         -0.39864848328737756,
+         0.7702139406934323
+        ],
+        "p": 0.30231,
+        "positive": 26,
+        "negative": 16,
+        "zero": 0,
+        "sd": 2.2550327139949755,
+        "without one harvest": [
+         0.04331760266939504,
+         0.40615451541234476
+        ],
+        "without two harvests": [
+         -0.08461999928310426,
+         0.48059317501178056
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         -0.4401983758563262,
+         0.7702139406934323
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        26,
+        16,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.40741721686894494,
+        "ci90": [
+         -0.06894527630090425,
+         0.8805963345714681
+        ],
+        "p": 0.07997,
+        "positive": 26,
+        "negative": 15,
+        "zero": 0,
+        "sd": 1.8032869878872406,
+        "without one harvest": [
+         0.2628032717571621,
+         0.4829115296066833
+        ],
+        "without two harvests": [
+         0.13524711011374593,
+         0.562213134913809
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         -0.06894527630090425,
+         0.9783414221261796
+        ]
+       },
+       "2008 alone": -8.775674188069992
+      },
+      "3": {
+       "all harvests": {
+        "mean": 0.08754253155001084,
+        "ci90": [
+         -0.4120443984386075,
+         0.577343313847424
+        ],
+        "p": 0.40212,
+        "positive": 25,
+        "negative": 17,
+        "zero": 0,
+        "sd": 1.9373986716055358,
+        "without one harvest": [
+         0.017416569714835628,
+         0.31235704708975265
+        ],
+        "without two harvests": [
+         -0.05478353111384839,
+         0.39676579873299145
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         -0.5887118940144621,
+         0.577343313847424
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        25,
+        17,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.31443194576097533,
+        "ci90": [
+         -0.03347415156447394,
+         0.659162401161214
+        ],
+        "p": 0.06876,
+        "positive": 25,
+        "negative": 16,
+        "zero": 0,
+        "sd": 1.3157832230693811,
+        "without one harvest": [
+         0.24568943493039536,
+         0.4001215950175596
+        ],
+        "without two harvests": [
+         0.1770753845103273,
+         0.4858779964525405
+        ],
+        "most influential harvest": 2004,
+        "wide90": [
+         -0.03347415156447394,
+         0.6639754077228017
+        ]
+       },
+       "2008 alone": -9.129852605579403
+      },
+      "4": {
+       "all harvests": {
+        "mean": 0.20974168649496885,
+        "ci90": [
+         -0.1362935752180184,
+         0.5532755484181938
+        ],
+        "p": 0.15803,
+        "positive": 27,
+        "negative": 15,
+        "zero": 0,
+        "sd": 1.3222716755593664,
+        "without one harvest": [
+         0.1301938068229319,
+         0.3023082177207692
+        ],
+        "without two harvests": [
+         0.05859310863017331,
+         0.38487428850121186
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         -0.14074361105327596,
+         0.5532755484181938
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        27,
+        15,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.30325830459918546,
+        "ci90": [
+         -0.013456911190595272,
+         0.6198920920260024
+        ],
+        "p": 0.0577,
+        "positive": 27,
+        "negative": 14,
+        "zero": 0,
+        "sd": 1.2032285450419165,
+        "without one harvest": [
+         0.223457042606276,
+         0.3864162105969138
+        ],
+        "without two harvests": [
+         0.15180980059073065,
+         0.459137693874666
+        ],
+        "most influential harvest": 2010,
+        "wide90": [
+         -0.013456911190595272,
+         0.6219176132213184
+        ]
+       },
+       "2008 alone": -3.5854860937628463
+      },
+      "5": {
+       "all harvests": {
+        "mean": 0.21999641853141116,
+        "ci90": [
+         -0.18782285138502144,
+         0.6283423799424265
+        ],
+        "p": 0.18534,
+        "positive": 25,
+        "negative": 17,
+        "zero": 0,
+        "sd": 1.5633862999335082,
+        "without one harvest": [
+         0.12425098041512198,
+         0.3124732838602108
+        ],
+        "without two harvests": [
+         0.03449244008112694,
+         0.3914898544074191
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         -0.18782285138502144,
+         0.6283423799424265
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        25,
+        17,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.12338809508580846,
+        "ci90": [
+         -0.2652486136852301,
+         0.5107513021796817
+        ],
+        "p": 0.29914,
+        "positive": 24,
+        "negative": 17,
+        "zero": 0,
+        "sd": 1.473317220904463,
+        "without one harvest": [
+         0.03253835181022955,
+         0.21690899404103847
+        ],
+        "without two harvests": [
+         -0.04595238147825993,
+         0.2971050737648954
+        ],
+        "most influential harvest": 2010,
+        "wide90": [
+         -0.2677941581005953,
+         0.5146917383754405
+        ]
+       },
+       "2008 alone": 4.145559381299268
+      }
+     },
+     "Z": {
+      "1": {
+       "all harvests": {
+        "mean": 0.2903466458574958,
+        "ci90": [
+         -0.609292428668698,
+         1.189382765279274
+        ],
+        "p": 0.29515,
+        "positive": 21,
+        "negative": 21,
+        "zero": 0,
+        "sd": 3.459791814194003,
+        "without one harvest": [
+         0.06845171898796829,
+         0.48996064330687555
+        ],
+        "without two harvests": [
+         -0.14875669717627696,
+         0.605158371283827
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         -0.609292428668698,
+         1.291816013881717
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        21,
+        21,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.4904900637822353,
+        "ci90": [
+         -0.37206473468285384,
+         1.3506863485315195
+        ],
+        "p": 0.17448,
+        "positive": 21,
+        "negative": 20,
+        "zero": 0,
+        "sd": 3.267537581108157,
+        "without one harvest": [
+         0.266692682877623,
+         0.6063137694854802
+        ],
+        "without two harvests": [
+         0.047748337651266834,
+         0.7246136549789151
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         -0.37206473468285384,
+         1.5231736415149588
+        ]
+       },
+       "2008 alone": -7.893827249567076
+      },
+      "2": {
+       "all harvests": {
+        "mean": 0.09177174429620091,
+        "ci90": [
+         -0.5215048752763528,
+         0.7032299678720711
+        ],
+        "p": 0.40445,
+        "positive": 23,
+        "negative": 19,
+        "zero": 0,
+        "sd": 2.3665810182670732,
+        "without one harvest": [
+         -0.05773904036414018,
+         0.3151869758472733
+        ],
+        "without two harvests": [
+         -0.19894963698134505,
+         0.4106955527221231
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         -0.5547022656939471,
+         0.7032299678720711
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        23,
+        19,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.3164897347941905,
+        "ci90": [
+         -0.18989846395143598,
+         0.8204878715209093
+        ],
+        "p": 0.15426,
+        "positive": 23,
+        "negative": 18,
+        "zero": 0,
+        "sd": 1.9247295599642231,
+        "without one harvest": [
+         0.1664904518261115,
+         0.413242927635209
+        ],
+        "without two harvests": [
+         0.025298072161895915,
+         0.49467628936924096
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         -0.18989846395143598,
+         0.9228288359847293
+        ]
+       },
+       "2008 alone": -9.068252749297766
+      },
+      "3": {
+       "all harvests": {
+        "mean": 0.04518955086343261,
+        "ci90": [
+         -0.3798337663166,
+         0.4617069573409092
+        ],
+        "p": 0.43942,
+        "positive": 27,
+        "negative": 15,
+        "zero": 0,
+        "sd": 1.6543210800763393,
+        "without one harvest": [
+         -0.042443665568373735,
+         0.24072952973262923
+        ],
+        "without two harvests": [
+         -0.11061734115593583,
+         0.3191967834144246
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         -0.543407379929843,
+         0.4617069573409092
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        27,
+        15,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.2424481644757842,
+        "ci90": [
+         -0.04834095071818715,
+         0.5314700641421781
+        ],
+        "p": 0.08504,
+        "positive": 28,
+        "negative": 13,
+        "zero": 0,
+        "sd": 1.1023111498061378,
+        "without one harvest": [
+         0.15531935953341405,
+         0.3224747163995537
+        ],
+        "without two harvests": [
+         0.08821938919694015,
+         0.3862549601324515
+        ],
+        "most influential harvest": 2007,
+        "wide90": [
+         -0.04834095071818715,
+         0.5489688865248412
+        ]
+       },
+       "2008 alone": -7.97194958277363
+      },
+      "4": {
+       "all harvests": {
+        "mean": 0.07404521988829733,
+        "ci90": [
+         -0.24465821633693102,
+         0.3851470063904335
+        ],
+        "p": 0.37148,
+        "positive": 31,
+        "negative": 11,
+        "zero": 0,
+        "sd": 1.2426662698168538,
+        "without one harvest": [
+         0.014531802065397557,
+         0.2215795871558201
+        ],
+        "without two harvests": [
+         -0.019120479403756684,
+         0.2785009809992689
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         -0.38934351671552725,
+         0.3851470063904335
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        31,
+        11,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.223263356832315,
+        "ci90": [
+         0.007887826495378558,
+         0.43823558569812565
+        ],
+        "p": 0.0441,
+        "positive": 31,
+        "negative": 10,
+        "zero": 0,
+        "sd": 0.8160596977251057,
+        "without one harvest": [
+         0.16398661709282222,
+         0.2816607214140568
+        ],
+        "without two harvests": [
+         0.1329003101698498,
+         0.33105774382343345
+        ],
+        "most influential harvest": 2007,
+        "wide90": [
+         -0.0003416955230944596,
+         0.43823558569812565
+        ]
+       },
+       "2008 alone": -5.974863838080136
+      },
+      "5": {
+       "all harvests": {
+        "mean": 0.1665358167242567,
+        "ci90": [
+         -0.09102430224554299,
+         0.4234883791894939
+        ],
+        "p": 0.14305,
+        "positive": 29,
+        "negative": 13,
+        "zero": 0,
+        "sd": 0.9916040661845266,
+        "without one harvest": [
+         0.12190758639623697,
+         0.24775485367286093
+        ],
+        "without two harvests": [
+         0.08357155537337821,
+         0.30155575546486935
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         -0.11567084732283023,
+         0.4234883791894939
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        29,
+        13,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.24884850617632706,
+        "ci90": [
+         0.02341203805839739,
+         0.47518874048605775
+        ],
+        "p": 0.03538,
+        "positive": 29,
+        "negative": 12,
+        "zero": 0,
+        "sd": 0.85757381474879,
+        "without one harvest": [
+         0.20488005134085582,
+         0.3030468564229425
+        ],
+        "without two harvests": [
+         0.16738786739128678,
+         0.3410041437246542
+        ],
+        "most influential harvest": 2010,
+        "wide90": [
+         0.016382433663043122,
+         0.47518874048605775
+        ]
+       },
+       "2008 alone": -3.163444698168516
+      }
+     },
+     "S": {
+      "1": {
+       "all harvests": {
+        "mean": 0.2920253707126448,
+        "ci90": [
+         -0.6162832335842909,
+         1.2023632379955376
+        ],
+        "p": 0.29626,
+        "positive": 21,
+        "negative": 21,
+        "zero": 0,
+        "sd": 3.5014870751220903,
+        "without one harvest": [
+         0.04976080248627863,
+         0.48884383647001967
+        ],
+        "without two harvests": [
+         -0.16453420910192856,
+         0.6059822926898644
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         -0.6162832335842909,
+         1.315162567892469
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        21,
+        21,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.48936309002267697,
+        "ci90": [
+         -0.3876174174127777,
+         1.3623229735966398
+        ],
+        "p": 0.17911,
+        "positive": 21,
+        "negative": 20,
+        "zero": 0,
+        "sd": 3.3202665172121217,
+        "without one harvest": [
+         0.2445548507740475,
+         0.607152165896675
+        ],
+        "without two harvests": [
+         0.02853536562867171,
+         0.7215475498717537
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         -0.3876174174127777,
+         1.5558240429471568
+        ]
+       },
+       "2008 alone": -7.777531725339726
+      },
+      "2": {
+       "all harvests": {
+        "mean": 0.07156433720945284,
+        "ci90": [
+         -0.546106135124395,
+         0.6840540685716557
+        ],
+        "p": 0.42754,
+        "positive": 24,
+        "negative": 18,
+        "zero": 0,
+        "sd": 2.3750808397692706,
+        "without one harvest": [
+         -0.06856025516627663,
+         0.3082342582453126
+        ],
+        "without two harvests": [
+         -0.2079504096445059,
+         0.39794294885412446
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         -0.6007450507752314,
+         0.6840540685716557
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        24,
+        18,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.30964619632658674,
+        "ci90": [
+         -0.1838759176009934,
+         0.7997130278984365
+        ],
+        "p": 0.15129,
+        "positive": 24,
+        "negative": 17,
+        "zero": 0,
+        "sd": 1.865126268707428,
+        "without one harvest": [
+         0.1695739551547471,
+         0.40060513071739445
+        ],
+        "without two harvests": [
+         0.030523465694252686,
+         0.4835054139283176
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         -0.1838759176009934,
+         0.9051321226253457
+        ]
+       },
+       "2008 alone": -9.631902425260797
+      },
+      "3": {
+       "all harvests": {
+        "mean": -0.07222929675161313,
+        "ci90": [
+         -0.6253667250507404,
+         0.46992730698643537
+        ],
+        "p": 0.57295,
+        "positive": 26,
+        "negative": 16,
+        "zero": 0,
+        "sd": 2.1515219287203613,
+        "without one harvest": [
+         -0.16796698639826113,
+         0.1777809898361439
+        ],
+        "without two harvests": [
+         -0.25074928960814546,
+         0.26336937749601436
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         -0.8501492101051906,
+         0.46992730698643537
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        26,
+        16,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.1801890583749363,
+        "ci90": [
+         -0.2058175258453069,
+         0.5649676789209235
+        ],
+        "p": 0.22066,
+        "positive": 26,
+        "negative": 15,
+        "zero": 0,
+        "sd": 1.4617845395433946,
+        "without one harvest": [
+         0.08523667840971776,
+         0.26774437187372213
+        ],
+        "without two harvests": [
+         0.004168699954536037,
+         0.3528723431468916
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         -0.21149403148447485,
+         0.5649676789209235
+        ]
+       },
+       "2008 alone": -10.322651046849652
+      },
+      "4": {
+       "all harvests": {
+        "mean": -0.06238609390125688,
+        "ci90": [
+         -0.6545964366579309,
+         0.508647511450383
+        ],
+        "p": 0.54735,
+        "positive": 26,
+        "negative": 16,
+        "zero": 0,
+        "sd": 2.3430391310042267,
+        "without one harvest": [
+         -0.132950082139359,
+         0.23481069631722415
+        ],
+        "without two harvests": [
+         -0.19646310787044569,
+         0.3378895017608133
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         -1.0439179417080193,
+         0.508647511450383
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        26,
+        16,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.2391204432133917,
+        "ci90": [
+         -0.12112644866657067,
+         0.5995148714440921
+        ],
+        "p": 0.13612,
+        "positive": 26,
+        "negative": 15,
+        "zero": 0,
+        "sd": 1.369954617559506,
+        "without one harvest": [
+         0.1737172180971752,
+         0.34297921099901957
+        ],
+        "without two harvests": [
+         0.11610925426697655,
+         0.42421394554042835
+        ],
+        "most influential harvest": 2010,
+        "wide90": [
+         -0.15401432766551415,
+         0.5995148714440921
+        ]
+       },
+       "2008 alone": -12.247454492858978
+      },
+      "5": {
+       "all harvests": {
+        "mean": -0.17503361452018165,
+        "ci90": [
+         -0.8702252374909193,
+         0.5007913585205974
+        ],
+        "p": 0.62527,
+        "positive": 26,
+        "negative": 16,
+        "zero": 0,
+        "sd": 2.733634050390883,
+        "without one harvest": [
+         -0.2699980647438845,
+         0.1617807875089272
+        ],
+        "without two harvests": [
+         -0.3488575337054703,
+         0.2632464541327567
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         -1.2769041738574205,
+         0.5007913585205974
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        26,
+        16,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.16857136085846183,
+        "ci90": [
+         -0.2725018185924905,
+         0.6100192346236984
+        ],
+        "p": 0.26241,
+        "positive": 26,
+        "negative": 15,
+        "zero": 0,
+        "sd": 1.67639153773932,
+        "without one harvest": [
+         0.07888247903885094,
+         0.2711089477044279
+        ],
+        "without two harvests": [
+         0.005977548780547542,
+         0.36547745774885115
+        ],
+        "most influential harvest": 2010,
+        "wide90": [
+         -0.3023802593292615,
+         0.6100192346236984
+        ]
+       },
+       "2008 alone": -13.984424097713644
+      }
+     },
+     "Y": {
+      "1": {
+       "all harvests": {
+        "mean": 0.3016082923793069,
+        "ci90": [
+         -0.5878560802415285,
+         1.1918174818008946
+        ],
+        "p": 0.28557,
+        "positive": 22,
+        "negative": 20,
+        "zero": 0,
+        "sd": 3.422397761586871,
+        "without one harvest": [
+         0.09106132329615331,
+         0.5041806993711169
+        ],
+        "without two harvests": [
+         -0.1296343796082037,
+         0.6188418023372595
+        ],
+        "most influential harvest": 2007,
+        "wide90": [
+         -0.5878560802415285,
+         1.2850304066337757
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        22,
+        20,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.5047208762141587,
+        "ci90": [
+         -0.3423108518731722,
+         1.3505311069369101
+        ],
+        "p": 0.16357,
+        "positive": 22,
+        "negative": 19,
+        "zero": 0,
+        "sd": 3.2186915652711643,
+        "without one harvest": [
+         0.2927418333549493,
+         0.6200123474451168
+        ],
+        "without two harvests": [
+         0.07019568308528921,
+         0.7356176927710513
+        ],
+        "most influential harvest": 2007,
+        "wide90": [
+         -0.3423108518731722,
+         1.519390708717467
+        ]
+       },
+       "2008 alone": -8.003860394284901
+      },
+      "2": {
+       "all harvests": {
+        "mean": 0.08518162844044556,
+        "ci90": [
+         -0.5047054328908266,
+         0.6627349952608538
+        ],
+        "p": 0.41219,
+        "positive": 22,
+        "negative": 20,
+        "zero": 0,
+        "sd": 2.2683622556475855,
+        "without one harvest": [
+         -0.0548459603874203,
+         0.3379908512591564
+        ],
+        "without two harvests": [
+         -0.19024081064797352,
+         0.43455684947038176
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         -0.603588553081186,
+         0.6627349952608538
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        22,
+        20,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.339539854440086,
+        "ci90": [
+         -0.08669217263314279,
+         0.7653616137033413
+        ],
+        "p": 0.098,
+        "positive": 22,
+        "negative": 19,
+        "zero": 0,
+        "sd": 1.6179393137538585,
+        "without one harvest": [
+         0.1998475445052436,
+         0.4374788510922942
+        ],
+        "without two harvests": [
+         0.06524056361798565,
+         0.48945629002838176
+        ],
+        "most influential harvest": 2021,
+        "wide90": [
+         -0.08669217263314279,
+         0.87706126946613
+        ]
+       },
+       "2008 alone": -10.279996507126699
+      },
+      "3": {
+       "all harvests": {
+        "mean": 0.03142743636972239,
+        "ci90": [
+         -0.4227555273774905,
+         0.4526161483969848
+        ],
+        "p": 0.48582,
+        "positive": 32,
+        "negative": 10,
+        "zero": 0,
+        "sd": 1.8657939147443108,
+        "without one harvest": [
+         -0.04048306485991049,
+         0.2947731936281625
+        ],
+        "without two harvests": [
+         -0.1053450886612453,
+         0.35375844544787316
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         -0.9605844053053,
+         0.4526161483969848
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        32,
+        10,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.2973599349414898,
+        "ci90": [
+         0.08853939977871358,
+         0.505227326119648
+        ],
+        "p": 0.00691,
+        "positive": 32,
+        "negative": 9,
+        "zero": 0,
+        "sd": 0.7859734503081423,
+        "without one harvest": [
+         0.22769496474572462,
+         0.3580200514983761
+        ],
+        "without two harvests": [
+         0.16519726360261844,
+         0.3816597837629648
+        ],
+        "most influential harvest": 2007,
+        "wide90": [
+         0.08853939977871358,
+         0.539270005975348
+        ]
+       },
+       "2008 alone": -10.765748611226321
+      },
+      "4": {
+       "all harvests": {
+        "mean": 0.01285269006960935,
+        "ci90": [
+         -0.4285671402478444,
+         0.41904588205586063
+        ],
+        "p": 0.49543,
+        "positive": 30,
+        "negative": 12,
+        "zero": 0,
+        "sd": 1.8410395014679892,
+        "without one harvest": [
+         -0.03103248081016237,
+         0.2762248556938028
+        ],
+        "without two harvests": [
+         -0.07394226331037536,
+         0.3210600864121241
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         -1.0562893244629976,
+         0.41904588205586063
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        30,
+        12,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.27985769874629973,
+        "ci90": [
+         0.09720173496544106,
+         0.46355988556074557
+        ],
+        "p": 0.00713,
+        "positive": 31,
+        "negative": 10,
+        "zero": 0,
+        "sd": 0.6933158777742979,
+        "without one harvest": [
+         0.2419798986187685,
+         0.3237581766187386
+        ],
+        "without two harvests": [
+         0.2051972626646097,
+         0.36520819011097344
+        ],
+        "most influential harvest": 2020,
+        "wide90": [
+         0.08769150846965684,
+         0.46355988556074557
+        ]
+       },
+       "2008 alone": -10.785406100522321
+      },
+      "5": {
+       "all harvests": {
+        "mean": 0.07893711220656743,
+        "ci90": [
+         -0.373843059194443,
+         0.5105183260375972
+        ],
+        "p": 0.42474,
+        "positive": 29,
+        "negative": 13,
+        "zero": 0,
+        "sd": 1.7976597230118336,
+        "without one harvest": [
+         0.01978872205576073,
+         0.31350460857818296
+        ],
+        "without two harvests": [
+         -0.03753933596030875,
+         0.3739725280661136
+        ],
+        "most influential harvest": 2008,
+        "wide90": [
+         -0.702430403487235,
+         0.5105183260375972
+        ]
+       },
+       "harvests ahead, behind, equal, by mean utility": [
+        29,
+        13,
+        0
+       ],
+       "without 2008": {
+        "mean": 0.3175968826376399,
+        "ci90": [
+         0.0625898275593758,
+         0.5720432523302769
+        ],
+        "p": 0.02061,
+        "positive": 30,
+        "negative": 11,
+        "zero": 0,
+        "sd": 0.9630837280544844,
+        "without one harvest": [
+         0.26295752979219744,
+         0.3775768691628537
+        ],
+        "without two harvests": [
+         0.21023427685799442,
+         0.4314343138903213
+        ],
+        "most influential harvest": 2020,
+        "wide90": [
+         0.054994746472962985,
+         0.5720432523302769
+        ]
+       },
+       "2008 alone": -9.53833023902967
+      }
+     }
+    },
+    "one test over gamma 1 to 5": {
+     "N": {
+      "t": [
+       0.5924318240566039,
+       0.7462237118167933,
+       1.5526565022561372,
+       2.796612217961497,
+       2.459571970208222
+      ],
+      "average": 1.6294992452598507,
+      "p, average": 0.00671,
+      "largest": 2.796612217961497,
+      "p, largest": 0.01251
+     },
+     "D": {
+      "t": [
+       0.5659750722789061,
+       0.6187281026133599,
+       1.2238116168597288,
+       2.5912383217629116,
+       2.4831908837742787
+      ],
+      "average": 1.496588799457837,
+      "p, average": 0.01646,
+      "largest": 2.5912383217629116,
+      "p, largest": 0.02048
+     },
+     "O": {
+      "t": [
+       0.6106547021127527,
+       0.5426751260290885,
+       0.2938350047007016,
+       1.0294268173853682,
+       0.900235669207944
+      ],
+      "average": 0.675365463887171,
+      "p, average": 0.14204,
+      "largest": 1.0294268173853682,
+      "p, largest": 0.4436
+     },
+     "Z": {
+      "t": [
+       0.5463094347095969,
+       0.2521617067163193,
+       0.17748807574229633,
+       0.3877467835462733,
+       1.087511485495286
+      ],
+      "average": 0.4902434972419544,
+      "p, average": 0.29511,
+      "largest": 1.087511485495286,
+      "p, largest": 0.31803
+     },
+     "S": {
+      "t": [
+       0.5429255755951471,
+       0.19575915624488238,
+       -0.21695368742731608,
+       -0.1722146619818773,
+       -0.41329462821075846
+      ],
+      "average": -0.01275564915598446,
+      "p, average": 0.50359,
+      "largest": 0.5429255755951471,
+      "p, largest": 0.56788
+     },
+     "Y": {
+      "t": [
+       0.5738145844974274,
+       0.24411521901945696,
+       0.1093084343020253,
+       0.04526256702568463,
+       0.2850495964488358
+      ],
+      "average": 0.25151008025868604,
+      "p, average": 0.45365,
+      "largest": 0.5738145844974274,
+      "p, largest": 0.55506
+     }
+    },
+    "one sale by the size against the whole distribution, O - D": {
+     "1": {
+      "all harvests": {
+       "mean": 0.009519989886276812,
+       "ci90": [
+        -0.12401449828938982,
+        0.1430516685626469
+       ],
+       "p": 0.45219,
+       "positive": 20,
+       "negative": 22,
+       "zero": 0,
+       "sd": 0.5153684989362661,
+       "without one harvest": [
+        -0.01350516585592314,
+        0.03510328756525428
+       ],
+       "without two harvests": [
+        -0.037001765278185106,
+        0.06031573211312424
+       ],
+       "most influential harvest": 2010,
+       "wide90": [
+        -0.12585890321043686,
+        0.1430516685626469
+       ]
+      },
+      "harvests ahead, behind, equal, by mean utility": [
+       20,
+       22,
+       0
+      ],
+      "without 2008": {
+       "mean": -0.011485141789145975,
+       "ci90": [
+        -0.14419671402707168,
+        0.12035610555664877
+       ],
+       "p": 0.55873,
+       "positive": 19,
+       "negative": 22,
+       "zero": 0,
+       "sd": 0.5054993662299746,
+       "without one harvest": [
+        -0.03574358341930123,
+        0.014359948702181158
+       ],
+       "without two harvests": [
+        -0.06051966039059396,
+        0.039788880198494865
+       ],
+       "most influential harvest": 2010,
+       "wide90": [
+        -0.14419671402707168,
+        0.12230505808896219
+       ]
+      },
+      "2008 alone": 0.8676133067068936
+     },
+     "2": {
+      "all harvests": {
+       "mean": -0.017907836668797545,
+       "ci90": [
+        -0.19516207188299958,
+        0.1591447336159818
+       ],
+       "p": 0.56787,
+       "positive": 25,
+       "negative": 17,
+       "zero": 0,
+       "sd": 0.6790863424981842,
+       "without one harvest": [
+        -0.046223708254890215,
+        0.03852533347278579
+       ],
+       "without two harvests": [
+        -0.0687989188774818,
+        0.09542626767745283
+       ],
+       "most influential harvest": 2008,
+       "wide90": [
+        -0.25572798399004365,
+        0.1591447336159818
+       ]
+      },
+      "harvests ahead, behind, equal, by mean utility": [
+       25,
+       17,
+       0
+      ],
+      "without 2008": {
+       "mean": 0.038943457411222134,
+       "ci90": [
+        -0.11472136704461434,
+        0.19143805921777557
+       ],
+       "p": 0.34144,
+       "positive": 25,
+       "negative": 16,
+       "zero": 0,
+       "sd": 0.5814875903285286,
+       "without one harvest": [
+        0.01118023318923772,
+        0.09612727036166085
+       ],
+       "without two harvests": [
+        -0.010587190747767233,
+        0.13781977102019952
+       ],
+       "most influential harvest": 2010,
+       "wide90": [
+        -0.15715935056759223,
+        0.19143805921777557
+       ]
+      },
+      "2008 alone": -2.3316678124737145
+     },
+     "3": {
+      "all harvests": {
+       "mean": -0.129347958493864,
+       "ci90": [
+        -0.44361519535547916,
+        0.17587822667847444
+       ],
+       "p": 0.71874,
+       "positive": 22,
+       "negative": 20,
+       "zero": 0,
+       "sd": 1.2204515310582842,
+       "without one harvest": [
+        -0.16836487520070542,
+        0.017664960394653356
+       ],
+       "without two harvests": [
+        -0.20874036606188837,
+        0.0901522401622384
+       ],
+       "most influential harvest": 2008,
+       "wide90": [
+        -0.6466736498712566,
+        0.17587822667847444
+       ]
+      },
+      "harvests ahead, behind, equal, by mean utility": [
+       22,
+       20,
+       0
+      ],
+      "without 2008": {
+       "mean": 0.01919701599018052,
+       "ci90": [
+        -0.1856571173407598,
+        0.22185281061585238
+       ],
+       "p": 0.44207,
+       "positive": 22,
+       "negative": 19,
+       "zero": 0,
+       "sd": 0.7745468372649112,
+       "without one harvest": [
+        -0.017318780969291236,
+        0.09212811400715226
+       ],
+       "without two harvests": [
+        -0.05505410380371032,
+        0.13193226422747165
+       ],
+       "most influential harvest": 2010,
+       "wide90": [
+        -0.21926729001111583,
+        0.22185281061585238
+       ]
+      },
+      "2008 alone": -6.1568776329230746
+     },
+     "4": {
+      "all harvests": {
+       "mean": -0.0625565848834783,
+       "ci90": [
+        -0.3126658387625468,
+        0.18526091467289119
+       ],
+       "p": 0.65404,
+       "positive": 23,
+       "negative": 19,
+       "zero": 0,
+       "sd": 0.9607908329567811,
+       "without one harvest": [
+        -0.10382258168246919,
+        0.03129915121376921
+       ],
+       "without two harvests": [
+        -0.14298573466811573,
+        0.0850215741655341
+       ],
+       "most influential harvest": 2008,
+       "wide90": [
+        -0.3583103052597385,
+        0.18526091467289119
+       ]
+      },
+      "harvests ahead, behind, equal, by mean utility": [
+       23,
+       19,
+       0
+      ],
+      "without 2008": {
+       "mean": 0.03226243530669498,
+       "ci90": [
+        -0.16753410119697904,
+        0.23131740116589758
+       ],
+       "p": 0.39595,
+       "positive": 23,
+       "negative": 18,
+       "zero": 0,
+       "sd": 0.755894498704032,
+       "without one harvest": [
+        -0.007931997465726337,
+        0.08632754374662624
+       ],
+       "without two harvests": [
+        -0.04557438594162662,
+        0.11760860227414487
+       ],
+       "most influential harvest": 2010,
+       "wide90": [
+        -0.16753410119697904,
+        0.23131740116589758
+       ]
+      },
+      "2008 alone": -3.910641764870626
+     },
+     "5": {
+      "all harvests": {
+       "mean": -0.12827766076925987,
+       "ci90": [
+        -0.33813826443819733,
+        0.0821366607400228
+       ],
+       "p": 0.84664,
+       "positive": 21,
+       "negative": 21,
+       "zero": 0,
+       "sd": 0.8084000456625252,
+       "without one harvest": [
+        -0.16182867291534528,
+        -0.0798732344759963
+       ],
+       "without two harvests": [
+        -0.19660619107698674,
+        -0.03285682105224674
+       ],
+       "most influential harvest": 2010,
+       "wide90": [
+        -0.34272288775164295,
+        0.0821366607400228
+       ]
+      },
+      "harvests ahead, behind, equal, by mean utility": [
+       21,
+       21,
+       0
+      ],
+      "without 2008": {
+       "mean": -0.16163264987143625,
+       "ci90": [
+        -0.3724057255923797,
+        0.04912737570989836
+       ],
+       "p": 0.89817,
+       "positive": 20,
+       "negative": 21,
+       "zero": 0,
+       "sd": 0.7972681556988712,
+       "without one harvest": [
+        -0.1971617935639669,
+        -0.11242123738088779
+       ],
+       "without two harvests": [
+        -0.23144261964174356,
+        -0.06440626391812274
+       ],
+       "most influential harvest": 2010,
+       "wide90": [
+        -0.3790910083676342,
+        0.04912737570989836
+       ]
+      },
+      "2008 alone": 1.229272053550312
+     }
+    },
+    "shape in parts minus shape with one sale, gamma 4": {
+     "mean": 0.07499625265776712,
+     "ci90": [
+      -0.04718740410185163,
+      0.19811304046389744
+     ],
+     "p": 0.17473,
+     "positive": 22,
+     "negative": 20,
+     "zero": 0,
+     "sd": 0.481834297840387,
+     "without one harvest": [
+      0.02029550219143016,
+      0.09392493561458876
+     ],
+     "without two harvests": [
+      0.0053417690901658155,
+      0.11141378091194669
+     ],
+     "most influential harvest": 2008,
+     "wide90": [
+      -0.04718740410185163,
+      0.23772332859811968
+     ]
+    },
+    "shape with one sale, gamma 4": {
+     "mean": -0.07404238081460904,
+     "ci90": [
+      -0.22177045840606943,
+      0.07130848836124845
+     ],
+     "p": 0.76566,
+     "positive": 24,
+     "negative": 18,
+     "zero": 0,
+     "sd": 0.5807431643433651,
+     "without one harvest": [
+      -0.10038654226443985,
+      -0.005618304176944525
+     ],
+     "without two harvests": [
+      -0.1254678857016367,
+      0.018300883767585485
+     ],
+     "most influential harvest": 2008,
+     "wide90": [
+      -0.28386694246173877,
+      0.07130848836124845
+     ]
+    }
+   },
+   "what was special about 2008": {
+    "size of the forecast over the usual size, at harvest for four months ahead": {
+     "1984": 0.9928036193149509,
+     "1985": 0.8794405803941363,
+     "1986": 0.9800651175427391,
+     "1987": 0.9682970139509558,
+     "1988": 1.3183645576518888,
+     "1989": 1.260825952323835,
+     "1990": 0.992235930566652,
+     "1991": 0.9996323990490891,
+     "1992": 0.9166117671259764,
+     "1993": 0.816900436656343,
+     "1994": 0.8609198527904312,
+     "1995": 0.8378440778982558,
+     "1996": 1.230921174943305,
+     "1997": 1.3075123117917324,
+     "1998": 1.1348812168586517,
+     "1999": 1.0160307955549694,
+     "2000": 0.8853090386056688,
+     "2001": 0.7826254836215603,
+     "2002": 0.8091382353619946,
+     "2003": 0.9498099679262902,
+     "2004": 1.0612071007897257,
+     "2005": 1.103125971796934,
+     "2006": 1.0244448883767376,
+     "2007": 1.0635058818412635,
+     "2008": 1.4738783195449887,
+     "2009": 1.4900100260644862,
+     "2010": 1.2629894659616692,
+     "2011": 1.3324762698309194,
+     "2012": 1.0653726585322632,
+     "2013": 0.8647699121635207,
+     "2014": 0.9247575507844351,
+     "2015": 0.8895319946453456,
+     "2016": 0.7857859440963588,
+     "2017": 0.6996527663902822,
+     "2018": 0.637873928025959,
+     "2019": 0.5824858515685636,
+     "2020": 0.6280212073753443,
+     "2021": 0.9680470499786371,
+     "2022": 0.9725737737383576,
+     "2023": 0.835453170982477,
+     "2024": 1.0277547576499004,
+     "2025": 0.8171778232269407
+    },
+    "harvests with the highest ratio": [
+     2009,
+     2008,
+     2011,
+     1988,
+     1997,
+     2010,
+     1989,
+     1996,
+     1998,
+     2005
+    ],
+    "lead over the usual size in the others of these harvests, in the month of the sale": {
+     "harvests": 9,
+     "mean": 0.0974931161086354
+    },
+    "lead over the usual size in the others of these harvests, a month before the sale": {
+     "harvests": 9,
+     "mean": 0.20715467580653493
+    },
+    "wheat, harvest of 2008: average price, harvest month = 100": [
+     100.0,
+     99.17520784394631,
+     88.99717347301444,
+     78.71946726693243,
+     74.58185701885681,
+     75.27365584562779,
+     76.95434992983307,
+     71.11735282201988,
+     72.10544839338282
+    ],
+    "states": 13
+   }
+  }
+ },
  "prospective_2026_status": {
   "ecm|point": {
    "sold": 2,

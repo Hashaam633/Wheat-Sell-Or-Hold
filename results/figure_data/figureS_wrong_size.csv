@@ -1,0 +1,19 @@
+country,size_that_the_farmer_believes_in,cost_percent_of_the_harvest_price,lower_90,upper_90
+United States,0,1.11036,0.25074,2.42797
+United States,0.25,0.970935,0.164367,2.23722
+United States,0.5,0.550955,-0.003163,1.34968
+United States,0.75,0.182725,-0.0764098,0.487835
+United States,1,0,0,0
+United States,1.25,-0.0166288,-0.2232,0.20087
+United States,1.5,0.0632026,-0.284998,0.432241
+United States,2,0.231641,-0.284414,0.801641
+United States,3,0.500111,-0.16202,1.23877
+Pakistan,0,1.27518,-1.23658,3.88841
+Pakistan,0.25,0.711302,-1.12747,2.55594
+Pakistan,0.5,0.061903,-0.926222,1.05615
+Pakistan,0.75,0.0184392,-0.591599,0.635532
+Pakistan,1,0,0,0
+Pakistan,1.25,-0.00545857,-0.414986,0.417639
+Pakistan,1.5,0.156001,-0.425905,0.754307
+Pakistan,2,0.412017,-0.402721,1.24242
+Pakistan,3,0.681893,-0.334943,1.6963
