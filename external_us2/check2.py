@@ -1,6 +1,6 @@
 """
-The two registered steps and the seven other tests computed a second time, by a program that shares no code with second_test.py and the programs it uses. It was written before any price of the new crops
-was opened. It reads the four Quick Stats exports, FEDFUNDS, the rule that panel2.py wrote down (which it checks), the forecasts of the seven models or their stored average, and first_years.csv, and
+The two registered steps, the six other tests, the three comparisons without a test and the harvest of 2008 computed a second time, by a program that shares no code with second_test.py and the programs
+it uses. It was written before any price of the new crops was opened. It reads the four Quick Stats exports, FEDFUNDS, the rule that panel2.py wrote down (which it checks), the forecasts of the seven models or their stored average, and first_years.csv, and
 goes from there to the states that enter, the average forecast, the recalibration factors, the past errors, the usual size of the risk, every sale, the yearly numbers and the two intervals. Every sale value must agree
 with results/second_test_sales.csv.gz and every mean with results/second_test.json. The intervals use other random draws, so their ends may differ by the random error of the draws.
 From settings.py it takes only the names of the data items and the harvest months. Months are whole numbers (12 x year + month - 1).
@@ -233,19 +233,23 @@ def main(folder=None):
     assert set(rows) == set(cells) and len(rows) == len(cells); bad = [(k, col) for col in V for k, v in zip(cells, V[col]) if abs(v - float(rows[k][col])) > 1.5e-8 * 10]; n = sum(map(len, V.values()))
     Y = lambda a, b, tag='', only=None: (lambda i: sure(yearly([cells[j] for j in i], [V[f'V {a}{tag}'][j] for j in i])[0]) - sure(yearly([cells[j] for j in i], [V[f'V {b}{tag}'][j] for j in i])[0]))([j for j, c in enumerate(cells) if only is None or c[0] in only])
     old = {int(r['harvest']): float(r['N - H']) for r in csv.DictReader(open(os.path.join(HERE, 'first_years.csv'), newline=''))}; o = np.array([old[y] for y in yearly(cells, V['V M'])[1]]); x = Y('N', 'H'); s = float((x * o).sum() / (o * o).sum())
-    D = {'step 1, N - H: by the size of the risk, over half at harvest': x, 'step 2, D - N: shape of the distribution': Y('D', 'N'), 'T1': Y('N', 'H', ', a month earlier'), 'T2': Y('Z', 'H'), 'T3': Y('D', 'M'), 'T4': Y('N', 'N x 0.5'), 'T5': Y('O', 'H'), 'N - Y': Y('N', 'Y'), 'T7': x - s * o}
+    D = {'step 1, N - H: by the size of the risk, over half at harvest': x, 'step 2, D - N: shape of the distribution': Y('D', 'N'), 'T1': Y('N', 'H', ', a month earlier'), 'T2': Y('Z', 'H'), 'T3': Y('D', 'M'), 'T4': Y('N', 'N x 0.5'), 'T6': x - s * o, 'N - Y': Y('N', 'Y'), 'O - H': Y('O', 'H'), 'O - D': Y('O', 'D')}
     if {'barley', 'oats'} & set(keep):
-        D['T6'] = Y('N', 'H', '', ('barley', 'oats'))
-    J = json.load(open(os.path.join(res, 'second_test.json')))['registered']; stored = {**{k: J[k] for k in list(D)[:2]}, **{k[:2]: v for k, v in J['other tests'].items()}, 'N - Y': next(v for k, v in J.items() if k.startswith('fixed in advance'))}; out = {}
+        D['T5'] = Y('N', 'H', '', ('barley', 'oats'))
+    J = json.load(open(os.path.join(res, 'second_test.json')))['registered']; stored = {**{k: J[k] for k in list(D)[:2]}, **{k[:2]: v for k, v in J['other tests'].items()}, **{k[:5]: v for k, v in J['fixed in advance, without a test'].items()}}; out = {}
     for k, d in D.items():
         ends, up, down = both(d); w = stored[k]; out[k] = {'mean': float(d.mean()), 'interval': [float(e) for e in ends], 'p above zero': float(up(0.0)), 'same mean': bool(abs(d.mean() - w['mean']) < 1e-6), 'ends differ by': float(max(abs(a - b) for a, b in zip(ends, w['wide90']))), 'half width': float(w['wide90'][1] - w['wide90'][0]) / 2}
         if k.startswith('step 2'):
             out[k]['p within 0.25'] = float(max(up(-0.25), down(0.25)))
     (l1, h1), (l2, h2) = (out[k]['interval'] for k in list(D)[:2]); reading = (1 if l2 > -0.25 and h2 < 0.25 else 2) if l1 > 0 else 4 if h1 < 0 else 3
-    fine = bool(not bad and set(stored) == set(D) and all(v['same mean'] and v['ends differ by'] < 0.06 * v['half width'] + 1e-6 for v in out.values()) and reading == J['reading']['case'])
-    json.dump({'source': crops[keep[0]].source, 'state-seasons': len(cells), 'sales compared': n, 'sales with another value': len(bad), 'examples': [str(b) for b in bad[:5]], 'comparisons': out, 'reading': reading, 'everything agrees': fine}, open(os.path.join(res, 'check2.json'), 'w'), indent=1)
+    at = yearly(cells, V['V M'])[1].index(2008); alone = J['the harvest of 2008']; far = 0.0; signs = True         # the harvest of 2008 on its own: every number and every sign for both times of decision
+    for time, tag in (('in the month of the sale', ''), ('a month before the sale', ', a month earlier')):
+        z = {k: float(Y(k[0], k[-1], tag)[at]) for k in alone[time]['all crops']}; far = max(far, *(abs(v - alone[time]['all crops'][k]) for k, v in z.items())); signs &= alone[time]['sign as expected'] == {k: z[k] > 0 if k == 'N - H' else z[k] < 0 for k in ('N - H', 'O - H', 'Z - H', 'Y - H')}
+        far = max(far, *(abs(float(Y(k[0], k[-1], tag, (c,))[yearly([x for x in cells if x[0] == c], [1.0] * sum(x[0] == c for x in cells))[1].index(2008)]) - v) for c, q in alone[time]['each crop'].items() for k, v in q.items()))
+    fine = bool(not bad and far < 1e-6 and signs and set(stored) == set(D) and all(v['same mean'] and v['ends differ by'] < 0.06 * v['half width'] + 1e-6 for v in out.values()) and reading == J['reading']['case'])
+    json.dump({'source': crops[keep[0]].source, 'state-seasons': len(cells), 'sales compared': n, 'sales with another value': len(bad), 'examples': [str(b) for b in bad[:5]], 'comparisons': out, 'harvest of 2008, largest difference': far, 'harvest of 2008, same signs': bool(signs), 'reading': reading, 'everything agrees': fine}, open(os.path.join(res, 'check2.json'), 'w'), indent=1)
     print(f'{n:,} sale values compared, {len(bad)} differ', bad[:3]); [print(f"  {k}: {v['mean']:+.3f} ({v['interval'][0]:+.3f} to {v['interval'][1]:+.3f}), same mean: {v['same mean']}, ends differ by at most {v['ends differ by']:.4f}") for k, v in out.items()]
-    print('reading: case', reading, '| everything agrees' if fine else '| SOMETHING DIFFERS'); return 0 if fine else 1
+    print(f'  the harvest of 2008: largest difference {far:.1e}, same signs: {bool(signs)}'); print('reading: case', reading, '| everything agrees' if fine else '| SOMETHING DIFFERS'); return 0 if fine else 1
 
 
 if __name__ == '__main__':

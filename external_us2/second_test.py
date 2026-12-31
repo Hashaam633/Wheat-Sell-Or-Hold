@@ -17,8 +17,10 @@ larger upper end of two 90 percent intervals (sign-flip test, studentized bootst
 
   STEP 1  N - H above zero: does a farmer who sells in parts by the size of the risk do better than one who sells half at harvest and knows nothing about it? It compares two strategies.
   STEP 2  read only if step 1 holds. D - N between -0.25 and +0.25: does the shape of the distribution add less than a quarter of a percent?
-  OTHER   seven tests, corrected together (Holm); they cannot change the reading of the two steps
-  N - Y   the size of the risk today against its usual size: fixed in advance and reported with its interval, without a test, because a test of this difference would have almost no power
+  OTHER   six tests, corrected together (Holm); they cannot change the reading of the two steps
+  Fixed in advance and reported with their intervals, without a test, because a test would often fail even if the pattern of the first crops is true (N - Y, O - H) or would invite a claim that this study is not
+  made for (O - D):  N - Y  the size of the risk today against its usual size;  O - H  one sale by the size of the risk, against half at harvest;  O - D  one sale by the size against the whole distribution in parts
+  2008    the harvest of 2008 on its own, next to the signs that we wrote down before any price of these crops was opened (EXPECTED)
 Everything else is described without a test and reported whatever it shows.
 Which harvests enter: a state and year whose ten prices from the month before the harvest month to eight months after it were published, and whose forecasts all exist. If a crop has no state in a
 harvest year, the number of that year is the average over the other crops.
@@ -42,6 +44,11 @@ import value_split as VS  # noqa: E402
 G, MARGIN = settings.GAMMA, settings.SHAPE_MARGIN
 STEPS = {'step 1, N - H: by the size of the risk, over half at harvest': ('N', 'H'), 'step 2, D - N: shape of the distribution': ('D', 'N')}
 CASES = {1: 'both steps hold', 2: 'only step 1 holds', 3: 'step 1 does not hold', 4: 'selling half at harvest did better'}
+FIXED = {'N - Y: the size of today against the usual size': ('N', 'Y'), 'O - H: one sale by the size of the risk, over half at harvest': ('O', 'H'), 'O - D: one sale by the size of the risk, against the whole distribution in parts': ('O', 'D')}
+WORDS = {'N - Y': ('the size of today adds something', 'the size of today costs something', 'the two sizes cannot be told apart'), 'O - H': ('one sale did better than half at harvest', 'half at harvest did better than one sale', 'one sale and half at harvest cannot be told apart'),
+         'O - D': ('one sale did better than the whole distribution', 'one sale did worse than the whole distribution', 'one sale and the whole distribution cannot be told apart')}
+EXPECTED = {'N - H': 1, 'O - H': -1, 'Z - H': -1, 'Y - H': -1}                  # signs in the harvest of 2008, averaged over the crops, as in the first three crops (Section 7 of PROTOCOL.md)
+PAIRS = ('HM', 'DM', 'OM', 'NO', 'OH', 'NY', 'OD', 'ZH', 'YH', 'DH')              # besides the two steps: columns of second_test_years.csv and of first_years.csv
 LINES = {**VS.PARTS, 'the size, one sale, over the median': ('O', 'M'), 'then the share': ('N', 'O'), 'the size, one sale, over half at harvest': ('O', 'H'), 'size of today over the usual size': ('N', 'Y')}
 
 
@@ -129,6 +136,24 @@ def shape_note(shape, m=MARGIN):
     return ('the shape adds something' if L > 0 else 'the shape costs something' if U < 0 else 'direction of the shape open') + (', more than the margin' if far else '')
 
 
+def direction(interval, words):
+    """What a combined interval says about a comparison without a test: above zero, below zero, or neither."""
+    return words[0] if interval[0] > 0 else words[1] if interval[1] < 0 else words[2]
+
+
+def one_harvest(S, V, year=2008):
+    """One harvest on its own: its contribution to the sure amounts, in percent of the harvest price, for all crops and for every crop alone; the signs written down before; and how large the risk in the
+    forecasts was at harvest, four months ahead, next to the usual size (standard deviations, averaged over the states and the crops). No interval and no test."""
+    out = {'harvest': year, 'crops': sorted(S.index[S.index.season == year].group.unique())}
+    for time, W in V.items():
+        d = {f'{a} - {b}': yearly(S, W[a], W[b]) for a, b in ('NH', 'OH', 'ZH', 'YH', 'DH', 'NY', 'NZ', 'HM')}; at = list(S.years).index(year); o = out[time] = {'all crops': {k: float(x[at]) for k, x in d.items()}, 'each crop': {}}
+        o['sign as expected'] = {k: bool(np.sign(o['all crops'][k]) == s) for k, s in EXPECTED.items()}
+        for c in out['crops']:
+            keep = (S.index.group == c).to_numpy(); B = S.some(keep); i = list(B.years).index(year); o['each crop'][c] = {f'{a} - {b}': float(yearly(B, W[a][keep], W[b][keep])[i]) for a, b in ('NH', 'OH', 'ZH', 'YH')}
+    pair = UV.PAIR.index((0, 4)); here = S.index.season == year; mean = lambda x: float(x[here].groupby(S.index.group[here]).mean().mean())
+    today, usual = (mean(pd.Series(z[:, pair, 0])) for z in (VS.spread(S.q['recal']), VS.typical(S, False))); out['size of the risk at harvest, four months ahead'] = {'forecast': today, 'usual size': usual, 'ratio': today / usual}; return out
+
+
 def beyond_first(x, old):
     """What is left of the yearly numbers x after the part that goes with the numbers of the first three crops in the same years: x - b old, with b the slope of a line through zero. If neither set of
     crops has an effect, the signs of whole years can be changed for both sets together, b stays as it is, and the sign-flip test stays exact."""
@@ -147,28 +172,29 @@ def registered(S, old):
     J['reading'] = {'case': c, 'text': CASES[c], 'shape': shape_note(J[k2]['wide90']) if c < 3 else 'not read, because step 1 does not hold'}
     e = J[k2]['p_both']; J['p-values of the two steps'] = {k1: J[k1]['p_both']['above_zero'], k2: max(e['above_minus_margin'], e['below_plus_margin'])}
     x = {'T1 the size of the risk, every decision a month earlier, N - H': yearly(S, L['N'], L['H']), 'T2 the size taken from past errors alone, Z - H': yearly(S, V['Z'], V['H']),
-         'T3 the whole gain over the median, D - M': yearly(S, V['D'], V['M']), 'T4 the right size against half of it': yearly(S, V['N'], V['N x 0.5']), 'T5 one sale by the size of the risk, over half at harvest, O - H': yearly(S, V['O'], V['H'])}
+         'T3 the whole gain over the median, D - M': yearly(S, V['D'], V['M']), 'T4 the right size against half of it': yearly(S, V['N'], V['N x 0.5'])}
     years = {k: S.years for k in x}; two = S.index.group.isin(['barley', 'oats']).to_numpy()
     if two.any():
-        B = S.some(two); W, _ = farmers(B); k = 'T6 the size of the risk, barley and oats alone, N - H'; x[k], years[k] = yearly(B, W['N'], W['H']), B.years
+        B = S.some(two); W, _ = farmers(B); k = 'T5 the size of the risk, barley and oats alone, N - H'; x[k], years[k] = yearly(B, W['N'], W['H']), B.years
     else:
-        J['T6'] = 'not possible: neither barley nor oats entered'
-    k = 'T7 the size of the risk, beyond what goes with the first three crops in the same years'; x[k], slope = beyond_first(d[k1], old['N - H'].reindex(S.years).to_numpy()); years[k] = S.years
+        J['T5'] = 'not possible: neither barley nor oats entered'
+    k = 'T6 the size of the risk, beyond what goes with the first three crops in the same years'; x[k], slope = beyond_first(d[k1], old['N - H'].reindex(S.years).to_numpy()); years[k] = S.years
     O = J['other tests'] = {k: told(v, years[k]) for k, v in x.items()}; p = {k: o['p_both']['above_zero'] for k, o in O.items()}; h = PT.holm(p); J['other tests, p'] = {'p': p, 'p, corrected (Holm)': h, 'holds': {k: bool(v <= 0.05) for k, v in h.items()}}
-    J['reading']['T7'] = 'not read, because step 1 does not hold' if c > 2 else 'T7 holds' if h[k] <= 0.05 else 'T7 does not hold: the confirmation may partly be the same good years seen again'
-    z = J['fixed in advance, without a test: the size of today against the usual size, N - Y'] = told(yearly(S, V['N'], V['Y']), S.years); a, b = z['wide90']
-    J['reading']['N - Y'] = 'the size of today adds something' if a > 0 else 'the size of today costs something' if b < 0 else 'the two sizes cannot be told apart'
-    J['T7, slope and correlation'] = {'slope': slope, 'correlation': float(np.corrcoef(d[k1], old['N - H'].reindex(S.years))[0, 1])}
-    return J, V, L, pd.DataFrame({'harvest': S.years, 'N - H': d[k1], 'D - N': d[k2], **{f'{a} - {b}': yearly(S, V[a], V[b]) for a, b in ('HM', 'DM', 'OM', 'NO', 'OH', 'NY')}})
+    J['reading']['T6'] = 'not read, because step 1 does not hold' if c > 2 else 'T6 holds' if h[k] <= 0.05 else 'T6 does not hold: the confirmation may partly be the same good years seen again'
+    J['fixed in advance, without a test'] = {name: told(yearly(S, V[a], V[b]), S.years) for name, (a, b) in FIXED.items()}; J['reading'] |= {name[:5]: direction(o['wide90'], WORDS[name[:5]]) for name, o in J['fixed in advance, without a test'].items()}
+    J['the harvest of 2008'] = one_harvest(S, {'in the month of the sale': V, 'a month before the sale': L})
+    J['T6, slope and correlation'] = {'slope': slope, 'correlation': float(np.corrcoef(d[k1], old['N - H'].reindex(S.years))[0, 1])}
+    return J, V, L, pd.DataFrame({'harvest': S.years, 'N - H': d[k1], 'D - N': d[k2], **{f'{a} - {b}': yearly(S, V[a], V[b]) for a, b in PAIRS}})
 
 
 # ------------------------------------------------------------------------------------------------ descriptions
 def described(S, Qs, errors, V):
-    line = lambda a, b, g=G, T=S: VS.compare(T, a, b, g, True)['sure']; J = {'split': {}, 'over a sale at harvest': {}, 'habits': {}}
+    line = lambda a, b, g=G, T=S: VS.compare(T, a, b, g, True)['sure']; J = {'split': {}, 'over half at harvest, with and without 2008': {}, 'over a sale at harvest': {}, 'habits': {}}
     for time in ('in the month of the sale', 'a month before the sale'):
-        before = time != 'in the month of the sale'; P = J['split'][time] = {}; O = J['over a sale at harvest'][time] = {}; A = J['habits'][time] = {}
+        before = time != 'in the month of the sale'; P = J['split'][time] = {}; Q = J['over half at harvest, with and without 2008'][time] = {}; O = J['over a sale at harvest'][time] = {}; A = J['habits'][time] = {}
         for g in VS.GAMMAS:
             W, T = farmers(S, g, before); one = np.ones(len(S.r)); P[str(g)] = {lab: line(W[a], W[b], g) for lab, (a, b) in VS.PARTS.items()}; O[str(g)] = {n: line(W[n], one, g) for n in 'MHOYZND'}
+            Q[str(g)] = {f'{a} - {b}': {k: v for k, v in SO.pair(S, W[a], W[b], g, True).items() if k != 'utility'} for a, b in ('NH', 'DH', 'OH', 'ZH', 'YH', 'OD')}
             A[str(g)] = {n: {'sales a season': float((S.w * T[n][1]).sum()), 'share sold in the harvest month, percent': 100 * float((S.w * T[n][2]).sum()), 'months stored': float((S.w * T[n][3]).sum())} for n in 'ZND'}
     late = S.index.season.to_numpy() >= 2005; parts = {'harvests 1984 to 2004': ~late, 'harvests 2005 to 2025': late, **{c: (S.index.group == c).to_numpy() for c in sorted(S.index.group.unique())}}; J['parts of the data'] = {}
     for name, keep in parts.items():
@@ -223,10 +249,13 @@ def show_registered(J):
     print(f"left out: {len(J['left out'])} state-seasons; harvests with fewer crops: {[y for y, n in J['crops in each harvest'].items() if n < len(J['crops'])]}")
     for k in (k1, k2):
         o = R[k]; print(f"{k}: {text(o)} percent of the harvest price; unrounded {o['wide90'][0]:+.4f} to {o['wide90'][1]:+.4f}; sign-flip {o['ci90'][0]:+.3f} to {o['ci90'][1]:+.3f}, bootstrap {o['boot_t90'][0]:+.3f} to {o['boot_t90'][1]:+.3f}; p {R['p-values of the two steps'][k]:.4f}; harvests +/-/0: {o['positive']}/{o['negative']}/{o['zero']}; without one harvest {o['leave_one_out']['min']:+.2f} to {o['leave_one_out']['max']:+.2f}")
-    print(f"READING: case {R['reading']['case']}, {R['reading']['text']}; shape: {R['reading']['shape']}; T7: {R['reading']['T7']}")
+    print(f"READING: case {R['reading']['case']}, {R['reading']['text']}; shape: {R['reading']['shape']}; T6: {R['reading']['T6']}")
     for k, o in R['other tests'].items():
         print(f"  {k}: {text(o)}; p {R['other tests, p']['p'][k]:.4f}, corrected {R['other tests, p']['p, corrected (Holm)'][k]:.4f}")
-    print('  T7:', {k: round(v, 2) for k, v in R['T7, slope and correlation'].items()}); k = next(k for k in R if k.startswith('fixed in advance')); print(f"  {k}: {text(R[k])}; {R['reading']['N - Y']}", flush=True)
+    print('  T6:', {k: round(v, 2) for k, v in R['T6, slope and correlation'].items()}); print('  fixed in advance, without a test:'); [print(f"    {k}: {text(o)}; {R['reading'][k[:5]]}") for k, o in R['fixed in advance, without a test'].items()]
+    Z = R['the harvest of 2008']; print('  the harvest of 2008 on its own, no test:', {k: round(v, 2) for k, v in Z['size of the risk at harvest, four months ahead'].items()})
+    for time in ('in the month of the sale', 'a month before the sale'):
+        print(f'    {time}:', {k: round(v, 2) for k, v in Z[time]['all crops'].items()}, '| sign as expected:', Z[time]['sign as expected'], '| each crop:', {c: {k: round(v, 1) for k, v in o.items()} for c, o in Z[time]['each crop'].items()}, flush=True)
 
 
 def show_described(J):
@@ -234,6 +263,7 @@ def show_described(J):
     for time, P in D['split'].items():
         for g, o in P.items():
             print(f'  {time}, risk aversion {g}: ' + ' | '.join(f'{k} {text(v)}' for k, v in o.items()))
+        print(f'  {time}, over half at harvest, risk aversion 4, all harvests and without 2008:', {k: text(v['sure']) + (', ' + text(v['without 2008']) if 'without 2008' in v else '') for k, v in D['over half at harvest, with and without 2008'][time]['4'].items()})
         print(f'  {time}, over a sale at harvest, risk aversion 4:', {k: text(v) for k, v in D['over a sale at harvest'][time]['4'].items()})
     for name, o in D['parts of the data'].items():
         print(f"  {name} ({o['harvests']} harvests, {o['state-seasons']} state-seasons): " + ' | '.join(f'{k} {text(o[k])}' for k in LINES))

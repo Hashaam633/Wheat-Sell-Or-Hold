@@ -105,6 +105,7 @@ step ../external_us/us_split.py     # the same for the U.S. sales, about 12 minu
 step split_orders.py                # the gain split in both orders; right and wrong sizes of the risk compared directly; the size of today against the usual size (exploratory, v1.34)
 step ../external_us/us_orders.py    # the same for the U.S. sales, about 7 minutes (exploratory, v1.34)
 step orders_extra.py                # these farmers against a sale at harvest, their average revenue, and how lopsided the distributions are (described, v1.34)
+step versions_over_half.py           # every version of the advice against half at harvest at both times of decision, with and without the harvest of 2008; one sale by the size of the risk against the distribution (exploratory, v1.35)
 step placebo_world_price.py        # placebo world prices with scrambled timing (exploratory; about 20 minutes)
 step gap_predictive_test.py        # does the price gap predict price changes? all 16 series (exploratory)
 step world_price_checks.py         # concentration of the world-price gain, placebo ranks, resampled pull coefficients (exploratory, v1.22)

@@ -1,5 +1,5 @@
 """
-Tests of the second U.S. test (external_us2/) on made-up prices: harvest months, the rule for states and crops, the table of readings, the weights, no look-ahead, test T7, and the second program.
+Tests of the second U.S. test (external_us2/) on made-up prices: harvest months, the rule for states and crops, the table of readings, the weights, no look-ahead, test T6, the harvest of 2008 on its own, and the second program.
 The settings of the two U.S. tests cannot be loaded in one process, so pytest starts this file in a process of its own:  python -m pytest -q tests/test_us2.py   (about six minutes)
 """
 import itertools
@@ -76,9 +76,10 @@ if __name__ == '__main__':
     for (L, U), (l, u) in itertools.product(pairs, pairs):
         assert [k for k, f in rows.items() if f(L, U, l, u)] == [T.case((L, U), (l, u))], (L, U, l, u)
     assert [T.case(*x) for x in (((0.1, 0.7), (-0.2, 0.1)), ((0.1, 0.7), (-0.1, 0.3)), ((-0.1, 0.6), (0, 0)), ((-0.7, -0.1), (0, 0)))] == [1, 2, 3, 4]                                                        # the examples of the protocol
+    assert [T.direction(x, 'abc') for x in ((0.1, 0.2), (-0.2, -0.1), (-0.1, 0.1), (0, 0.1), (-0.1, 0))] == list('abccc')      # an end that is exactly 0 does not count
     assert T.shape_note((0.1, 0.3)) == 'the shape adds something' and T.shape_note((0.3, 0.5)).endswith('more than the margin') and T.shape_note((-0.1, 0.1)) == 'direction of the shape open'; done += 1
 
-    # 4. test T7: changing the signs of whole years in both sets of numbers leaves the slope as it is; numbers without a link stay what they are
+    # 4. test T6: changing the signs of whole years in both sets of numbers leaves the slope as it is; numbers without a link stay what they are
     rng = np.random.default_rng(5); x, old = rng.normal(0.4, 1, 42), rng.normal(0.4, 1, 42); s = rng.choice([-1.0, 1.0], 42); z, b0 = T.beyond_first(x, old); z2, b1 = T.beyond_first(s * x, s * old); assert abs(b0 - b1) < 1e-12 and np.allclose(z2, s * z)
     w = x - old * (x @ old) / (old @ old); assert abs(T.beyond_first(w, old)[1]) < 1e-12; done += 1
 
@@ -96,13 +97,15 @@ if __name__ == '__main__':
 
     # 7. the farmers: the parts add up; a size of zero is the median; with a very large size part of the grain still waits
     d = {k: T.yearly(S, V[a_], V[b_]) for k, (a_, b_) in {'total': 'DM', 'half': 'HM', 'size': 'NH', 'shape': 'DN'}.items()}; assert np.allclose(d['total'], d['half'] + d['size'] + d['shape']); assert np.allclose(V['H'], 0.5 + 0.5 * V['M']) and len(S.years) == 42 and all(np.abs(x).max() > 0.01 for x in d.values())
-    c0 = T.VS.contributions(S.annual(T.UV.util(V['D'], 4)), 4); assert abs(c0.mean() - (1 - 3 * float((S.w * T.UV.util(V['D'], 4)).sum())) ** (-1 / 3)) < 1e-12; done += 1
+    c0 = T.VS.contributions(S.annual(T.UV.util(V['D'], 4)), 4); assert abs(c0.mean() - (1 - 3 * float((S.w * T.UV.util(V['D'], 4)).sum())) ** (-1 / 3)) < 1e-12
+    Z = T.one_harvest(S, {'now': V, 'before': L}); i = list(S.years).index(2008); assert Z['crops'] == sorted(C.CROPS) and all(abs(Z['now']['all crops'][f'{a_} - {b_}'] - T.yearly(S, V[a_], V[b_])[i]) < 1e-12 for a_, b_ in ('NH', 'OH', 'ZH', 'YH', 'NY'))
+    assert Z['now']['sign as expected'] == {k: np.sign(Z['now']['all crops'][k]) == s_ for k, s_ in {'N - H': 1, 'O - H': -1, 'Z - H': -1, 'Y - H': -1}.items()} and abs(Z['now']['all crops']['N - H'] - Z['now']['all crops']['N - Y'] - Z['now']['all crops']['Y - H']) < 1e-9 and Z['size of the risk at harvest, four months ahead']['ratio'] > 0; done += 1
 
     # 8. the whole program and the second program agree
     keep = []
     for crop in C.CROPS:
         N = T.UT.Panel(folder, crop); keep.append(artificial(N))
     E = pd.concat(keep); true = T.UT.ensemble, T.UT.load_forecasts; T.UT.load_forecasts, T.UT.ensemble = (lambda o, N: E[E.unique_id.isin(N.states)].reset_index(drop=True)), (lambda F: F)
-    J = quiet(T.main, folder); T.UT.ensemble, T.UT.load_forecasts = true; assert J['state-seasons'] == len(S.r) and set(J['registered']['other tests, p']['p']) == set(J['registered']['other tests']) and len(J['registered']['other tests']) == 7
+    J = quiet(T.main, folder); T.UT.ensemble, T.UT.load_forecasts = true; assert J['state-seasons'] == len(S.r) and set(J['registered']['other tests, p']['p']) == set(J['registered']['other tests']) and len(J['registered']['other tests']) == 6 and len(J['registered']['fixed in advance, without a test']) == 3
     assert J['described']['split']['in the month of the sale']['4']['magnitude']['mean'] == J['registered'][list(T.STEPS)[0]]['mean'] and quiet(check2.main, folder) == 0, open(os.path.join(out, 'check2.json')).read()[:1500]; done += 1
     print(done, 'checks passed')

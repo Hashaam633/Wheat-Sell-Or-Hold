@@ -6,7 +6,7 @@
 
 <img src="docs/readme/result.svg" width="100%" alt="Gain from the full forecast over a single number, in percent of the harvest price. Pakistan: minus 0.36, interval minus 2.48 to plus 1.76. United States: minus 0.01, interval minus 0.35 to plus 0.31. United States, very risk-averse farmer: plus 1.02, interval 0.14 to 2.15.">
 
-Code and data for the paper *When Does Probabilistic Forecasting Pay? Evidence From Grain Sell-or-Hold Decisions in Pakistan and the United States* (draft v1.34, in preparation).
+Code and data for the paper *When Does Probabilistic Forecasting Pay? Evidence From Grain Sell-or-Hold Decisions in Pakistan and the United States* (draft v1.35, in preparation).
 
 ## What we found
 
@@ -53,7 +53,7 @@ python -m pytest -q tests
 
 **Why you can trust the numbers**
 
-- Separate code recomputes the paper's results: 17,107 of 17,107 checks match ([log](docs/checks_v1.34.txt)).
+- Separate code recomputes the paper's results: 18,364 of 18,364 checks match ([log](docs/checks_v1.35.txt)).
 - A leakage test deletes all data after a forecast date and confirms that the forecasts of the models run locally do not change.
 - Every number in the abstract and conclusion is [mapped to the file it comes from](docs/headline_numbers.csv).
 - Earlier mistakes are kept and [explained](docs/REPRODUCIBILITY.md#notes-on-reproducibility), not hidden.
@@ -67,7 +67,7 @@ python -m pytest -q tests
 | [`results/`](results) | Forecasts, scores, decisions and tests |
 | [`figures/`](figures) | Figures of the paper and its supplement |
 | [`external_us/`](external_us) | The registered U.S. test: protocol, log, code and results |
-| [`external_us2/`](external_us2) | The plan and the programs of a second U.S. test, on sorghum, barley, oats and spring wheat. It has not been run |
+| [`external_us2/`](external_us2) | The plan and the programs of a second U.S. test, on sorghum, barley, oats and spring wheat. It has not been run, and no price of these crops has been opened |
 | [`colab/`](colab), [`gpu/`](gpu) | Neural and foundation models, which need a GPU |
 | [`tests/`](tests) | Unit tests |
 | [`docs/`](docs) | [Full reproduction guide](docs/REPRODUCIBILITY.md), analysis specifications and check logs |

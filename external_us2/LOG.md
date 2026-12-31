@@ -17,6 +17,12 @@ Times are Pakistan time (UTC+5). Every line is written when the event happens an
 | First version of the protocol and the programs finished; two files prepared for OSF at 12:37 and not filed | December 28, 2026, 12:32 | authors | commit 2fac83e |
 | Two reviews of draft v1.33 ask for changes to the plan before it is registered. Step 1 becomes a comparison of two strategies in words; the farmers O and Y, both orders of the split and the comparison N - Y are added; T5 is changed. Crops, rules, forecasts, the two steps and the margin stay | December 28, 2026, 12:44 | two reviewers; changes by the authors | docs/analysis_spec_v1.34.md; "Changed before the registration" in the protocol |
 | The changed program run on the three old crops (332 numbers, largest difference 0.00000004) and on the made-up prices (the second program finds the same 8,000 sale values, means and reading); planning calculation repeated; tests passed | December 28, 2026, 12:57 to 13:13 | authors | control.py, check2.py, results/planning.json, tests/test_us2.py |
+| Second version of the protocol and the programs finished (commit a14c5e0); two files prepared for OSF at 13:18 and not filed | December 28, 2026, 13:17 | authors | commit a14c5e0 |
+| Two reviews of draft v1.34 ask for small changes to the plan before it is registered. O - H keeps its interval but has no test any more; O - D is added without a test; the signs that we expect for the harvest of 2008 are written down; the protocol says whose choice the margin is. Crops, rules, forecasts, sales, the two steps and the margin stay | December 31, 2026, 09:00 | two reviewers; changes by the authors | "Changed before the registration" and Section 7 of the protocol |
+| The changed program run on the three old crops: it gives the numbers of the paper (332 numbers, largest difference 0.00000004) and the numbers of 2008 in the protocol | December 31, 2026, 09:11, and with the final program 09:28 | authors | control.py, first_years.csv |
+| The changed program run on the made-up prices of December 28: the second program finds the same 8,000 sale values, means, reading and numbers of 2008 | December 31, 2026, 09:20 | authors | made_up.py, check2.py |
+| Tests of the changed program passed (8 checks) | December 31, 2026, 09:22 | authors | tests/test_us2.py |
+| Third version of the protocol and the programs finished; two files prepared for OSF | December 31, 2026, 09:29 | authors | the commit is named in the registration |
 
 ## Departures from the protocol
 
