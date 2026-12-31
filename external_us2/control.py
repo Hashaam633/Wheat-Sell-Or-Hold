@@ -45,6 +45,7 @@ def main():
     far2 = max(abs(Y.set_index('harvest')[c] - first[c]).max() for c in Y.columns if c != 'harvest')
     print(f'{n} numbers compared with the stored ones: largest difference {far:.1e}; {42 * (Y.shape[1] - 1)} yearly numbers: largest difference {far2:.1e}')
     print('reading of the two steps on the old crops (not a test, the numbers were known):', J['reading'], {k: round(p, 4) for k, p in J['p-values of the two steps'].items()})
+    Z = J['the harvest of 2008']; print('the harvest of 2008 on the old crops:', {k: round(v, 2) for k, v in Z['size of the risk at harvest, four months ahead'].items()}); [print(f'  {t}:', {k: round(v, 2) for k, v in Z[t]['all crops'].items()}, Z[t]['sign as expected'], {c: {k: round(v, 1) for k, v in o.items()} for c, o in Z[t]['each crop'].items()}) for t in ('in the month of the sale', 'a month before the sale')]
     assert far < 1e-6 and far2 < 1e-6; print('the program gives the numbers of the paper')
 
 

@@ -9,6 +9,7 @@ export OPENBLAS_CORETYPE="${OPENBLAS_CORETYPE:-SkylakeX}"            # as in the
 mkdir -p external_us2/results; R=external_us2/results
 cp external_us/data/fedfunds.csv external_us2/data/fedfunds.csv
 echo "started $(date -u +%Y-%m-%dT%H:%M:%SZ), code $(git rev-parse HEAD 2>/dev/null || echo unknown)" >> $R/run_times.txt
+{ python -VV; uname -srm; python -m pip freeze 2>/dev/null || true; } > $R/environment.txt
 sha256sum external_us2/data/nass_prices_received_*.csv external_us2/data/fedfunds.csv | tee $R/input_checksums.txt
 python external_us2/panel2.py
 python external_us2/forecast2.py
