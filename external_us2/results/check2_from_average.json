@@ -1,0 +1,138 @@
+{
+ "source": "stored average of the seven models",
+ "state-seasons": 622,
+ "sales compared": 9952,
+ "sales with another value": 1,
+ "examples": [
+  "(('oats', 'oats_wisconsin', 1986), 'V Z, a month earlier')"
+ ],
+ "comparisons": {
+  "step 1, N - H: by the size of the risk, over half at harvest": {
+   "mean": 0.39030124837917446,
+   "interval": [
+    -0.16988922080024094,
+    0.840039290987645
+   ],
+   "p above zero": 0.1140444297778511,
+   "same mean": true,
+   "ends differ by": 0.0038202551020967146,
+   "half width": 0.5067569960815005
+  },
+  "step 2, D - N: shape of the distribution": {
+   "mean": -0.036130623810424686,
+   "interval": [
+    -0.10780274619130925,
+    0.030892309309513928
+   ],
+   "p above zero": 0.8274708626456868,
+   "same mean": true,
+   "ends differ by": 0.0009961853216734345,
+   "half width": 0.06852750308745256,
+   "p within 0.25": 9.999950000249999e-06
+  },
+  "T1": {
+   "mean": 0.26244462351347986,
+   "interval": [
+    -0.3042978356183763,
+    0.6945038989117003
+   ],
+   "p above zero": 0.20553897230513848,
+   "same mean": true,
+   "ends differ by": 7.794484073642138e-05,
+   "half width": 0.4994167232996445
+  },
+  "T2": {
+   "mean": 0.4349843846217486,
+   "interval": [
+    -0.1281504517558062,
+    0.8663008286655269
+   ],
+   "p above zero": 0.09404952975235124,
+   "same mean": true,
+   "ends differ by": 0.004709030381198576,
+   "half width": 0.49570896500339945
+  },
+  "T3": {
+   "mean": 0.34619846520014314,
+   "interval": [
+    -0.37427700562812166,
+    1.3459005120060115
+   ],
+   "p above zero": 0.24309878450607747,
+   "same mean": true,
+   "ends differ by": 0.004732934136858047,
+   "half width": 0.8563423366588483
+  },
+  "T4": {
+   "mean": 0.23347965833024903,
+   "interval": [
+    -0.3470481483333805,
+    1.3909265989110957
+   ],
+   "p above zero": 0.34849825750871244,
+   "same mean": true,
+   "ends differ by": 0.005073693119046041,
+   "half width": 0.8661045696659216
+  },
+  "T6": {
+   "mean": 0.31477278613250625,
+   "interval": [
+    -0.25083798818643865,
+    0.766061555597787
+   ],
+   "p above zero": 0.16281418592907035,
+   "same mean": true,
+   "ends differ by": 0.0023378957532940725,
+   "half width": 0.5105788466916851
+  },
+  "N - Y": {
+   "mean": 0.3523687525420312,
+   "interval": [
+    0.15362140967550578,
+    0.6107028861955364
+   ],
+   "p above zero": 0.0009649951750241249,
+   "same mean": true,
+   "ends differ by": 0.0014386905096266944,
+   "half width": 0.22899228663429916
+  },
+  "O - H": {
+   "mean": 0.30704939911627416,
+   "interval": [
+    -0.4571977962489918,
+    0.9100640089610132
+   ],
+   "p above zero": 0.2356438217808911,
+   "same mean": true,
+   "ends differ by": 0.004295184276829178,
+   "half width": 0.6849082354018956
+  },
+  "O - D": {
+   "mean": -0.04712122545247561,
+   "interval": [
+    -0.29631355046147684,
+    0.1898937246013338
+   ],
+   "p above zero": 0.6364718176409118,
+   "same mean": true,
+   "ends differ by": 0.005243046240883786,
+   "half width": 0.24672506839384956
+  },
+  "T5": {
+   "mean": 0.49740099818449546,
+   "interval": [
+    -0.7350125118134517,
+    1.3959319802324637
+   ],
+   "p above zero": 0.2260838695806521,
+   "same mean": true,
+   "ends differ by": 0.010785187072431479,
+   "half width": 1.0620762025414077
+  }
+ },
+ "harvest of 2008, largest difference": 0.05890416089081185,
+ "harvest of 2008, same signs": true,
+ "reading": 3,
+ "everything agrees": false,
+ "only the known tie differs": true
+}

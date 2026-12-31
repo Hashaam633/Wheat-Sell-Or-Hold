@@ -1,6 +1,6 @@
 # Second outside test: U.S. sorghum, barley, oats and spring wheat
 
-`PROTOCOL.md` is the plan. It was written, and the code below was finished and tried on made-up prices, before any price of these crops was opened. Status: see `LOG.md`. `run_us2.sh` stops until
+`PROTOCOL.md` is the plan. It was written, and the code below was finished and tried on made-up prices, before any price of these crops was opened. It was registered on December 31, 2026 (https://osf.io/4tmd9) and run once on the same day. **Result: case 3, step 1 does not hold** (`RESULT.md`; every step with its time in `LOG.md`). `run_us2.sh` stops until
 `registration.txt` holds the OSF link. The registered files of the first test (`external_us/`) are used as they are and were not changed.
 
 | File | What it does |
@@ -16,6 +16,9 @@
 | `planning.py` | the planning calculation of Section 8 (no price of the new crops) |
 | `run_us2.sh` | the whole test in order, with checksums of inputs and outputs, the versions of the programs and the times of the run |
 | `LOG.md` | every event with its date and time, and every departure from the protocol |
+| `RESULT.md`, `result_note.py` | the result in the form that the protocol fixes, written by the program from the result files |
+| `check_average.py` | after the run: the second program once more, from the stored average of the seven models, for copies that do not have the forecasts of the single models |
+| `compare.py` | after the run: the first three crops next to the new ones, for a figure and a table of the paper |
 
 **Data.** Four files, one for each crop: at https://quickstats.nass.usda.gov choose Program SURVEY, Sector CROPS, Group FIELD CROPS, the commodity, Category PRICE RECEIVED, the data item in `settings.ITEMS`,
 Geographic Level STATE, all states, the years 1977 to 2026 and Period Type MONTHLY, then "Get Data" and "Spreadsheet". Names: `data/nass_prices_received_sorghum.csv`, `..._barley.csv`, `..._oats.csv`,

@@ -1,0 +1,429 @@
+{
+ "sorghum|ALABAMA": {
+  "harvest_end_month": null,
+  "months": 108,
+  "coverage": 0.1812,
+  "longest_gap": 488,
+  "used": false
+ },
+ "sorghum|ARIZONA": {
+  "harvest_end_month": 12,
+  "months": 76,
+  "coverage": 0.1275,
+  "longest_gap": 495,
+  "used": false
+ },
+ "sorghum|ARKANSAS": {
+  "harvest_end_month": 10,
+  "months": 240,
+  "coverage": 0.4027,
+  "longest_gap": 119,
+  "used": false
+ },
+ "sorghum|CALIFORNIA": {
+  "harvest_end_month": null,
+  "months": 70,
+  "coverage": 0.1174,
+  "longest_gap": 493,
+  "used": false
+ },
+ "sorghum|COLORADO": {
+  "harvest_end_month": 11,
+  "months": 176,
+  "coverage": 0.2953,
+  "longest_gap": 359,
+  "used": false
+ },
+ "sorghum|ILLINOIS": {
+  "harvest_end_month": 11,
+  "months": 179,
+  "coverage": 0.3003,
+  "longest_gap": 237,
+  "used": false
+ },
+ "sorghum|KANSAS": {
+  "harvest_end_month": 11,
+  "months": 596,
+  "coverage": 1.0,
+  "longest_gap": 0,
+  "used": true
+ },
+ "sorghum|LOUISIANA": {
+  "harvest_end_month": 9,
+  "months": 24,
+  "coverage": 0.0403,
+  "longest_gap": 391,
+  "used": false
+ },
+ "sorghum|MISSOURI": {
+  "harvest_end_month": 11,
+  "months": 487,
+  "coverage": 0.8171,
+  "longest_gap": 84,
+  "used": false
+ },
+ "sorghum|NEBRASKA": {
+  "harvest_end_month": 11,
+  "months": 591,
+  "coverage": 0.9916,
+  "longest_gap": 1,
+  "used": true
+ },
+ "sorghum|NEW MEXICO": {
+  "harvest_end_month": 12,
+  "months": 214,
+  "coverage": 0.3591,
+  "longest_gap": 361,
+  "used": false
+ },
+ "sorghum|OKLAHOMA": {
+  "harvest_end_month": 12,
+  "months": 572,
+  "coverage": 0.9597,
+  "longest_gap": 7,
+  "used": false
+ },
+ "sorghum|SOUTH DAKOTA": {
+  "harvest_end_month": 11,
+  "months": 87,
+  "coverage": 0.146,
+  "longest_gap": 396,
+  "used": false
+ },
+ "sorghum|TEXAS": {
+  "harvest_end_month": 12,
+  "months": 589,
+  "coverage": 0.9883,
+  "longest_gap": 3,
+  "used": true
+ },
+ "barley|ARIZONA": {
+  "harvest_end_month": 7,
+  "months": 91,
+  "coverage": 0.1527,
+  "longest_gap": 458,
+  "used": false
+ },
+ "barley|CALIFORNIA": {
+  "harvest_end_month": 8,
+  "months": 311,
+  "coverage": 0.5218,
+  "longest_gap": 58,
+  "used": false
+ },
+ "barley|COLORADO": {
+  "harvest_end_month": 9,
+  "months": 492,
+  "coverage": 0.8255,
+  "longest_gap": 10,
+  "used": false
+ },
+ "barley|IDAHO": {
+  "harvest_end_month": 9,
+  "months": 584,
+  "coverage": 0.9799,
+  "longest_gap": 2,
+  "used": true
+ },
+ "barley|MINNESOTA": {
+  "harvest_end_month": 9,
+  "months": 440,
+  "coverage": 0.7383,
+  "longest_gap": 30,
+  "used": false
+ },
+ "barley|MONTANA": {
+  "harvest_end_month": 9,
+  "months": 591,
+  "coverage": 0.9916,
+  "longest_gap": 2,
+  "used": true
+ },
+ "barley|NORTH DAKOTA": {
+  "harvest_end_month": 9,
+  "months": 589,
+  "coverage": 0.9883,
+  "longest_gap": 2,
+  "used": true
+ },
+ "barley|OKLAHOMA": {
+  "harvest_end_month": null,
+  "months": 53,
+  "coverage": 0.0889,
+  "longest_gap": 543,
+  "used": false
+ },
+ "barley|OREGON": {
+  "harvest_end_month": 9,
+  "months": 439,
+  "coverage": 0.7366,
+  "longest_gap": 126,
+  "used": false
+ },
+ "barley|PENNSYLVANIA": {
+  "harvest_end_month": 8,
+  "months": 53,
+  "coverage": 0.0889,
+  "longest_gap": 543,
+  "used": false
+ },
+ "barley|SOUTH DAKOTA": {
+  "harvest_end_month": 8,
+  "months": 350,
+  "coverage": 0.5872,
+  "longest_gap": 215,
+  "used": false
+ },
+ "barley|UTAH": {
+  "harvest_end_month": 9,
+  "months": 425,
+  "coverage": 0.7131,
+  "longest_gap": 127,
+  "used": false
+ },
+ "barley|WASHINGTON": {
+  "harvest_end_month": 9,
+  "months": 552,
+  "coverage": 0.9262,
+  "longest_gap": 6,
+  "used": false
+ },
+ "barley|WISCONSIN": {
+  "harvest_end_month": 8,
+  "months": 144,
+  "coverage": 0.2416,
+  "longest_gap": 437,
+  "used": false
+ },
+ "barley|WYOMING": {
+  "harvest_end_month": 9,
+  "months": 370,
+  "coverage": 0.6208,
+  "longest_gap": 75,
+  "used": false
+ },
+ "oats|ALABAMA": {
+  "harvest_end_month": 7,
+  "months": 108,
+  "coverage": 0.1812,
+  "longest_gap": 488,
+  "used": false
+ },
+ "oats|ARKANSAS": {
+  "harvest_end_month": 7,
+  "months": 44,
+  "coverage": 0.0738,
+  "longest_gap": 495,
+  "used": false
+ },
+ "oats|CALIFORNIA": {
+  "harvest_end_month": 9,
+  "months": 164,
+  "coverage": 0.2752,
+  "longest_gap": 361,
+  "used": false
+ },
+ "oats|IDAHO": {
+  "harvest_end_month": 9,
+  "months": 101,
+  "coverage": 0.1695,
+  "longest_gap": 495,
+  "used": false
+ },
+ "oats|ILLINOIS": {
+  "harvest_end_month": 8,
+  "months": 347,
+  "coverage": 0.5822,
+  "longest_gap": 58,
+  "used": false
+ },
+ "oats|INDIANA": {
+  "harvest_end_month": 8,
+  "months": 210,
+  "coverage": 0.3523,
+  "longest_gap": 367,
+  "used": false
+ },
+ "oats|IOWA": {
+  "harvest_end_month": 8,
+  "months": 585,
+  "coverage": 0.9815,
+  "longest_gap": 3,
+  "used": true
+ },
+ "oats|KANSAS": {
+  "harvest_end_month": 8,
+  "months": 42,
+  "coverage": 0.0705,
+  "longest_gap": 341,
+  "used": false
+ },
+ "oats|MICHIGAN": {
+  "harvest_end_month": 9,
+  "months": 543,
+  "coverage": 0.9111,
+  "longest_gap": 6,
+  "used": false
+ },
+ "oats|MINNESOTA": {
+  "harvest_end_month": 9,
+  "months": 592,
+  "coverage": 0.9933,
+  "longest_gap": 3,
+  "used": true
+ },
+ "oats|MONTANA": {
+  "harvest_end_month": 9,
+  "months": 343,
+  "coverage": 0.5755,
+  "longest_gap": 87,
+  "used": false
+ },
+ "oats|NEBRASKA": {
+  "harvest_end_month": 8,
+  "months": 503,
+  "coverage": 0.844,
+  "longest_gap": 10,
+  "used": false
+ },
+ "oats|NEW YORK": {
+  "harvest_end_month": 9,
+  "months": 297,
+  "coverage": 0.4983,
+  "longest_gap": 110,
+  "used": false
+ },
+ "oats|NORTH CAROLINA": {
+  "harvest_end_month": 7,
+  "months": 99,
+  "coverage": 0.1661,
+  "longest_gap": 495,
+  "used": false
+ },
+ "oats|NORTH DAKOTA": {
+  "harvest_end_month": 9,
+  "months": 577,
+  "coverage": 0.9681,
+  "longest_gap": 2,
+  "used": true
+ },
+ "oats|OHIO": {
+  "harvest_end_month": 8,
+  "months": 348,
+  "coverage": 0.5839,
+  "longest_gap": 206,
+  "used": false
+ },
+ "oats|OKLAHOMA": {
+  "harvest_end_month": 7,
+  "months": 53,
+  "coverage": 0.0889,
+  "longest_gap": 543,
+  "used": false
+ },
+ "oats|OREGON": {
+  "harvest_end_month": 9,
+  "months": 310,
+  "coverage": 0.5201,
+  "longest_gap": 143,
+  "used": false
+ },
+ "oats|PENNSYLVANIA": {
+  "harvest_end_month": 8,
+  "months": 497,
+  "coverage": 0.8339,
+  "longest_gap": 12,
+  "used": false
+ },
+ "oats|SOUTH DAKOTA": {
+  "harvest_end_month": 8,
+  "months": 593,
+  "coverage": 0.995,
+  "longest_gap": 1,
+  "used": true
+ },
+ "oats|TEXAS": {
+  "harvest_end_month": 7,
+  "months": 187,
+  "coverage": 0.3138,
+  "longest_gap": 206,
+  "used": false
+ },
+ "oats|WISCONSIN": {
+  "harvest_end_month": 8,
+  "months": 596,
+  "coverage": 1.0,
+  "longest_gap": 0,
+  "used": true
+ },
+ "oats|WYOMING": {
+  "harvest_end_month": 9,
+  "months": 206,
+  "coverage": 0.3456,
+  "longest_gap": 390,
+  "used": false
+ },
+ "spring_wheat|COLORADO": {
+  "harvest_end_month": 9,
+  "months": 237,
+  "coverage": 0.3977,
+  "longest_gap": 130,
+  "used": false
+ },
+ "spring_wheat|IDAHO": {
+  "harvest_end_month": 9,
+  "months": 586,
+  "coverage": 0.9832,
+  "longest_gap": 2,
+  "used": true
+ },
+ "spring_wheat|MINNESOTA": {
+  "harvest_end_month": 9,
+  "months": 596,
+  "coverage": 1.0,
+  "longest_gap": 0,
+  "used": true
+ },
+ "spring_wheat|MONTANA": {
+  "harvest_end_month": 9,
+  "months": 593,
+  "coverage": 0.995,
+  "longest_gap": 1,
+  "used": true
+ },
+ "spring_wheat|NORTH DAKOTA": {
+  "harvest_end_month": 9,
+  "months": 596,
+  "coverage": 1.0,
+  "longest_gap": 0,
+  "used": true
+ },
+ "spring_wheat|OREGON": {
+  "harvest_end_month": 9,
+  "months": 288,
+  "coverage": 0.4832,
+  "longest_gap": 222,
+  "used": false
+ },
+ "spring_wheat|SOUTH DAKOTA": {
+  "harvest_end_month": 8,
+  "months": 596,
+  "coverage": 1.0,
+  "longest_gap": 0,
+  "used": true
+ },
+ "spring_wheat|WASHINGTON": {
+  "harvest_end_month": 9,
+  "months": 437,
+  "coverage": 0.7332,
+  "longest_gap": 158,
+  "used": false
+ },
+ "spring_wheat|WYOMING": {
+  "harvest_end_month": null,
+  "months": 107,
+  "coverage": 0.1795,
+  "longest_gap": 390,
+  "used": false
+ }
+}
