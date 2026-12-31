@@ -24,6 +24,7 @@ Times are Pakistan time (UTC+5). Every line is written when the event happens an
 | Tests of the changed program passed (8 checks) | December 31, 2026, 09:22 | authors | tests/test_us2.py |
 | Third version of the protocol and the programs finished; two files prepared for OSF | December 31, 2026, 09:29 | authors | the commit is named in the registration |
 | All five authors say yes to this sentence: "I have not looked at monthly U.S. farm prices of sorghum, barley, oats or spring wheat, and I will not look at them until the test has run." | December 31, 2026, 11:26 (time of the message) | told by M. Hashaam | the plan may be filed |
+| Protocol and programs registered on OSF, before any price of the four crops was downloaded | December 31, 2026, between 11:31 (finished draft on the review page) and 11:32 (link received) | Muhammad Hashaam | https://osf.io/4tmd9, registration.txt with the checksums of both files |
 
 ## Departures from the protocol
 

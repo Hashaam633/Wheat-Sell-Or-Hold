@@ -1,0 +1,4 @@
+https://osf.io/4tmd9
+Filed by Muhammad Hashaam on December 31, 2026, between 11:31 (the finished draft on the review page of OSF) and 11:32 (the link sent to the project) Pakistan time (UTC+5).
+Registered files: OSF_Registration_Second_US_Test_v3.pdf (the protocol, with the checksums of 31 files) and OSF_Second_US_Test_Code_v3.zip.
+SHA-256: PDF 57f056e77cde4c7fc6a8a372ddf5ad1b78902f7371dc6d68a9987f3f8eb87b0b, ZIP 19135f01834f2603f1f290ed98a41e8af0a8cc7960c948f0378562292fcb7a86.
