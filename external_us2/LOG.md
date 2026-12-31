@@ -23,6 +23,7 @@ Times are Pakistan time (UTC+5). Every line is written when the event happens an
 | The changed program run on the made-up prices of December 28: the second program finds the same 8,000 sale values, means, reading and numbers of 2008 | December 31, 2026, 09:20 | authors | made_up.py, check2.py |
 | Tests of the changed program passed (8 checks) | December 31, 2026, 09:22 | authors | tests/test_us2.py |
 | Third version of the protocol and the programs finished; two files prepared for OSF | December 31, 2026, 09:29 | authors | the commit is named in the registration |
+| All five authors say yes to this sentence: "I have not looked at monthly U.S. farm prices of sorghum, barley, oats or spring wheat, and I will not look at them until the test has run." | December 31, 2026, 11:26 (time of the message) | told by M. Hashaam | the plan may be filed |
 
 ## Departures from the protocol
 
