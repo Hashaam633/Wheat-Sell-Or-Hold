@@ -10,6 +10,7 @@ import json
 import os
 import sys
 
+import numpy as np
 import pandas as pd
 
 import settings
@@ -29,12 +30,31 @@ def by_period(res):
     return out
 
 
+def prices(folder, res):
+    """Three descriptions that the text on the result needs: the average price after the harvest of 2008, how much the price of each crop moves in the four months after the harvest, and the harvests in which
+    sales in parts by the size of the risk lost most against half at harvest."""
+    sales = pd.read_csv(os.path.join(res, 'second_test_sales.csv.gz')); old = pd.read_csv(os.path.join(settings.HERE, '..', 'external_us', 'results', 'us_orders_sales.csv.gz')); old = old[['place', 'group', 'season']].drop_duplicates()
+    out, move = {}, {}
+    for S, path in ((old, os.path.join(settings.HERE, '..', 'external_us', 'data', 'us_panel.csv')), (sales, os.path.join(folder or settings.HERE, 'data', 'us_panel.csv'))):
+        P = pd.read_csv(path, dtype={'ym': str}); P['t'] = P.ym.str[:4].astype(int) * 12 + P.ym.str[5:7].astype(int) - 1; price = P.set_index(['unique_id', 't']).y; base = P.groupby('unique_id').base.first()
+        for c, d in S.groupby('group'):
+            x = [[price[u, 12 * y + base[u] - 1 + k] for k in range(9)] for u, y in zip(d.place, d.season)]; x = pd.DataFrame(x, index=pd.MultiIndex.from_arrays([d.place, d.season])); move[c] = float(np.log(x[4] / x[0]).groupby(level=0).std(ddof=1).mean())
+            if 2008 in set(d.season):
+                z = x[x.index.get_level_values(1) == 2008]; out[c] = [round(float(v), 6) for v in 100 * z.div(z[0], axis=0).mean()]
+    Y = pd.read_csv(os.path.join(res, 'second_test_years.csv'), index_col='harvest'); worst = Y['N - H'].nsmallest(5).index; crops = [k for k in Y.columns if k.startswith('N - H ')]
+    plan = json.load(open(os.path.join(settings.HERE, 'results', 'planning.json')))['in the month of the sale']
+    return {'harvest of 2008: average price, harvest month = 100': out, 'standard deviation of the log price change over the four months after the harvest month, mean of the states': move,
+            'state-seasons in which the median’s advice waits beyond the harvest month, percent': {c: 100 * float((d['V M'] != 1).mean()) for c, d in sales.groupby('group')},                       # a sale at harvest has the value 1
+            'harvests with the largest losses of N against H': {str(y): {k[6:] or 'all': float(Y.loc[y, k]) for k in ['N - H'] + crops if pd.notna(Y.loc[y, k])} for y in worst},
+            'planned half of the interval of step 1': {k: v['half of the length of the interval, step 1'] for k, v in plan.items() if k.startswith('4 crops')}, 'planned chance of step 1': {k: v['step 1 holds'] for k, v in plan.items() if k.startswith('4 crops')}}
+
+
 def main(folder=None):
     res = os.path.join(folder or settings.HERE, 'results'); old, new = pd.read_csv(os.path.join(settings.HERE, 'first_years.csv'), index_col='harvest'), pd.read_csv(os.path.join(res, 'second_test_years.csv'), index_col='harvest')
     few = lambda o: {k: o[k] for k in ('mean', 'n', 'ci90', 'boot_t90', 'wide90', 'positive', 'negative', 'zero')}
     one = lambda T, k: few(ST.told(T[k].dropna().to_numpy(), T[k].dropna().index.to_numpy()))
     J = {'pairs': {k: {'meaning': PAIRS[k], 'first three crops': one(old, k), 'new crops': one(new, k)} for k in PAIRS}, 'single crops, N - H': {k[6:]: one(T, k) for T in (old, new) for k in T.columns if k.startswith('N - H ')},
-         'N - Y by period, with the usual size of all earlier harvests': {k: few(o) for k, o in by_period(res).items()}}
+         'N - Y by period, with the usual size of all earlier harvests': {k: few(o) for k, o in by_period(res).items()}, **prices(folder, res)}
     K = json.load(open(os.path.join(res, 'second_test.json')))['registered']; a, b = [v for k, v in K.items() if k.startswith('step')]
     far = max(abs(J['pairs'][k]['new crops'][q][i] - o[q][i]) for k, o in (('N - H', a), ('D - N', b)) for q in ('ci90', 'boot_t90') for i in (0, 1)); assert far < 1e-6, far          # the stored yearly numbers give the registered intervals again
     json.dump(J, open(os.path.join(res, 'compare.json'), 'w'), indent=1); print(f'the registered intervals come out again (largest difference {far:.1e})')
@@ -42,6 +62,8 @@ def main(folder=None):
         print(f"{k}: first {o['first three crops']['mean']:+.2f} ({o['first three crops']['wide90'][0]:+.2f} to {o['first three crops']['wide90'][1]:+.2f}), new {o['new crops']['mean']:+.2f} ({o['new crops']['wide90'][0]:+.2f} to {o['new crops']['wide90'][1]:+.2f})")
     for k, o in J['single crops, N - H'].items():
         print(f"  {k}: {o['mean']:+.2f} ({o['wide90'][0]:+.2f} to {o['wide90'][1]:+.2f}), harvests {o['positive']}/{o['negative']}/{o['zero']}")
+    for k in list(J)[3:]:
+        print(f'  {k}:', json.dumps(J[k])[:900])
     for k, o in J['N - Y by period, with the usual size of all earlier harvests'].items():
         print(f"  N - Y, {k}: {o['mean']:+.2f} ({o['wide90'][0]:+.2f} to {o['wide90'][1]:+.2f})")
 

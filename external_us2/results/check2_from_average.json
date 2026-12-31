@@ -134,5 +134,30 @@
  "harvest of 2008, same signs": true,
  "reading": 3,
  "everything agrees": false,
+ "share of the crop that the farmer N sells in the harvest month, percent": {
+  "all crops": 45.354166666666664,
+  "sorghum": 65.43650793650794,
+  "barley": 50.89430894308943,
+  "oats": 13.912698412698413,
+  "spring_wheat": 51.00396825396825,
+  "1996": {
+   "sorghum": 86.66666666666667,
+   "barley": 33.333333333333336,
+   "oats": 6.0,
+   "spring_wheat": 70.0
+  },
+  "2008": {
+   "sorghum": 70.0,
+   "barley": 43.333333333333336,
+   "oats": 2.0,
+   "spring_wheat": 44.0
+  },
+  "2025": {
+   "sorghum": 65.0,
+   "barley": 73.33333333333333,
+   "oats": 0.0,
+   "spring_wheat": 56.666666666666664
+  }
+ },
  "only the known tie differs": true
 }
