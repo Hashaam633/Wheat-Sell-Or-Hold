@@ -33,6 +33,7 @@ Times are Pakistan time (UTC+5). Every line is written when the event happens an
 | The second program once more, from the stored average (six decimals), which is what the repository holds: one of the 9,952 sale values falls on the other side of a tie (oats in Wisconsin, harvest of 1986, farmer Z with decisions a month earlier). It enters no registered comparison | December 31, 2026, 12:45, and with the final form of the program 12:51 | authors | check_average.py, results/check2_from_average.json |
 | The first three crops put next to the new ones for a figure and a table | December 31, 2026, 12:43, and with the final form of the program 12:53 | authors | compare.py, results/compare.json |
 | The months in which farmer N sold the oats in the three harvests with the largest losses, computed with the functions of check2.py. In the harvest of 2025 (Wisconsin only) 80 percent of the crop was sold three months after the harvest month, at 89 percent of the harvest price, and 20 percent after seven months, at 110 percent; in the month before and in the month after the first sale the price was above that of the harvest month | December 31, 2026, 13:13 | authors | behind one sentence each in Sections 7.4 and S43 of the paper |
+| The result and the remark on the program below added to the page of the registration on OSF as an update; the email of OSF that the update was accepted came at 19:35 | January 2, 2027, 19:35 | M. Hashaam | https://osf.io/4tmd9 |
 
 ## Departures from the protocol
 
