@@ -1209,7 +1209,7 @@ for r in csv.DictReader(open(R + 'docs/headline_numbers.csv', encoding='utf8')):
     for p_ in r['entry'].split(' > '):
         v = v[int(p_)] if isinstance(v, list) else v[p_]
     shown = float(r['printed'].replace('−', '-').replace('+', '')); v = 100 * v if r['entry'].endswith('share_of_net_mean') else v
-    chk(f"v1.24 headline number {r['printed']} ({r['what'][:60]})", round(float(v), len(r['printed'].split('.')[1]) if '.' in r['printed'] else 0), shown, tol=1e-9)
+    chk(f"v1.24 headline number {r['printed']} ({r['what'][:60]})", round(float(len(v) if isinstance(v, dict) else v), len(r['printed'].split('.')[1]) if '.' in r['printed'] else 0), shown, tol=1e-9)      # a list of crops counts
 
 # ---- v1.25: the two co-author computers
 # (a) the 15 new trainings: the paper's program against the second program, run by run
@@ -2295,7 +2295,73 @@ for before in (False, True):
 w_08 = [case33('U.S.', k)[2] for k in keys29 if k[0] == 'wheat' and k[2] == 2008]; chk('v1.35 U.S. wheat, harvest of 2008: states', len(w_08), S35['states'], tol=0.5)
 for i_ in range(9): chk(f'v1.35 U.S. wheat, harvest of 2008: price after {i_} months, harvest month = 100', 100 * mv([x[i_] for x in w_08]), S35['wheat, harvest of 2008: average price, harvest month = 100'][i_], tol=1e-4)
 
-COUNT = (18364, 35)                                               # comparisons, and intervals left out: since v1.34 another number stops run_all.sh, so that a comparison cannot disappear in silence
+# ---- v1.36: the second registered U.S. test (external_us2/PROTOCOL.md, https://osf.io/4tmd9): the two steps, the six other tests, the three comparisons without a test, the harvest of 2008, single crops,
+# periods and the first crops next to the new ones, computed again from the sales that are stored for relative risk aversion 4. The sales themselves were found again from the forecasts and the prices by
+# external_us2/check2.py, a program that was written before the prices were opened
+T36, DIR36 = N['second'], B + '../external_us2/'; J36, D36 = T36['registered'], T36['described']; pick36 = lambda o, s_: next(v for k, v in o.items() if k.startswith(s_)); short36 = lambda o, s_: next(k for k in o if k.startswith(s_))
+with gzip_.open(DIR36 + 'results/second_test_sales.csv.gz', 'rt', newline='') as f_: rows36 = [{**r, 'season': int(r['season'])} for r in csv_.DictReader(f_)]
+with open(DIR36 + 'first_years.csv', newline='') as f_: old36 = {int(r['harvest']): {k: float(v) for k, v in r.items() if k != 'harvest'} for r in csv_.DictReader(f_)}
+CR36, Y36 = sorted({r['group'] for r in rows36}), sorted({r['season'] for r in rows36}); chk('v1.36 second test: state-seasons', len(rows36), T36['state-seasons'], tol=0.5); chk('v1.36 second test: harvests', len(Y36), T36['harvests'], tol=0.5); chk('v1.36 second test: harvests from 1984 to 2025', sum(1984 <= y <= 2025 for y in Y36), 42, tol=0.5)
+for c_ in CR36: chk(f'v1.36 {c_}: states', len({r['place'] for r in rows36 if r['group'] == c_}), T36['crops'][c_]['states'], tol=0.5); chk(f'v1.36 {c_}: state-seasons', sum(r['group'] == c_ for r in rows36), T36['crops'][c_]['state_seasons'], tol=0.5); chk(f'v1.36 {c_}: states that meet the rule', sum(v['used'] for k, v in T36['panel'].items() if k.startswith(c_ + '|')), T36['crops'][c_]['states'], tol=0.5)
+chk('v1.36: state-seasons used and left out are all states times 42 harvests', len(rows36) + len(T36['left out']), 42 * sum(o['states'] for o in T36['crops'].values()), tol=0.5)
+def sure36(w, before=False, keep=None):                                             # yearly contributions to the sure amount of the farmer w: mean utility of the states of a crop, then of the crops
+    cell = defaultdict(lambda: defaultdict(list)); name = f'V {w}' + (', a month earlier' if before else '')
+    for r in rows36:
+        if keep is None or keep(r): cell[r['season']][r['group']].append(u30(float(r[name]), 4))
+    return dict(zip(sorted(cell), money33([mv([mv(v) for v in cell[y].values()]) for y in sorted(cell)], 4)))
+def gap36(a, b2, before=False, keep=None): x, z = sure36(a, before, keep), sure36(b2, before, keep); return {y: x[y] - z[y] for y in x}
+def ends36(name, d, o, plain=False):                                                 # mean, both ends of the combined interval, signs of the harvests, range without one harvest
+    y = list(d.values()); n_ = len(y); chk('v1.36 ' + name, mv(y), o['mean'], tol=1e-4)
+    if any(abs(v) > 1e-9 for v in y):
+        for i_, e in enumerate(quick33(y)): chk(f'v1.36 {name}: end {i_}', e, o['wide90'][i_], tol=0.03 + 0.03 * max(abs(v) for v in o['wide90']))
+    if plain: return
+    one_ = [(sum(y) - v) / (n_ - 1) for v in y]; L_ = o['leave_one_out']
+    for what, mine, theirs in (('harvests above zero', sum(v > 1e-9 for v in y), o['positive']), ('harvests below zero', sum(v < -1e-9 for v in y), o['negative'])): chk(f'v1.36 {name}: {what}', mine, theirs, tol=0.5)
+    for what, mine, theirs in (('lowest', min(one_), L_['min']), ('highest', max(one_), L_['max'])): chk(f'v1.36 {name}: {what} mean without one harvest', mine, theirs, tol=1e-4)
+NEW36 = {'N - H': gap36('N', 'H'), 'D - N': gap36('D', 'N')}; two36 = lambda r: r['group'] in ('barley', 'oats'); s1_, s2_ = pick36(J36, 'step 1'), pick36(J36, 'step 2'); ends36('step 1, N - H', NEW36['N - H'], s1_); ends36('step 2, D - N', NEW36['D - N'], s2_)
+slope36 = sum(NEW36['N - H'][y] * old36[y]['N - H'] for y in Y36) / sum(old36[y]['N - H'] ** 2 for y in Y36); chk('v1.36 T6: slope of the line through zero', slope36, J36['T6, slope and correlation']['slope'], tol=1e-5); chk('v1.36 T6: correlation', st_.correlation([NEW36['N - H'][y] for y in Y36], [old36[y]['N - H'] for y in Y36]), J36['T6, slope and correlation']['correlation'], tol=1e-5)
+for k, d_ in (('T1', gap36('N', 'H', True)), ('T2', gap36('Z', 'H')), ('T3', gap36('D', 'M')), ('T4', gap36('N', 'N x 0.5')), ('T5', gap36('N', 'H', keep=two36)), ('T6', {y: v - slope36 * old36[y]['N - H'] for y, v in NEW36['N - H'].items()})): ends36(k, d_, pick36(J36['other tests'], k))
+for k in ('N - Y', 'O - H', 'O - D'): ends36(k, gap36(*k.split(' - ')), pick36(J36['fixed in advance, without a test'], k))
+a_, b_ = s1_['wide90'], s2_['wide90']; chk('v1.36: the case of the protocol', 4 if a_[1] < 0 else 3 if a_[0] <= 0 else 1 if b_[0] > -0.25 and b_[1] < 0.25 else 2, J36['reading']['case'], tol=0.5)
+p36, run36 = sorted(J36['other tests, p']['p'].items(), key=lambda x: x[1]), 0.0
+for i_, (k, v) in enumerate(p36): run36 = max(run36, min(1.0, (6 - i_) * v)); chk(f'v1.36 {k[:2]}: p corrected for six tests', run36, J36['other tests, p']['p, corrected (Holm)'][k], tol=1e-9); chk(f'v1.36 {k[:2]}: p, larger of the two methods', v, pick36(J36['other tests'], k[:2])['p_both']['above_zero'], tol=1e-9)
+E08 = J36['the harvest of 2008']
+for before in (False, True):
+    for k, s_ in (('N - H', 1), ('O - H', -1), ('Z - H', -1), ('Y - H', -1)):
+        a, b2 = k.split(' - '); v = gap36(a, b2, before)[2008]; o = E08[T33[before]]; chk(f"v1.36 harvest of 2008, {'a month before, ' if before else ''}{k}", v, o['all crops'][k], tol=1e-4); chk(f"v1.36 harvest of 2008, {'a month before, ' if before else ''}{k}: sign as expected", v * s_ > 0, o['sign as expected'][k], tol=0.5)
+        for c_ in CR36: chk(f"v1.36 harvest of 2008, {'a month before, ' if before else ''}{k}, {c_}", gap36(a, b2, before, lambda r: r['group'] == c_)[2008], o['each crop'][c_][k], tol=1e-4)
+PA36 = (('total', 'D', 'M'), ('diversification', 'H', 'M'), ('magnitude', 'N', 'H'), ('shape', 'D', 'N'), ('magnitude from past errors', 'Z', 'H'), ('the size, one sale, over half at harvest', 'O', 'H'), ('size of today over the usual size', 'N', 'Y'))
+for part, keep_ in [(c_, (lambda r, c_=c_: r['group'] == c_)) for c_ in CR36] + [('harvests 1984 to 2004', lambda r: r['season'] < 2005), ('harvests 2005 to 2025', lambda r: r['season'] > 2004)]:
+    for k, a, b2 in PA36: ends36(f'{part}, {k}', gap36(a, b2, keep=keep_), T36['compare']['N - Y by period, with the usual size of all earlier harvests'][part] if b2 == 'Y' and part.startswith('harvests') else D36['parts of the data'][part][k], plain=True)      # in second_test.json the usual size of the later period starts again in 2005 (external_us2/compare.py)
+for before in (False, True):
+    for k, a, b2 in PA36[:5]: ends36(f"{'a month before, ' if before else ''}gamma 4, {k}", gap36(a, b2, before), D36['split'][T33[before]]['4'][k], plain=True)
+    for k in ('N - H', 'D - H', 'O - H', 'Z - H', 'Y - H', 'O - D'): ends36(f"{'a month before, ' if before else ''}gamma 4, {k}, without 2008", gap36(*k.split(' - '), before, lambda r: r['season'] != 2008), D36['over half at harvest, with and without 2008'][T33[before]]['4'][k]['without 2008'], plain=True)
+for k, o in T36['compare']['pairs'].items():
+    d_ = gap36(*k.split(' - ')); ends36(f'{k}, new crops', d_, o['new crops'], plain=True); ends36(f'{k}, first three crops', {y: old36[y][k] for y in Y36}, o['first three crops'], plain=True)
+    n_ = len(CR36); ends36(f'{k}, first and new crops together', {y: (3 * old36[y][k] + n_ * d_[y]) / (3 + n_) for y in Y36}, D36['first and new crops together, every crop with the same weight'][k], plain=True)
+for c_ in CR36: ends36(f'N - H, {c_} in the figure', gap36('N', 'H', keep=lambda r: r['group'] == c_), T36['compare']['single crops, N - H'][c_], plain=True)
+for c_ in ('wheat', 'corn', 'soybeans'): ends36(f'N - H, {c_} in the figure', {y: old36[y][f'N - H {c_}'] for y in Y36}, T36['compare']['single crops, N - H'][c_], plain=True)
+def after36(path, cases):                                                           # crop -> state -> harvest -> prices of the harvest month and the eight months after it, relative to the harvest month
+    price, first, out = {}, {}, defaultdict(lambda: defaultdict(dict))
+    with open(path, newline='') as f_:
+        for r in csv_.DictReader(f_): price[r['unique_id'], int(r['ym'][:4]) * 12 + int(r['ym'][5:7]) - 1] = float(r['y']); first[r['unique_id']] = int(r['base']) - 1
+    for c_, u, y in cases: t = 12 * y + first[u]; out[c_][u][y] = [price[u, t + k] / price[u, t] for k in range(9)]
+    return out
+X36 = {**after36(B + '../external_us/data/us_panel.csv', keys29), **after36(DIR36 + 'data/us_panel.csv', [(r['group'], r['place'], r['season']) for r in rows36])}; Q36 = T36['compare']
+for c_, d_ in X36.items():
+    for k in range(9): chk(f'v1.36 {c_}, harvest of 2008: price after {k} months, harvest month = 100', 100 * mv([o[2008][k] for o in d_.values() if 2008 in o]), Q36['harvest of 2008: average price, harvest month = 100'][c_][k], tol=1e-4)
+    chk(f'v1.36 {c_}: standard deviation of the log price change over four months', mv([st_.stdev(math.log(v[4]) for v in o.values()) for o in d_.values()]), Q36['standard deviation of the log price change over the four months after the harvest month, mean of the states'][c_], tol=1e-6)
+for c_ in CR36: v_ = [r['V M'] for r in rows36 if r['group'] == c_]; chk(f'v1.36 {c_}: state-seasons in which the median waits, percent', 100 * sum(float(x) != 1.0 for x in v_) / len(v_), Q36['state-seasons in which the median’s advice waits beyond the harvest month, percent'][c_], tol=1e-9)
+low36 = sorted(Y36, key=NEW36['N - H'].get)[:5]; chk('v1.36: the five harvests with the largest losses are the same', len({str(y) for y in low36} & set(Q36['harvests with the largest losses of N against H'])), 5, tol=0.5)
+for y in low36:
+    for c_, v in Q36['harvests with the largest losses of N against H'][str(y)].items(): chk(f'v1.36 N - H, harvest of {y}, {c_}', (NEW36['N - H'] if c_ == 'all' else gap36('N', 'H', keep=lambda r: r['group'] == c_))[y], v, tol=1e-4)
+with open(DIR36 + 'results/planning.json') as f_: plan36 = json.load(f_)['in the month of the sale']
+for k, v in Q36['planned half of the interval of step 1'].items(): chk(f'v1.36 planned half of the interval, {k[:26]}', plan36[k]['half of the length of the interval, step 1'], v, tol=1e-9); chk(f'v1.36 planned chance of step 1, {k[:26]}', plan36[k]['step 1 holds'], Q36['planned chance of step 1'][k], tol=1e-9)
+chk('v1.36: sales with another value in the second program', T36['check']['sales with another value'], 0, tol=0.5); chk('v1.36: everything agrees in the second program', T36['check']['everything agrees'], True, tol=0.5); chk('v1.36: sales compared by the second program', T36['check']['sales compared'], 16 * len(rows36), tol=0.5)
+avg36 = json.load(open(DIR36 + 'results/check2_from_average.json')); chk('v1.36: sales that differ if the second program starts from the stored average (one tie)', avg36['sales with another value'], 1, tol=0.5); chk('v1.36: nothing else differs then', avg36['only the known tie differs'], True, tol=0.5)
+share36 = avg36['share of the crop that the farmer N sells in the harvest month, percent']; chk('v1.36: share of the crop that N sells in the harvest month, both programs', share36['all crops'], D36['habits']['in the month of the sale']['4']['N']['share sold in the harvest month, percent'], tol=0.02); chk('v1.36: the same number in the paper', share36['oats'], T36['average']['share of the crop that the farmer N sells in the harvest month, percent']['oats'], tol=1e-9)
+
+COUNT = (18923, 35)                                               # comparisons, and intervals left out: since v1.34 another number stops run_all.sh, so that a comparison cannot disappear in silence
 print('\nALL MATCH' if ok_all and all(ok_all) else '\nSOME MISMATCH', f'({sum(ok_all)}/{len(ok_all)})', f'| intervals left out because they need all 13 harvests: {len(left_out)}')
 if (len(ok_all), len(left_out)) != COUNT:
     print('the number of comparisons is not the expected one:', (len(ok_all), len(left_out)), 'instead of', COUNT); raise SystemExit(1)

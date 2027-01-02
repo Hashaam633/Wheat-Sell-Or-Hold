@@ -1,0 +1,22 @@
+panel,row,crops,mean,lower_90,upper_90
+a,whole distribution over its median (T3),"winter wheat, corn, soybeans",1.06019,0.248727,2.28101
+a,whole distribution over its median (T3),"sorghum, barley, oats, spring wheat",0.346198,-0.371517,1.34117
+a,"Step 1: size of the forecast, in parts, over half at harvest","winter wheat, corn, soybeans",0.394601,0.189516,0.605919
+a,"Step 1: size of the forecast, in parts, over half at harvest","sorghum, barley, oats, spring wheat",0.390301,-0.173709,0.839805
+a,"the same, decisions a month earlier (T1)","winter wheat, corn, soybeans",0.271344,0.0979209,0.434881
+a,"the same, decisions a month earlier (T1)","sorghum, barley, oats, spring wheat",0.262445,-0.304252,0.694582
+a,"size of past errors, in parts, over half at harvest (T2)","winter wheat, corn, soybeans",0.360332,0.125404,0.589985
+a,"size of past errors, in parts, over half at harvest (T2)","sorghum, barley, oats, spring wheat",0.434984,-0.123441,0.867977
+a,"size of the forecast, one sale, over half at harvest","winter wheat, corn, soybeans",0.410586,0.109655,0.73143
+a,"size of the forecast, one sale, over half at harvest","sorghum, barley, oats, spring wheat",0.307049,-0.455457,0.914359
+a,size of today over the usual size,"winter wheat, corn, soybeans",0.0796057,-0.234163,0.62611
+a,size of today over the usual size,"sorghum, barley, oats, spring wheat",0.352369,0.152183,0.610167
+a,Step 2: shape of the distribution,"winter wheat, corn, soybeans",-0.0501753,-0.142292,0.0298098
+a,Step 2: shape of the distribution,"sorghum, barley, oats, spring wheat",-0.0361306,-0.106807,0.0302484
+b,winter wheat,first,0.592837,0.180644,1.09053
+b,corn,first,0.421009,0.0922555,0.731737
+b,soybeans,first,0.164737,-0.113347,0.505532
+b,sorghum,new,0.315849,-0.0595331,0.742955
+b,barley,new,0.591893,0.206703,0.96254
+b,oats,new,0.334155,-2.19527,1.99101
+b,spring wheat,new,0.303224,0.0323909,0.57219

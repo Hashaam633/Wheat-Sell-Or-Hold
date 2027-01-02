@@ -1,0 +1,37 @@
+{
+ "share of months": 0.95,
+ "longest run of missing months": 3,
+ "crops that enter": [
+  "sorghum",
+  "barley",
+  "oats",
+  "spring_wheat"
+ ],
+ "states that meet the rule": {
+  "sorghum": [
+   "KANSAS",
+   "NEBRASKA",
+   "TEXAS"
+  ],
+  "barley": [
+   "IDAHO",
+   "MONTANA",
+   "NORTH DAKOTA"
+  ],
+  "oats": [
+   "IOWA",
+   "MINNESOTA",
+   "NORTH DAKOTA",
+   "SOUTH DAKOTA",
+   "WISCONSIN"
+  ],
+  "spring_wheat": [
+   "IDAHO",
+   "MINNESOTA",
+   "MONTANA",
+   "NORTH DAKOTA",
+   "SOUTH DAKOTA"
+  ]
+ },
+ "the test is run": true
+}

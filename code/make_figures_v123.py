@@ -1,11 +1,12 @@
 """
-The five main-text figures and six supplement figures (the figure of scores and coverage by model, in the supplement since v1.30, comes from make_figures_v3.py).
+The six main-text figures and six supplement figures (the figure of scores and coverage by model, in the supplement since v1.30, comes from make_figures_v3.py).
 Data: results of the scripts named in each part.
   fig1_prices.png              prices, support price and world price; the policy events of 2024-2026 by date
   fig3_value_by_season.png     figure 2: calibration and value (a); the 13 season differences of the two main comparisons (b)
   fig4_sixty_market_seasons.png figure 3: the same 60 market-seasons: sale month and value (rule B) and shortfall below cost (rule SF), three ways of advice
   fig_us_test.png              figure 4: the registered U.S. test by harvest year, and next to the Pakistani estimates (external_us/results)
   fig_value_split.png          figure 5 (new in v1.33, redrawn in v1.34 and v1.35): the gain over the median of the strategies between the median and the distribution; the lead of every version over half at harvest; average revenue and its swing (split_orders.py, us_orders.py, value_split.py, us_split.py, versions_over_half.py)
+  fig_second_test.png          figure 6 (new in v1.36): the second registered U.S. test, on sorghum, barley, oats and spring wheat, next to the first three crops (external_us2/results/second_test.json, compare.json)
   fig_wrong_size.png           supplement since v1.35 (a panel of figure 5 in v1.33 and v1.34): what a wrong size of the risk costs (split_orders.py, us_orders.py)
   fig_risk_aversion.png        supplement since v1.33 (main text v1.30 to v1.32): the value of a description of risk to farmers with different risk aversion (utility_value.py, us_utility.py)
   fig_gains_and_losses.png     supplement since v1.33: how often and how far two ways of advice differ, and where their gains and losses cancel (gross_net.py, us_gross_net.py)
@@ -305,6 +306,27 @@ def figure_wrong_size():
     data('figureS_wrong_size', pd.DataFrame(rows)); fig.subplots_adjust(left=0.082, right=0.99, top=0.92, bottom=0.285); fig.savefig(OUT + 'fig_wrong_size.png'); return fig
 
 
+def figure_second_test():
+    """The second registered U.S. test (external_us2): the comparisons of the first three crops next to those of the new crops, and the lead of sales in parts by the size of the risk over half at harvest in every crop. Risk aversion 4."""
+    J = json.load(open(B + '../external_us2/results/compare.json')); K = json.load(open(B + '../external_us2/results/second_test.json'))['registered']; OLD1 = json.load(open(B + 'versions_over_half.json'))['United States']['a month before the sale']['over half at harvest']['N']['4']['all harvests']; T1 = next(v for k, v in K['other tests'].items() if k.startswith('T1'))
+    P = J['pairs']; pair = lambda k: (P[k]['first three crops'], P[k]['new crops']); rows = [('whole distribution\nover its median (T3)', *pair('D - M')), ('Step 1: size of the forecast,\nin parts, over half at harvest', *pair('N - H')), ('the same, decisions\na month earlier (T1)', OLD1, T1), ('size of past errors, in parts,\nover half at harvest (T2)', *pair('Z - H')), ('size of the forecast, one sale,\nover half at harvest', *pair('O - H')),
+                                                                                             ('size of today over\nthe usual size', *pair('N - Y')), ('Step 2: shape of\nthe distribution', *pair('D - N'))]
+    fig, ax = plt.subplots(1, 2, figsize=(W, 3.45), gridspec_kw={'wspace': 0.42, 'width_ratios': [1.25, 1]}); T = []
+    q = ax[0]; n = len(rows)
+    for i, (label, a, b) in enumerate(rows):
+        y = n - 1 - i
+        for o, dy, col, face, who in ((a, 0.17, C['ink2'], 'white', 'winter wheat, corn, soybeans'), (b, -0.17, C['blue'], C['blue'], 'sorghum, barley, oats, spring wheat')):
+            q.hlines(y + dy, *o['wide90'], color=col, lw=1.2, zorder=2); q.plot(o['mean'], y + dy, 'o', ms=4.4, color=col, mfc=face, mew=1.0, zorder=3, label=who if i == 0 else None); T.append({'panel': 'a', 'row': label.replace('\n', ' '), 'crops': who, 'mean': o['mean'], 'lower_90': o['wide90'][0], 'upper_90': o['wide90'][1]})
+    q.axvspan(-0.25, 0.25, ymin=0.0, ymax=1.02 / n, color=C['light'], alpha=0.55, zorder=0, lw=0); q.axvline(0, color=C['grey'], lw=0.8, zorder=1); q.set_yticks(range(n)); q.set_yticklabels([r[0] for r in rows][::-1], fontsize=7.4, linespacing=0.95); q.set_ylim(-0.52, n - 0.45); q.grid(False, axis='y'); q.set_xlabel('Percent of the harvest price'); title(q, 'a', 'First crops and new crops')
+    q = ax[1]; S = J['single crops, N - H']; order = [('winter wheat', 'wheat'), ('corn', 'corn'), ('soybeans', 'soybeans'), ('sorghum', 'sorghum'), ('barley', 'barley'), ('oats', 'oats'), ('spring wheat', 'spring_wheat')]
+    for i, (label, k) in enumerate(order):
+        y, old = len(order) - 1 - i, k in ('wheat', 'corn', 'soybeans'); o = S[k]; col = C['ink2'] if old else C['blue']; q.hlines(y, *o['wide90'], color=col, lw=1.2, zorder=2); q.plot(o['mean'], y, 'o', ms=4.4, color=col, mfc='white' if old else col, mew=1.0, zorder=3)
+        T.append({'panel': 'b', 'row': label, 'crops': 'first' if old else 'new', 'mean': o['mean'], 'lower_90': o['wide90'][0], 'upper_90': o['wide90'][1]})
+    q.axvline(0, color=C['grey'], lw=0.8, zorder=1); q.set_yticks(range(len(order))); q.set_yticklabels([a for a, _ in order][::-1], fontsize=7.4); q.set_ylim(-0.55, len(order) - 0.45); q.grid(False, axis='y'); q.set_xlabel('Percent of the harvest price'); title(q, 'b', 'Step 1 in single crops')
+    h, l = ax[0].get_legend_handles_labels(); fig.legend(h, l, loc='lower center', ncol=2, fontsize=7.4, frameon=False, bbox_to_anchor=(0.55, -0.012), handletextpad=0.4, columnspacing=2.0)
+    data('figure6_second_test', pd.DataFrame(T)); fig.subplots_adjust(left=0.212, right=0.99, top=0.932, bottom=0.198); fig.savefig(OUT + 'fig_second_test.png'); return fig
+
+
 def figure_risk():
     """What a description of risk is worth to a farmer who is scored by the utility that he decides by, for risk aversion 1 to 5 (a, b), and the worst fifth of the sales (c)."""
     U, K = json.load(open(B + '../external_us/results/us_utility.json')), json.load(open(B + 'utility_value.json')); g = np.arange(1, 6); rows = []
@@ -367,7 +389,7 @@ def figure_same_average():
     data('figureS_gains_and_losses', pd.DataFrame(rows)); fig.subplots_adjust(left=0.275, right=0.985, top=0.93, bottom=0.345); fig.savefig(OUT + 'fig_gains_and_losses.png'); return fig
 
 
-FIGURES = {'fig1_prices': figure1, 'fig3_value_by_season': figure3, 'fig4_sixty_market_seasons': figure4, 'fig5_m5_by_season': figure5, 'fig6_guarantee_value': figure6, 'figs_gap_by_harvest': figure_gap, 'fig_us_test': figure_us, 'fig_value_split': figure_split, 'fig_wrong_size': figure_wrong_size, 'fig_risk_aversion': figure_risk, 'fig_gains_and_losses': figure_same_average}
+FIGURES = {'fig1_prices': figure1, 'fig3_value_by_season': figure3, 'fig4_sixty_market_seasons': figure4, 'fig5_m5_by_season': figure5, 'fig6_guarantee_value': figure6, 'figs_gap_by_harvest': figure_gap, 'fig_us_test': figure_us, 'fig_value_split': figure_split, 'fig_second_test': figure_second_test, 'fig_wrong_size': figure_wrong_size, 'fig_risk_aversion': figure_risk, 'fig_gains_and_losses': figure_same_average}
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); plt.rcParams.update(STYLE)
     for n, f in FIGURES.items():

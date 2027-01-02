@@ -1,0 +1,18 @@
+sorghum 3 states ready
+barley 3 states ready
+oats 5 states ready
+spring_wheat 5 states ready
+9,952 sale values compared, 0 differ []
+  step 1, N - H: by the size of the risk, over half at harvest: +0.390 (-0.170 to +0.840), same mean: True, ends differ by at most 0.0038
+  step 2, D - N: shape of the distribution: -0.036 (-0.108 to +0.031), same mean: True, ends differ by at most 0.0010
+  T1: +0.262 (-0.304 to +0.695), same mean: True, ends differ by at most 0.0001
+  T2: +0.435 (-0.128 to +0.866), same mean: True, ends differ by at most 0.0047
+  T3: +0.346 (-0.374 to +1.346), same mean: True, ends differ by at most 0.0047
+  T4: +0.233 (-0.347 to +1.391), same mean: True, ends differ by at most 0.0051
+  T6: +0.315 (-0.251 to +0.766), same mean: True, ends differ by at most 0.0023
+  N - Y: +0.352 (+0.154 to +0.611), same mean: True, ends differ by at most 0.0014
+  O - H: +0.307 (-0.457 to +0.910), same mean: True, ends differ by at most 0.0043
+  O - D: -0.047 (-0.296 to +0.190), same mean: True, ends differ by at most 0.0052
+  T5: +0.497 (-0.735 to +1.396), same mean: True, ends differ by at most 0.0108
+  the harvest of 2008: largest difference 5.0e-14, same signs: True
+reading: case 3 | everything agrees

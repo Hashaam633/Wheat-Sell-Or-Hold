@@ -703,6 +703,19 @@ def test_every_version_is_set_against_the_same_rival():
         u, w = (S.annual(UV.util(V[x], g))[keep].mean() for x in 'NH'); assert a['without 2008']['mean'] == pytest.approx(100 * float(UV.inverse(u, g) - UV.inverse(w, g)))
 
 
+def test_the_second_us_test_is_read_by_its_protocol():
+    """v1.36: the stored yearly numbers give the means of both steps, the case follows from the unrounded ends of the two intervals, Holm's correction never makes a p-value smaller, and step 2 is not read if step 1 fails."""
+    import csv
+    import json
+    top = os.path.join(os.path.dirname(__file__), '..', 'external_us2', 'results'); J = json.load(open(os.path.join(top, 'second_test.json')))['registered']; Y = list(csv.DictReader(open(os.path.join(top, 'second_test_years.csv'), newline='')))
+    one, two = (next(v for k, v in J.items() if k.startswith(s)) for s in ('step 1', 'step 2')); assert len(Y) == 42 and [int(r['harvest']) for r in Y] == list(range(1984, 2026))
+    for o, k in ((one, 'N - H'), (two, 'D - N')):
+        x = np.array([float(r[k]) for r in Y]); assert x.mean() == pytest.approx(o['mean'], abs=1e-8) and (int((x > 0).sum()), int((x < 0).sum())) == (o['positive'], o['negative'])
+        assert o['wide90'] == [min(o['ci90'][0], o['boot_t90'][0]), max(o['ci90'][1], o['boot_t90'][1])]
+    (l1, u1), (l2, u2) = one['wide90'], two['wide90']; case = 4 if u1 < 0 else 3 if l1 <= 0 else 1 if l2 > -0.25 and u2 < 0.25 else 2; assert J['reading']['case'] == case
+    assert case < 3 or 'not read' in J['reading']['shape']; p = J['other tests, p']; h = p['p, corrected (Holm)']; assert len(h) == 6 and all(h[k] >= v and p['holds'][k] == (h[k] <= 0.05) for k, v in p['p'].items())
+
+
 def test_a_missing_file_of_the_us_test_is_an_error():
     sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'external_us'))
     import check_trail as CT

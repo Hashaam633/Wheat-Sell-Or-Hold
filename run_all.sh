@@ -106,6 +106,8 @@ step split_orders.py                # the gain split in both orders; right and w
 step ../external_us/us_orders.py    # the same for the U.S. sales, about 7 minutes (exploratory, v1.34)
 step orders_extra.py                # these farmers against a sale at harvest, their average revenue, and how lopsided the distributions are (described, v1.34)
 step versions_over_half.py           # every version of the advice against half at harvest at both times of decision, with and without the harvest of 2008; one sale by the size of the risk against the distribution (exploratory, v1.35)
+step ../external_us2/check_average.py  # the second program for the second U.S. test, from the stored average forecast to every sale, both steps and the other comparisons, about 1 minute (v1.36; the test itself: external_us2/run_us2.sh)
+step ../external_us2/compare.py   # the first three crops next to the new ones, for a figure and a table (described, v1.36)
 step placebo_world_price.py        # placebo world prices with scrambled timing (exploratory; about 20 minutes)
 step gap_predictive_test.py        # does the price gap predict price changes? all 16 series (exploratory)
 step world_price_checks.py         # concentration of the world-price gain, placebo ranks, resampled pull coefficients (exploratory, v1.22)
@@ -124,7 +126,7 @@ step cash_credit_farmgate.py       # cash needs with or without credit; farm-gat
 step prospective_2026.py evaluate  # scores the registered 2026/2027 forecasts once new prices are in the panel (pending until then)
 step prospective_2027.py evaluate  # second addendum: the trade-aware M5's 2027 forecasts and the 2027 season (pending until then)
 step make_figures_v3.py            # figures/fig2-fig9 (in the supplement or older)
-step make_figures_v123.py          # the five figures of the main text and five of the supplement
+step make_figures_v123.py          # the six figures of the main text and six of the supplement
 step headline_numbers.py           # docs/headline_numbers.csv: file and entry behind every number of the abstract and the conclusion (v1.24)
 step make_paper_numbers.py         # results/paper_numbers.json (every number in the paper)
 step verify_numbers.py             # independent recomputation of key numbers
