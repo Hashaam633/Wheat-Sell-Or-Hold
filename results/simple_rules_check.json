@@ -1,0 +1,88 @@
+{
+ "sales compared": 26895,
+ "sales in another month": 0,
+ "largest difference in value": 5.049487494801497e-09,
+ "largest difference in an average": 1.4210854715202004e-14,
+ "combined 90 percent intervals with other random draws": {
+  "first three crops, D shared - A, below": {
+   "here": [
+    -0.0001360940102979047,
+    0.4023958474115539
+   ],
+   "stored": [
+    0.0,
+    0.4023958474115539
+   ]
+  },
+  "first three crops, D shared - A, revenue": {
+   "here": [
+    -0.10823623648826874,
+    4.713378748729107
+   ],
+   "stored": [
+    -0.0971002113792809,
+    4.667389223673742
+   ]
+  },
+  "first three crops, D own - B, below": {
+   "here": [
+    0.22981986915697927,
+    4.963788228534158
+   ],
+   "stored": [
+    0.23391812865497078,
+    4.963788228534157
+   ]
+  },
+  "first three crops, D own - B, revenue": {
+   "here": [
+    0.321464854754824,
+    5.189666892996536
+   ],
+   "stored": [
+    0.3105028795958591,
+    5.194921230179543
+   ]
+  },
+  "four new crops, D shared - A, below": {
+   "here": [
+    -0.0008369115730317844,
+    1.1148929040359368
+   ],
+   "stored": [
+    0.0,
+    1.1148929040359368
+   ]
+  },
+  "four new crops, D shared - A, revenue": {
+   "here": [
+    -0.3133863075911485,
+    3.635073172131012
+   ],
+   "stored": [
+    -0.30697691432686386,
+    3.6483973888312393
+   ]
+  },
+  "four new crops, D own - B, below": {
+   "here": [
+    -0.0002907774059104362,
+    2.4881773132551865
+   ],
+   "stored": [
+    0.0,
+    2.4881773132551865
+   ]
+  },
+  "four new crops, D own - B, revenue": {
+   "here": [
+    0.729279089608803,
+    4.7076430793768544
+   ],
+   "stored": [
+    0.7262829597218667,
+    4.748792080339004
+   ]
+  }
+ }
+}

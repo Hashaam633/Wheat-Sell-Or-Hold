@@ -2361,7 +2361,56 @@ chk('v1.36: sales with another value in the second program', T36['check']['sales
 avg36 = json.load(open(DIR36 + 'results/check2_from_average.json')); chk('v1.36: sales that differ if the second program starts from the stored average (one tie)', avg36['sales with another value'], 1, tol=0.5); chk('v1.36: nothing else differs then', avg36['only the known tie differs'], True, tol=0.5)
 share36 = avg36['share of the crop that the farmer N sells in the harvest month, percent']; chk('v1.36: share of the crop that N sells in the harvest month, both programs', share36['all crops'], D36['habits']['in the month of the sale']['4']['N']['share sold in the harvest month, percent'], tol=0.02); chk('v1.36: the same number in the paper', share36['oats'], T36['average']['share of the crop that the farmer N sells in the harvest month, percent']['oats'], tol=1e-9)
 
-COUNT = (18923, 35)                                               # comparisons, and intervals left out: since v1.34 another number stops run_all.sh, so that a comparison cannot disappear in silence
+# ---------------------------------------------------------------- v1.38: two rules without any description of the risk (docs/analysis_spec_v1.38.md), from the stored sale months and the prices
+# The values are computed here from the prices, and the months of the two rules from the prices and the medians; the distribution's months are those of the second program (simple_rules_check.py).
+T38, K38 = N['simple'], N['simple_check']
+with gzip_.open(R + 'results/simple_rules_sales.csv.gz', 'rt', newline='') as f_: rows38 = [{**r, 'season': int(r['season'])} for r in csv_.DictReader(f_)]
+M38 = {'below': lambda v, b: 100.0 * (v < b - 1e-12), 'shortfall': lambda v, b: 100 * max(b - v, 0.0), 'revenue': lambda v, b: 100 * (v - 1)}
+def quick38(x):                                                                  # quick33 with the rule of code/paired_tests.py for samples in which no harvest shows a difference: they count as no deviation (here only two to five harvests differ)
+    quick33(x); x = np30.array(x, float); n = len(x); S_, I_ = FL33[n]; up = lambda z: float(np30.mean(S_ @ z >= z.sum() - 1e-9)); lo, hi = [x.min() - 1, x.mean()], [x.mean(), x.max() + 1]
+    for _ in range(32):
+        c = sum(lo) / 2; lo = [c, lo[1]] if up(x - c) <= 0.05 else [lo[0], c]; c = sum(hi) / 2; hi = [hi[0], c] if up(c - x) <= 0.05 else [c, hi[1]]
+    B_ = x[I_]; sb = B_.std(1, ddof=1) / math.sqrt(n); t_ = np30.where(sb > 1e-12, (B_.mean(1) - x.mean()) / np30.where(sb > 1e-12, sb, 1.0), 0.0); se = x.std(ddof=1) / math.sqrt(n); a_, b_ = np30.quantile(t_, [0.05, 0.95])
+    return min(lo[0], x.mean() - b_ * se), max(hi[1], x.mean() - a_ * se)
+def year38(data, w, m, keep=None):
+    cell = defaultdict(lambda: defaultdict(list))
+    for r in rows38:
+        if r['data'] == data and (keep is None or keep(r)): cell[r['season']][r['group']].append(M38[m](float(r['V ' + w]), float(r['b'])))
+    return {y: mv([mv(v) for v in cell[y].values()]) for y in sorted(cell)}
+for data, J_ in ((k, T38[k]) for k in ('Pakistan', 'first three crops', 'four new crops')):
+    us_ = data != 'Pakistan'; mine38 = {(w, m): year38(data, w, m) for w in J_['levels'] for m in M38}; chk(f'v1.38 {data}: sales', sum(r['data'] == data for r in rows38), J_['sales'], tol=0.5); chk(f'v1.38 {data}: harvests', len(mine38['M', 'below']), J_['harvests'], tol=0.5)
+    for w, o in J_['levels'].items():
+        for m in M38: chk(f'v1.38 {data}, {w}: {m}', mv(list(mine38[w, m].values())), o[m], tol=1e-5)
+        chk(f'v1.38 {data}, {w}: sales below the reference', sum(float(r['V ' + w]) < float(r['b']) - 1e-12 for r in rows38 if r['data'] == data), o['sales below the reference'], tol=0.5)
+    for k, o in J_['comparisons'].items():
+        a, b2 = k.split(' - '); chk(f'v1.38 {data}, {k}: sales in another month, percent', 100 * mv([float(r['k ' + a] != r['k ' + b2]) for r in rows38 if r['data'] == data]), o['another month, percent of sales'], tol=1e-9)
+        for m in M38:
+            y = [mine38[a, m][s_] - mine38[b2, m][s_] for s_ in mine38[a, m]]; y = [0.0 if abs(v) < 1e-9 else v for v in y]; q = o[m]; name = f'v1.38 {data}, {k}, {m}'; chk(name, mv(y), q['mean'], tol=1e-5)
+            for what, n_ in (('positive', sum(v > 0 for v in y)), ('negative', sum(v < 0 for v in y)), ('zero', sum(v == 0 for v in y))): chk(f'{name}: {what}', n_, q[what], tol=0.5)
+            if any(y):
+                mine, theirs = (quick38(y), q['wide90']) if us_ else (SCM.interval(y), q['ci90'])
+                for i_ in (0, 1): chk(f'{name}: end {i_}', mine[i_], theirs[i_], tol=0.03 + 0.03 * max(abs(v) for v in theirs))
+    for s_, P_ in J_.get('other settings', {}).items():
+        if not s_.startswith('only '): continue                                    # the other settings need sales that are not stored; the single crops are parts of the stored ones
+        for k, o in P_['comparisons'].items():
+            a, b2 = k.split(' - ')
+            for m in M38: A_, B_ = (year38(data, w, m, lambda r, c_=s_[5:]: r['group'] == c_) for w in (a, b2)); chk(f'v1.38 {data}, {s_}, {k}, {m}', mv([A_[y] - B_[y] for y in A_]), o[m]['mean'], tol=1e-5)
+price38 = {}
+for path, d_ in ((B + '../external_us/data/us_panel.csv', 'first three crops'), (B + '../external_us2/data/us_panel.csv', 'four new crops')):
+    with open(path, newline='') as f_:
+        for r in csv_.DictReader(f_): price38[d_, r['unique_id'], int(r['ym'][:4]) * 12 + int(r['ym'][5:7]) - 1] = (float(r['y']), int(r['base']) - 1)
+first38 = {(d_, u): v[1] for (d_, u, _), v in price38.items()}
+with open(B + '../external_us/data/fedfunds.csv', newline='') as f_: rate38 = {int(r[0][:4]) * 12 + int(r[0][5:7]) - 1: float(r[1]) / 100 + 0.05 for r in list(csv_.reader(f_))[1:]}
+wait38, value38 = 0, 0.0                                                              # rule B needs nothing but prices: its month and the value of every way are computed again here
+for r in rows38:
+    if r['data'] == 'Pakistan': continue
+    t_ = 12 * r['season'] + first38[r['data'], r['place']]; p_ = [price38[r['data'], r['place'], t_ + k][0] / price38[r['data'], r['place'], t_][0] for k in range(9)]; worth = [(p_[k] * 0.997 ** k - 0.003 * k) / (1 + rate38[t_]) ** (k / 12) for k in range(9)]
+    b_ = mv([price38[r['data'], r['place'], t_ - 12 * i][0] for i in range(1, 6)]) / price38[r['data'], r['place'], t_][0]; value38 = max(value38, abs(b_ - float(r['b'])), *(abs(worth[int(r['k ' + w])] - float(r['V ' + w])) for w in T38['four new crops']['levels']))
+    wait38 += next((k for k in range(8) if worth[k] >= b_), 8) != int(r['k B'])
+chk('v1.38: sales of rule B in another month, from the prices alone', wait38, 0, tol=0.5); chk('v1.38: largest difference in the value of a sale or in a reference price', value38, 0.0, tol=1e-7)
+chk('v1.38: sales in another month in the second program', K38['sales in another month'], 0, tol=0.5); chk('v1.38: sales compared by the second program', len(rows38) * (len(T38['Pakistan']['levels']) - 2), K38['sales compared'], tol=0.5)      # all ways except the two of the recent errors
+
+COUNT = (19858, 35)                                               # comparisons, and intervals left out: since v1.34 another number stops run_all.sh, so that a comparison cannot disappear in silence
 print('\nALL MATCH' if ok_all and all(ok_all) else '\nSOME MISMATCH', f'({sum(ok_all)}/{len(ok_all)})', f'| intervals left out because they need all 13 harvests: {len(left_out)}')
 if (len(ok_all), len(left_out)) != COUNT:
     print('the number of comparisons is not the expected one:', (len(ok_all), len(left_out)), 'instead of', COUNT); raise SystemExit(1)
