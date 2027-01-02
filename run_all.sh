@@ -108,6 +108,8 @@ step orders_extra.py                # these farmers against a sale at harvest, t
 step versions_over_half.py           # every version of the advice against half at harvest at both times of decision, with and without the harvest of 2008; one sale by the size of the risk against the distribution (exploratory, v1.35)
 step ../external_us2/check_average.py  # the second program for the second U.S. test, from the stored average forecast to every sale, both steps and the other comparisons, about 1 minute (v1.36; the test itself: external_us2/run_us2.sh)
 step ../external_us2/compare.py   # the first three crops next to the new ones, for a figure and a table (described, v1.36)
+step simple_rules.py               # two rules without any description of the risk against the distribution, for the farmer who avoids low prices, about 2 minutes (exploratory, v1.38)
+step simple_rules_check.py         # the same sales found by a second program, about 1.5 minutes (v1.38)
 step placebo_world_price.py        # placebo world prices with scrambled timing (exploratory; about 20 minutes)
 step gap_predictive_test.py        # does the price gap predict price changes? all 16 series (exploratory)
 step world_price_checks.py         # concentration of the world-price gain, placebo ranks, resampled pull coefficients (exploratory, v1.22)

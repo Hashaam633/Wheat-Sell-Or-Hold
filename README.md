@@ -6,7 +6,7 @@
 
 <img src="docs/readme/result.svg" width="100%" alt="Gain from the full forecast over a single number, in percent of the harvest price. Pakistan: minus 0.36, interval minus 2.48 to plus 1.76. United States: minus 0.01, interval minus 0.35 to plus 0.31. United States, very risk-averse farmer: plus 1.02, interval 0.14 to 2.15.">
 
-Code and data for the paper *When Does Probabilistic Forecasting Pay? Evidence From Grain Sell-or-Hold Decisions in Pakistan and the United States* (draft v1.37, in preparation).
+Code and data for the paper *When Does Probabilistic Forecasting Pay? Evidence From Grain Sell-or-Hold Decisions in Pakistan and the United States* (draft v1.38, in preparation).
 
 ## What we found
 
@@ -53,7 +53,7 @@ python -m pytest -q tests
 
 **Why you can trust the numbers**
 
-- Separate code recomputes the paper's results: 18,923 of 18,923 checks match ([log](docs/checks_v1.36.txt)).
+- Separate code recomputes the paper's results: 19,858 of 19,858 checks match ([log](docs/checks_v1.38.txt)).
 - A leakage test deletes all data after a forecast date and confirms that the forecasts of the models run locally do not change.
 - Every number in the abstract and conclusion is [mapped to the file it comes from](docs/headline_numbers.csv).
 - Earlier mistakes are kept and [explained](docs/REPRODUCIBILITY.md#notes-on-reproducibility), not hidden.

@@ -527,6 +527,8 @@ _two = lambda o: {k: _two(v) for k, v in o.items() if k not in ('by_season', 'wi
 _r2 = B + '../external_us2/'
 N['second'] = {**_two(json.load(open(_r2 + 'results/second_test.json'))), 'rule': json.load(open(_r2 + 'data/panel_rule.json')), 'panel': json.load(open(_r2 + 'data/us_panel_info.json')),
                'check': json.load(open(_r2 + 'results/check2.json')), 'compare': json.load(open(_r2 + 'results/compare.json')), 'average': json.load(open(_r2 + 'results/check2_from_average.json'))}
+# ---------------------------------------------------------------- v1.38: after a review of v1.37 (docs/analysis_spec_v1.38.md)
+N['simple'], N['simple_check'] = (json.load(open(B + f'simple_rules{k_}.json')) for k_ in ('', '_check'))
 # status of the registered 2026 decisions at the registration cutoff, by forecaster and form (sold before the cutoff or still open)
 _st = json.load(open(B + 'prospective_2026_registration.json'))['status']
 N['prospective_2026_status'] = {f"{m}|{f}": {k: sum(1 for x in _st if x['model'] == m and x['form'] == f and x['status'] == k) for k in ['sold', 'open']}
