@@ -13,7 +13,7 @@ Each entry gives the date printed on the draft. Section, table and figure number
 - Nine checks of the Pakistani results by hand, filled in by two co-authors on January 1, 2027 (`docs/hand_check_v1.29_signed.xlsx`): 30 values entered, all 55 comparisons agree (Section S11).
 - The result of the second U.S. test was added to the page of its registration as an update on January 2, 2027.
 - Title page: roles, interests and addresses after the answers of the authors. No acknowledgments, because nobody gave written permission to be named.
-- The reviews of drafts are no longer called "outside" reviews. By the authors' account the two advisors wrote them, perhaps with the help of AI tools, and a co-author only passed them on. Earlier entries of this file, the headers of some programs and the protocol of the first U.S. test still use the old word.
+- The reviews of drafts are no longer called "outside" reviews. By the authors' account the two advisors wrote them, perhaps with an AI tool for the wording, and a co-author only passed them on. Earlier entries of this file, the headers of some programs and the protocol of the first U.S. test still use the old word.
 - The declaration on AI tools names the tool that typed the prices in the sheet for the U.S. check by hand (GPT-6 Astra; a co-author verified them). Two co-authors typed the values of the Pakistani sheet themselves.
 - Size: 9,964 words in the main text, 56 pages; supplement 184 pages. Sections, tables, figures and equations keep the numbers of v1.36.
 - Not done: the authors' own words; the open points on the title page. The Mac run stays the one of draft v1.22, as Section S11 says.
